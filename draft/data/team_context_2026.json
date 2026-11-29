@@ -6,9 +6,9 @@
   "pace is the 2024-25 prior until the Wednesday snap job has 2026 weeks"
  ],
  "season": 2026,
- "built_at": "2026-11-26T21:15:07+00:00",
- "source_rows": 350,
- "priced_games": 152,
+ "built_at": "2026-11-29T22:21:02+00:00",
+ "source_rows": 356,
+ "priced_games": 153,
  "unmatched": [
   {
    "game": "Tampa Bay Buccaneers @ Detroit Lions",
@@ -19,7 +19,7 @@
   {
    "id": "C1",
    "what": "implied totals sum to the game total and the favourite's exceeds the underdog's",
-   "games": 152,
+   "games": 153,
    "ok": true,
    "violations": []
   },
@@ -129,10 +129,10 @@
     "12": {
      "opp": "WAS",
      "home": true,
-     "implied_total": 17.5,
-     "spread": 6.5,
-     "game_total": 41.5,
-     "captured_at": "2026-11-26T21:15:06.959386Z"
+     "implied_total": 13.5,
+     "spread": 7.5,
+     "game_total": 34.5,
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   },
@@ -516,7 +516,7 @@
      "implied_total": 20.5,
      "spread": 3.0,
      "game_total": 44.0,
-     "captured_at": "2026-11-26T21:15:06.959386Z"
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   },
@@ -785,10 +785,10 @@
     "12": {
      "opp": "LV",
      "home": true,
-     "implied_total": 22.5,
-     "spread": -5.0,
-     "game_total": 40.0,
-     "captured_at": "2026-11-26T21:15:06.959386Z"
+     "implied_total": 22.25,
+     "spread": -6.0,
+     "game_total": 38.5,
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   },
@@ -1517,6 +1517,14 @@
      "spread": 3.0,
      "game_total": 46.0,
      "captured_at": "2026-11-26T21:15:06.959386Z"
+    },
+    "13": {
+     "opp": "LAR",
+     "home": false,
+     "implied_total": 22.5,
+     "spread": -1.5,
+     "game_total": 43.5,
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   },
@@ -1609,10 +1617,10 @@
     "12": {
      "opp": "NE",
      "home": true,
-     "implied_total": 16.75,
-     "spread": 2.0,
-     "game_total": 35.5,
-     "captured_at": "2026-11-26T21:15:06.959386Z"
+     "implied_total": 18.75,
+     "spread": 3.5,
+     "game_total": 41.0,
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   },
@@ -1701,6 +1709,14 @@
      "spread": -10.0,
      "game_total": 38.0,
      "captured_at": "2026-11-15T20:39:27.648185Z"
+    },
+    "13": {
+     "opp": "KC",
+     "home": true,
+     "implied_total": 21.0,
+     "spread": 1.5,
+     "game_total": 43.5,
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   },
@@ -1801,10 +1817,10 @@
     "12": {
      "opp": "CLE",
      "home": false,
-     "implied_total": 17.5,
-     "spread": 5.0,
-     "game_total": 40.0,
-     "captured_at": "2026-11-26T21:15:06.959386Z"
+     "implied_total": 16.25,
+     "spread": 6.0,
+     "game_total": 38.5,
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   },
@@ -2065,10 +2081,10 @@
     "12": {
      "opp": "LAC",
      "home": false,
-     "implied_total": 18.75,
-     "spread": -2.0,
-     "game_total": 35.5,
-     "captured_at": "2026-11-26T21:15:06.959386Z"
+     "implied_total": 22.25,
+     "spread": -3.5,
+     "game_total": 41.0,
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   },
@@ -2617,10 +2633,10 @@
     "12": {
      "opp": "SF",
      "home": false,
-     "implied_total": 20.25,
+     "implied_total": 16.5,
      "spread": 3.0,
-     "game_total": 43.5,
-     "captured_at": "2026-11-26T21:15:06.959386Z"
+     "game_total": 36.0,
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   },
@@ -2713,10 +2729,10 @@
     "12": {
      "opp": "SEA",
      "home": true,
-     "implied_total": 23.25,
+     "implied_total": 19.5,
      "spread": -3.0,
-     "game_total": 43.5,
-     "captured_at": "2026-11-26T21:15:06.959386Z"
+     "game_total": 36.0,
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   },
@@ -2804,7 +2820,7 @@
      "implied_total": 23.5,
      "spread": -3.0,
      "game_total": 44.0,
-     "captured_at": "2026-11-26T21:15:06.959386Z"
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   },
@@ -2977,10 +2993,10 @@
     "12": {
      "opp": "ARI",
      "home": false,
-     "implied_total": 24.0,
-     "spread": -6.5,
-     "game_total": 41.5,
-     "captured_at": "2026-11-26T21:15:06.959386Z"
+     "implied_total": 21.0,
+     "spread": -7.5,
+     "game_total": 34.5,
+     "captured_at": "2026-11-29T22:21:02.467996Z"
     }
    }
   }
