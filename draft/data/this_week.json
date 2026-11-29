@@ -1,6 +1,6 @@
 {
  "_rule": "THE ROSTER RULE: any statement about Cory's roster or matchup cites THIS file (fresh within 3 days) or live Sleeper \u2014 never an older artifact.",
- "generated_at": "2026-11-27T22:11:47+00:00",
+ "generated_at": "2026-11-29T19:30:25+00:00",
  "season": "2026",
  "week": 12,
  "cory": {
@@ -213,6 +213,17 @@
    "kickoff_utc": "2026-11-30T01:20:00.000Z"
   },
   {
+   "id": "11565",
+   "name": "J.J. McCarthy",
+   "pos": "QB",
+   "team": "NYG",
+   "starter": true,
+   "injury": null,
+   "game": "at IND (Sun)",
+   "home": false,
+   "kickoff_utc": "2026-11-29T18:00:00.000Z"
+  },
+  {
    "id": "11646",
    "name": "Jalen Coker",
    "pos": "WR",
@@ -321,17 +332,6 @@
    "game": "vs NYJ (Sun)",
    "home": true,
    "kickoff_utc": "2026-11-29T18:00:00.000Z"
-  },
-  {
-   "id": "9228",
-   "name": "Bryce Young",
-   "pos": "QB",
-   "team": "CAR",
-   "starter": true,
-   "injury": null,
-   "game": "at TB (Mon)",
-   "home": false,
-   "kickoff_utc": "2026-12-01T01:15:00.000Z"
   },
   {
    "id": "9488",

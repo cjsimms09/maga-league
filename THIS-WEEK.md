@@ -1,6 +1,6 @@
 # THIS WEEK — coryjsimms, week 12 (2026)
 
-**Generated 2026-11-27T22:11:47+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
+**Generated 2026-11-29T19:30:25+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
 Cory's roster or matchup cites this file (fresh within 3 days) or live
 Sleeper — a frozen seat plan or tournament artifact is never a source for
 who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
@@ -36,6 +36,7 @@ who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
 |---|---|---|---|---|---|---|
 | S | Brandon Aubrey | K | DAL | vs PHI (Thu) | 29.0 (-8.5) |  |
 |   | Drake Maye | QB | NE | at LAC (Sun) | 18.8 (-2) | Out |
+| S | J.J. McCarthy | QB | NYG | at IND (Sun) | 24.0 (-6) |  |
 |   | Jalen Coker | WR | CAR | at TB (Mon) | 20.5 (+3) |  |
 |   | Tyler Warren | TE | IND | vs NYG (Sun) | 18.0 (+6) |  |
 |   | Carnell Tate | WR | TEN | at JAX (Sun) | 17.5 (+14.5) |  |
@@ -46,7 +47,6 @@ who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
 | S | Justin Jefferson | WR | MIN | vs ATL (Sun) | 24.2 (-7) |  |
 | S | Breece Hall | RB | NYJ | at MIA (Sun) | 22.8 (-5.5) |  |
 |   | De'Von Achane | RB | MIA | vs NYJ (Sun) | 17.2 (+5.5) | IR |
-| S | Bryce Young | QB | CAR | at TB (Mon) | 20.5 (+3) |  |
 | S | Jaxon Smith-Njigba | WR | SEA | at SF (Sun) | 20.2 (+3) |  |
 | S | CLE D/ST | DEF | CLE | vs LV (Sun) | 22.5 (-5) |  |
 |   | SEA D/ST | DEF | SEA | at SF (Sun) | 20.2 (+3) |  |
