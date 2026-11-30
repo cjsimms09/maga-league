@@ -8,20 +8,20 @@ construction (n=seasons); where it spans zero the correlation arm carries it._
 
 ## HEADLINE — our-policy minus ADP-policy dollars
 
-- **mean per-season delta: $-456.25  CI95 [-812.5, -100.0]  -> ADP-EARNS-MORE**
-- sum across 4 seasons: $-1825.0
-- per season: 2026: $0.0, 2025: $-200.0, 2024: $-825.0, 2023: $-800.0
-- sign consistent across seasons: False ({'2026': 0, '2025': -1, '2024': -1, '2023': -1})
+- **mean per-season delta: $-481.25  CI95 [-812.5, -150.0]  -> ADP-EARNS-MORE**
+- sum across 4 seasons: $-1925.0
+- per season: 2026: $-100.0, 2025: $-200.0, 2024: $-825.0, 2023: $-800.0
+- sign consistent across seasons: True ({'2026': -1, '2025': -1, '2024': -1, '2023': -1})
 
 ### decomposed (our - ADP), summed across seasons
 
-- weekly high: sum $-700.0 (mean/season $-175.0, n=4)
+- weekly high: sum $-800.0 (mean/season $-200.0, n=4)
 - regular season: sum $-325.0 (mean/season $-81.25, n=4)
 - playoff: sum $-800.0 (mean/season $-200.0, n=4)
 
 ## AGREEMENT with the correlation (ranking) arm
 
-- correlation arm: diff 0.139 CI [0.051, 0.224] -> beat (n=26)
+- correlation arm: diff 0.091 CI [0.012, 0.168] -> beat (n=34)
 - dollar arm: adp-earns-more
 - **THE INTERESTING RESULT: ranks better but earns same-or-less — the edge is in evaluating players, not in constructing rosters that fit this payout structure. Points at the PORTFOLIO DOCTRINE, not the projections.**
 
@@ -29,8 +29,8 @@ construction (n=seasons); where it spans zero the correlation arm carries it._
 
 ### 2026
 - our:  total $0.0  (wh $0.0 / rs $0.0 / po $0.0, place None)
-- adp:  total $0.0  (wh $0.0 / rs $0.0 / po $0.0, place None)
-- **delta $0.0** (wh $0.0 / rs $0.0 / po $0.0)
+- adp:  total $100.0  (wh $100.0 / rs $0.0 / po $0.0, place None)
+- **delta $-100.0** (wh $-100.0 / rs $0.0 / po $0.0)
 
 ### 2025
 - our:  total $0.0  (wh $0.0 / rs $0.0 / po $0.0, place None)
@@ -54,7 +54,7 @@ _Each deviation priced as if the others did not happen (ignores interaction); th
 - value(<=0): n=37 (34 deviations) sum $-2350.0 (mean $-63.51)
 - near-zero: n=1 (1 deviations) sum $0.0 (mean $0.0)
 - moderate: n=1 (1 deviations) sum $-100.0 (mean $-100.0)
-- large: n=5 (5 deviations) sum $-300.0 (mean $-60.0)
+- large: n=6 (6 deviations) sum $-300.0 (mean $-50.0)
 
 ## What this does NOT settle
 
