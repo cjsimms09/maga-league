@@ -25,24 +25,24 @@ _control: `arch:balanced` · seasons 2023, 2024 · null p95 **$20.00** (200 outc
 
 | candidate | pooled $ | null pctile | both seasons + ? | divergent-pick mix | flag |
 |---|---|---|---|---|---|
-| B0 | +75.00 | 100th | YES | 2023:WR×45,QB×41,RB×26 · 2024:WR×66,QB×42,RB×15 | CANDIDATE |
-| arch:zero_rb | +12.50 | 86th | YES | 2023:QB×12,TE×6,WR×5 · 2024:QB×12,WR×6,TE×2 | **WATCH → Phase-H shadows** |
-| arch:hero_rb | +10.00 | 72th | no | 2023:QB×35,TE×11,WR×5 · 2024:QB×17,WR×16,TE×1 | — |
+| B0 | +75.00 | 100th | YES | 2023:WR×45,QB×41,RB×26 · 2024:WR×66,QB×42,RB×15 · 2026:WR×77,QB×25,RB×10 | CANDIDATE |
+| arch:zero_rb | +12.50 | 86th | YES | 2023:QB×12,TE×6,WR×5 · 2024:QB×12,WR×6,TE×2 · 2026:RB×4,QB×3,WR×3 | — |
+| arch:hero_rb | +10.00 | 72th | no | 2023:QB×35,TE×11,WR×5 · 2024:QB×17,WR×16,TE×1 · 2026:QB×7,RB×7,WR×3 | — |
 | B3 | +0.00 | 0th | no | — | — |
-| arch:early_qb | +0.00 | 0th | no | 2023:RB×5,QB×1 · 2024:QB×5,WR×2,RB×1 | — |
-| arch:elite_te | +0.00 | 0th | no | 2024:WR×2,TE×2,QB×1 | — |
-| arch:late_qb | +0.00 | 0th | no | 2023:RB×5,QB×4,WR×2 · 2024:WR×3,RB×2,TE×2 | — |
+| arch:early_qb | +0.00 | 0th | no | 2023:RB×5,QB×1 · 2024:QB×5,WR×2,RB×1 · 2026:QB×1,RB×1 | — |
+| arch:elite_te | +0.00 | 0th | no | 2024:TE×2,WR×2,QB×1 · 2026:WR×2,RB×2,QB×1 | — |
+| arch:late_qb | +0.00 | 0th | no | 2023:RB×5,QB×4,WR×2 · 2024:WR×3,RB×2,TE×2 · 2026:FB×9,QB×4,RB×3 | — |
 | arch:robust_rb | +0.00 | 0th | no | — | — |
-| arch:wr_anchor | +0.00 | 0th | no | 2023:WR×7 · 2024:WR×9,RB×1 | — |
+| arch:wr_anchor | +0.00 | 0th | no | 2023:WR×7 · 2024:WR×9,RB×1 · 2026:WR×1 | — |
 | profile:default | +0.00 | 0th | no | — | — |
 | profile:keeper_builder | +0.00 | 0th | no | — | — |
-| profile:need_filler | +0.00 | 0th | no | 2023:QB×3,WR×2,RB×2 · 2024:RB×4,WR×2,QB×1 | — |
-| profile:scarcity | +0.00 | 0th | no | 2023:WR×3,QB×1 · 2024:WR×3,RB×3,QB×2 | — |
+| profile:need_filler | +0.00 | 0th | no | 2023:QB×3,WR×2,RB×2 · 2024:RB×4,WR×2,QB×1 · 2026:RB×1 | — |
+| profile:scarcity | +0.00 | 0th | no | 2023:WR×3,QB×1 · 2024:WR×3,RB×3,QB×2 · 2026:TE×6,WR×2,RB×1 | — |
 | profile:tier_hunter | +0.00 | 0th | no | 2023:QB×1,RB×1 · 2024:QB×6,RB×1 | — |
-| profile:upside_late | +0.00 | 0th | no | 2023:RB×6,WR×3,QB×1 · 2024:RB×16,WR×1 | — |
-| profile:value_anchor | +0.00 | 0th | no | 2023:QB×5,WR×2,RB×1 · 2024:WR×6,RB×1 | — |
+| profile:upside_late | +0.00 | 0th | no | 2023:RB×6,WR×3,QB×1 · 2024:RB×16,WR×1 · 2026:WR×8,RB×1 | — |
+| profile:value_anchor | +0.00 | 0th | no | 2023:QB×5,WR×2,RB×1 · 2024:WR×6,RB×1 · 2026:WR×1,RB×1 | — |
 
-**WATCH flags (1):** arch:zero_rb — a WATCH buys a Phase-H shadow seat, never weights; the live 2026 season is the legitimate tiebreaker for sub-threshold leans (new data, not re-tortured old data). **The install rule is untouched: nothing enters the engine below the pre-registered bar.**
+**WATCH flags (0):** none — a WATCH buys a Phase-H shadow seat, never weights; the live 2026 season is the legitimate tiebreaker for sub-threshold leans (new data, not re-tortured old data). **The install rule is untouched: nothing enters the engine below the pre-registered bar.**
 
 **Honesty line:** 16 candidates × 2 seasons means ~4 would show both-season-positive sign by PURE CHANCE (independent coin-flip signs under the null → 25% each); several candidates also tie the control exactly (zero divergence), shrinking the effective field. Read the YES column with that base rate.
 
