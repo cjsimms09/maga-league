@@ -331,12 +331,42 @@
    "props_vs_actual": 0.0,
    "props_priced": 7,
    "props_would_flip": false
+  },
+  {
+   "week": 12,
+   "actual": 73.3,
+   "ceiling": 82.7,
+   "left_on_bench": 9.4,
+   "starters_actual": [
+    "QB:11560",
+    "RB:3198",
+    "RB:12512",
+    "WR:7564",
+    "WR:12501",
+    "TE:12506",
+    "WR:9487",
+    "K:11786",
+    "DEF:TB"
+   ],
+   "opponent": "MarianSaar",
+   "opponent_points": 93.02,
+   "result": "L",
+   "margin": -19.72,
+   "ceiling_would_flip": false,
+   "champion": 49.82,
+   "champion_vs_actual": -23.48,
+   "champion_priced": 14,
+   "champion_would_flip": false,
+   "props": 74.2,
+   "props_vs_actual": 0.9,
+   "props_priced": 11,
+   "props_would_flip": false
   }
  ],
  "summary": {
-  "weeks_graded": 11,
-  "left_on_bench_per_week": 11.78,
-  "champion_vs_actual_per_week": -14.07,
-  "props_vs_actual_per_week": 0.66
+  "weeks_graded": 12,
+  "left_on_bench_per_week": 11.58,
+  "champion_vs_actual_per_week": -14.85,
+  "props_vs_actual_per_week": 0.68
  }
 }
