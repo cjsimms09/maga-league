@@ -2,73 +2,73 @@
   "_territory": "TERRITORY: A \u2014 draft/backtest/drop_vs_random.py",
   "_what": "Decision-null grading of the DROP: rest-of-season points the cut player went on to score, against a random other man on the same roster that week. Higher = better cut.",
   "_direction": "INVERTED vs the add/pick/start-sit graders on purpose \u2014 for a drop, LESS rest-of-season value is the good outcome. The known-positive control is what pins the sign.",
-  "n_drops": 843,
-  "mean_percentile": 0.8006,
+  "n_drops": 857,
+  "mean_percentile": 0.7976,
   "null_95": [
-    0.4805,
-    0.5195
+    0.4807,
+    0.5193
   ],
   "controls": {
-    "random_own_player": 0.4995,
-    "cut_the_least_scoring": 0.952,
-    "known_negative_band_half_width": 0.006,
-    "band_derived_from_n": 843
+    "random_own_player": 0.496,
+    "cut_the_least_scoring": 0.9526,
+    "known_negative_band_half_width": 0.0061,
+    "band_derived_from_n": 857
   },
   "median_pool_size": 15,
   "n_draws": 300,
   "seed": 20260824,
   "skipped": 103,
-  "mean_points_handed_away_per_drop": 22.97,
+  "mean_points_handed_away_per_drop": 23.28,
   "by_owner": {
     "MarianSaar": {
-      "n": 89,
-      "mean_pct": 0.8147,
-      "mean_cost": 21.82
+      "n": 92,
+      "mean_pct": 0.8093,
+      "mean_cost": 21.85
     },
     "Schmelley": {
-      "n": 104,
-      "mean_pct": 0.7889,
-      "mean_cost": 22.56
+      "n": 105,
+      "mean_pct": 0.7876,
+      "mean_cost": 23.13
     },
     "coryjsimms": {
-      "n": 90,
-      "mean_pct": 0.8208,
-      "mean_cost": 25.9
+      "n": 93,
+      "mean_pct": 0.7973,
+      "mean_cost": 26.14
     },
     "cashworth": {
-      "n": 84,
-      "mean_pct": 0.7877,
-      "mean_cost": 24.0
+      "n": 86,
+      "mean_pct": 0.7806,
+      "mean_cost": 24.31
     },
     "B8T3S": {
       "n": 63,
-      "mean_pct": 0.7796,
-      "mean_cost": 27.02
+      "mean_pct": 0.7799,
+      "mean_cost": 27.25
     },
     "Sadbru": {
       "n": 43,
-      "mean_pct": 0.8296,
-      "mean_cost": 13.01
+      "mean_pct": 0.8353,
+      "mean_cost": 13.17
     },
     "ds7mmet": {
-      "n": 127,
-      "mean_pct": 0.7829,
-      "mean_cost": 22.27
+      "n": 130,
+      "mean_pct": 0.786,
+      "mean_cost": 22.45
     },
     "Richard2121": {
-      "n": 110,
-      "mean_pct": 0.7762,
-      "mean_cost": 29.42
+      "n": 111,
+      "mean_pct": 0.7787,
+      "mean_cost": 29.82
     },
     "Jreis": {
-      "n": 59,
-      "mean_pct": 0.8402,
-      "mean_cost": 13.3
+      "n": 60,
+      "mean_pct": 0.8361,
+      "mean_cost": 13.7
     },
     "mhagen": {
       "n": 74,
-      "mean_pct": 0.826,
-      "mean_cost": 21.79
+      "mean_pct": 0.8281,
+      "mean_cost": 22.33
     }
   }
 }
