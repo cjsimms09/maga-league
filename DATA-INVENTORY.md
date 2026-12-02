@@ -1,10 +1,10 @@
 # nflverse data inventory & reachability
 
-_Probed 2026-11-01T14:35Z in CI (schema season 2024). Draft-day scope: none._
+_Probed 2026-12-02T05:07Z in CI (schema season 2024). Draft-day scope: none._
 
 | dataset | status | rows | columns / error |
 |---|---|---|---|
-| `import_ids` | REACHABLE | 12534 | fantasy_data_id,fleaflicker_id,height,mfl_id,team,birthdate,rotoworld_id,name,db_season,yahoo_id,fantasypros_id,weight,sportradar_id,cbs_id,age,draft_year |
+| `import_ids` | REACHABLE | 12545 | rotoworld_id,sleeper_id,team,sportradar_id,pfr_id,age,height,fleaflicker_id,fantasypros_id,fantasy_data_id,position,twitter_username,college,espn_id,gsis_id,draft_year |
 | `import_pbp_data[2024]` | REACHABLE | 49492 | play_id,game_id,old_game_id_x,home_team,away_team,season_type,week,posteam,posteam_type,defteam,side_of_field,yardline_100,game_date,quarter_seconds_remaining,half_seconds_remaining,game_seconds_remaining |
 | `import_weekly_data[2024]` | REACHABLE | 5597 | player_id,player_name,player_display_name,position,position_group,headshot_url,recent_team,season,week,season_type,opponent_team,completions,attempts,passing_yards,passing_tds,interceptions |
 | `import_ngs_data[passing]` | REACHABLE | 614 | season,season_type,week,player_display_name,player_position,team_abbr,avg_time_to_throw,avg_completed_air_yards,avg_intended_air_yards,avg_air_yards_differential,aggressiveness,max_completed_air_distance,avg_air_yards_to_sticks,attempts,pass_yards,pass_touchdowns |
@@ -14,7 +14,7 @@ _Probed 2026-11-01T14:35Z in CI (schema season 2024). Draft-day scope: none._
 | `import_depth_charts[2024]` | REACHABLE | 37312 | season,club_code,week,game_type,depth_team,last_name,first_name,football_name,formation,gsis_id,jersey_number,position,elias_id,depth_position,full_name |
 | `import_injuries[2024]` | REACHABLE | 6215 | season,game_type,team,week,gsis_id,position,full_name,first_name,last_name,report_primary_injury,report_secondary_injury,report_status,practice_primary_injury,practice_secondary_injury,practice_status,date_modified |
 | `import_draft_picks` | REACHABLE | 257 | season,round,pick,team,gsis_id,pfr_player_id,cfb_player_id,pfr_player_name,hof,position,category,side,college,age,to,allpro |
-| `import_schedules[2024]` | REACHABLE | 285 | game_id,season,game_type,week,gameday,weekday,gametime,away_team,away_score,home_team,home_score,location,result,total,overtime,old_game_id |
+| `import_schedules[2024]` | UNREACHABLE | 0 | HTTPError: HTTP Error 404: Not Found |
 | `participation[2023]` | UNREACHABLE | 0 | AttributeError: module 'nfl_data_py' has no attribute 'import_pbp_participation' |
 | `participation[2024]` | UNREACHABLE | 0 | AttributeError: module 'nfl_data_py' has no attribute 'import_pbp_participation' |
 | `nflreadpy` | INSTALLED | 0 | successor available for migration eval |
