@@ -1,15 +1,15 @@
 {
  "_rule": "THE ROSTER RULE: any statement about Cory's roster or matchup cites THIS file (fresh within 3 days) or live Sleeper \u2014 never an older artifact.",
- "generated_at": "2026-11-29T19:30:25+00:00",
+ "generated_at": "2026-12-02T11:54:17+00:00",
  "season": "2026",
- "week": 12,
+ "week": 13,
  "cory": {
   "user_id": "434915673219526656",
   "display": "coryjsimms"
  },
  "opponent": {
-  "display": "MarianSaar",
-  "roster_id": 6
+  "display": "Sadbru",
+  "roster_id": 10
  },
  "my_roster": [
   {
@@ -19,9 +19,9 @@
    "team": "KC",
    "starter": false,
    "injury": null,
-   "game": "at BUF (Thu)",
+   "game": "at LAR (Thu)",
    "home": false,
-   "kickoff_utc": "2026-11-27T01:20:00.000Z"
+   "kickoff_utc": "2026-12-04T01:15:00.000Z"
   },
   {
    "id": "11560",
@@ -30,9 +30,9 @@
    "team": "CHI",
    "starter": true,
    "injury": "Questionable",
-   "game": "at DET (Thu)",
-   "home": false,
-   "kickoff_utc": "2026-11-26T18:00:00.000Z"
+   "game": "vs JAX (Sun)",
+   "home": true,
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   },
   {
    "id": "11786",
@@ -41,9 +41,9 @@
    "team": "JAX",
    "starter": true,
    "injury": null,
-   "game": "vs TEN (Sun)",
-   "home": true,
-   "kickoff_utc": "2026-11-29T21:05:00.000Z"
+   "game": "at CHI (Sun)",
+   "home": false,
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   },
   {
    "id": "12501",
@@ -52,9 +52,9 @@
    "team": "GB",
    "starter": true,
    "injury": null,
-   "game": "at LAR (Wed)",
+   "game": "at NO (Sun)",
    "home": false,
-   "kickoff_utc": "2026-11-26T01:00:00.000Z"
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   },
   {
    "id": "12506",
@@ -63,9 +63,9 @@
    "team": "CLE",
    "starter": true,
    "injury": null,
-   "game": "vs LV (Sun)",
+   "game": "vs CIN (Sun)",
    "home": true,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   },
   {
    "id": "12512",
@@ -74,9 +74,9 @@
    "team": "CLE",
    "starter": true,
    "injury": null,
-   "game": "vs LV (Sun)",
+   "game": "vs CIN (Sun)",
    "home": true,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   },
   {
    "id": "2133",
@@ -85,9 +85,9 @@
    "team": "LAR",
    "starter": false,
    "injury": "IR",
-   "game": "vs GB (Wed)",
+   "game": "vs KC (Thu)",
    "home": true,
-   "kickoff_utc": "2026-11-26T01:00:00.000Z"
+   "kickoff_utc": "2026-12-04T01:15:00.000Z"
   },
   {
    "id": "3163",
@@ -96,9 +96,9 @@
    "team": "DET",
    "starter": false,
    "injury": null,
-   "game": "vs CHI (Thu)",
-   "home": true,
-   "kickoff_utc": "2026-11-26T18:00:00.000Z"
+   "game": "at ATL (Sun)",
+   "home": false,
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   },
   {
    "id": "3198",
@@ -107,9 +107,9 @@
    "team": "BAL",
    "starter": true,
    "injury": null,
-   "game": "at HOU (Sun)",
-   "home": false,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
+   "game": "BYE",
+   "home": null,
+   "kickoff_utc": null
   },
   {
    "id": "7002",
@@ -117,10 +117,10 @@
    "pos": "TE",
    "team": "NO",
    "starter": false,
-   "injury": "Out",
-   "game": "at CIN (Sun)",
-   "home": false,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
+   "injury": "Questionable",
+   "game": "vs GB (Sun)",
+   "home": true,
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   },
   {
    "id": "7564",
@@ -129,9 +129,9 @@
    "team": "CIN",
    "starter": true,
    "injury": null,
-   "game": "vs NO (Sun)",
-   "home": true,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
+   "game": "at CLE (Sun)",
+   "home": false,
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   },
   {
    "id": "8151",
@@ -139,10 +139,10 @@
    "pos": "RB",
    "team": "KC",
    "starter": false,
-   "injury": "Out",
-   "game": "at BUF (Thu)",
+   "injury": null,
+   "game": "at LAR (Thu)",
    "home": false,
-   "kickoff_utc": "2026-11-27T01:20:00.000Z"
+   "kickoff_utc": "2026-12-04T01:15:00.000Z"
   },
   {
    "id": "9487",
@@ -150,10 +150,10 @@
    "pos": "WR",
    "team": "JAX",
    "starter": true,
-   "injury": "Out",
-   "game": "vs TEN (Sun)",
-   "home": true,
-   "kickoff_utc": "2026-11-29T21:05:00.000Z"
+   "injury": "Questionable",
+   "game": "at CHI (Sun)",
+   "home": false,
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   },
   {
    "id": "9500",
@@ -162,9 +162,9 @@
    "team": "KC",
    "starter": false,
    "injury": null,
-   "game": "at BUF (Thu)",
+   "game": "at LAR (Thu)",
    "home": false,
-   "kickoff_utc": "2026-11-27T01:20:00.000Z"
+   "kickoff_utc": "2026-12-04T01:15:00.000Z"
   },
   {
    "id": "9753",
@@ -173,9 +173,9 @@
    "team": "SEA",
    "starter": false,
    "injury": null,
-   "game": "at SF (Sun)",
-   "home": false,
-   "kickoff_utc": "2026-11-29T21:25:00.000Z"
+   "game": "vs DAL (Mon)",
+   "home": true,
+   "kickoff_utc": "2026-12-08T01:15:00.000Z"
   },
   {
    "id": "TB",
@@ -184,187 +184,187 @@
    "team": "TB",
    "starter": true,
    "injury": null,
-   "game": "vs CAR (Mon)",
+   "game": "vs LAC (Sun)",
    "home": true,
-   "kickoff_utc": "2026-12-01T01:15:00.000Z"
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   }
  ],
  "opponent_roster": [
   {
-   "id": "11533",
-   "name": "Brandon Aubrey",
+   "id": "10232",
+   "name": "Michael Wilson",
+   "pos": "WR",
+   "team": "ARI",
+   "starter": false,
+   "injury": "IR",
+   "game": "vs PHI (Sun)",
+   "home": true,
+   "kickoff_utc": "2026-12-06T21:05:00.000Z"
+  },
+  {
+   "id": "11563",
+   "name": "Bo Nix",
+   "pos": "QB",
+   "team": "DEN",
+   "starter": true,
+   "injury": null,
+   "game": "vs MIA (Sun)",
+   "home": true,
+   "kickoff_utc": "2026-12-06T21:05:00.000Z"
+  },
+  {
+   "id": "12491",
+   "name": "Corey Kiner",
+   "pos": "RB",
+   "team": "NE",
+   "starter": false,
+   "injury": null,
+   "game": "vs BUF (Sun)",
+   "home": true,
+   "kickoff_utc": "2026-12-06T21:25:00.000Z"
+  },
+  {
+   "id": "12526",
+   "name": "Tetairoa McMillan",
+   "pos": "WR",
+   "team": "CAR",
+   "starter": true,
+   "injury": null,
+   "game": "at MIN (Sun)",
+   "home": false,
+   "kickoff_utc": "2026-12-06T21:25:00.000Z"
+  },
+  {
+   "id": "13296",
+   "name": "Caleb Douglas",
+   "pos": "WR",
+   "team": "MIA",
+   "starter": false,
+   "injury": null,
+   "game": "at DEN (Sun)",
+   "home": false,
+   "kickoff_utc": "2026-12-06T21:05:00.000Z"
+  },
+  {
+   "id": "2020",
+   "name": "Cairo Santos",
    "pos": "K",
+   "team": "CHI",
+   "starter": true,
+   "injury": null,
+   "game": "vs JAX (Sun)",
+   "home": true,
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
+  },
+  {
+   "id": "421",
+   "name": "Matthew Stafford",
+   "pos": "QB",
+   "team": "LAR",
+   "starter": false,
+   "injury": null,
+   "game": "vs KC (Thu)",
+   "home": true,
+   "kickoff_utc": "2026-12-04T01:15:00.000Z"
+  },
+  {
+   "id": "4983",
+   "name": "DJ Moore",
+   "pos": "WR",
+   "team": "BUF",
+   "starter": true,
+   "injury": null,
+   "game": "at NE (Sun)",
+   "home": false,
+   "kickoff_utc": "2026-12-06T21:25:00.000Z"
+  },
+  {
+   "id": "5022",
+   "name": "Dallas Goedert",
+   "pos": "TE",
+   "team": "PHI",
+   "starter": true,
+   "injury": "Questionable",
+   "game": "at ARI (Sun)",
+   "home": false,
+   "kickoff_utc": "2026-12-06T21:05:00.000Z"
+  },
+  {
+   "id": "6786",
+   "name": "CeeDee Lamb",
+   "pos": "WR",
    "team": "DAL",
    "starter": true,
    "injury": null,
-   "game": "vs PHI (Thu)",
-   "home": true,
-   "kickoff_utc": "2026-11-26T21:30:00.000Z"
-  },
-  {
-   "id": "11564",
-   "name": "Drake Maye",
-   "pos": "QB",
-   "team": "NE",
-   "starter": false,
-   "injury": "Out",
-   "game": "at LAC (Sun)",
+   "game": "at SEA (Mon)",
    "home": false,
-   "kickoff_utc": "2026-11-30T01:20:00.000Z"
+   "kickoff_utc": "2026-12-08T01:15:00.000Z"
   },
   {
-   "id": "11565",
-   "name": "J.J. McCarthy",
-   "pos": "QB",
-   "team": "NYG",
+   "id": "7543",
+   "name": "Travis Etienne Jr.",
+   "pos": "RB",
+   "team": "NO",
    "starter": true,
    "injury": null,
-   "game": "at IND (Sun)",
-   "home": false,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
-  },
-  {
-   "id": "11646",
-   "name": "Jalen Coker",
-   "pos": "WR",
-   "team": "CAR",
-   "starter": false,
-   "injury": null,
-   "game": "at TB (Mon)",
-   "home": false,
-   "kickoff_utc": "2026-12-01T01:15:00.000Z"
-  },
-  {
-   "id": "12518",
-   "name": "Tyler Warren",
-   "pos": "TE",
-   "team": "IND",
-   "starter": false,
-   "injury": null,
-   "game": "vs NYG (Sun)",
+   "game": "vs GB (Sun)",
    "home": true,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   },
   {
-   "id": "13279",
-   "name": "Carnell Tate",
-   "pos": "WR",
-   "team": "TEN",
+   "id": "7553",
+   "name": "Kyle Pitts Sr.",
+   "pos": "TE",
+   "team": "ATL",
    "starter": false,
    "injury": null,
-   "game": "at JAX (Sun)",
-   "home": false,
-   "kickoff_utc": "2026-11-29T21:05:00.000Z"
+   "game": "vs DET (Sun)",
+   "home": true,
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   },
   {
-   "id": "13301",
-   "name": "Antonio Williams",
+   "id": "7588",
+   "name": "Javonte Williams",
+   "pos": "RB",
+   "team": "DAL",
+   "starter": true,
+   "injury": null,
+   "game": "at SEA (Mon)",
+   "home": false,
+   "kickoff_utc": "2026-12-08T01:15:00.000Z"
+  },
+  {
+   "id": "8150",
+   "name": "Kyren Williams",
+   "pos": "RB",
+   "team": "LAR",
+   "starter": false,
+   "injury": "Questionable",
+   "game": "vs KC (Thu)",
+   "home": true,
+   "kickoff_utc": "2026-12-04T01:15:00.000Z"
+  },
+  {
+   "id": "9502",
+   "name": "Tank Dell",
    "pos": "WR",
+   "team": "HOU",
+   "starter": false,
+   "injury": null,
+   "game": "at PIT (Sun)",
+   "home": false,
+   "kickoff_utc": "2026-12-07T01:20:00.000Z"
+  },
+  {
+   "id": "WAS",
+   "name": "WAS D/ST",
+   "pos": "DEF",
    "team": "WAS",
    "starter": true,
    "injury": null,
-   "game": "at ARI (Sun)",
+   "game": "at TEN (Sun)",
    "home": false,
-   "kickoff_utc": "2026-11-29T21:25:00.000Z"
-  },
-  {
-   "id": "13337",
-   "name": "Emmett Johnson",
-   "pos": "RB",
-   "team": "KC",
-   "starter": true,
-   "injury": null,
-   "game": "at BUF (Thu)",
-   "home": false,
-   "kickoff_utc": "2026-11-27T01:20:00.000Z"
-  },
-  {
-   "id": "13414",
-   "name": "Kaelon Black",
-   "pos": "RB",
-   "team": "SF",
-   "starter": false,
-   "injury": null,
-   "game": "vs SEA (Sun)",
-   "home": true,
-   "kickoff_utc": "2026-11-29T21:25:00.000Z"
-  },
-  {
-   "id": "4993",
-   "name": "Mike Gesicki",
-   "pos": "TE",
-   "team": "CIN",
-   "starter": true,
-   "injury": null,
-   "game": "vs NO (Sun)",
-   "home": true,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
-  },
-  {
-   "id": "6794",
-   "name": "Justin Jefferson",
-   "pos": "WR",
-   "team": "MIN",
-   "starter": true,
-   "injury": null,
-   "game": "vs ATL (Sun)",
-   "home": true,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
-  },
-  {
-   "id": "8155",
-   "name": "Breece Hall",
-   "pos": "RB",
-   "team": "NYJ",
-   "starter": true,
-   "injury": null,
-   "game": "at MIA (Sun)",
-   "home": false,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
-  },
-  {
-   "id": "9226",
-   "name": "De'Von Achane",
-   "pos": "RB",
-   "team": "MIA",
-   "starter": false,
-   "injury": "IR",
-   "game": "vs NYJ (Sun)",
-   "home": true,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
-  },
-  {
-   "id": "9488",
-   "name": "Jaxon Smith-Njigba",
-   "pos": "WR",
-   "team": "SEA",
-   "starter": true,
-   "injury": null,
-   "game": "at SF (Sun)",
-   "home": false,
-   "kickoff_utc": "2026-11-29T21:25:00.000Z"
-  },
-  {
-   "id": "CLE",
-   "name": "CLE D/ST",
-   "pos": "DEF",
-   "team": "CLE",
-   "starter": true,
-   "injury": null,
-   "game": "vs LV (Sun)",
-   "home": true,
-   "kickoff_utc": "2026-11-29T18:00:00.000Z"
-  },
-  {
-   "id": "SEA",
-   "name": "SEA D/ST",
-   "pos": "DEF",
-   "team": "SEA",
-   "starter": false,
-   "injury": null,
-   "game": "at SF (Sun)",
-   "home": false,
-   "kickoff_utc": "2026-11-29T21:25:00.000Z"
+   "kickoff_utc": "2026-12-06T18:00:00.000Z"
   }
  ],
  "named_gaps": [
