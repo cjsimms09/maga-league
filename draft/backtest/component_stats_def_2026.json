@@ -11,7 +11,7 @@
    }
   ],
   "schedules_url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
-  "fetched": "2026-11-24",
+  "fetched": "2026-12-02",
   "weeks_span": [
    1,
    18
@@ -39,8 +39,8 @@
   ],
   "team_code_normalization": "adp._norm_team / adp.TEAM_ALIASES (nflverse -> board vocabulary, e.g. 'LA' -> 'LAR')",
   "points_allowed_source": "games.csv (schedules release), opponent's own final score that game",
-  "raw_rows": 326,
-  "kept_team_weeks": 326,
+  "raw_rows": 358,
+  "kept_team_weeks": 358,
   "teams": 32,
   "unknown_team_codes": 0,
   "missing_points_allowed": 0
@@ -2561,6 +2561,256 @@
      "pos": "DEF",
      "pts_allow_14_20": 1,
      "sack": 3,
+     "team": "WAS"
+    }
+   }
+  },
+  {
+   "week": 12,
+   "players": {
+    "ARI": {
+     "blk_kick": 1,
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_21_27": 1,
+     "sack": 1,
+     "team": "ARI"
+    },
+    "ATL": {
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_28_34": 1,
+     "sack": 1,
+     "team": "ATL"
+    },
+    "BAL": {
+     "ff": 1,
+     "pos": "DEF",
+     "pts_allow_21_27": 1,
+     "sack": 8,
+     "team": "BAL"
+    },
+    "BUF": {
+     "pos": "DEF",
+     "pts_allow_7_13": 1,
+     "sack": 1,
+     "team": "BUF"
+    },
+    "CAR": {
+     "ff": 2,
+     "int": 2,
+     "pos": "DEF",
+     "pts_allow_14_20": 1,
+     "sack": 6,
+     "team": "CAR"
+    },
+    "CHI": {
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_35p": 1,
+     "team": "CHI"
+    },
+    "CIN": {
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_7_13": 1,
+     "sack": 2,
+     "team": "CIN"
+    },
+    "CLE": {
+     "pos": "DEF",
+     "pts_allow_14_20": 1,
+     "sack": 6,
+     "team": "CLE"
+    },
+    "DAL": {
+     "ff": 1,
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_35p": 1,
+     "sack": 5,
+     "team": "DAL"
+    },
+    "DEN": {
+     "ff": 1,
+     "fum_rec": 1,
+     "pos": "DEF",
+     "pts_allow_21_27": 1,
+     "sack": 1,
+     "safe": 1,
+     "team": "DEN"
+    },
+    "DET": {
+     "ff": 2,
+     "fum_rec": 1,
+     "pos": "DEF",
+     "pts_allow_35p": 1,
+     "sack": 4,
+     "safe": 1,
+     "team": "DET"
+    },
+    "GB": {
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_21_27": 1,
+     "sack": 1,
+     "team": "GB"
+    },
+    "HOU": {
+     "blk_kick": 1,
+     "ff": 1,
+     "pos": "DEF",
+     "pts_allow_21_27": 1,
+     "team": "HOU"
+    },
+    "IND": {
+     "ff": 1,
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_28_34": 1,
+     "sack": 4,
+     "team": "IND"
+    },
+    "JAX": {
+     "pos": "DEF",
+     "pts_allow_14_20": 1,
+     "sack": 3,
+     "team": "JAX"
+    },
+    "KC": {
+     "int": 2,
+     "pos": "DEF",
+     "pts_allow_7_13": 1,
+     "sack": 2,
+     "team": "KC"
+    },
+    "LAC": {
+     "ff": 1,
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_35p": 1,
+     "sack": 2,
+     "team": "LAC"
+    },
+    "LAR": {
+     "ff": 1,
+     "fum_rec": 1,
+     "int": 2,
+     "pos": "DEF",
+     "pts_allow_7_13": 1,
+     "sack": 1,
+     "team": "LAR"
+    },
+    "LV": {
+     "ff": 2,
+     "fum_rec": 1,
+     "pos": "DEF",
+     "pts_allow_7_13": 1,
+     "sack": 3,
+     "team": "LV"
+    },
+    "MIA": {
+     "ff": 1,
+     "fum_rec": 1,
+     "pos": "DEF",
+     "pts_allow_21_27": 1,
+     "sack": 2,
+     "team": "MIA"
+    },
+    "MIN": {
+     "def_st_td": 1,
+     "ff": 1,
+     "fum_rec": 1,
+     "int": 3,
+     "pos": "DEF",
+     "pts_allow_14_20": 1,
+     "sack": 3,
+     "team": "MIN"
+    },
+    "NE": {
+     "ff": 2,
+     "fum_rec": 2,
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_7_13": 1,
+     "sack": 2,
+     "team": "NE"
+    },
+    "NO": {
+     "pos": "DEF",
+     "pts_allow_14_20": 1,
+     "sack": 2,
+     "team": "NO"
+    },
+    "NYG": {
+     "def_st_td": 1,
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_28_34": 1,
+     "team": "NYG"
+    },
+    "NYJ": {
+     "int": 2,
+     "pos": "DEF",
+     "pts_allow_7_13": 1,
+     "sack": 5,
+     "team": "NYJ"
+    },
+    "PHI": {
+     "blk_kick": 1,
+     "def_st_td": 1,
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_35p": 1,
+     "sack": 3,
+     "team": "PHI"
+    },
+    "PIT": {
+     "def_td": 1,
+     "fum_rec": 1,
+     "fum_rec_td": 1,
+     "int": 2,
+     "pos": "DEF",
+     "pts_allow_1_6": 1,
+     "sack": 2,
+     "team": "PIT"
+    },
+    "SEA": {
+     "int": 1,
+     "pos": "DEF",
+     "pts_allow_14_20": 1,
+     "sack": 1,
+     "team": "SEA"
+    },
+    "SF": {
+     "int": 2,
+     "pos": "DEF",
+     "pts_allow_14_20": 1,
+     "sack": 9,
+     "team": "SF"
+    },
+    "TB": {
+     "ff": 1,
+     "fum_rec": 1,
+     "pos": "DEF",
+     "pts_allow_35p": 1,
+     "sack": 2,
+     "team": "TB"
+    },
+    "TEN": {
+     "pos": "DEF",
+     "pts_allow_35p": 1,
+     "sack": 1,
+     "team": "TEN"
+    },
+    "WAS": {
+     "ff": 1,
+     "fum_rec": 2,
+     "fum_rec_td": 1,
+     "int": 4,
+     "pos": "DEF",
+     "pts_allow_14_20": 1,
+     "sack": 1,
      "team": "WAS"
     }
    }

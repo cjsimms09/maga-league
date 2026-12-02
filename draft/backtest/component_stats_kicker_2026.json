@@ -10,7 +10,7 @@
     "ok": true
    }
   ],
-  "fetched": "2026-11-24",
+  "fetched": "2026-12-02",
   "weeks_span": [
    1,
    18
@@ -30,8 +30,8 @@
    "team"
   ],
   "crosswalk": "nfl_data_py.import_ids() gsis_id -> sleeper_id; unmapped players keyed gsis:<id>, never dropped",
-  "raw_rows": 329,
-  "kept_player_weeks": 329,
+  "raw_rows": 362,
+  "kept_player_weeks": 362,
   "players": 38,
   "sleeper_mapped_players": 34,
   "unmapped_gsis_players": 4
@@ -2300,6 +2300,231 @@
      "pos": "K",
      "team": "WAS",
      "xpm": 1
+    }
+   }
+  },
+  {
+   "week": 12,
+   "players": {
+    "10937": {
+     "pos": "K",
+     "team": "ATL",
+     "xpm": 2
+    },
+    "10955": {
+     "fgm_20_29": 1,
+     "pos": "K",
+     "team": "ARI",
+     "xpm": 2
+    },
+    "11261": {
+     "fgm_30_39": 1,
+     "fgm_40_49": 1,
+     "pos": "K",
+     "team": "CLE",
+     "xpm": 1
+    },
+    "11533": {
+     "fgm_50p": 1,
+     "fgmiss": 1,
+     "pos": "K",
+     "team": "DAL",
+     "xpm": 5
+    },
+    "11539": {
+     "fgm_20_29": 1,
+     "fgm_40_49": 1,
+     "pos": "K",
+     "team": "DET",
+     "xpm": 3,
+     "xpmiss": 1
+    },
+    "11786": {
+     "fgm_30_39": 2,
+     "fgm_50p": 1,
+     "pos": "K",
+     "team": "JAX",
+     "xpm": 4
+    },
+    "11789": {
+     "pos": "K",
+     "team": "LA"
+    },
+    "11792": {
+     "pos": "K",
+     "team": "MIN",
+     "xpm": 4
+    },
+    "12185": {
+     "fgm_30_39": 1,
+     "fgm_40_49": 2,
+     "pos": "K",
+     "team": "IND",
+     "xpm": 3
+    },
+    "12713": {
+     "pos": "K",
+     "team": "NE",
+     "xpm": 5
+    },
+    "12961": {
+     "fgm_20_29": 1,
+     "pos": "K",
+     "team": "CAR",
+     "xpm": 5
+    },
+    "1433": {
+     "fgm_30_39": 1,
+     "fgm_40_49": 3,
+     "pos": "K",
+     "team": "LA",
+     "xpm": 2
+    },
+    "1945": {
+     "fgm_30_39": 1,
+     "fgm_40_49": 1,
+     "pos": "K",
+     "team": "PIT",
+     "xpm": 3
+    },
+    "2020": {
+     "fgm_40_49": 1,
+     "pos": "K",
+     "team": "CHI",
+     "xpm": 4
+    },
+    "2747": {
+     "fgm_40_49": 1,
+     "pos": "K",
+     "team": "SEA",
+     "xpm": 2
+    },
+    "3451": {
+     "fgm_30_39": 1,
+     "fgm_40_49": 2,
+     "fgm_50p": 1,
+     "fgmiss": 1,
+     "pos": "K",
+     "team": "HOU",
+     "xpm": 2
+    },
+    "3678": {
+     "fgm_40_49": 1,
+     "fgmiss": 1,
+     "pos": "K",
+     "team": "DEN"
+    },
+    "4195": {
+     "fgm_40_49": 1,
+     "fgm_50p": 1,
+     "pos": "K",
+     "team": "PHI",
+     "xpm": 3
+    },
+    "4227": {
+     "fgm_20_29": 1,
+     "fgmiss": 1,
+     "pos": "K",
+     "team": "KC",
+     "xpm": 1
+    },
+    "5095": {
+     "fgm_30_39": 2,
+     "pos": "K",
+     "team": "MIA"
+    },
+    "5119": {
+     "fgm_20_29": 1,
+     "fgm_30_39": 1,
+     "fgm_40_49": 1,
+     "fgmiss": 1,
+     "pos": "K",
+     "team": "NYJ",
+     "xpm": 2
+    },
+    "5189": {
+     "fgm_20_29": 1,
+     "fgm_30_39": 1,
+     "fgmiss": 1,
+     "pos": "K",
+     "team": "SF",
+     "xpm": 2
+    },
+    "6083": {
+     "fgm_30_39": 1,
+     "fgm_40_49": 1,
+     "fgm_50p": 1,
+     "pos": "K",
+     "team": "LV",
+     "xpm": 1
+    },
+    "6528": {
+     "fgm_30_39": 1,
+     "fgm_40_49": 1,
+     "fgmiss": 1,
+     "pos": "K",
+     "team": "TEN",
+     "xpm": 2
+    },
+    "6650": {
+     "fgmiss": 2,
+     "pos": "K",
+     "team": "TB",
+     "xpm": 2
+    },
+    "7042": {
+     "fgm_50p": 2,
+     "pos": "K",
+     "team": "BUF",
+     "xpm": 1
+    },
+    "7839": {
+     "fgm_30_39": 1,
+     "fgm_50p": 1,
+     "pos": "K",
+     "team": "CIN",
+     "xpm": 1,
+     "xpmiss": 1
+    },
+    "7922": {
+     "fgm_20_29": 2,
+     "fgm_30_39": 1,
+     "fgmiss": 1,
+     "pos": "K",
+     "team": "BAL",
+     "xpm": 2
+    },
+    "8259": {
+     "fgm_20_29": 1,
+     "pos": "K",
+     "team": "LAC",
+     "xpm": 1
+    },
+    "gsis:00-0039229": {
+     "fgm_20_29": 1,
+     "pos": "K",
+     "team": "NO"
+    },
+    "gsis:00-0040899": {
+     "fgm_40_49": 1,
+     "fgm_50p": 1,
+     "pos": "K",
+     "team": "GB",
+     "xpm": 1
+    },
+    "gsis:00-0041145": {
+     "fgm_20_29": 1,
+     "fgm_30_39": 1,
+     "pos": "K",
+     "team": "NYG",
+     "xpm": 4
+    },
+    "gsis:00-0041182": {
+     "fgm_50p": 2,
+     "fgmiss": 1,
+     "pos": "K",
+     "team": "WAS",
+     "xpm": 3
     }
    }
   }
