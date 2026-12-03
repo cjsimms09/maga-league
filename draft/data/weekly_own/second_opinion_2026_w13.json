@@ -1,0 +1,581 @@
+{
+ "_territory": "TERRITORY: A \u2014 produced by draft/tools/props_second_opinion.py",
+ "_what": "REPORT ONLY. The champion weekly projection beside the props-implied points on Cory's live roster, and the lineup each would start. The second lineup uses P357's blend rule (props where a line exists, champion elsewhere) \u2014 its prior art made visible, not the arm entering the grader early.",
+ "season": 2026,
+ "week": 13,
+ "generated": "2026-12-03T12:17:40.000198+00:00",
+ "roster_source": "THIS-WEEK.md generated 2026-12-02T11:54:17+00:00",
+ "champion_source": "committed snapshot own_weekly_2026_w13.json",
+ "champion_arm": "v1_pull3",
+ "props_source": "weekly_props_2026_w13.json (185 players)",
+ "controls": [
+  {
+   "id": "S1",
+   "what": "every rostered skill player resolves to a board id, or is named",
+   "ok": true,
+   "unmatched": []
+  },
+  {
+   "id": "S2",
+   "what": "the props file covers at least one rostered skill player",
+   "ok": true,
+   "covered": 10,
+   "of": 14
+  },
+  {
+   "id": "S3",
+   "what": "THIS-WEEK.md is fresh (<= 3 days) \u2014 the roster rule",
+   "generated": "2026-12-02T11:54:17+00:00",
+   "ok": true
+  }
+ ],
+ "table": [
+  {
+   "st": false,
+   "name": "Rashee Rice",
+   "pos": "WR",
+   "team": "KC",
+   "injury": "22.5 (-1.5)",
+   "player_id": "10229",
+   "champion": 9.26,
+   "blend_prior": 10.37,
+   "props": 8.29,
+   "props_minus_champion": -0.97
+  },
+  {
+   "st": true,
+   "name": "Caleb Williams",
+   "pos": "QB",
+   "team": "CHI",
+   "injury": "\u2014",
+   "player_id": "11560",
+   "champion": 21.2,
+   "blend_prior": 21.94,
+   "props": 19.23,
+   "props_minus_champion": -1.97
+  },
+  {
+   "st": true,
+   "name": "Cam Little",
+   "pos": "K",
+   "team": "JAX",
+   "injury": "\u2014",
+   "player_id": "11786",
+   "champion": null,
+   "blend_prior": null,
+   "props": null,
+   "props_minus_champion": null
+  },
+  {
+   "st": true,
+   "name": "Matthew Golden",
+   "pos": "WR",
+   "team": "GB",
+   "injury": "\u2014",
+   "player_id": "12501",
+   "champion": 11.07,
+   "blend_prior": 12.65,
+   "props": 13.3,
+   "props_minus_champion": 2.23
+  },
+  {
+   "st": true,
+   "name": "Harold Fannin Jr.",
+   "pos": "TE",
+   "team": "CLE",
+   "injury": "\u2014",
+   "player_id": "12506",
+   "champion": 9.28,
+   "blend_prior": 9.34,
+   "props": 7.43,
+   "props_minus_champion": -1.85
+  },
+  {
+   "st": true,
+   "name": "Quinshon Judkins",
+   "pos": "RB",
+   "team": "CLE",
+   "injury": "\u2014",
+   "player_id": "12512",
+   "champion": 9.95,
+   "blend_prior": 10.48,
+   "props": 8.88,
+   "props_minus_champion": -1.07
+  },
+  {
+   "st": false,
+   "name": "Davante Adams",
+   "pos": "WR",
+   "team": "LAR",
+   "injury": "21.0 (+1.5)",
+   "player_id": "2133",
+   "champion": 12.61,
+   "blend_prior": 13.18,
+   "props": null,
+   "props_minus_champion": null
+  },
+  {
+   "st": false,
+   "name": "Jared Goff",
+   "pos": "QB",
+   "team": "DET",
+   "injury": "\u2014",
+   "player_id": "3163",
+   "champion": 22.2,
+   "blend_prior": 22.3,
+   "props": 24.45,
+   "props_minus_champion": 2.25
+  },
+  {
+   "st": true,
+   "name": "Derrick Henry",
+   "pos": "RB",
+   "team": "BAL",
+   "injury": "\u2014",
+   "player_id": "3198",
+   "champion": null,
+   "blend_prior": null,
+   "props": null,
+   "props_minus_champion": null
+  },
+  {
+   "st": false,
+   "name": "Juwan Johnson",
+   "pos": "TE",
+   "team": "NO",
+   "injury": "\u2014",
+   "player_id": "7002",
+   "champion": 6.83,
+   "blend_prior": 6.91,
+   "props": null,
+   "props_minus_champion": null
+  },
+  {
+   "st": true,
+   "name": "Ja'Marr Chase",
+   "pos": "WR",
+   "team": "CIN",
+   "injury": "\u2014",
+   "player_id": "7564",
+   "champion": 15.58,
+   "blend_prior": 15.84,
+   "props": 16.07,
+   "props_minus_champion": 0.49
+  },
+  {
+   "st": false,
+   "name": "Kenneth Walker III",
+   "pos": "RB",
+   "team": "KC",
+   "injury": "22.5 (-1.5)",
+   "player_id": "8151",
+   "champion": 19.71,
+   "blend_prior": 20.43,
+   "props": 13.29,
+   "props_minus_champion": -6.42
+  },
+  {
+   "st": true,
+   "name": "Parker Washington",
+   "pos": "WR",
+   "team": "JAX",
+   "injury": "\u2014",
+   "player_id": "9487",
+   "champion": 11.94,
+   "blend_prior": 12.51,
+   "props": null,
+   "props_minus_champion": null
+  },
+  {
+   "st": false,
+   "name": "Josh Downs",
+   "pos": "WR",
+   "team": "KC",
+   "injury": "22.5 (-1.5)",
+   "player_id": "9500",
+   "champion": null,
+   "blend_prior": null,
+   "props": 7.24,
+   "props_minus_champion": null
+  },
+  {
+   "st": false,
+   "name": "Zach Charbonnet",
+   "pos": "RB",
+   "team": "SEA",
+   "injury": "\u2014",
+   "player_id": "9753",
+   "champion": 7.96,
+   "blend_prior": 7.47,
+   "props": 13.62,
+   "props_minus_champion": 5.66
+  },
+  {
+   "st": true,
+   "name": "TB D/ST",
+   "pos": "DEF",
+   "team": "TB",
+   "injury": "\u2014",
+   "player_id": null,
+   "champion": null,
+   "blend_prior": null,
+   "props": null,
+   "props_minus_champion": null
+  }
+ ],
+ "lineup_champion": [
+  "Jared Goff",
+  "Kenneth Walker III",
+  "Quinshon Judkins",
+  "Ja'Marr Chase",
+  "Davante Adams",
+  "Harold Fannin Jr.",
+  "Parker Washington",
+  "Cam Little",
+  "TB D/ST"
+ ],
+ "lineup_props_blend": [
+  "Jared Goff",
+  "Zach Charbonnet",
+  "Kenneth Walker III",
+  "Ja'Marr Chase",
+  "Matthew Golden",
+  "Harold Fannin Jr.",
+  "Davante Adams",
+  "Cam Little",
+  "TB D/ST"
+ ],
+ "lineup_champion_ids": [
+  "3163",
+  "8151",
+  "12512",
+  "7564",
+  "2133",
+  "12506",
+  "9487",
+  "11786",
+  "TB D/ST"
+ ],
+ "lineup_props_blend_ids": [
+  "3163",
+  "9753",
+  "8151",
+  "7564",
+  "12501",
+  "12506",
+  "2133",
+  "11786",
+  "TB D/ST"
+ ],
+ "swaps": [
+  {
+   "props_starts": "Zach Charbonnet",
+   "champion_starts": "Quinshon Judkins"
+  },
+  {
+   "props_starts": "Matthew Golden",
+   "champion_starts": "Parker Washington"
+  }
+ ],
+ "valuation": {
+  "champion_lineup": {
+   "by_champion": 101.27,
+   "by_props_blend": 94.67
+  },
+  "props_blend_lineup": {
+   "by_champion": 98.41,
+   "by_props_blend": 100.77
+  }
+ },
+ "skill_players_with_a_props_line": 10,
+ "skill_players_rostered": 14,
+ "opponent": {
+  "name": "Sadbru",
+  "unmatched": [
+   {
+    "name": "Corey Kiner",
+    "pos": "RB",
+    "team": "NE",
+    "reason": "no board player normalizes to this name"
+   }
+  ],
+  "table": [
+   {
+    "st": false,
+    "name": "Michael Wilson",
+    "pos": "WR",
+    "team": "ARI",
+    "injury": "\u2014",
+    "player_id": "10232",
+    "champion": 9.52,
+    "blend_prior": 9.73,
+    "props": null,
+    "props_minus_champion": null
+   },
+   {
+    "st": true,
+    "name": "Bo Nix",
+    "pos": "QB",
+    "team": "DEN",
+    "injury": "\u2014",
+    "player_id": "11563",
+    "champion": 16.33,
+    "blend_prior": 16.73,
+    "props": 16.77,
+    "props_minus_champion": 0.44
+   },
+   {
+    "st": false,
+    "name": "Corey Kiner",
+    "pos": "RB",
+    "team": "NE",
+    "injury": "\u2014",
+    "player_id": null,
+    "champion": null,
+    "blend_prior": null,
+    "props": null,
+    "props_minus_champion": null
+   },
+   {
+    "st": true,
+    "name": "Tetairoa McMillan",
+    "pos": "WR",
+    "team": "CAR",
+    "injury": "\u2014",
+    "player_id": "12526",
+    "champion": 11.38,
+    "blend_prior": 11.73,
+    "props": 10.25,
+    "props_minus_champion": -1.13
+   },
+   {
+    "st": false,
+    "name": "Caleb Douglas",
+    "pos": "WR",
+    "team": "MIA",
+    "injury": "\u2014",
+    "player_id": "13296",
+    "champion": 6.91,
+    "blend_prior": 7.41,
+    "props": 5.5,
+    "props_minus_champion": -1.41
+   },
+   {
+    "st": true,
+    "name": "Cairo Santos",
+    "pos": "K",
+    "team": "CHI",
+    "injury": "\u2014",
+    "player_id": "2020",
+    "champion": null,
+    "blend_prior": null,
+    "props": null,
+    "props_minus_champion": null
+   },
+   {
+    "st": false,
+    "name": "Matthew Stafford",
+    "pos": "QB",
+    "team": "LAR",
+    "injury": "21.0 (+1.5)",
+    "player_id": "421",
+    "champion": 18.64,
+    "blend_prior": 18.89,
+    "props": 16.59,
+    "props_minus_champion": -2.05
+   },
+   {
+    "st": true,
+    "name": "DJ Moore",
+    "pos": "WR",
+    "team": "BUF",
+    "injury": "\u2014",
+    "player_id": "4983",
+    "champion": 9.78,
+    "blend_prior": 10.19,
+    "props": 8.92,
+    "props_minus_champion": -0.86
+   },
+   {
+    "st": true,
+    "name": "Dallas Goedert",
+    "pos": "TE",
+    "team": "PHI",
+    "injury": "\u2014",
+    "player_id": "5022",
+    "champion": 7.03,
+    "blend_prior": 7.38,
+    "props": null,
+    "props_minus_champion": null
+   },
+   {
+    "st": true,
+    "name": "CeeDee Lamb",
+    "pos": "WR",
+    "team": "DAL",
+    "injury": "\u2014",
+    "player_id": "6786",
+    "champion": 17.22,
+    "blend_prior": 17.63,
+    "props": 14.7,
+    "props_minus_champion": -2.52
+   },
+   {
+    "st": true,
+    "name": "Travis Etienne Jr.",
+    "pos": "RB",
+    "team": "NO",
+    "injury": "\u2014",
+    "player_id": "7543",
+    "champion": 8.28,
+    "blend_prior": 9.06,
+    "props": 8.85,
+    "props_minus_champion": 0.57
+   },
+   {
+    "st": false,
+    "name": "Kyle Pitts Sr.",
+    "pos": "TE",
+    "team": "ATL",
+    "injury": "\u2014",
+    "player_id": "7553",
+    "champion": 6.55,
+    "blend_prior": 6.66,
+    "props": 7.7,
+    "props_minus_champion": 1.15
+   },
+   {
+    "st": true,
+    "name": "Javonte Williams",
+    "pos": "RB",
+    "team": "DAL",
+    "injury": "\u2014",
+    "player_id": "7588",
+    "champion": 16.2,
+    "blend_prior": 16.46,
+    "props": 12.63,
+    "props_minus_champion": -3.57
+   },
+   {
+    "st": false,
+    "name": "Kyren Williams",
+    "pos": "RB",
+    "team": "LAR",
+    "injury": "21.0 (+1.5)",
+    "player_id": "8150",
+    "champion": 14.47,
+    "blend_prior": 14.03,
+    "props": 10.49,
+    "props_minus_champion": -3.98
+   },
+   {
+    "st": false,
+    "name": "Tank Dell",
+    "pos": "WR",
+    "team": "HOU",
+    "injury": "\u2014",
+    "player_id": "9502",
+    "champion": null,
+    "blend_prior": null,
+    "props": 4.7,
+    "props_minus_champion": null
+   },
+   {
+    "st": true,
+    "name": "WAS D/ST",
+    "pos": "DEF",
+    "team": "WAS",
+    "injury": "\u2014",
+    "player_id": null,
+    "champion": null,
+    "blend_prior": null,
+    "props": null,
+    "props_minus_champion": null
+   }
+  ],
+  "lineup_champion": [
+   "Matthew Stafford",
+   "Javonte Williams",
+   "Kyren Williams",
+   "CeeDee Lamb",
+   "Tetairoa McMillan",
+   "Dallas Goedert",
+   "DJ Moore",
+   "Cairo Santos",
+   "WAS D/ST"
+  ],
+  "lineup_props_blend": [
+   "Bo Nix",
+   "Javonte Williams",
+   "Kyren Williams",
+   "CeeDee Lamb",
+   "Tetairoa McMillan",
+   "Kyle Pitts Sr.",
+   "Michael Wilson",
+   "Cairo Santos",
+   "WAS D/ST"
+  ],
+  "lineup_champion_ids": [
+   "421",
+   "7588",
+   "8150",
+   "6786",
+   "12526",
+   "5022",
+   "4983",
+   "2020",
+   "WAS D/ST"
+  ],
+  "lineup_props_blend_ids": [
+   "11563",
+   "7588",
+   "8150",
+   "6786",
+   "12526",
+   "7553",
+   "10232",
+   "2020",
+   "WAS D/ST"
+  ],
+  "swaps": [
+   {
+    "props_starts": "Bo Nix",
+    "champion_starts": "Matthew Stafford"
+   },
+   {
+    "props_starts": "Kyle Pitts Sr.",
+    "champion_starts": "Dallas Goedert"
+   },
+   {
+    "props_starts": "Michael Wilson",
+    "champion_starts": "DJ Moore"
+   }
+  ],
+  "valuation": {
+   "champion_lineup": {
+    "by_champion": 94.72,
+    "by_props_blend": 80.61
+   },
+   "props_blend_lineup": {
+    "by_champion": 91.67,
+    "by_props_blend": 82.06
+   }
+  },
+  "skill_players_with_a_props_line": 11,
+  "skill_players_rostered": 14
+ },
+ "matchup": {
+  "opponent": "Sadbru",
+  "by_champion": {
+   "mine": 101.27,
+   "theirs": 94.72,
+   "gap": 6.55
+  },
+  "by_props_blend": {
+   "mine": 100.77,
+   "theirs": 82.06,
+   "gap": 18.71
+  },
+  "note": "each side's best lineup under that opinion; K/DEF unpriced by both, so the gap is skill slots only"
+ }
+}
