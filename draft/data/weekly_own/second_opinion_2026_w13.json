@@ -3,7 +3,7 @@
  "_what": "REPORT ONLY. The champion weekly projection beside the props-implied points on Cory's live roster, and the lineup each would start. The second lineup uses P357's blend rule (props where a line exists, champion elsewhere) \u2014 its prior art made visible, not the arm entering the grader early.",
  "season": 2026,
  "week": 13,
- "generated": "2026-12-03T20:29:01.049938+00:00",
+ "generated": "2026-12-04T08:26:41.904964+00:00",
  "roster_source": "THIS-WEEK.md generated 2026-12-03T14:49:59+00:00",
  "champion_source": "committed snapshot own_weekly_2026_w13.json",
  "champion_arm": "v1_pull3",
