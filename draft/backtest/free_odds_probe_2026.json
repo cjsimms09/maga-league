@@ -1,30 +1,30 @@
 {
  "_territory": "relay probe; C consumes; results are the free-odds census",
  "_ask": "Cory 2026-08-21: Explore free Vegas odds we can get",
- "captured_at": "2026-11-26T21:47:19.381481Z",
+ "captured_at": "2026-12-04T08:05:44.198787Z",
  "sources": {
   "espn": {
    "status": 200,
-   "bytes": 268303,
-   "events": 16,
+   "bytes": 254485,
+   "events": 14,
    "known_positive": [
     {
-     "game": "KC @ BUF",
-     "provider": "Draft Kings",
+     "game": "DET @ ATL",
+     "provider": "DraftKings",
+     "spread": 5.5,
+     "total": 54.5
+    },
+    {
+     "game": "JAX @ CHI",
+     "provider": "DraftKings",
      "spread": -3.0,
-     "total": 45.5
+     "total": 44.5
     },
     {
-     "game": "DEN @ PIT",
-     "provider": "Draft Kings",
-     "spread": 4.5,
-     "total": 36.5
-    },
-    {
-     "game": "NO @ CIN",
-     "provider": "Draft Kings",
-     "spread": -10.0,
-     "total": 49.5
+     "game": "CIN @ CLE",
+     "provider": "DraftKings",
+     "spread": 7.0,
+     "total": 42.5
     }
    ],
    "games_with_lines": 13,
@@ -32,89 +32,95 @@
   },
   "bovada": {
    "status": 200,
-   "bytes": 4030262,
+   "bytes": 2470843,
    "known_positive": [
     {
-     "game": "Philadelphia Eagles @ Dallas Cowboys",
+     "game": "Cincinnati Bengals @ Cleveland Browns",
      "market": "Moneyline",
      "handicap": null
     },
     {
-     "game": "Philadelphia Eagles @ Dallas Cowboys",
+     "game": "Cincinnati Bengals @ Cleveland Browns",
      "market": "Point Spread",
-     "handicap": "8.5"
+     "handicap": "-7.0"
     },
     {
-     "game": "Philadelphia Eagles @ Dallas Cowboys",
+     "game": "Cincinnati Bengals @ Cleveland Browns",
      "market": "Total",
-     "handicap": "49.5"
+     "handicap": "42.5"
     }
    ],
-   "markets_seen": 192,
-   "prop_mentions": 5092,
+   "markets_seen": 117,
+   "prop_mentions": 2914,
    "verdict": "POSITIVE \u2014 real lines on real games"
   },
   "bovada_event_props": {
    "status": 200,
-   "bytes": 4030262,
-   "event_link": "/football/nfl/philadelphia-eagles-dallas-cowboys-202611261630",
+   "bytes": 2470843,
+   "event_link": "/football/nfl/cincinnati-bengals-cleveland-browns-202612061300",
    "event_status": 200,
-   "event_bytes": 2,
-   "prop_markets": 0,
-   "anytime_td_mentions": 0,
-   "known_positive": [],
-   "verdict": "REACHABLE-NO-POSITIVE (status 200) \u2014 treat as untested, not as no"
+   "event_bytes": 175617,
+   "prop_markets": 13,
+   "anytime_td_mentions": 6,
+   "known_positive": [
+    {
+     "prop": "Total Passing Touchdowns - Joe Burrow (CIN)"
+    },
+    {
+     "prop": "Total Passing Touchdowns - Shedeur Sanders (CLE)"
+    },
+    {
+     "prop": "Total Passing Yards - Joe Burrow (CIN)"
+    }
+   ],
+   "verdict": "POSITIVE \u2014 real lines on real games"
   },
   "bovada_census": {
    "status": 200,
-   "bytes": 4030262,
+   "bytes": 2470843,
    "display_groups": {
-    "Game Lines": 14,
-    "Alternate Lines": 14,
-    "TD Scorer Props": 14,
-    "Passing Props": 14,
-    "Passing Yards": 14,
-    "Rushing Props": 14,
-    "Rushing Yards": 14,
-    "Receiving Props": 14,
-    "Receiving Yards": 14,
-    "Touchdown Props": 14,
-    "Score Props": 14,
-    "Game Props": 14,
-    "Combined Yards": 13,
-    "Correct Score": 14,
-    "Specials": 3,
-    "Squares": 3,
-    "First Drive Props": 2,
-    "Kicking Props": 2,
-    "Def & ST Props": 2
+    "Game Lines": 13,
+    "Alternate Lines": 13,
+    "TD Scorer Props": 13,
+    "First Drive Props": 12,
+    "Passing Props": 13,
+    "Passing Yards": 13,
+    "Rushing Yards": 13,
+    "Receiving Props": 13,
+    "Receiving Yards": 13,
+    "Touchdown Props": 13,
+    "Score Props": 13,
+    "Game Props": 13,
+    "Correct Score": 13,
+    "Rushing Props": 7,
+    "Combined Yards": 7
    },
    "market_types": {
-    "Moneyline": 64,
-    "Point Spread": 64,
-    "Total": 64,
-    "Both teams to score 10 or more points?": 40,
-    "Dynamic Winning Margin": 40,
-    "Total Points Range": 40,
-    "To Win and Allow 0 Points": 40,
-    "Odd/Even Total Points": 40,
-    "Anytime Touchdown Scorer": 39,
-    "Correct Score Range": 39,
-    "Winning Margin": 38,
-    "Spread": 27,
-    "Total Points": 27,
-    "Both teams to score 14 or more points?": 27,
-    "Both teams to score 17 or more points?": 27,
+    "Moneyline": 39,
+    "Point Spread": 39,
+    "Total": 39,
+    "Winning Margin": 39,
+    "Dynamic Winning Margin": 39,
+    "Total Points Range": 39,
+    "To Win and Allow 0 Points": 39,
+    "Odd/Even Total Points": 39,
+    "Both teams to score 10 or more points?": 38,
+    "Correct Score Range": 38,
+    "Anytime Touchdown Scorer": 28,
+    "Spread": 26,
+    "Total Points": 26,
+    "Total Touchdowns": 26,
     "Both Teams To Score": 26,
+    "Both teams to score 14 or more points?": 26,
+    "Both teams to score 17 or more points?": 26,
     "Both teams to score 7 or more points?": 26,
     "Double Chance": 26,
-    "Total Touchdowns": 25,
-    "Player to Score 2 or More Touchdowns": 14,
-    "Both teams to score 13 or more points?": 14,
-    "Both teams to score 21 or more points?": 14,
-    "Both teams to score 24 or more points?": 14,
-    "Both teams to score 27 or more points?": 14,
-    "Both teams to score 30 or more points?": 14
+    "First Team To Score": 13,
+    "Both teams to score 13 or more points?": 13,
+    "Both teams to score 21 or more points?": 13,
+    "Both teams to score 24 or more points?": 13,
+    "Both teams to score 27 or more points?": 13,
+    "Both teams to score 30 or more points?": 13
    },
    "known_positive": [
     {
@@ -127,7 +133,7 @@
   },
   "polymarket": {
    "status": 200,
-   "bytes": 1072296,
+   "bytes": 1073634,
    "events": 20,
    "known_positive": [
     {
@@ -136,7 +142,7 @@
     },
     {
      "event": "Will Cardi B and Stefon Diggs get engaged in 2026?",
-     "price_yes": 0.088
+     "price_yes": 0.021
     },
     {
      "event": "Pro Football: 2027 Champion",
