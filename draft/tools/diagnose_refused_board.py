@@ -145,6 +145,52 @@ def main() -> int:
               "'scored recently' are the arrivals it must NOT, and their size "
               "is what decides whether the fix is safe.")
 
+        # ── THE ONE BLIND SPOT THE SPLIT ABOVE CANNOT SEE ───────────────────
+        #
+        # MEASURED 2026-12-05 on the fresh board: 1492 of 1989, split 1019
+        # veteran-no-recent-score / 271 scored-recently / 170 rookie / 32
+        # unknown. So the strict rule is feasible — 441 arrivals are separable
+        # from 1019 retirees — and it is NOT yet safe, for the reason
+        # dormant()'s own docstring gives when it refuses to judge on recent
+        # activity: "It cannot see kickers at all — the weekly store scores
+        # none, so Gostkowski, Tucker and Dan Bailey were structurally
+        # invisible to it."
+        #
+        # A veteran kicker therefore reads as "no recent score" BY
+        # CONSTRUCTION, not by fact, and would be flagged for being a kicker.
+        # Same question for DEF. That is the last number needed before the rule
+        # can be written, so it is printed rather than assumed.
+        #
+        # (The 2024-only blind spot the docstring also names is GONE: this run
+        # reads seasons [2024, 2025], so a player whose last season was 2024
+        # lands in 'scored recently' correctly.)
+        retirees = []
+        for p in manufactured:
+            yrs = BA._num(p.get("years_exp"))
+            if yrs and yrs > 0 and not (read and str(p.get("player_id")) in sc["ids"]):
+                retirees.append(p)
+        by_pos = {}
+        for p in retirees:
+            by_pos[p.get("position")] = by_pos.get(p.get("position"), 0) + 1
+        print("     of the %d would-be-flagged veterans, BY POSITION: %s"
+              % (len(retirees), dict(sorted(by_pos.items(),
+                                            key=lambda kv: -kv[1]))))
+        print("     K and DEF here are the structural blind spot — the weekly "
+              "store scores no kickers, so a veteran K reads 'no recent score' "
+              "by construction. Those counts must be exempted or handled "
+              "separately, NOT flagged.")
+        # A REVIEWABLE SAMPLE, best-ranked first: the rule is a judgement about
+        # real people, and a count cannot be sanity-checked by eye. These are
+        # the rows closest to the live part of the board, so if the rule is
+        # wrong anywhere it is most expensive here.
+        sample = sorted(retirees,
+                        key=lambda p: BA._num(p.get("overall_rank")) or 10 ** 9)[:15]
+        print("     nearest the live board (overall_rank, name, pos, years_exp):")
+        for p in sample:
+            print("       %-7s %-22s %-4s exp=%s" % (
+                p.get("overall_rank"), p.get("name"), p.get("position"),
+                p.get("years_exp")))
+
     # ── 2. REPLACEMENT SENSITIVITY on this exact board ──────────────────────
     # Mirrors test_replacement_sensitivity.py's scan and NAMES THE ARM.
     # Replacement is by construction the count-th ranked player scaled, so
