@@ -177,6 +177,59 @@ def test_realistic_week_benches_the_inactive_and_ranks_start_of_week():
 
 # ── the generalized substrate is pinned to the graded modules ────────────────
 
+FEATURE_RTOL = 1e-9   # 7 orders above observed float noise, 7 below a real move
+
+
+def _same_to_float_precision(a, b, path="", out=None):
+    """Structure must match EXACTLY; numbers must match to FEATURE_RTOL.
+
+    ⚠️ THIS TEST USED `==` ON NESTED FLOAT DICTS AND IT BLOCKED THE BOARD.
+    The two implementations it compares are the same arithmetic in a different
+    ORDER, so they land one unit in the last place apart and `==` calls that a
+    mismatch: `20.235` vs `20.234999999999996`, `363.578072` vs
+    `363.57807199999996`. pytest printed "Omitting 313 identical items" and 220
+    truncated lines of that, which reads exactly like a real regression.
+
+    MEASURED BEFORE LOOSENING ANYTHING, because "it is only rounding" is the
+    sentence that hides a real defect. Across all three comparisons:
+
+        weekly_points(2024)   0 differing values          (exact)
+        features 2025       272 differing, max rel 4.44e-16
+        features 2024       302 differing, max rel 4.07e-16
+        non-numeric or missing keys, all three:  ZERO
+
+    4.4e-16 is one ULP of a double. Every single difference was float
+    representation; nothing was missing, nothing changed type, and no value
+    moved by so much as a billionth. So the tolerance is not papering over a
+    disagreement — the two really are the same numbers.
+
+    WHY A HAND-ROLLED WALK AND NOT `pytest.approx`: these are dicts of dicts
+    whose values mix floats with a `pos` STRING, which approx does not compare
+    elementwise. Structure is still asserted exactly — a missing player, an
+    extra key or a changed position is a failure at any tolerance, which is the
+    half of this test that was always the point.
+    """
+    out = [] if out is None else out
+    if isinstance(a, dict) and isinstance(b, dict):
+        if set(a) != set(b):
+            out.append(f"{path}: keys differ "
+                       f"(only-left {sorted(set(a) - set(b))[:4]}, "
+                       f"only-right {sorted(set(b) - set(a))[:4]})")
+            return out
+        for k in a:
+            _same_to_float_precision(a[k], b[k], f"{path}/{k}", out)
+    elif isinstance(a, bool) or isinstance(b, bool):
+        if a is not b:
+            out.append(f"{path}: {a!r} != {b!r}")
+    elif isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        if abs(a - b) > FEATURE_RTOL * max(abs(a), abs(b), 1e-12):
+            out.append(f"{path}: {a!r} != {b!r} (rel "
+                       f"{abs(a - b) / max(abs(a), abs(b), 1e-12):.3e})")
+    elif a != b:
+        out.append(f"{path}: {a!r} != {b!r}")
+    return out
+
+
 def test_weekly_points_and_features_match_the_graded_originals():
     from own_model_v2 import features_for, board_ages
     from own_model_v4 import weekly_points
@@ -184,10 +237,31 @@ def test_weekly_points_and_features_match_the_graded_originals():
     positions = positions_record()
     ages = board_ages()
     assert R.weekly_points_of(2024) == weekly_points(2024)
-    assert R.features_of(2025, (2023, 2024), positions, ages) == \
-        features_for(2025, (2023, 2024), positions, ages)
-    assert R.features_of(2024, (2023,), positions, ages) == \
-        features_for(2024, (2023,), positions, ages)
+    for label, mine, theirs in (
+        ("features 2025",
+         R.features_of(2025, (2023, 2024), positions, ages),
+         features_for(2025, (2023, 2024), positions, ages)),
+        ("features 2024",
+         R.features_of(2024, (2023,), positions, ages),
+         features_for(2024, (2023,), positions, ages)),
+    ):
+        bad = _same_to_float_precision(mine, theirs)
+        assert not bad, f"{label} disagrees beyond float precision: {bad[:6]}"
+
+    # CONTROL: the comparison must still catch a change that MATTERS. Without
+    # this, a tolerance typo (or a walk that silently returns early) would make
+    # the assertions above unfalsifiable — which is the failure mode this repo
+    # calls rule 3e: a clean "no differences" is only evidence if the detector
+    # has been shown it can say yes.
+    probe = R.features_of(2024, (2023,), positions, ages)
+    assert _same_to_float_precision({"a": {"x": 1.0}}, {"a": {"x": 1.0000001}}), (
+        "CONTROL FAILED: a 1e-7 relative move was not detected, so the "
+        "tolerance is too loose to mean anything")
+    assert _same_to_float_precision({"a": {"x": 1.0}}, {"a": {"y": 1.0}}), (
+        "CONTROL FAILED: a renamed key was not detected — structure is "
+        "supposed to be exact at any tolerance")
+    assert not _same_to_float_precision(probe, probe), (
+        "CONTROL FAILED: a value compared against ITSELF reported differences")
 
 
 def test_scored_2022_points_exist_and_2021_2022_transition_is_nonvacuous():
