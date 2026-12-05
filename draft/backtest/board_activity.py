@@ -133,8 +133,21 @@ def _source_projects(p) -> bool:
     # Fall back to `proj_mean` when the row does not carry it, so a synthetic or
     # older board without the source columns is judged exactly as before rather
     # than being condemned wholesale for lacking a field.
+    # ⚠️ `v is None` WAS NOT ENOUGH AND IT PRUNED REAL KICKERS. A kicker carries
+    # `proj_baseline = 0.0` — PRESENT and zero, because Sleeper publishes no
+    # kicker season projection — alongside a real `proj_mean` of 27.1 from
+    # `"blend: mean of 1 sources, centred per position"`. Reading only
+    # `is None` stopped at the zero and never fell through, so a kicker with a
+    # genuine projection from another source read as unvouched. Measured on the
+    # 2026-12-05 rebuild: 17 market-priced kickers survived where
+    # `test_real_kickers_survive_and_only_the_sentinel_ones_go` requires 20.
+    #
+    # A zero from one source is an ABSENCE, not a claim of zero points, so it
+    # falls through exactly as a missing field does. This is the same
+    # null-as-absence trap the rest of this module is written against, and I
+    # walked into it while fixing it.
     v = _num(p.get("proj_baseline"))
-    if v is None:
+    if v is None or v <= 0:
         v = _num(p.get("proj_mean"))
     if v is None or v <= 0:
         return False

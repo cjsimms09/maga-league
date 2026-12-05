@@ -47,6 +47,7 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent / "backtest"))
 
 import actionable_board as AB  # noqa: E402
+import board_activity as BA  # noqa: E402
 
 BOARD = ROOT / "public" / "draft_data.json"
 
@@ -443,7 +444,32 @@ def test_THE_PROJECTED_DEEP_POOL_IS_ORDERED_not_one_constant():
         "unfalsifiable and the skip below would be a free pass with no expiry")
     unpriced = [p for p in (b.get("players") or [])
                 if p.get("adp_source") in (None, "search_rank")]
-    projected = [p for p in unpriced if (p.get("proj_mean") or 0) > 0]
+    # ⚠️ "PROJECTED" MUST MEAN A REAL SOURCE, NOT `proj_mean > 0`, OR THIS TEST
+    # DEMANDS AN ORDERING OF ROWS THAT HAVE NOTHING TO ORDER BY.
+    #
+    # `projections._rank_fallback` manufactures a proj_mean for every unpriced
+    # row — `max(20.0, base * (1 - 0.0035 * raw_adp))`, exactly 20.0 at the
+    # unpriced raw_adp of 950 — so by the old reading the whole decay population
+    # counted as "projected". But `adp.py:983` prices that population on purpose
+    # at one shared value, and says why: "The players with no projection sit
+    # behind all of them at a single shared price, which is the honest statement
+    # that we cannot separate them." Rows WITH a projection are ordered one slot
+    # apart at `ffc_max + 1 + i` directly above them.
+    #
+    # So the old form asked adp.py to order the very rows it had just declared
+    # unorderable, and reported the deliberate shared price as a defect: 1,670
+    # rows on 2026-12-05, then 438 after the prune landed. On the committed
+    # board the two readings agree (318 vs 323 rows, 311 distinct raw_adp
+    # either way), which is why this never showed up locally.
+    #
+    # The claim worth keeping is unchanged and is now the one being made: every
+    # row we really do have a projection for must be SEPARATED by it.
+    projected = [p for p in unpriced if BA._source_projects(p)]
+    decay_only = [p for p in unpriced
+                  if (p.get("proj_mean") or 0) > 0 and not BA._source_projects(p)]
+    print("unpriced rows: %d — %d source-projected, %d carrying only the ADP "
+          "decay (one shared price by design)"
+          % (len(unpriced), len(projected), len(decay_only)))
     if not projected:
         pytest.skip("UNCHECKED: no projected fallback rows on this board")
     distinct = len({p.get("raw_adp") for p in projected})

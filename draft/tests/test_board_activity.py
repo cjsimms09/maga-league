@@ -517,3 +517,42 @@ def test_the_REAL_DESIGNATIONS_are_read_from_the_SHIPPED_config():
     assert k["status"] == "read", k
     assert k["teams"] >= 1 and len(k["ids"]) >= 3, k
     assert {"3198", "7564", "8151"} <= set(k["ids"]), sorted(k["ids"])
+
+
+def test_a_ZERO_from_one_source_is_an_ABSENCE_not_a_claim_of_zero():
+    """⛔ THE BUG THIS PINS WAS MINE AND IT PRUNED REAL KICKERS.
+
+    `_source_projects` reads Sleeper's value from `proj_baseline` and falls
+    through to `proj_mean` when Sleeper has none. The first version tested only
+    `is None` — but a kicker carries `proj_baseline = 0.0`, PRESENT and zero,
+    because Sleeper publishes no kicker season projection, alongside a real
+    `proj_mean` of 27.1 from "blend: mean of 1 sources, centred per position".
+    Stopping at the zero never reached the real number, so a kicker with a
+    genuine projection from another source read as unvouched and was pruned.
+
+    MEASURED on the 2026-12-05 rebuild: 17 market-priced kickers survived where
+    `test_real_kickers_survive_and_only_the_sentinel_ones_go` requires 20.
+
+    A zero from one source is an ABSENCE, not a claim that the player will
+    score nothing — the same null-as-absence trap this module is written
+    against, walked into while fixing it.
+
+    MUTATION: change the fall-through back to `if v is None` — the kicker below
+    reads as unvouched and the board loses its kickers again.
+    """
+    kicker = _row(player_id="k9", name="Real December Kicker", position="K",
+                  proj_baseline=0.0, proj_mean=27.1, raw_adp=950.0)
+    assert BA._source_projects(kicker), (
+        "a 0.0 from Sleeper beside a real blended proj_mean read as NO source "
+        "projection — the zero is an absence and must fall through")
+    d = BA.dormant(_synthetic([kicker]))
+    assert "Real December Kicker" not in {p["name"] for p in d["rows"]}, d["rows"]
+
+    # KNOWN-POSITIVE, so the assertion above cannot be satisfied by a function
+    # that calls everything projected: the same row with NOTHING but the ADP
+    # decay must still be caught.
+    retiree = _row(player_id="k10", name="Retired Kicker Too", position="K",
+                   proj_baseline=0.0, proj_mean=20.0, raw_adp=950.0)
+    assert not BA._source_projects(retiree), (
+        "a row whose only number is the ADP decay (20.0 at raw_adp 950) counted "
+        "as source-projected, which is the defect this whole change is about")

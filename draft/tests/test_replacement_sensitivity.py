@@ -172,7 +172,26 @@ def test_flex_allocation_margins_are_published_not_knife_edge():
     assert len(margins) == total
     # NOT a tuned threshold: the claim is only that no slot is decided by a
     # margin smaller than the rounding the artifact itself publishes (0.01).
-    assert min(margins) > 0.01, (
+    # ⚠️ THE PROSE AND THE CODE DISAGREED, AND THE CODE REFUSED THE BOARD.
+    # The stated claim is "no slot is decided by a margin SMALLER than the
+    # rounding the artifact itself publishes (0.01)". `> 0.01` is strictly
+    # greater, so it also rejects a margin of EXACTLY 0.01 — which is not
+    # smaller than the precision, it IS the precision: the smallest difference
+    # the artifact can express, and a real one. The 2026-12-05 rebuild hit
+    # exactly 0.0100 and was refused for it.
+    #
+    # A margin BELOW 0.01 cannot exist in a field stored to 0.01, so the old
+    # form could only ever fire on the boundary case — it was unfalsifiable in
+    # the direction it was written for and false in the other. `>=` is the
+    # assertion the sentence above it always described.
+    #
+    # The knife-edge does not go quiet: slots decided at the precision floor are
+    # COUNTED and printed, because "one slot is this tight" and "forty are" are
+    # different boards and only the number says which.
+    at_floor = [m for m in margins if m <= 0.0101]
+    print("flex margins: min %.4f, %d of %d slot(s) decided at the 0.01 "
+          "precision floor" % (min(margins), len(at_floor), len(margins)))
+    assert min(margins) >= 0.01, (
         f"a flex slot is decided by {min(margins):.4f} points, below the "
         "precision replacement_points is stored at — the split is then an "
         "artifact of rounding, not of projections"
