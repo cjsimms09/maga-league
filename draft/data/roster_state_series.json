@@ -961749,8 +961749,8 @@
      "position": "WR"
     },
     "8121": {
-     "injury_status": "IR",
-     "depth_chart_order": 6,
+     "injury_status": "Questionable",
+     "depth_chart_order": 1,
      "team": "NE",
      "years_exp": 4,
      "adp": 154.0,
@@ -962514,7 +962514,7 @@
     },
     "12521": {
      "injury_status": "IR",
-     "depth_chart_order": 5,
+     "depth_chart_order": 4,
      "team": "SEA",
      "years_exp": 1,
      "adp": 950.0,
@@ -962702,6 +962702,7 @@
      "position": "TE"
     },
     "13580": {
+     "depth_chart_order": 5,
      "team": "CLE",
      "years_exp": 0,
      "adp": 950.0,
@@ -962916,7 +962917,7 @@
      "position": "RB"
     },
     "11618": {
-     "injury_status": "IR",
+     "injury_status": "Questionable",
      "depth_chart_order": 7,
      "team": "TB",
      "years_exp": 2,
@@ -963342,7 +963343,7 @@
      "position": "WR"
     },
     "12542": {
-     "depth_chart_order": 4,
+     "depth_chart_order": 5,
      "team": "NE",
      "years_exp": 1,
      "adp": 950.0,
@@ -963395,7 +963396,7 @@
      "position": "WR"
     },
     "13380": {
-     "injury_status": "Out",
+     "injury_status": "IR",
      "depth_chart_order": 9,
      "team": "LAC",
      "years_exp": 0,
@@ -963519,7 +963520,7 @@
      "position": "WR"
     },
     "7587": {
-     "injury_status": "IR",
+     "injury_status": "Questionable",
      "depth_chart_order": 6,
      "team": "WAS",
      "years_exp": 5,
@@ -963539,7 +963540,7 @@
      "position": "WR"
     },
     "9501": {
-     "depth_chart_order": 1,
+     "depth_chart_order": 2,
      "team": "NE",
      "years_exp": 3,
      "adp": 950.0,
@@ -963646,6 +963647,7 @@
      "position": "WR"
     },
     "12523": {
+     "depth_chart_order": 8,
      "team": "CLE",
      "years_exp": 1,
      "adp": 950.0,
@@ -963694,7 +963696,7 @@
      "position": "WR"
     },
     "12540": {
-     "injury_status": "Out",
+     "injury_status": "IR",
      "depth_chart_order": 9,
      "team": "TEN",
      "years_exp": 1,
@@ -963815,7 +963817,7 @@
      "position": "WR"
     },
     "4177": {
-     "depth_chart_order": 2,
+     "depth_chart_order": 3,
      "team": "NE",
      "years_exp": 9,
      "adp": 950.0,
@@ -964131,7 +964133,7 @@
      "position": "WR"
     },
     "12547": {
-     "depth_chart_order": 3,
+     "depth_chart_order": 4,
      "team": "NE",
      "years_exp": 1,
      "adp": 950.0,
