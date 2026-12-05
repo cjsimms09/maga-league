@@ -556,3 +556,56 @@ def test_a_ZERO_from_one_source_is_an_ABSENCE_not_a_claim_of_zero():
     assert not BA._source_projects(retiree), (
         "a row whose only number is the ADP decay (20.0 at raw_adp 950) counted "
         "as source-projected, which is the defect this whole change is about")
+
+
+def test_a_position_the_FEED_DROPPED_is_unevidenced_but_a_LONE_row_is_not():
+    """The in-season kicker case, and the three ways it must not become a
+    blanket exemption.
+
+    MEASURED: the committed 2026-09-10 board carries 44 kickers priced inside
+    900 and all 44 survive — they have real projections, so they are judged and
+    a retired one is caught. The fresh 2026-12-05 board keeps only 17, because
+    Sleeper and FantasyPros publish no kicker season projections in week 14, so
+    EVERY kicker is decay-only. "This kicker has no projection" is then a fact
+    about the feed, not about him, and judging on it deletes Brandon Aubrey
+    along with Stephen Gostkowski.
+
+    ⚠️ A BLANKET K/DEF EXEMPTION IS FORBIDDEN —
+    `test_a_PROJECTION_IS_WHAT_SPARES_A_KICKER_not_his_position` names it as its
+    MUTATION. So the exemption is conditional on the board, and the second arm
+    below is what keeps that test's teeth: as soon as ONE kicker is projected,
+    the position is evidenced again and the retired ones are caught.
+    """
+    # ① THE FEED DROPPED THE POSITION: 12 kickers, none projected -> spared.
+    dropped = [_row(player_id="kd%d" % i, name="Kicker %d" % i, position="K",
+                    proj_mean=20.0, raw_adp=950.0) for i in range(12)]
+    d = BA.dormant(_synthetic(dropped))
+    assert d["status"] == "measured", d
+    assert not [p for p in d["rows"] if p["position"] == "K"], (
+        "every kicker on the board is decay-only, so 'no projection' is a "
+        "statement about the feed — judging on it deletes the real ones")
+    assert "K" in d.get("unevidenced_positions", []), d.get("unevidenced_positions")
+
+    # ② ONE PROJECTED KICKER RE-ARMS THE POSITION. Without this the arm above
+    # is indistinguishable from the forbidden blanket exemption (rule 3e).
+    mixed = dropped + [_row(player_id="kreal", name="Real One", position="K",
+                            proj_mean=131.0, raw_adp=300.0)]
+    d2 = BA.dormant(_synthetic(mixed))
+    flagged = {p["name"] for p in d2["rows"]}
+    assert "Real One" not in flagged, "a projected kicker must never be dormant"
+    assert len([p for p in d2["rows"] if p["position"] == "K"]) == 12, (
+        "one projected kicker must re-arm the position so the unprojected ones "
+        "are judged again — otherwise this is the blanket exemption that makes "
+        "retired kickers unreachable")
+    assert "K" not in d2.get("unevidenced_positions", [])
+
+    # ③ A LONE ROW IS NOT A FEED OUTAGE. Below the population floor the rule
+    # must not fire, or a single unprojected row exempts itself — which is how
+    # it silently switched off this file's four keeper fixtures.
+    lone = [_row(player_id="solo", name="Lone Tight End", position="TE",
+                 proj_mean=0.0)]
+    d3 = BA.dormant(_synthetic(lone))
+    assert "Lone Tight End" in {p["name"] for p in d3["rows"]}, (
+        "one unprojected row at its position exempted itself — the population "
+        "floor is what stops a fixture looking like a feed outage")
+    assert "TE" not in d3.get("unevidenced_positions", [])

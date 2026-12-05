@@ -372,6 +372,62 @@ def dormant(board: dict, seasons=RECENT_SEASONS, root=None) -> dict:
                         % keep["note"]}
 
     sc = scored_ids(seasons, root)
+
+    # ── A POSITION NO SOURCE PROJECTS AT ALL IS OUTSIDE THIS DETECTOR'S
+    #    EVIDENCE, AND THAT IS MEASURED PER BOARD, NOT EXEMPTED BY NAME ──────
+    #
+    # This module's header states the rule: "A detector applied outside its
+    # evidence does not produce a weaker finding, it produces a wrong one."
+    # `COVERED_POSITIONS` was written for it and never applied.
+    #
+    # ⚠️ A BLANKET K/DEF EXEMPTION IS FORBIDDEN, and correctly:
+    # `test_a_PROJECTION_IS_WHAT_SPARES_A_KICKER_not_his_position` names it as
+    # its MUTATION — "exempt K and DEF again — the retired kickers become
+    # unreachable" — because it made Gostkowley, Tucker and Dan Bailey
+    # permanently invisible. So the exemption is not by position; it is by
+    # whether the board carries ANY source projection for that position.
+    #
+    # MEASURED, which is why this is conditional and not a constant:
+    #   committed 2026-09-10 board   44 kickers priced inside 900, 44 survive —
+    #                                they carry real projections, so they are
+    #                                judged normally and a retired one is caught
+    #   fresh 2026-12-05 board       only 17 survive; Sleeper and FantasyPros
+    #                                publish no kicker season projections in
+    #                                week 14, so EVERY kicker is decay-only and
+    #                                the premise "a real kicker carries a
+    #                                projection" is simply false in season
+    #
+    # When no kicker on the board has a source projection, "this kicker has no
+    # projection" says nothing about him — it is a fact about the feed. Judging
+    # on it deletes the real ones along with the retired ones, which is the 17
+    # above. When the feed DOES cover the position, nothing changes and the
+    # retired-kicker arm keeps its teeth.
+    # EVERY position present, not a fixed list: K and DEF are the ones this
+    # usually catches, but a feed can drop any position and the rule should not
+    # need editing when it does.
+    # ⚠️ AND IT NEEDS A POPULATION BEHIND IT, which the first version did not
+    # check. "No source projects any RB" is TRIVIALLY true on a board with one
+    # RB — and four of this file's own keeper fixtures are exactly that: a
+    # single deliberately-unprojected row at its position. Without a floor the
+    # rule exempted that row, skipped it before the keeper check, and reported
+    # `spared: []` — turning the keeper guarantee off in the four tests written
+    # to prove it. Rule 3i: a count is not a finding until you have seen the
+    # population it came from.
+    #
+    # Ten rows is the smallest population where "zero projected" is a statement
+    # about the FEED rather than about a player. The real cases are nowhere
+    # near it — the fresh board carries 105 kickers and 32 defenses — so the
+    # floor separates a feed outage from a fixture without judgement.
+    MIN_POSITION_ROWS = 10
+    rows_all = (board or {}).get("players") or []
+    at_position, projected_positions = {}, set()
+    for p in rows_all:
+        at_position[p.get("position")] = at_position.get(p.get("position"), 0) + 1
+        if _source_projects(p):
+            projected_positions.add(p.get("position"))
+    unevidenced = {pos for pos, n in at_position.items()
+                   if pos not in projected_positions and n >= MIN_POSITION_ROWS}
+
     rows, spared_keepers = [], []
     for p in (board or {}).get("players") or []:
         # ⚠️ TWO CHANGES WERE DRAFTED HERE AND BOTH WERE REVERTED, because this
@@ -398,6 +454,8 @@ def dormant(board: dict, seasons=RECENT_SEASONS, root=None) -> dict:
         # misframed: a player anyone expects to play carries a provider
         # projection or a real ADP. A row with neither is one nothing in the
         # system expects, which is precisely what dormant means.
+        if p.get("position") in unevidenced:
+            continue              # no source projects ANY of them — see below
         if (_num(p.get("years_exp")) or 0) == 0:
             continue                                  # a rookie's blank is correct
         if market_vouches(p):
@@ -417,6 +475,7 @@ def dormant(board: dict, seasons=RECENT_SEASONS, root=None) -> dict:
             "seasons_read": sc["seasons_read"],
             "seasons_missing": sc["seasons_missing"],
             "keepers": dict(keep, spared=sorted(spared_keepers)),
+            "unevidenced_positions": sorted(x for x in unevidenced if x),
             "note": "QB/RB/WR/TE only, known years_exp > 0, not draftably market-priced, "
                     "carrying no SOURCE projection (the ADP decay does not count), no scored "
                     "week in %s and not kept — nothing in the system expects them in 2026"

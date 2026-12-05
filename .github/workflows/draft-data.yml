@@ -643,6 +643,12 @@ jobs:
               printf '\x60\x60\x60\n\nRun: %s\n\n' "$RUN_URL"
               printf 'This issue stays open until a rebuild passes clean; it will auto-close then, not before.\n'
             } > "$BODY_FILE"
+            # The fingerprint is the SORTED SET of failing tests, so the same
+            # failures in a different order are the same news. Namespaced by
+            # case below so a gate refusal and a pre-gate death can never hash
+            # to "unchanged" (register 319).
+            FP_CASE="gate-refusal"
+            FP_INPUT="$(printf '%s\n' "${FAILING:-none}" | sort -u)"
           else
             # THE JOB DIED BEFORE THE GATE. No board was built. Name the step.
             STEP=$(gh run view "${{ github.run_id }}" --json jobs \
@@ -657,11 +663,73 @@ jobs:
               printf 'Run: %s\n\n' "$RUN_URL"
               printf 'This issue stays open until a rebuild passes clean; it will auto-close then, not before.\n'
             } > "$BODY_FILE"
+            FP_CASE="died-before-gate"
+            FP_INPUT="${STEP:-unknown-step}"
           fi
+          # ── COMMENT ONLY WHEN THE FAILURE SET CHANGES (Cory, 2026-12-05) ───
+          #
+          # "will I stop getting email about failed board now?" — issue #29 had
+          # 116 comments when he asked, one per night since 2026-09-11, each one
+          # an email. THAT IS WHY THIS RAN FOR THREE MONTHS WITHOUT ANYONE
+          # ASKING WHAT WAS WRONG: an alarm that fires nightly with the same
+          # contents trains its reader to stop opening it, and this repo already
+          # knew that — register 319's note says "A notification that cannot
+          # distinguish two different faults trains its reader to stop opening
+          # it", and then it sent 116 identical ones.
+          #
+          # So a comment is posted when the failure SET changes, not when a
+          # failure happens. Same failures as last night = the run is still red,
+          # the issue is still open, nothing new has been learned, and there is
+          # nothing to tell him.
+          #
+          # ⚠️ IT IS NOT SILENCE. Three things keep it honest:
+          #   * a CHANGED set always comments — a new fault is news;
+          #   * an unchanged set still comments once every HEARTBEAT_DAYS, so an
+          #     unfixed problem cannot go quiet forever (total silence on a live
+          #     defect is the opposite failure, and the worse one);
+          #   * the issue stays OPEN and its body is updated in place with the
+          #     repeat count and first-seen date, so the state is always
+          #     readable even on a night that sends nothing. `gh issue edit`
+          #     does not notify, which is the whole point.
+          #
+          # The fingerprint is namespaced by CASE (gate-refusal vs died-before-
+          # gate) so the two faults can never collide into "unchanged" — that is
+          # register 319's defect, and it is exactly what this mechanism could
+          # reintroduce if it hashed only the payload.
+          HEARTBEAT_DAYS="${ALERT_HEARTBEAT_DAYS:-7}"
+          FP="$(printf '%s\n%s' "$FP_CASE" "$FP_INPUT" | sha256sum | cut -c1-12)"
+          TODAY="$(date -u +%Y-%m-%d)"
+          # THE DECISION LIVES IN draft/tools/alert_cadence.sh, WITH ITS OWN
+          # TEST (alert_cadence.test.sh, 11 checks, both directions). A
+          # notification policy that can only be exercised by waiting for a real
+          # 08:00 UTC failure is a policy nobody can test, which is the same
+          # reason netlify-ignore.sh is a file. Do not reimplement it here.
           if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+            gh issue view "$EXISTING" --json body --jq .body > "${BODY_FILE}.old" 2>/dev/null || : > "${BODY_FILE}.old"
+            CAD="$(bash draft/tools/alert_cadence.sh "$FP" "$TODAY" "$HEARTBEAT_DAYS" "${BODY_FILE}.old")"
+            DECISION="$(printf '%s' "$CAD" | sed -n 's/^DECISION=//p')"
+            WHY="$(printf '%s' "$CAD" | sed -n 's/^WHY=//p')"
+            SEEN="$(printf '%s' "$CAD" | sed -n 's/^SEEN=//p')"
+            FIRST="$(printf '%s' "$CAD" | sed -n 's/^FIRST=//p')"
+            STATE="$(printf '%s' "$CAD" | sed -n 's/^STATE=//p')"
+            {
+              cat "$BODY_FILE"
+              printf '\n---\n**Seen %s night(s)**, first %s. %s\n' "$SEEN" "$FIRST" "$WHY"
+              printf '\nIdentical nightly failures update this body instead of commenting, so the inbox carries CHANGES and not a daily repeat; an unchanged failure still comments every %s days. The issue stays open until a rebuild passes clean.\n' "$HEARTBEAT_DAYS"
+              printf '\n%s\n' "$STATE"
+            } > "${BODY_FILE}.upd"
+            if [ "$DECISION" = "SUPPRESS" ]; then
+              echo "::notice::Issue #$EXISTING updated in place, NO comment sent — $WHY"
+            else
+              echo "::notice::Commenting on issue #$EXISTING — $WHY"
+              gh issue comment "$EXISTING" --body-file "${BODY_FILE}.upd"
+            fi
+            gh issue edit "$EXISTING" --body-file "${BODY_FILE}.upd" || true
           else
-            gh issue create --title "🔴 Waiver/wire rebuild refused to publish (NOT the draft board)" --label "$LABEL" --body-file "$BODY_FILE"
+            CAD="$(bash draft/tools/alert_cadence.sh "$FP" "$TODAY" "$HEARTBEAT_DAYS")"
+            STATE="$(printf '%s' "$CAD" | sed -n 's/^STATE=//p')"
+            { cat "$BODY_FILE"; printf '\n%s\n' "$STATE"; } > "${BODY_FILE}.new"
+            gh issue create --title "🔴 Waiver/wire rebuild refused to publish (NOT the draft board)" --label "$LABEL" --body-file "${BODY_FILE}.new"
           fi
 
       - name: Diagnose the refusal in-run, where the candidate board exists

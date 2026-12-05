@@ -45,6 +45,14 @@ ROOT = Path(__file__).resolve().parents[2]
 #: Tests that CANNOT indict the board: they audit the repo's own tooling
 #: and artifacts. Each entry states why it cannot be about the board.
 ADVISORY = {
+    "draft/tests/test_gate_scope_declared.py":
+        "repo structure, not artifact contents: it reads only the filenames "
+        "under draft/tests plus one committed list, and asks whether a newly "
+        "added test has declared that it may refuse a publish. It is advisory "
+        "BY DESIGN and the reasoning matters — making it blocking would mean a "
+        "test added without one line of declaration stops the Tuesday wire "
+        "seeing new players, which is the exact harm it exists to prevent. It "
+        "is red in CI, where the author sees it the same minute.",
     "draft/tests/test_stale_blockers.py":
         "repo hygiene: pairs a refusal artifact with later artifacts to find "
         "stale blockers. Depends on git history (git log per path), so it is "

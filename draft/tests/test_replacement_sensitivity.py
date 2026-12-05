@@ -188,10 +188,19 @@ def test_flex_allocation_margins_are_published_not_knife_edge():
     # The knife-edge does not go quiet: slots decided at the precision floor are
     # COUNTED and printed, because "one slot is this tight" and "forty are" are
     # different boards and only the number says which.
-    at_floor = [m for m in margins if m <= 0.0101]
-    print("flex margins: min %.4f, %d of %d slot(s) decided at the 0.01 "
+    # ⚠️ AND `>= 0.01` WAS STILL NOT ENOUGH, FOR THE SECOND-OLDEST REASON IN
+    # THIS REPO: 0.01 IS NOT REPRESENTABLE IN BINARY FLOAT. The margin is a
+    # subtraction of two stored values, so a true one-cent gap arrives as
+    # 0.009999999999990905 and prints as "0.0100" in the very message that
+    # rejects it — the rebuild failed twice with an identical-looking number.
+    # One ULP of slack makes the comparison mean what it says. Same class as
+    # the replay-parity fix earlier today (max rel diff 4.4e-16 reported as a
+    # regression), and the tolerance is nine orders below the quantity.
+    FLOAT_SLACK = 1e-9
+    at_floor = [m for m in margins if m <= 0.01 + FLOAT_SLACK]
+    print("flex margins: min %.6f, %d of %d slot(s) decided at the 0.01 "
           "precision floor" % (min(margins), len(at_floor), len(margins)))
-    assert min(margins) >= 0.01, (
+    assert min(margins) >= 0.01 - FLOAT_SLACK, (
         f"a flex slot is decided by {min(margins):.4f} points, below the "
         "precision replacement_points is stored at — the split is then an "
         "artifact of rounding, not of projections"
