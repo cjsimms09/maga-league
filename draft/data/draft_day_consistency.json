@@ -3,10 +3,10 @@
  "_what": "Does every artifact the war room reads still agree with the live board about the same players?",
  "_why_content_not_timestamps": "register 143: the stale artifact and the fresh board agreed on their provenance stamps and disagreed on their numbers. A timestamp check is exactly what failed.",
  "board": {
-  "built_at": "2026-09-10T14:47:35Z",
-  "post_processed_at": "2026-09-10T14:58:17Z",
+  "built_at": "2026-12-05T22:00:06Z",
+  "post_processed_at": "2026-12-05T22:13:59Z",
   "post_processed_by": "draft/tools/attach_draftsharks.py",
-  "players": 745
+  "players": 806
  },
  "tolerance_points": 0.5,
  "cadence_mode": "nightly",
@@ -53,7 +53,7 @@
    "cadence": "weekly",
    "why": "MEASURED: read by ZERO served files. The roster-builder panel computes live from mlv.js and never loads it.",
    "status": "CONSISTENT",
-   "checked": 10,
+   "checked": 9,
    "mismatched": 0,
    "compared_against": "proj_mean",
    "examples": [],

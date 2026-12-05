@@ -960806,7 +960806,7 @@
   },
   {
    "date": "2026-12-05",
-   "n_players": 716,
+   "n_players": 806,
    "state": {
     "4881": {
      "injury_status": "IR",
@@ -961259,7 +961259,7 @@
      "position": "QB"
     },
     "8110": {
-     "injury_status": "Questionable",
+     "injury_status": "Out",
      "depth_chart_order": 1,
      "team": "DAL",
      "years_exp": 4,
@@ -961353,7 +961353,7 @@
      "position": "RB"
     },
     "12489": {
-     "injury_status": "IR",
+     "injury_status": "Questionable",
      "depth_chart_order": 6,
      "team": "DEN",
      "years_exp": 1,
@@ -962960,7 +962960,6 @@
      "position": "WR"
     },
     "4039": {
-     "injury_status": "Questionable",
      "depth_chart_order": 2,
      "team": "SEA",
      "years_exp": 9,
@@ -963520,7 +963519,6 @@
      "position": "WR"
     },
     "7587": {
-     "injury_status": "Questionable",
      "depth_chart_order": 6,
      "team": "WAS",
      "years_exp": 5,
@@ -963775,7 +963773,7 @@
      "position": "WR"
     },
     "10225": {
-     "injury_status": "Questionable",
+     "injury_status": "Out",
      "depth_chart_order": 6,
      "team": "DAL",
      "years_exp": 3,
@@ -963982,7 +963980,6 @@
      "position": "WR"
     },
     "13726": {
-     "injury_status": "Questionable",
      "depth_chart_order": 4,
      "team": "DAL",
      "years_exp": 0,
@@ -965653,10 +965650,38 @@
      "adp": 222.0,
      "position": "K"
     },
+    "6650": {
+     "depth_chart_order": 1,
+     "team": "TB",
+     "years_exp": 7,
+     "adp": 228.0,
+     "position": "K"
+    },
     "KC": {
      "team": "KC",
      "adp": 229.67,
      "position": "DEF"
+    },
+    "12713": {
+     "depth_chart_order": 1,
+     "team": "NE",
+     "years_exp": 1,
+     "adp": 232.33,
+     "position": "K"
+    },
+    "7042": {
+     "depth_chart_order": 1,
+     "team": "BUF",
+     "years_exp": 6,
+     "adp": 234.0,
+     "position": "K"
+    },
+    "3678": {
+     "depth_chart_order": 1,
+     "team": "DEN",
+     "years_exp": 10,
+     "adp": 235.0,
+     "position": "K"
     },
     "CLE": {
      "team": "CLE",
@@ -965723,11 +965748,259 @@
      "adp": 950.0,
      "position": "DEF"
     },
+    "2020": {
+     "depth_chart_order": 1,
+     "team": "CHI",
+     "years_exp": 12,
+     "adp": 243.5,
+     "position": "K"
+    },
+    "12185": {
+     "depth_chart_order": 1,
+     "team": "IND",
+     "years_exp": 2,
+     "adp": 252.5,
+     "position": "K"
+    },
     "13833": {
      "depth_chart_order": 1,
      "team": "NYG",
      "years_exp": 0,
      "adp": 263.0,
+     "position": "K"
+    },
+    "12180": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "11145": {
+     "team": "FA",
+     "years_exp": 3,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "1266": {
+     "injury_status": "Questionable",
+     "team": "FA",
+     "years_exp": 13,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "11008": {
+     "team": "FA",
+     "years_exp": 2,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "4666": {
+     "team": "FA",
+     "years_exp": 9,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "4555": {
+     "team": "FA",
+     "years_exp": 5,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "12961": {
+     "depth_chart_order": 1,
+     "team": "CAR",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "10955": {
+     "depth_chart_order": 1,
+     "team": "ARI",
+     "years_exp": 3,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7933": {
+     "team": "CAR",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7105": {
+     "team": "FA",
+     "years_exp": 4,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "1348": {
+     "team": "FA",
+     "years_exp": 12,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "6083": {
+     "depth_chart_order": 1,
+     "team": "LV",
+     "years_exp": 7,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "13237": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "12438": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "10937": {
+     "depth_chart_order": 1,
+     "team": "ATL",
+     "years_exp": 3,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7446": {
+     "team": "FA",
+     "years_exp": 2,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "49": {
+     "team": "FA",
+     "years_exp": 18,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "11261": {
+     "depth_chart_order": 1,
+     "team": "CLE",
+     "years_exp": 4,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "8893": {
+     "team": "FA",
+     "years_exp": 2,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "59": {
+     "team": "FA",
+     "years_exp": 17,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "775": {
+     "team": "FA",
+     "years_exp": 14,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "12385": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "8932": {
+     "team": "FA",
+     "years_exp": 4,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "8260": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "1099": {
+     "team": "FA",
+     "years_exp": 12,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "12791": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "11077": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "11457": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "3909": {
+     "team": "FA",
+     "years_exp": 7,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "4233": {
+     "team": "FA",
+     "years_exp": 9,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "10858": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "2650": {
+     "team": "FA",
+     "years_exp": 7,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7121": {
+     "team": "FA",
+     "years_exp": 2,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7094": {
+     "team": "FA",
+     "years_exp": 2,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "8812": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "1974": {
+     "team": "FA",
+     "years_exp": 8,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "5386": {
+     "team": "FA",
+     "years_exp": 6,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "13149": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
      "position": "K"
     },
     "13968": {
@@ -965737,9 +966010,97 @@
      "adp": 950.0,
      "position": "K"
     },
+    "8258": {
+     "team": "FA",
+     "years_exp": 4,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "5119": {
+     "depth_chart_order": 1,
+     "team": "NYJ",
+     "years_exp": 8,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "11532": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "17": {
+     "team": "FA",
+     "years_exp": 20,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "6219": {
+     "team": "FA",
+     "years_exp": 6,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "11949": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "6268": {
+     "team": "FA",
+     "years_exp": 7,
+     "adp": 950.0,
+     "position": "K"
+    },
     "13211": {
      "team": "FA",
      "years_exp": 0,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "12548": {
+     "team": "FA",
+     "years_exp": 4,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "12824": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "8040": {
+     "team": "FA",
+     "years_exp": 2,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "1264": {
+     "team": "KC",
+     "years_exp": 14,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "11653": {
+     "depth_chart_order": 1,
+     "team": "NO",
+     "years_exp": 2,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "5272": {
+     "team": "FA",
+     "years_exp": 7,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "11058": {
+     "injury_status": "IR",
+     "depth_chart_order": 2,
+     "team": "LAR",
+     "years_exp": 3,
      "adp": 950.0,
      "position": "K"
     },
@@ -965749,9 +966110,207 @@
      "adp": 950.0,
      "position": "K"
     },
+    "6192": {
+     "team": "FA",
+     "years_exp": 3,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "1287": {
+     "team": "FA",
+     "years_exp": 11,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7095": {
+     "team": "FA",
+     "years_exp": 2,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "5692": {
+     "team": "FA",
+     "years_exp": 4,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7961": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "120": {
+     "team": "FA",
+     "years_exp": 26,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "8042": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "13066": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "391": {
+     "team": "FA",
+     "years_exp": 14,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "12750": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7314": {
+     "team": "FA",
+     "years_exp": 2,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "3805": {
+     "team": "FA",
+     "years_exp": 6,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "8670": {
+     "team": "FA",
+     "years_exp": 2,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "6528": {
+     "depth_chart_order": 1,
+     "team": "TEN",
+     "years_exp": 7,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "11789": {
+     "depth_chart_order": 3,
+     "team": "LAR",
+     "years_exp": 2,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "12156": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "2671": {
+     "team": "FA",
+     "years_exp": 7,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7855": {
+     "team": "FA",
+     "years_exp": 1,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "503": {
+     "injury_status": "Questionable",
+     "team": "FA",
+     "years_exp": 17,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "3827": {
+     "team": "FA",
+     "years_exp": 6,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "5230": {
+     "team": "FA",
+     "years_exp": 7,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "110": {
+     "team": "FA",
+     "years_exp": 16,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "5397": {
+     "team": "FA",
+     "years_exp": 4,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "5095": {
+     "depth_chart_order": 1,
+     "team": "MIA",
+     "years_exp": 8,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "4958": {
+     "team": "FA",
+     "years_exp": 11,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "1433": {
+     "depth_chart_order": 1,
+     "team": "LAR",
+     "years_exp": 13,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "11092": {
+     "team": "FA",
+     "years_exp": 3,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "899": {
+     "team": "FA",
+     "years_exp": 11,
+     "adp": 950.0,
+     "position": "K"
+    },
     "13813": {
      "team": "FA",
      "years_exp": 0,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "5460": {
+     "team": "FA",
+     "years_exp": 4,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7062": {
+     "team": "FA",
+     "years_exp": 3,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7922": {
+     "depth_chart_order": 1,
+     "team": "BAL",
+     "years_exp": 5,
+     "adp": 950.0,
+     "position": "K"
+    },
+    "7152": {
+     "team": "FA",
+     "years_exp": 2,
      "adp": 950.0,
      "position": "K"
     }

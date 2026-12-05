@@ -35,14 +35,6 @@
    "source_season": 2025,
    "position": "TE"
   },
-  "10216": {
-   "mean": 2.667,
-   "sd": 2.125,
-   "cv": 0.7968,
-   "n_weeks": 6,
-   "source_season": 2024,
-   "position": "RB"
-  },
   "10218": {
    "mean": 4.64,
    "sd": 4.644,
@@ -59,11 +51,35 @@
    "source_season": 2025,
    "position": "RB"
   },
+  "10220": {
+   "mean": 0.7,
+   "sd": 0.671,
+   "cv": 0.9583,
+   "n_weeks": 7,
+   "source_season": 2024,
+   "position": "TE"
+  },
   "10222": {
    "mean": 10.337,
    "sd": 8.289,
    "cv": 0.8018,
    "n_weeks": 16,
+   "source_season": 2024,
+   "position": "WR"
+  },
+  "10223": {
+   "mean": 1.422,
+   "sd": 1.464,
+   "cv": 1.0297,
+   "n_weeks": 9,
+   "source_season": 2024,
+   "position": "RB"
+  },
+  "10225": {
+   "mean": 1.562,
+   "sd": 1.696,
+   "cv": 1.0863,
+   "n_weeks": 13,
    "source_season": 2024,
    "position": "WR"
   },
@@ -107,6 +123,14 @@
    "source_season": 2025,
    "position": "WR"
   },
+  "10234": {
+   "mean": 0.13,
+   "sd": 0.258,
+   "cv": 1.9878,
+   "n_weeks": 10,
+   "source_season": 2025,
+   "position": "WR"
+  },
   "10235": {
    "mean": 0.283,
    "sd": 0.467,
@@ -122,14 +146,6 @@
    "n_weeks": 11,
    "source_season": 2025,
    "position": "TE"
-  },
-  "10444": {
-   "mean": 4.245,
-   "sd": 4.171,
-   "cv": 0.9826,
-   "n_weeks": 11,
-   "source_season": 2025,
-   "position": "WR"
   },
   "10859": {
    "mean": 9.656,
@@ -163,6 +179,14 @@
    "source_season": 2024,
    "position": "WR"
   },
+  "11157": {
+   "mean": 1.379,
+   "sd": 2.081,
+   "cv": 1.5093,
+   "n_weeks": 14,
+   "source_season": 2025,
+   "position": "WR"
+  },
   "11168": {
    "mean": 2.547,
    "sd": 3.293,
@@ -187,6 +211,14 @@
    "source_season": 2025,
    "position": "TE"
   },
+  "11210": {
+   "mean": 1.657,
+   "sd": 1.928,
+   "cv": 1.1633,
+   "n_weeks": 7,
+   "source_season": 2025,
+   "position": "WR"
+  },
   "11237": {
    "mean": 0.1,
    "sd": 0.332,
@@ -202,6 +234,14 @@
    "n_weeks": 10,
    "source_season": 2025,
    "position": "RB"
+  },
+  "11306": {
+   "mean": 0.267,
+   "sd": 0.413,
+   "cv": 1.5492,
+   "n_weeks": 6,
+   "source_season": 2025,
+   "position": "WR"
   },
   "11320": {
    "mean": 0.264,
@@ -235,6 +275,14 @@
    "source_season": 2025,
    "position": "WR"
   },
+  "11421": {
+   "mean": 1.156,
+   "sd": 2.825,
+   "cv": 2.4447,
+   "n_weeks": 9,
+   "source_season": 2025,
+   "position": "WR"
+  },
   "11433": {
    "mean": 2.3,
    "sd": 3.633,
@@ -256,14 +304,6 @@
    "sd": 2.622,
    "cv": 0.7945,
    "n_weeks": 7,
-   "source_season": 2025,
-   "position": "RB"
-  },
-  "11510": {
-   "mean": 2.185,
-   "sd": 2.532,
-   "cv": 1.1592,
-   "n_weeks": 13,
    "source_season": 2025,
    "position": "RB"
   },
@@ -394,6 +434,22 @@
    "n_weeks": 16,
    "source_season": 2025,
    "position": "RB"
+  },
+  "11589": {
+   "mean": 3.667,
+   "sd": 3.544,
+   "cv": 0.9664,
+   "n_weeks": 12,
+   "source_season": 2024,
+   "position": "RB"
+  },
+  "11592": {
+   "mean": 3.225,
+   "sd": 1.761,
+   "cv": 0.5461,
+   "n_weeks": 8,
+   "source_season": 2024,
+   "position": "TE"
   },
   "11593": {
    "mean": 1.033,
@@ -675,6 +731,14 @@
    "source_season": 2025,
    "position": "WR"
   },
+  "11895": {
+   "mean": 1.862,
+   "sd": 2.519,
+   "cv": 1.3525,
+   "n_weeks": 8,
+   "source_season": 2025,
+   "position": "WR"
+  },
   "11921": {
    "mean": 1.457,
    "sd": 1.49,
@@ -696,6 +760,30 @@
    "sd": 2.89,
    "cv": 2.0943,
    "n_weeks": 10,
+   "source_season": 2025,
+   "position": "RB"
+  },
+  "12171": {
+   "mean": 0.214,
+   "sd": 0.567,
+   "cv": 2.6458,
+   "n_weeks": 7,
+   "source_season": 2025,
+   "position": "RB"
+  },
+  "12357": {
+   "mean": 0.91,
+   "sd": 2.067,
+   "cv": 2.2713,
+   "n_weeks": 10,
+   "source_season": 2025,
+   "position": "TE"
+  },
+  "12412": {
+   "mean": 2.45,
+   "sd": 4.208,
+   "cv": 1.7175,
+   "n_weeks": 6,
    "source_season": 2025,
    "position": "RB"
   },
@@ -770,14 +858,6 @@
    "n_weeks": 14,
    "source_season": 2025,
    "position": "WR"
-  },
-  "12486": {
-   "mean": 8.408,
-   "sd": 8.723,
-   "cv": 1.0375,
-   "n_weeks": 10,
-   "source_season": 2025,
-   "position": "QB"
   },
   "12487": {
    "mean": 4.236,
@@ -1139,22 +1219,6 @@
    "source_season": 2025,
    "position": "WR"
   },
-  "13101": {
-   "mean": 0.908,
-   "sd": 1.377,
-   "cv": 1.5157,
-   "n_weeks": 12,
-   "source_season": 2025,
-   "position": "WR"
-  },
-  "1339": {
-   "mean": 7.8,
-   "sd": 5.003,
-   "cv": 0.6414,
-   "n_weeks": 13,
-   "source_season": 2025,
-   "position": "TE"
-  },
   "1373": {
    "mean": 14.127,
    "sd": 9.395,
@@ -1162,22 +1226,6 @@
    "n_weeks": 15,
    "source_season": 2025,
    "position": "QB"
-  },
-  "1379": {
-   "mean": 2.933,
-   "sd": 2.341,
-   "cv": 0.798,
-   "n_weeks": 15,
-   "source_season": 2025,
-   "position": "RB"
-  },
-  "1426": {
-   "mean": 3.5,
-   "sd": 3.819,
-   "cv": 1.0912,
-   "n_weeks": 16,
-   "source_season": 2025,
-   "position": "WR"
   },
   "1466": {
    "mean": 9.531,
@@ -1201,14 +1249,6 @@
    "cv": 0.8832,
    "n_weeks": 12,
    "source_season": 2025,
-   "position": "QB"
-  },
-  "2028": {
-   "mean": 18.09,
-   "sd": 6.68,
-   "cv": 0.3693,
-   "n_weeks": 10,
-   "source_season": 2024,
    "position": "QB"
   },
   "2078": {
@@ -1267,14 +1307,6 @@
    "source_season": 2025,
    "position": "RB"
   },
-  "2374": {
-   "mean": 3.131,
-   "sd": 2.921,
-   "cv": 0.9327,
-   "n_weeks": 16,
-   "source_season": 2025,
-   "position": "WR"
-  },
   "2449": {
    "mean": 10.125,
    "sd": 5.803,
@@ -1291,14 +1323,6 @@
    "source_season": 2025,
    "position": "TE"
   },
-  "2749": {
-   "mean": 1.95,
-   "sd": 2.114,
-   "cv": 1.084,
-   "n_weeks": 12,
-   "source_season": 2025,
-   "position": "RB"
-  },
   "3163": {
    "mean": 21.739,
    "sd": 9.806,
@@ -1306,14 +1330,6 @@
    "n_weeks": 16,
    "source_season": 2025,
    "position": "QB"
-  },
-  "3200": {
-   "mean": 4.808,
-   "sd": 3.107,
-   "cv": 0.6462,
-   "n_weeks": 13,
-   "source_season": 2025,
-   "position": "WR"
   },
   "3202": {
    "mean": 3.983,
@@ -1338,14 +1354,6 @@
    "n_weeks": 13,
    "source_season": 2025,
    "position": "QB"
-  },
-  "3269": {
-   "mean": 3.31,
-   "sd": 3.818,
-   "cv": 1.1534,
-   "n_weeks": 10,
-   "source_season": 2025,
-   "position": "WR"
   },
   "3271": {
    "mean": 4.556,
@@ -1467,22 +1475,6 @@
    "source_season": 2025,
    "position": "TE"
   },
-  "4082": {
-   "mean": 2.933,
-   "sd": 3.431,
-   "cv": 1.1698,
-   "n_weeks": 6,
-   "source_season": 2025,
-   "position": "WR"
-  },
-  "4098": {
-   "mean": 8.213,
-   "sd": 6.028,
-   "cv": 0.734,
-   "n_weeks": 16,
-   "source_season": 2025,
-   "position": "RB"
-  },
   "4137": {
    "mean": 14.394,
    "sd": 7.601,
@@ -1506,14 +1498,6 @@
    "n_weeks": 14,
    "source_season": 2025,
    "position": "RB"
-  },
-  "4171": {
-   "mean": 4.329,
-   "sd": 4.499,
-   "cv": 1.0394,
-   "n_weeks": 7,
-   "source_season": 2024,
-   "position": "WR"
   },
   "4177": {
    "mean": 6.457,
@@ -1563,14 +1547,6 @@
    "source_season": 2025,
    "position": "RB"
   },
-  "4234": {
-   "mean": 6.255,
-   "sd": 3.954,
-   "cv": 0.6321,
-   "n_weeks": 11,
-   "source_season": 2024,
-   "position": "WR"
-  },
   "4274": {
    "mean": 4.746,
    "sd": 4.6,
@@ -1578,6 +1554,14 @@
    "n_weeks": 13,
    "source_season": 2024,
    "position": "WR"
+  },
+  "4314": {
+   "mean": 1.227,
+   "sd": 1.174,
+   "cv": 0.9566,
+   "n_weeks": 11,
+   "source_season": 2025,
+   "position": "TE"
   },
   "4351": {
    "mean": 3.608,
@@ -1587,14 +1571,6 @@
    "source_season": 2025,
    "position": "WR"
   },
-  "4381": {
-   "mean": 2.798,
-   "sd": 4.284,
-   "cv": 1.531,
-   "n_weeks": 12,
-   "source_season": 2025,
-   "position": "TE"
-  },
   "4454": {
    "mean": 5.662,
    "sd": 5.708,
@@ -1603,20 +1579,20 @@
    "source_season": 2025,
    "position": "WR"
   },
+  "4574": {
+   "mean": 11.13,
+   "sd": 9.566,
+   "cv": 0.8595,
+   "n_weeks": 12,
+   "source_season": 2024,
+   "position": "QB"
+  },
   "4663": {
    "mean": 10.055,
    "sd": 4.686,
    "cv": 0.4661,
    "n_weeks": 11,
    "source_season": 2024,
-   "position": "RB"
-  },
-  "4718": {
-   "mean": 1.362,
-   "sd": 2.085,
-   "cv": 1.5314,
-   "n_weeks": 13,
-   "source_season": 2025,
    "position": "RB"
   },
   "4881": {
@@ -1675,14 +1651,6 @@
    "source_season": 2025,
    "position": "WR"
   },
-  "4992": {
-   "mean": 0.957,
-   "sd": 1.837,
-   "cv": 1.9188,
-   "n_weeks": 7,
-   "source_season": 2025,
-   "position": "WR"
-  },
   "4993": {
    "mean": 4.945,
    "sd": 5.09,
@@ -1715,14 +1683,6 @@
    "source_season": 2025,
    "position": "TE"
   },
-  "5010": {
-   "mean": 2.014,
-   "sd": 1.496,
-   "cv": 0.7427,
-   "n_weeks": 7,
-   "source_season": 2025,
-   "position": "TE"
-  },
   "5012": {
    "mean": 6.538,
    "sd": 6.39,
@@ -1747,14 +1707,6 @@
    "source_season": 2025,
    "position": "WR"
   },
-  "5086": {
-   "mean": 2.388,
-   "sd": 2.759,
-   "cv": 1.1556,
-   "n_weeks": 8,
-   "source_season": 2025,
-   "position": "WR"
-  },
   "5133": {
    "mean": 5.853,
    "sd": 5.13,
@@ -1762,22 +1714,6 @@
    "n_weeks": 15,
    "source_season": 2024,
    "position": "TE"
-  },
-  "5154": {
-   "mean": 2.288,
-   "sd": 2.146,
-   "cv": 0.938,
-   "n_weeks": 8,
-   "source_season": 2024,
-   "position": "WR"
-  },
-  "5185": {
-   "mean": 2.0,
-   "sd": 2.46,
-   "cv": 1.2298,
-   "n_weeks": 9,
-   "source_season": 2025,
-   "position": "WR"
   },
   "5409": {
    "mean": 3.83,
@@ -1826,6 +1762,14 @@
    "n_weeks": 15,
    "source_season": 2025,
    "position": "RB"
+  },
+  "5854": {
+   "mean": 13.72,
+   "sd": 15.386,
+   "cv": 1.1214,
+   "n_weeks": 6,
+   "source_season": 2024,
+   "position": "QB"
   },
   "5857": {
    "mean": 4.9,
@@ -1898,14 +1842,6 @@
    "n_weeks": 16,
    "source_season": 2025,
    "position": "RB"
-  },
-  "5970": {
-   "mean": 5.05,
-   "sd": 5.145,
-   "cv": 1.0187,
-   "n_weeks": 12,
-   "source_season": 2025,
-   "position": "WR"
   },
   "5973": {
    "mean": 3.964,
@@ -1987,6 +1923,14 @@
    "source_season": 2025,
    "position": "WR"
   },
+  "6323": {
+   "mean": 1.33,
+   "sd": 2.011,
+   "cv": 1.5117,
+   "n_weeks": 10,
+   "source_season": 2025,
+   "position": "RB"
+  },
   "6427": {
    "mean": 1.591,
    "sd": 2.345,
@@ -1995,13 +1939,13 @@
    "source_season": 2025,
    "position": "WR"
   },
-  "6659": {
-   "mean": 2.583,
-   "sd": 2.639,
-   "cv": 1.0216,
-   "n_weeks": 6,
-   "source_season": 2024,
-   "position": "RB"
+  "6699": {
+   "mean": 1.241,
+   "sd": 2.872,
+   "cv": 2.3133,
+   "n_weeks": 15,
+   "source_season": 2025,
+   "position": "WR"
   },
   "6768": {
    "mean": 14.336,
@@ -2051,14 +1995,6 @@
    "source_season": 2025,
    "position": "WR"
   },
-  "6803": {
-   "mean": 7.129,
-   "sd": 5.292,
-   "cv": 0.7423,
-   "n_weeks": 7,
-   "source_season": 2024,
-   "position": "WR"
-  },
   "6804": {
    "mean": 18.743,
    "sd": 9.888,
@@ -2091,11 +2027,11 @@
    "source_season": 2025,
    "position": "TE"
   },
-  "6853": {
-   "mean": 3.964,
-   "sd": 2.913,
-   "cv": 0.7348,
-   "n_weeks": 14,
+  "6847": {
+   "mean": 0.225,
+   "sd": 0.734,
+   "cv": 3.264,
+   "n_weeks": 16,
    "source_season": 2025,
    "position": "WR"
   },
@@ -2122,30 +2058,6 @@
    "n_weeks": 16,
    "source_season": 2025,
    "position": "QB"
-  },
-  "6938": {
-   "mean": 5.593,
-   "sd": 3.95,
-   "cv": 0.7062,
-   "n_weeks": 14,
-   "source_season": 2024,
-   "position": "RB"
-  },
-  "6945": {
-   "mean": 5.237,
-   "sd": 3.425,
-   "cv": 0.654,
-   "n_weeks": 16,
-   "source_season": 2024,
-   "position": "RB"
-  },
-  "6960": {
-   "mean": 3.522,
-   "sd": 4.668,
-   "cv": 1.3254,
-   "n_weeks": 9,
-   "source_season": 2025,
-   "position": "WR"
   },
   "7002": {
    "mean": 8.488,
@@ -2259,6 +2171,14 @@
    "source_season": 2025,
    "position": "TE"
   },
+  "7535": {
+   "mean": 3.786,
+   "sd": 3.366,
+   "cv": 0.8892,
+   "n_weeks": 7,
+   "source_season": 2025,
+   "position": "TE"
+  },
   "7536": {
    "mean": 0.75,
    "sd": 1.082,
@@ -2363,14 +2283,6 @@
    "source_season": 2025,
    "position": "TE"
   },
-  "7607": {
-   "mean": 6.425,
-   "sd": 4.349,
-   "cv": 0.6769,
-   "n_weeks": 12,
-   "source_season": 2025,
-   "position": "RB"
-  },
   "7611": {
    "mean": 9.885,
    "sd": 7.434,
@@ -2402,6 +2314,14 @@
    "n_weeks": 9,
    "source_season": 2025,
    "position": "TE"
+  },
+  "7720": {
+   "mean": 0.344,
+   "sd": 1.033,
+   "cv": 3.0,
+   "n_weeks": 9,
+   "source_season": 2025,
+   "position": "RB"
   },
   "7757": {
    "mean": 0.993,
@@ -2435,14 +2355,6 @@
    "source_season": 2025,
    "position": "TE"
   },
-  "7946": {
-   "mean": 1.511,
-   "sd": 2.902,
-   "cv": 1.9207,
-   "n_weeks": 9,
-   "source_season": 2025,
-   "position": "TE"
-  },
   "8110": {
    "mean": 9.131,
    "sd": 5.664,
@@ -2458,14 +2370,6 @@
    "n_weeks": 14,
    "source_season": 2025,
    "position": "TE"
-  },
-  "8116": {
-   "mean": 2.564,
-   "sd": 2.732,
-   "cv": 1.0656,
-   "n_weeks": 11,
-   "source_season": 2024,
-   "position": "RB"
   },
   "8117": {
    "mean": 3.391,
@@ -2506,14 +2410,6 @@
    "n_weeks": 13,
    "source_season": 2025,
    "position": "TE"
-  },
-  "8129": {
-   "mean": 2.362,
-   "sd": 4.811,
-   "cv": 2.0363,
-   "n_weeks": 8,
-   "source_season": 2024,
-   "position": "RB"
   },
   "8131": {
    "mean": 4.0,
@@ -2563,14 +2459,6 @@
    "source_season": 2025,
    "position": "WR"
   },
-  "8139": {
-   "mean": 3.287,
-   "sd": 2.243,
-   "cv": 0.6822,
-   "n_weeks": 8,
-   "source_season": 2024,
-   "position": "RB"
-  },
   "8142": {
    "mean": 9.471,
    "sd": 6.356,
@@ -2578,6 +2466,14 @@
    "n_weeks": 14,
    "source_season": 2025,
    "position": "WR"
+  },
+  "8143": {
+   "mean": 2.354,
+   "sd": 2.464,
+   "cv": 1.0468,
+   "n_weeks": 13,
+   "source_season": 2025,
+   "position": "RB"
   },
   "8144": {
    "mean": 13.625,
@@ -2731,14 +2627,6 @@
    "source_season": 2025,
    "position": "RB"
   },
-  "8207": {
-   "mean": 0.433,
-   "sd": 0.45,
-   "cv": 1.0385,
-   "n_weeks": 9,
-   "source_season": 2025,
-   "position": "RB"
-  },
   "8208": {
    "mean": 1.487,
    "sd": 1.222,
@@ -2770,6 +2658,14 @@
    "n_weeks": 15,
    "source_season": 2025,
    "position": "RB"
+  },
+  "8249": {
+   "mean": 2.47,
+   "sd": 1.675,
+   "cv": 0.6783,
+   "n_weeks": 10,
+   "source_season": 2024,
+   "position": "TE"
   },
   "8254": {
    "mean": 0.267,
@@ -2811,6 +2707,14 @@
    "source_season": 2025,
    "position": "TE"
   },
+  "8500": {
+   "mean": 1.745,
+   "sd": 2.376,
+   "cv": 1.3612,
+   "n_weeks": 11,
+   "source_season": 2025,
+   "position": "TE"
+  },
   "8527": {
    "mean": 0.725,
    "sd": 1.488,
@@ -2818,14 +2722,6 @@
    "n_weeks": 8,
    "source_season": 2025,
    "position": "WR"
-  },
-  "8583": {
-   "mean": 1.45,
-   "sd": 2.451,
-   "cv": 1.6903,
-   "n_weeks": 6,
-   "source_season": 2025,
-   "position": "TE"
   },
   "8676": {
    "mean": 6.729,
@@ -2851,12 +2747,12 @@
    "source_season": 2025,
    "position": "RB"
   },
-  "8885": {
-   "mean": 1.057,
-   "sd": 0.369,
-   "cv": 0.3491,
-   "n_weeks": 7,
-   "source_season": 2024,
+  "8849": {
+   "mean": 1.7,
+   "sd": 1.255,
+   "cv": 0.7381,
+   "n_weeks": 8,
+   "source_season": 2025,
    "position": "TE"
   },
   "8917": {
@@ -2904,6 +2800,14 @@
    "sd": 3.706,
    "cv": 0.5045,
    "n_weeks": 11,
+   "source_season": 2025,
+   "position": "TE"
+  },
+  "9481": {
+   "mean": 2.862,
+   "sd": 2.116,
+   "cv": 0.7393,
+   "n_weeks": 13,
    "source_season": 2025,
    "position": "TE"
   },
@@ -3058,14 +2962,6 @@
    "n_weeks": 16,
    "source_season": 2025,
    "position": "WR"
-  },
-  "9999": {
-   "mean": 12.013,
-   "sd": 8.892,
-   "cv": 0.7402,
-   "n_weeks": 11,
-   "source_season": 2024,
-   "position": "QB"
   }
  },
  "class_cv": {
@@ -3088,20 +2984,20 @@
  },
  "board_coverage": {
   "QB": {
-   "measured": 48,
-   "fallback": 43
+   "measured": 47,
+   "fallback": 42
   },
   "RB": {
-   "measured": 94,
+   "measured": 87,
    "fallback": 66
   },
   "WR": {
-   "measured": 152,
-   "fallback": 113
+   "measured": 144,
+   "fallback": 121
   },
   "TE": {
-   "measured": 88,
-   "fallback": 62
+   "measured": 91,
+   "fallback": 65
   }
  }
 }

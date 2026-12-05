@@ -3,18 +3,8 @@
  "rooms": 200,
  "seed": 20260808,
  "control": "balanced",
- "enrolled": "late_qb",
+ "enrolled": "balanced",
  "leaderboard": [
-  {
-   "archetype": "late_qb",
-   "mean_edge": 31.0,
-   "ci95": [
-    6.88,
-    56.75
-   ],
-   "mean_divergence": 4.9,
-   "verdict": "WINNER \u2014 enroll as THE PLAN"
-  },
   {
    "archetype": "robust_rb",
    "mean_edge": 0.0,
@@ -37,42 +27,52 @@
   },
   {
    "archetype": "wr_anchor",
-   "mean_edge": -10.12,
+   "mean_edge": -11.0,
    "ci95": [
-    -27.62,
-    7.38
+    -32.75,
+    9.5
    ],
-   "mean_divergence": 1.6,
-   "verdict": "parked: CI includes $0"
-  },
-  {
-   "archetype": "zero_rb",
-   "mean_edge": -18.5,
-   "ci95": [
-    -40.75,
-    2.38
-   ],
-   "mean_divergence": 1.4,
-   "verdict": "parked: CI includes $0"
-  },
-  {
-   "archetype": "hero_rb",
-   "mean_edge": -18.5,
-   "ci95": [
-    -41.75,
-    2.5
-   ],
-   "mean_divergence": 1.4,
+   "mean_divergence": 3.4,
    "verdict": "parked: CI includes $0"
   },
   {
    "archetype": "elite_te",
-   "mean_edge": -24.62,
+   "mean_edge": -14.25,
    "ci95": [
-    -46.88,
-    -4.88
+    -39.38,
+    11.12
    ],
-   "mean_divergence": 3.0,
+   "mean_divergence": 2.7,
+   "verdict": "parked: CI includes $0"
+  },
+  {
+   "archetype": "hero_rb",
+   "mean_edge": -23.38,
+   "ci95": [
+    -48.38,
+    1.5
+   ],
+   "mean_divergence": 2.4,
+   "verdict": "parked: CI includes $0"
+  },
+  {
+   "archetype": "zero_rb",
+   "mean_edge": -25.5,
+   "ci95": [
+    -44.38,
+    -6.88
+   ],
+   "mean_divergence": 2.2,
+   "verdict": "LOSER \u2014 significantly worse than the control"
+  },
+  {
+   "archetype": "late_qb",
+   "mean_edge": -73.62,
+   "ci95": [
+    -102.12,
+    -46.25
+   ],
+   "mean_divergence": 7.4,
    "verdict": "LOSER \u2014 significantly worse than the control"
   }
  ],

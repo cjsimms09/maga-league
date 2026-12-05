@@ -2831955,7 +2831955,7 @@
     "10225": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Questionable",
+     "injury_status": "Out",
      "position": "WR",
      "team": "DAL",
      "years_exp": 3
@@ -2832810,7 +2832810,7 @@
     "12489": {
      "adp": 88.0,
      "depth_chart_order": 6,
-     "injury_status": "IR",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "DEN",
      "years_exp": 1
@@ -2833981,7 +2833981,6 @@
     "4039": {
      "adp": 206.33,
      "depth_chart_order": 2,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "SEA",
      "years_exp": 9
@@ -2834812,7 +2834811,6 @@
     "7587": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "WAS",
      "years_exp": 5
@@ -2834943,7 +2834941,7 @@
     "8110": {
      "adp": 121.67,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
+     "injury_status": "Out",
      "position": "TE",
      "team": "DAL",
      "years_exp": 4
@@ -2836974,14 +2836972,6 @@
      "proj_sd": 11.2,
      "proj_sd_source": "measured-2023-25-error"
     },
-    "12538": {
-     "proj_ceiling": 24.16,
-     "proj_ceiling_source": "measured-2023-25-p90",
-     "proj_floor": 0.0,
-     "proj_floor_source": "measured-2023-25-p10",
-     "proj_sd": 13.22,
-     "proj_sd_source": "measured-2023-25-error"
-    },
     "12539": {
      "proj_ceiling": 28.91,
      "proj_ceiling_source": "measured-2023-25-p90",
@@ -2837084,6 +2837074,14 @@
      "proj_floor": 25.37,
      "proj_floor_source": "gaussian_z",
      "proj_sd": 13.25,
+     "proj_sd_source": "position_variance"
+    },
+    "12713": {
+     "proj_ceiling": 32.04,
+     "proj_ceiling_source": "gaussian_z",
+     "proj_floor": 19.25,
+     "proj_floor_source": "gaussian_z",
+     "proj_sd": 7.48,
      "proj_sd_source": "position_variance"
     },
     "12715": {
@@ -2837334,14 +2837332,6 @@
      "proj_sd": 11.2,
      "proj_sd_source": "measured-2023-25-error"
     },
-    "13275": {
-     "proj_ceiling": 24.16,
-     "proj_ceiling_source": "measured-2023-25-p90",
-     "proj_floor": 0.0,
-     "proj_floor_source": "measured-2023-25-p10",
-     "proj_sd": 13.22,
-     "proj_sd_source": "measured-2023-25-error"
-    },
     "13276": {
      "proj_ceiling": 117.99,
      "proj_ceiling_source": "measured-2023-25-p90",
@@ -2837524,14 +2837514,6 @@
      "proj_floor": 0.34,
      "proj_floor_source": "measured-2023-25-p10",
      "proj_sd": 13.8,
-     "proj_sd_source": "measured-2023-25-error"
-    },
-    "13303": {
-     "proj_ceiling": 24.16,
-     "proj_ceiling_source": "measured-2023-25-p90",
-     "proj_floor": 0.0,
-     "proj_floor_source": "measured-2023-25-p10",
-     "proj_sd": 13.22,
      "proj_sd_source": "measured-2023-25-error"
     },
     "13305": {
@@ -2839046,14 +2839028,6 @@
      "proj_sd": 81.9,
      "proj_sd_source": "measured-2023-25-error"
     },
-    "2306": {
-     "proj_ceiling": 24.16,
-     "proj_ceiling_source": "measured-2023-25-p90",
-     "proj_floor": 0.0,
-     "proj_floor_source": "measured-2023-25-p10",
-     "proj_sd": 13.22,
-     "proj_sd_source": "measured-2023-25-error"
-    },
     "2359": {
      "proj_ceiling": 31.39,
      "proj_ceiling_source": "measured-2023-25-p90",
@@ -2839189,6 +2839163,14 @@
      "proj_floor_source": "measured-2023-25-p10-x-player-cv",
      "proj_sd": 11.2,
      "proj_sd_source": "measured-2023-25-error"
+    },
+    "3678": {
+     "proj_ceiling": 29.77,
+     "proj_ceiling_source": "gaussian_z",
+     "proj_floor": 18.72,
+     "proj_floor_source": "gaussian_z",
+     "proj_sd": 6.46,
+     "proj_sd_source": "position_variance"
     },
     "3976": {
      "proj_ceiling": 24.16,
@@ -2839806,6 +2839788,14 @@
      "proj_sd": 15.49,
      "proj_sd_source": "position_variance"
     },
+    "6650": {
+     "proj_ceiling": 33.88,
+     "proj_ceiling_source": "gaussian_z",
+     "proj_floor": 21.3,
+     "proj_floor_source": "gaussian_z",
+     "proj_sd": 7.35,
+     "proj_sd_source": "position_variance"
+    },
     "6699": {
      "proj_ceiling": 28.91,
      "proj_ceiling_source": "measured-2023-25-p90",
@@ -2839981,6 +2839971,14 @@
      "proj_floor_source": "measured-2023-25-p10",
      "proj_sd": 11.2,
      "proj_sd_source": "measured-2023-25-error"
+    },
+    "7042": {
+     "proj_ceiling": 30.36,
+     "proj_ceiling_source": "gaussian_z",
+     "proj_floor": 19.09,
+     "proj_floor_source": "gaussian_z",
+     "proj_sd": 6.59,
+     "proj_sd_source": "position_variance"
     },
     "7049": {
      "proj_ceiling": 86.2,
@@ -2841231,7 +2841229,7 @@
      "proj_sd_source": "position_variance"
     }
    },
-   "n_offered": 739,
+   "n_offered": 829,
    "proj": {
     "10212": 20.0,
     "10213": 103.18,
@@ -2841401,7 +2841399,6 @@
     "12534": 172.03,
     "12535": 69.2,
     "12536": 20.0,
-    "12538": 20.0,
     "12539": 20.0,
     "12540": 20.0,
     "12541": 20.0,
@@ -2841415,6 +2841412,7 @@
     "12670": 20.0,
     "12699": 20.0,
     "12711": 34.3,
+    "12713": 24.29,
     "12715": 20.0,
     "12718": 20.0,
     "12765": 20.0,
@@ -2841446,7 +2841444,6 @@
     "13272": 71.36,
     "13273": 20.0,
     "13274": 20.0,
-    "13275": 20.0,
     "13276": 81.64,
     "13277": 20.0,
     "13278": 20.0,
@@ -2841470,7 +2841467,6 @@
     "13300": 20.0,
     "13301": 20.0,
     "13302": 20.0,
-    "13303": 20.0,
     "13305": 152.82,
     "13307": 20.0,
     "13308": 20.0,
@@ -2841660,7 +2841656,6 @@
     "2133": 207.52,
     "2197": 20.0,
     "2216": 196.91,
-    "2306": 20.0,
     "2359": 20.0,
     "2449": 160.51,
     "2505": 20.0,
@@ -2841678,6 +2841673,7 @@
     "3321": 62.23,
     "3451": 63.87,
     "3634": 20.0,
+    "3678": 23.07,
     "3976": 20.0,
     "4017": 94.88,
     "4033": 64.1,
@@ -2841755,6 +2841751,7 @@
     "6323": 20.0,
     "6427": 20.0,
     "650": 52.19,
+    "6650": 26.26,
     "6699": 20.0,
     "6768": 48.96,
     "6770": 262.13,
@@ -2841777,6 +2841774,7 @@
     "7002": 97.78,
     "7021": 198.18,
     "7039": 20.0,
+    "7042": 23.53,
     "7049": 66.62,
     "7075": 20.0,
     "7083": 20.0,
@@ -2841997,7 +2841995,7 @@
     "10225": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Questionable",
+     "injury_status": "Out",
      "position": "WR",
      "team": "DAL",
      "years_exp": 3
@@ -2842872,7 +2842870,7 @@
     "12489": {
      "adp": 88.0,
      "depth_chart_order": 6,
-     "injury_status": "IR",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "DEN",
      "years_exp": 1
@@ -2843145,13 +2843143,6 @@
      "team": "HOU",
      "years_exp": 1
     },
-    "12538": {
-     "adp": 950.0,
-     "depth_chart_order": 3,
-     "position": "QB",
-     "team": "MIA",
-     "years_exp": 1
-    },
     "12539": {
      "adp": 950.0,
      "depth_chart_order": 7,
@@ -2843248,6 +2843239,13 @@
      "injury_status": "IR",
      "position": "K",
      "team": "BAL",
+     "years_exp": 1
+    },
+    "12713": {
+     "adp": 232.33,
+     "depth_chart_order": 1,
+     "position": "K",
+     "team": "NE",
      "years_exp": 1
     },
     "12715": {
@@ -2843459,14 +2843457,6 @@
      "team": "PIT",
      "years_exp": 0
     },
-    "13275": {
-     "adp": 950.0,
-     "depth_chart_order": 3,
-     "injury_status": "Out",
-     "position": "QB",
-     "team": "LAR",
-     "years_exp": 0
-    },
     "13276": {
      "adp": 196.0,
      "depth_chart_order": 8,
@@ -2843630,13 +2843620,6 @@
      "injury_status": "Out",
      "position": "RB",
      "team": "BAL",
-     "years_exp": 0
-    },
-    "13303": {
-     "adp": 950.0,
-     "depth_chart_order": 3,
-     "position": "QB",
-     "team": "NYJ",
      "years_exp": 0
     },
     "13305": {
@@ -2844408,7 +2844391,6 @@
     "13726": {
      "adp": 950.0,
      "depth_chart_order": 4,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "DAL",
      "years_exp": 0
@@ -2844883,13 +2844865,6 @@
      "team": "SF",
      "years_exp": 12
     },
-    "2306": {
-     "adp": 950.0,
-     "depth_chart_order": 2,
-     "position": "QB",
-     "team": "NYG",
-     "years_exp": 11
-    },
     "2359": {
      "adp": 950.0,
      "depth_chart_order": 2,
@@ -2845009,6 +2844984,13 @@
      "team": "CHI",
      "years_exp": 10
     },
+    "3678": {
+     "adp": 235.0,
+     "depth_chart_order": 1,
+     "position": "K",
+     "team": "DEN",
+     "years_exp": 10
+    },
     "3976": {
      "adp": 950.0,
      "depth_chart_order": 2,
@@ -2845056,7 +2845038,6 @@
     "4039": {
      "adp": 206.33,
      "depth_chart_order": 2,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "SEA",
      "years_exp": 9
@@ -2845561,6 +2845542,13 @@
      "team": "FA",
      "years_exp": 19
     },
+    "6650": {
+     "adp": 228.0,
+     "depth_chart_order": 1,
+     "position": "K",
+     "team": "TB",
+     "years_exp": 7
+    },
     "6699": {
      "adp": 950.0,
      "depth_chart_order": 7,
@@ -2845716,6 +2845704,13 @@
      "depth_chart_order": 6,
      "position": "WR",
      "team": "MIN",
+     "years_exp": 6
+    },
+    "7042": {
+     "adp": 234.0,
+     "depth_chart_order": 1,
+     "position": "K",
+     "team": "BUF",
      "years_exp": 6
     },
     "7049": {
@@ -2845885,7 +2845880,6 @@
     "7587": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "WAS",
      "years_exp": 5
@@ -2846023,7 +2846017,7 @@
     "8110": {
      "adp": 121.67,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
+     "injury_status": "Out",
      "position": "TE",
      "team": "DAL",
      "years_exp": 4
