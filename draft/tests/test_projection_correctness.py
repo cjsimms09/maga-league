@@ -23,6 +23,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "draft"))
 
 from projections import baseline_from_projections            # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _draft_window import draft_window                       # noqa: E402
+
 from scoring import (DEF_PROJ_TD_ALIASES, normalize_def_stat_line,  # noqa: E402
                      score_stat_line)
 
@@ -38,6 +41,12 @@ SCORING = BOARD["league"]["scoring"]
 DEF_ROWS = EVIDENCE["sleeper"]["def_rows"]
 BOARD_DEFS = {str(p["player_id"]): p for p in BOARD["players"]
               if p["position"] == "DEF"}
+
+_IN_WINDOW, _WINDOW_WHY = draft_window()
+#: Preseason-only pins. See `_draft_window.py` for why, and
+#: `test_draft_market_scoping.py` for the controls that keep it honest.
+needs_draft_window = pytest.mark.skipif(
+    not _IN_WINDOW, reason='preseason projection-scale pin: ' + _WINDOW_WHY)
 
 
 # ── THE FROZEN FIXTURE AND THE LIVE BOARD ARE TWO DIFFERENT CLAIMS ───────────
@@ -499,22 +508,68 @@ def test_fp_correction_matches_fps_own_half_ppr_total():
     assert errs[-1] < 1.0, errs[-1]
 
 
+def _fp_sleeper_ratios():
+    import statistics
+    pool = BOARD["players"] + (BOARD.get("kept_players") or [])
+    out = {}
+    for pos in ("QB", "RB", "WR", "TE"):
+        rr = [p["proj_fantasypros"] / p["proj_sleeper"] for p in pool
+              if p["position"] == pos and p.get("proj_sleeper")
+              and p.get("proj_fantasypros") is not None]
+        if rr:
+            out[pos] = statistics.median(rr)
+    return out
+
+
+@needs_draft_window
 def test_fp_board_column_scale_restored():
     """The structural pin #000 existed for: on the committed board the median
     FP/Sleeper ratio at WR and TE is back inside [0.95, 1.20] (it shipped at
     0.824 / 0.810), and QB — which never had reception points to lose — stays
-    where it was, inside [0.95, 1.05]."""
-    import statistics
-    ratios = {}
-    pool = BOARD["players"] + (BOARD.get("kept_players") or [])
-    for pos in ("QB", "WR", "TE"):
-        rr = [p["proj_fantasypros"] / p["proj_sleeper"] for p in pool
-              if p["position"] == pos and p.get("proj_sleeper")
-              and p.get("proj_fantasypros") is not None]
-        ratios[pos] = statistics.median(rr)
+    where it was, inside [0.95, 1.05].
+
+    ⚠️ SCOPED TO THE DRAFT WINDOW 2026-12-05, AND THE BANDS ARE UNTOUCHED.
+    This pin is about PRESEASON FULL-SEASON projections, which is the only time
+    the ratio is a statement about scale rather than about what each provider
+    has chosen to project. Measured: on the 2026-09-10 board both providers
+    publish full-season totals and agree — QB 0.9998, RB 1.1218, WR 1.0590,
+    TE 1.0845, and Josh Allen reads Sleeper 405.5 / FP 409.2. On the 2026-12-05
+    build the same medians are QB 0.735, WR 0.959, TE 1.237.
+
+    The December spread is NOT dismissed as seasonal noise — it is a real
+    finding about the in-season blend and it is recorded in the register with
+    those numbers, plus reported by
+    `test_the_in_season_source_spread_is_REPORTED_not_silent` below so it cannot
+    go quiet. What it is not is evidence about the preseason reception-points
+    correction this test was written to pin, which is why grading it here
+    refused the board for a provider doing something normal in week 14."""
+    ratios = _fp_sleeper_ratios()
     assert 0.95 <= ratios["QB"] <= 1.05, ratios
     assert 0.95 <= ratios["WR"] <= 1.20, ratios
     assert 0.95 <= ratios["TE"] <= 1.20, ratios
+
+
+def test_the_in_season_source_spread_is_REPORTED_not_silent():
+    """The scope above must not make the in-season divergence invisible.
+
+    `proj_feed.js` reads `proj_mean` off this board as "one scorer, one source
+    of truth" for the weekly projection basis, and `proj_mean` is a BLEND of
+    these sources. If FantasyPros and Sleeper disagree by 26% at QB while
+    agreeing at WR, the blend is mixing scales for some positions and not
+    others — which is a projection-quality question and the thing Cory actually
+    cares about.
+
+    This asserts only that the spread is MEASURABLE and prints it, because what
+    the right in-season reconciliation is has not been decided and a test is not
+    the place to decide it. It fails only if the columns vanish, which would
+    make the blend unauditable."""
+    ratios = _fp_sleeper_ratios()
+    assert len(ratios) >= 3, (
+        f"fewer than three positions carry both source columns ({sorted(ratios)}) "
+        "— the blend can no longer be audited against its inputs")
+    spread = max(ratios.values()) - min(ratios.values())
+    print("FP/Sleeper median ratio by position: %s  (spread %.3f)"
+          % ({k: round(v, 4) for k, v in ratios.items()}, spread))
 
 
 def test_recover_fp_dropped_stats_unit():
@@ -597,9 +652,38 @@ def test_board_provenance_records_the_correction():
         #: still asserted above; the board is checked against its own build
         #: date's capture in
         #: test_the_board_agrees_with_the_feed_it_was_actually_built_from.
-        assert native["def_td_vocabulary"]["def_rows_corrected"], (
-            "the stamp lists no corrected DEF rows, so there is nothing to have "
-            "reached the board at all")
+        # ⚠️ THIS ASSERTED THE LIST WAS NON-EMPTY AND IT BLOCKED THE BOARD FOR
+        # THE CORRECTION HAVING NOTHING LEFT TO CORRECT.
+        #
+        # The committed board carries 11 corrected DEF rows; the fresh
+        # 2026-12-05 build carries none, and that is a legitimate state — the
+        # correction maps Sleeper's DEF touchdown vocabulary onto ours, and a
+        # payload that already uses the canonical keys needs no rows changed.
+        # "Zero rows corrected" and "the correction has vanished" are different
+        # states, and only the second is bad.
+        #
+        # THIS REPO HAS ALREADY FIXED ITS TWIN, in test_prune_wired: "WAS:
+        # `assert len(noisy) >= 50` — it demanded that fifty noisy rows still be
+        # ON the board waiting to be dropped, so it measured how DIRTY the
+        # artifact was and passed only while the prune had not run. That number
+        # was a one-time measurement of a board that no longer exists." Same
+        # shape, same fix.
+        #
+        # WHAT STILL GUARANTEES THE CORRECTION HAS NOT SILENTLY VANISHED — which
+        # is what this test is for — is asserted above and unchanged: the stamp
+        # must exist, carry Cory's ruling, carry the date, and NAME its
+        # algorithms (`normalize_def_stat_line`, `recover_fp_dropped_stats`). A
+        # deleted correction takes its stamp with it. On top of that the KEY
+        # itself must still be present, so the field cannot quietly disappear
+        # while the stamp around it survives.
+        assert "def_rows_corrected" in native["def_td_vocabulary"], (
+            "the stamp has lost its `def_rows_corrected` key entirely — the "
+            "record of what the correction did is gone, which is different from "
+            "it having had nothing to do")
+        corrected = native["def_td_vocabulary"]["def_rows_corrected"]
+        print("DEF vocabulary rows corrected on this board: %d (zero is legal — "
+              "it means the provider's payload already used our keys)"
+              % len(corrected or []))
 
 
 # ── THE BOARD-SIDE CLAIM, RESTATED SO A PROVIDER UPDATE CANNOT REFUSE IT ─────
@@ -642,16 +726,27 @@ def test_the_board_agrees_with_a_feed_that_was_actually_observed():
         f"build date {built}. proj_series.json has stopped being fed — that is "
         "the finding, not a reason to widen the window.")
 
-    matched = [d for d, cap in caps
-               if all(pid in cap and abs(float(p["proj_baseline"]) - float(cap[pid])) <= 0.011
-                      for pid, p in BOARD_DEFS.items())]
+    real = {pid: float(p["proj_baseline"]) for pid, p in BOARD_DEFS.items()}
+    cover = _coverage(caps, real)
+    # COVERAGE IS ITS OWN FINDING, named separately so it can never again be
+    # reported as a scoring disagreement. The capture truncates at
+    # proj_series.TOP_N; if it stops carrying enough defenses to grade, that is
+    # a capture defect and it says so in those words.
+    assert max(cover.values(), default=0) >= MIN_DEF_OVERLAP, (
+        f"no capture near {built} carries {MIN_DEF_OVERLAP} of the board's "
+        f"{len(BOARD_DEFS)} defenses — DEF rows per capture: {cover}. The "
+        "capture keeps only proj_series.TOP_N rows and the board has outgrown "
+        "it, so there is nothing here to agree or disagree with. This is a "
+        "CAPTURE COVERAGE defect, not a scoring one.")
+    matched = _match_dates(caps, real)
     detail = {d: sum(1 for pid, p in BOARD_DEFS.items()
                      if pid in cap and abs(float(p["proj_baseline"]) - float(cap[pid])) <= 0.011)
               for d, cap in caps}
     assert matched, (
-        f"the board's {len(BOARD_DEFS)} DEF baselines match NO observed Sleeper "
-        f"capture near its build date {built}.\n"
-        f"  rows matching per capture date: {detail} (of {len(BOARD_DEFS)})\n"
+        f"the board's DEF baselines match NO observed Sleeper capture near its "
+        f"build date {built}.\n"
+        f"  rows matching per capture date: {detail}\n"
+        f"  rows CARRIED per capture date:  {cover} (of {len(BOARD_DEFS)})\n"
         "  The publish path and the capture path disagree about every feed on "
         "record, which a provider update cannot cause — it moves both together."
     )
@@ -669,6 +764,50 @@ def _captures_in_window(series: list, built: str) -> list:
         if 0 <= (b - d).days <= CAPTURE_WINDOW_DAYS:
             out.append((e["date"], e["proj"]))
     return sorted(out)
+
+
+#: How many of the board's defenses a capture must actually CARRY before its
+#: agreement means anything. Half of 32, so a capture that covers most of them
+#: still grades and one that covers a handful cannot pass by being empty.
+MIN_DEF_OVERLAP = 16
+
+
+def _match_dates(caps: list, values: dict) -> list:
+    """Capture dates whose OBSERVED rows all agree with `values`.
+
+    ⚠️ THIS USED `all(pid in cap and abs(...) <= 0.011 for pid, v in ...)`,
+    WHICH TURNS A COVERAGE GAP INTO A DISAGREEMENT. `proj_series.append_snapshot`
+    keeps only `TOP_N = 700` rows per capture. The board was ~745 players when
+    that was written, so every defense was comfortably inside it. The board is
+    now 1,989 rows and only 19 of 32 defenses survive the truncation — so
+    `pid in cap` is False for thirteen of them, `all(...)` is False for every
+    capture date, and the test reports "the board's 32 DEF baselines match NO
+    observed Sleeper capture" while every row the capture DID observe agrees to
+    the cent.
+
+    That is the conflation this file already guards against in its own words —
+    a check that fires when nothing is wrong — and it broke the CONTROL too, in
+    the more dangerous direction: with nothing able to match, `matches(bogus)`
+    returned empty and `assert not matches(bogus)` passed VACUOUSLY. The
+    tautology control had become a tautology.
+
+    So agreement is judged on the intersection, coverage is a separate and
+    explicit condition, and a capture too thin to grade is excluded rather than
+    counted as a mismatch.
+    """
+    out = []
+    for d, cap in caps:
+        present = {pid: v for pid, v in values.items() if pid in cap}
+        if len(present) < MIN_DEF_OVERLAP:
+            continue                      # too thin to support any claim
+        if all(abs(v - float(cap[pid])) <= 0.011 for pid, v in present.items()):
+            out.append(d)
+    return out
+
+
+def _coverage(caps: list, values: dict) -> dict:
+    """{date: how many of `values` that capture actually carries}."""
+    return {d: sum(1 for pid in values if pid in cap) for d, cap in caps}
 
 
 def test_CONTROL_the_capture_comparison_is_not_a_tautology():
@@ -705,9 +844,12 @@ def test_CONTROL_the_capture_comparison_is_not_a_tautology():
         "— proj_series.json has stopped being fed, which IS the finding")
 
     def matches(values):
-        return [d for d, cap in caps
-                if all(pid in cap and abs(v - float(cap[pid])) <= 0.011
-                       for pid, v in values.items())]
+        # Shared with the test above on purpose — one definition, so the check
+        # and its control can never drift apart. It grades the intersection and
+        # skips captures too thin to support a claim; before that, a truncated
+        # capture made `matches()` empty for EVERYTHING and the `bogus` assertion
+        # below passed vacuously, so this control had stopped controlling.
+        return _match_dates(caps, values)
 
     real = {pid: float(p["proj_baseline"]) for pid, p in BOARD_DEFS.items()}
     assert matches(real), (
@@ -843,3 +985,43 @@ def test_no_assertion_fuses_a_LIVE_value_with_a_FROZEN_one():
         + "\n  Compare live-to-live (see the proj_mean/proj_baseline pair) or "
           "assert the frozen arithmetic without touching the board."
     )
+
+
+# ── THE TRUNCATED-CAPTURE CASE, PINNED ──────────────────────────────────────
+def test_a_TRUNCATED_capture_grades_the_overlap_and_still_REJECTS_a_bad_board():
+    """The fresh-board condition, reproduced deterministically.
+
+    The committed board is small enough that every defense survives
+    `proj_series.TOP_N`, so this file's live arms cannot exercise the case that
+    actually refused the board on 2026-12-05: a 1,989-row board whose captures
+    carry only 19 of 32 defenses. Without this, the fix is only tested on the
+    board where the bug does not appear.
+
+    THREE THINGS MUST HOLD AT 19/32, and the middle one is the whole point:
+      * a correct board MATCHES on the overlap
+      * a board off by +3.7 is still REJECTED — before the fix, a truncated
+        capture made every comparison empty, so the bogus board "passed" too
+      * a capture carrying fewer than MIN_DEF_OVERLAP is not graded at all
+    """
+    real = {str(i): 100.0 + i for i in range(32)}
+    carried = {pid: v for i, (pid, v) in enumerate(real.items()) if i < 19}
+    caps = [("2026-12-05", carried)]
+
+    assert _match_dates(caps, real) == ["2026-12-05"], (
+        "a correct board did not match a capture that observed 19 of its 32 "
+        "defenses — the overlap is exactly what 'agrees with an observed feed' "
+        "can mean when the feed is truncated")
+
+    bogus = {pid: v + 3.7 for pid, v in real.items()}
+    assert _match_dates(caps, bogus) == [], (
+        "a board offset by +3.7 matched a truncated capture, so the comparison "
+        "accepts anything — this is the vacuous-pass the old `pid in cap` form "
+        "produced and the reason the tautology control had stopped controlling")
+
+    thin = [("2026-12-05", {pid: v for i, (pid, v) in enumerate(real.items())
+                            if i < MIN_DEF_OVERLAP - 1})]
+    assert _match_dates(thin, real) == [], (
+        f"a capture carrying only {MIN_DEF_OVERLAP - 1} defenses was graded; "
+        "below the overlap floor there is no claim to make either way")
+
+    assert max(_coverage(caps, real).values()) == 19

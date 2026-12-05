@@ -203,3 +203,73 @@ def test_the_threshold_cannot_fire_on_a_LIVE_market():
     assert max(cadence) < hi, (
         f"the active publishing cadence reaches {max(cadence)} days, which the "
         f"{hi}-day wound-down threshold would mistake for the off-season")
+
+
+# ── THE SECOND SCOPE, AND THE SAME RISK ─────────────────────────────────────
+#
+# 2026-12-05 added `_draft_window` to the same file, scoping three REGIME checks
+# (the market's dispersion rate against its August band, the shipped 0.11/2.0
+# pair tracking it, and how many sub-150 rows lean on the fitted rule) to the
+# draft window rather than to "is the market live". FFC resumed publishing on
+# 2026-11-24 after a 72-day dormancy, so the live-market scope above correctly
+# opened — and the three tests then graded a DECEMBER market against an AUGUST
+# calibration and blocked the board while nothing was wrong with it.
+#
+# THAT SCOPE IS ONE EDIT FROM A BYPASS IN A WAY THE FIRST ONE IS NOT, because it
+# reads a DATE rather than the archive. Two specific ways it could die quietly:
+#
+#   1. returning False forever — the three tests would be permanently off and
+#      the suite would stay green, which is the shape this whole file exists to
+#      prevent;
+#   2. reading `draft.start_date` literally. The config says 2026-08-22 and will
+#      keep saying it until somebody updates it for 2027, so a literal read
+#      holds the window shut from 2027-09-12 onward. The window must re-arm from
+#      a config nobody maintains.
+#
+# Case 2 is the one worth the test: it is invisible, it arrives a year late, and
+# it lands in the exact week the war room reopens.
+def _window():
+    sys.modules.pop("test_adp_sd_measured", None)
+    m = importlib.import_module("test_adp_sd_measured")
+    return m._draft_window
+
+
+@pytest.mark.parametrize("day, expect, why", [
+    ("2026-08-22", True,  "draft day itself"),
+    ("2026-08-10", True,  "12 days before the draft — prime mock-draft season"),
+    ("2026-06-23", True,  "60 days before, the far edge of the window"),
+    ("2026-09-12", True,  "21 days after, the near edge"),
+    ("2026-06-22", False, "61 days before — outside"),
+    ("2026-09-13", False, "22 days after — outside"),
+    ("2026-12-05", False, "the day this scope was added; 105 days after"),
+    ("2027-02-01", False, "deep in the off-season"),
+    # ⭐ THE ONE THAT MATTERS: a config still reading 2026-08-22, a year later.
+    ("2027-08-15", True,  "NEXT YEAR, stale config — the window must re-arm"),
+    ("2028-08-20", True,  "two years on, same stale config"),
+])
+def test_the_draft_window_opens_and_shuts_on_known_days(day, expect, why):
+    import datetime as _dt
+    inside, reason = _window()(_dt.date.fromisoformat(day))
+    assert inside is expect, f"{day} ({why}): got {inside}, said {reason}"
+
+
+def test_the_window_FAILS_CLOSED_when_the_draft_date_cannot_be_read():
+    """Not knowing when the draft is must ENFORCE, never skip. A guard that
+    switches itself off on a missing config is the failure this file is about."""
+    mp = pytest.MonkeyPatch()
+    try:
+        cfg = ROOT / "draft" / "config" / "league_config.json"
+        real = Path.read_text
+
+        def fake(self, *a, **k):
+            if self == cfg:
+                raise OSError("gone")
+            return real(self, *a, **k)
+
+        mp.setattr(Path, "read_text", fake)
+        inside, reason = _window()()
+        assert inside is True, reason
+        assert "fail closed" in reason.lower(), reason
+    finally:
+        mp.undo()
+        sys.modules.pop("test_adp_sd_measured", None)

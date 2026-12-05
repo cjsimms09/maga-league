@@ -366,8 +366,21 @@ def test_PRUNING_A_BOARD_REMOVES_NOTHING_ACTIONABLE(which):
         # depth is not.
         ("draftably priced by the market",
          [p for p in gone if BA.market_vouches(p)]),
+        # BA._source_projects, the same single predicate the spare rule uses —
+        # for exactly the reason the `market_vouches` clause above states: one
+        # definition, so the audit and the spare can never drift apart.
+        #
+        # ⚠️ THIS CLAUSE READ `proj_mean > 0` AND THAT MADE IT UNSATISFIABLE.
+        # `projections._rank_fallback` manufactures a proj_mean for every
+        # unpriced row — `max(20.0, base * (1 - 0.0035 * raw_adp))`, which at the
+        # unpriced raw_adp of 950 floors at exactly 20.0 — so EVERY dormant row
+        # "carries a projection" by this test's old definition and the prune
+        # could never legally drop anything. That is why the board shipped 1,989
+        # players with Tom Brady among them: the detector spared him on the same
+        # manufactured number, and this guarantee agreed that sparing him was
+        # required. A derived column cannot be the test for a source claim.
         ("carrying a projection",
-         [p for p in gone if (num(p.get("proj_mean")) or 0) > 0]),
+         [p for p in gone if BA._source_projects(p)]),
         ("a rookie",
          [p for p in gone if (num(p.get("years_exp")) or 0) == 0]),
         # DEF ONLY. Dropping an unprojected KICKER is now correct and

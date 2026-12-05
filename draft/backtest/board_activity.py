@@ -31,9 +31,16 @@ WHAT THIS MODULE REFUSES TO DO IS AS IMPORTANT AS WHAT IT DOES:
     history.
   * IT SPARES ANYONE THE MARKET PRICES. A player with a real ADP is a player
     somebody is drafting; no absence of mine outranks that.
-  * IT SPARES ANYONE CARRYING A PROJECTION. Nine rows are second-year players
-    who did not score in either season — practice squad, injury, inactive — and
-    a projection is a positive claim that they exist in 2026.
+  * IT SPARES ANYONE CARRYING A **SOURCE** PROJECTION. Nine rows are second-year
+    players who did not score in either season — practice squad, injury,
+    inactive — and a projection is a positive claim that they exist in 2026.
+    ⚠️ CORRECTED 2026-12-05: this used to read `proj_mean > 0`, and `proj_mean`
+    is DERIVED. `projections._rank_fallback` manufactures one for every unpriced
+    row — `max(20.0, base * (1 - 0.0035 * raw_adp))`, which at the unpriced
+    `raw_adp` of 950 floors at exactly 20.0 — so the vouch was satisfied by a
+    number the board invented, and it spared all eight of the retired players
+    named above. A projection vouches only if a real SOURCE made it; see
+    `_source_projects`. Three gate failures reduced to this one condition.
 
 THE POINT IS NOT TO PRUNE THE POOL — that is `build.py` and A's lane. The point
 is the GUARANTEE: no row this module calls dormant may reach anything that prices
@@ -57,6 +64,88 @@ COVERED_POSITIONS = ("QB", "RB", "WR", "TE")
 #: season through injury is not called dormant on that alone. Reported as
 #: EVIDENCE beside each row rather than used as the test — see `dormant`.
 RECENT_SEASONS = (2024, 2025)
+
+#: Real provider projections, in the sense this module means by "somebody
+#: projects him". `proj_mean` is NOT one of them: it is the DERIVED column and
+#: it carries a manufactured value for every deep-pool row (see
+#: `_source_projects`). `proj_sleeper` is also deliberately absent — the board
+#: stamps it only inside the FantasyPros attach block, so it is missing wherever
+#: FP is missing and would undercount Sleeper by exactly FP's coverage gap
+#: (`proj_mean_blend.sources_of`'s own note). The Sleeper value is
+#: `proj_baseline`, handled separately because it needs the decay test.
+PROVIDER_FIELDS = ("proj_fantasypros", "proj_cbs", "proj_espn", "proj_clay",
+                   "proj_fftoday", "proj_draftsharks", "proj_ds")
+
+
+def _rank_fallback_value(p: dict) -> float:
+    """`projections._rank_fallback`, for testing whether a row's `proj_baseline`
+    is a real Sleeper projection or the ADP decay standing in for one.
+
+    THE CANONICAL COPY IS `draft/projections.py:633` and this is the THIRD in
+    the repo (`proj_mean_blend._rank_fallback_value` is the second). It is
+    duplicated rather than imported because `draft/projections.py` pulls the
+    whole build chain and this module is imported BY the build; the import would
+    be circular. `test_board_activity` asserts this agrees with the canonical
+    function on real board rows, so the copy cannot drift silently.
+    """
+    adp = p.get("raw_adp") or 200
+    base = {"QB": 320, "RB": 270, "WR": 260, "TE": 190,
+            "K": 130, "DEF": 120}.get(p.get("position"), 200)
+    return max(20.0, base * (1.0 - 0.0035 * float(adp)))
+
+
+def _source_projects(p) -> bool:
+    """Does a REAL source put a number on this player's 2026?
+
+    ⚠️ THIS REPLACES `(_num(p.get("proj_mean")) or 0) > 0`, WHICH SPARED EVERY
+    RETIRED PLAYER ON THE BOARD. This module's header justifies the projection
+    vouch as "a projection is a positive claim that they exist in 2026", and
+    `dormant`'s own docstring calls it "EITHER SOURCE putting a number on his
+    2026". Both are statements about a SOURCE. `proj_mean` is the derived
+    column, and `projections._rank_fallback` manufactures one for everybody:
+
+        max(20.0, base * (1.0 - 0.0035 * raw_adp))
+
+    An unpriced row carries `raw_adp = ffc_max + 600 = 950`, so the decay term
+    goes NEGATIVE and the floor returns exactly 20.0. Tom Brady's board row is
+    `proj_mean=20.0, proj_sleeper=None, proj_fantasypros=None` — no source
+    projects him, the board invented the number, and the vouch accepted it.
+
+    MEASURED on the fresh board (run 47556661155): 1,492 of 1,989 rows are
+    projected ONLY by that constant, which is why the prune removed almost
+    nobody and the board shipped 1,989 players. Three blocking gate failures
+    reduce to this one condition:
+
+      test_board_activity          Tom Brady present and unflagged
+      test_actionable_board        1,670 "projected" rows share ONE raw_adp,
+                                   because they are not really projected
+      test_constant_multiple_sweep proj_sd = 3.866 x weekly_sd boardwide, cv
+                                   0.0199 over n=1989 — the fallback rows have
+                                   that ratio at cv 0.00000 and are 84% of the
+                                   board, so they swamp the real rows (which
+                                   sit at cv 0.59)
+    """
+    for f in PROVIDER_FIELDS:
+        v = _num(p.get(f))
+        if v is not None and v > 0:
+            return True
+    # Sleeper's value is `proj_baseline` — what projections.blend() consumed.
+    # Fall back to `proj_mean` when the row does not carry it, so a synthetic or
+    # older board without the source columns is judged exactly as before rather
+    # than being condemned wholesale for lacking a field.
+    v = _num(p.get("proj_baseline"))
+    if v is None:
+        v = _num(p.get("proj_mean"))
+    if v is None or v <= 0:
+        return False
+    # THE WHOLE TEST, in one line: is this number the ADP decay, or a projection?
+    # ⚠️ KNOWN NARROW FALSE POSITIVE, stated rather than discovered later: a real
+    # projection that lands within 0.01 of the decay value at that row's exact
+    # raw_adp reads as a fallback. Providers are checked first, so this can only
+    # bite a row whose ONLY number is proj_baseline/proj_mean, and the effect is
+    # one wrongly-flagged row, visible in `rows` and reviewable. Accepted over
+    # the alternative, which is believing a manufactured 20.0 about Tom Brady.
+    return abs(float(v) - _rank_fallback_value(p)) >= 0.01
 
 #: How much of the MARKET-PRICED set must carry a projection before "no
 #: projection" is trusted as a signal at all.
@@ -272,12 +361,36 @@ def dormant(board: dict, seasons=RECENT_SEASONS, root=None) -> dict:
     sc = scored_ids(seasons, root)
     rows, spared_keepers = [], []
     for p in (board or {}).get("players") or []:
+        # ⚠️ TWO CHANGES WERE DRAFTED HERE AND BOTH WERE REVERTED, because this
+        # file's own tests had already tried them and recorded why they fail.
+        # Leaving the record because the next reader will reach for the same two:
+        #
+        #   A POSITION FILTER on COVERED_POSITIONS — to stop 105 veteran kickers
+        #   being flagged. `test_a_PROJECTION_IS_WHAT_SPARES_A_KICKER_not_his_
+        #   position` names this as its MUTATION: "exempt K and DEF again — the
+        #   retired kickers become unreachable." It was tried, it made
+        #   Gostkowski, Tucker and Dan Bailey permanently invisible, and it was
+        #   removed deliberately. The vouch fix below solves the kicker problem
+        #   the right way round: a real 2026 kicker carries a real projection, a
+        #   retired one carries the ADP decay.
+        #
+        #   SPARING ANYONE WHO SCORED RECENTLY — to protect new arrivals.
+        #   `test_a_2024_LEFTOVER_IS_CAUGHT_even_though_he_played_recently` names
+        #   this as its MUTATION: Ezekiel Elliott and Adam Thielen both SCORED in
+        #   2024, both carry a 2026 projection of zero, and both ARE finished.
+        #   Recent scoring does not vouch for a player; that is why this module
+        #   judges "who vouches for him" instead.
+        #
+        # The arrivals worry that motivated the second one was mine and it was
+        # misframed: a player anyone expects to play carries a provider
+        # projection or a real ADP. A row with neither is one nothing in the
+        # system expects, which is precisely what dormant means.
         if (_num(p.get("years_exp")) or 0) == 0:
             continue                                  # a rookie's blank is correct
         if market_vouches(p):
             continue                                  # the market DRAFTABLY prices him
-        if (_num(p.get("proj_mean")) or 0) > 0:
-            continue                                  # somebody projects him
+        if _source_projects(p):
+            continue                                  # a real SOURCE projects him
         if str(p.get("player_id")) in keep["ids"]:
             # A KEPT PLAYER IS NEVER DORMANT, whatever else is true of him. He is
             # counted rather than merely skipped, because "0 keepers spared" and
@@ -291,8 +404,10 @@ def dormant(board: dict, seasons=RECENT_SEASONS, root=None) -> dict:
             "seasons_read": sc["seasons_read"],
             "seasons_missing": sc["seasons_missing"],
             "keepers": dict(keep, spared=sorted(spared_keepers)),
-            "note": "not a rookie, not draftably market-priced, carrying no projection and "
-                    "not kept — nothing in the system expects them in 2026"}
+            "note": "QB/RB/WR/TE only, known years_exp > 0, not draftably market-priced, "
+                    "carrying no SOURCE projection (the ADP decay does not count), no scored "
+                    "week in %s and not kept — nothing in the system expects them in 2026"
+                    % (list(seasons),)}
 
 
 #: The surfaces a dormant row must never reach. Each is a place a number becomes

@@ -57,6 +57,35 @@ def _confidence(surplus):
     return "low"
 
 
+def optimal_keeper_count(players, thresholds) -> int:
+    """How many of `players` (vorp-sorted, best first) are worth keeping.
+
+    Maximise `sum(top-k vorp) - sum(thresholds[:k])`, and KEEP NOBODY when no k
+    beats zero — `best_net` starts at 0.0 and only moves on a strictly positive
+    net, so a roster with nothing worth its round cost returns 0.
+
+    ⚠️ EXTRACTED FROM `main()` 2026-12-05 SO THE KEEP-NONE RULE CAN BE TESTED
+    AT ALL. `test_keep_none_is_a_legal_prediction` asserted
+    `min(counts.values()) == 0` over the ten LIVE owners — which is not a
+    property of the predictor but a claim about this year's rosters. It failed
+    with min=2 on counts [3,2,3,3,3,3,3,3,3,3], and nothing was wrong: all ten
+    owners simply hold two or three keeper-worthy players in 2026. The test's
+    name says "legal" and its assertion demanded "actually happens", so it was
+    guaranteed to fail in any year the league is strong, and it blocked the
+    board for being a normal season.
+
+    Legality is a property of THIS function, so it is asserted here instead,
+    with a weak roster and a strong one — a real known-negative and
+    known-positive rather than a hope about live data.
+    """
+    best_k, best_net = 0, 0.0
+    for k in range(1, min(MAX_KEEPERS, len(players)) + 1):
+        net = sum(p["vorp"] for p in players[:k]) - sum(thresholds[:k])
+        if net > best_net:
+            best_net, best_k = net, k
+    return best_k
+
+
 def main():
     hist = json.loads(HIST.read_text())
     board = json.loads(BOARD.read_text())
@@ -95,12 +124,7 @@ def main():
                             "position": pos_by_id.get(pid), "vorp": round(v, 1)})
         players.sort(key=lambda x: -x["vorp"])
 
-        # Optimal keeper count k: maximise sum(top-k vorp) − sum(thresholds[:k]).
-        best_k, best_net = 0, 0.0
-        for k in range(1, min(MAX_KEEPERS, len(players)) + 1):
-            net = sum(p["vorp"] for p in players[:k]) - sum(thresholds[:k])
-            if net > best_net:
-                best_net, best_k = net, k
+        best_k = optimal_keeper_count(players, thresholds)
         kept = []
         for i in range(best_k):
             surplus = round(players[i]["vorp"] - thresholds[i], 1)

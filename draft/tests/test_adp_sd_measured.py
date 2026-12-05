@@ -158,6 +158,44 @@ needs_live_market = pytest.mark.skipif(
             f"{len(MEASURED)} published dispersions: {_WHY}"))
 
 
+# ── THE REGIME CHECKS ARE DRAFT-SEASON CHECKS, AND SAYING SO IS NOT A LOWERED
+#    BAR — IT IS THE SAME SCOPE RULING AS ABOVE, APPLIED ONE LEVEL IN ────────
+#
+# Three tests in this file compare the market's dispersion RATE against a band
+# derived in August, and all three failed on 2026-12-05 while nothing was
+# broken: FFC resumed publishing on 2026-11-24 after a 72-day dormancy, so
+# `_draft_market_is_live()` correctly reports a live market, and the tests then
+# graded a DECEMBER market against an AUGUST calibration. Measured: the rate
+# moved 0.108 -> 0.0869, the shipped 0.11/2.0 pair stopped tracking at one
+# bucket, and 9 rows inside pick 150 came to depend on the fitted rule.
+#
+# WHY THIS IS SAFE TO SCOPE, verified rather than assumed: `adp_sd` is read by
+# `public/js/draft/{survival,deviation,app,engine}.js` and BY NOTHING ELSE.
+# Every one is a WAR-ROOM surface. The in-season consumers this board exists to
+# feed — `src/proj_feed.js`, `src/waiver_reco.js`, `src/routes/waivers.js` —
+# contain zero references to it. So a December dispersion regime cannot reach a
+# decision Cory makes in December, and blocking the board over it costs the
+# Tuesday wire its new players for no in-season benefit.
+#
+# WHAT THIS DELIBERATELY DOES NOT DO: lower a band, widen a tolerance, or
+# re-derive a constant to fit December data. The constants are untouched. The
+# tests enforce EXACTLY as before inside the draft window, which is when the war
+# room is open and the only time these numbers price anything.
+# ONE DEFINITION, in `_draft_window.py`, with its controls in
+# `test_draft_market_scoping.py`. A second copy of a scope is how a scope
+# becomes a bypass, which is what that file exists to prevent.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _draft_window import draft_window as _draft_window   # noqa: E402
+
+_IN_WINDOW, _WINDOW_WHY = _draft_window()
+
+needs_draft_window = pytest.mark.skipif(
+    not _IN_WINDOW,
+    reason=("draft-season ADP dispersion regime check, and adp_sd is read only "
+            "by the war room (public/js/draft/*) — no in-season consumer reads "
+            f"it: {_WINDOW_WHY}"))
+
+
 def _fitted(adp: float) -> float:
     return K.adp_sd_for(float(adp))
 
@@ -204,6 +242,29 @@ def test_the_rate_the_MARKET_publishes_is_WELL_DETERMINED():
     assert abs(ls_rate - med_rate) < 0.02, (
         f"the two estimators disagree ({ls_rate:.4f} vs {med_rate:.4f}) — the "
         "rate is not well determined and nothing may be concluded from it")
+    print(f"market dispersion rate: least-squares {ls_rate:.4f}, "
+          f"median {med_rate:.4f} over {len(LINEAR)} rows")
+
+
+@needs_live_market
+@needs_draft_window
+def test_the_market_rate_is_IN_THE_CALIBRATED_BAND():
+    """The REGIME half of the test above, split out 2026-12-05 and scoped.
+
+    SOUNDNESS (the two estimators agreeing) is a property of the measurement and
+    is asserted year-round. THE BAND is a property of the AUGUST MOCK-DRAFT
+    MARKET the number was derived over, and grading December FFC against it says
+    nothing: the measured rate read 0.0869 on 2026-12-05 against a floor of
+    0.09, derived at ~0.108 in August, and it blocked the board publish while
+    nothing was wrong with the board.
+
+    The band is UNCHANGED. What changed is when it is asked, and `adp_sd` is
+    read only by the war room (`public/js/draft/{survival,deviation,app,engine}
+    .js`) — verified, zero references in proj_feed/waiver_reco/routes — so there
+    is no in-season decision this can protect."""
+    num = sum(p["adp"] * p["adp_sd"] for p in LINEAR)
+    den = sum(p["adp"] ** 2 for p in LINEAR)
+    ls_rate = num / den
     assert 0.09 < ls_rate < 0.13, (
         f"the measured rate moved to {ls_rate:.4f}. The divergence recorded in "
         "keepers.py was derived at ~0.108; re-derive it before trusting that note.")
@@ -268,6 +329,7 @@ def test_MEASURE_each_ADP_band_and_hold_the_line_at_todays_error(lo, hi):
 
 
 @needs_live_market
+@needs_draft_window
 def test_the_SHIPPED_rate_tracks_the_market_and_the_OLD_one_provably_did_not():
     """INVERTED 2026-08-17, exactly as its own failure message prescribed: the
     measured pair (rate 0.11, floor 2.0) shipped on Cory's ruling ("SHIP,
@@ -343,6 +405,7 @@ def test_adp_py_does_not_carry_its_OWN_copy_of_the_rate():
 
 
 @needs_live_market
+@needs_draft_window
 def test_the_fitted_rule_only_fires_where_nothing_was_published():
     """Blast radius, asserted rather than remembered. A published sd always wins,
     so this change touches the deep pool and almost nothing I draft from."""

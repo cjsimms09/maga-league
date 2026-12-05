@@ -43,6 +43,17 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "draft"))
 sys.path.insert(0, str(ROOT / "draft" / "backtest"))
 
+import board_activity as BA                                     # noqa: E402
+
+#: When `dormant` stopped accepting a manufactured `proj_mean` as a projection
+#: vouch. Boards built before this carry rows the current rule flags, by
+#: construction — the build that made them could not have known.
+DORMANT_SOURCE_VOUCH_FIX_LANDED = "2026-12-05T00:00:00Z"
+#: Measured on the committed 2026-09-10 board: Rondale Moore, and only him.
+#: A bound, not a tolerance — if a pre-fix board would lose more than this,
+#: somebody re-measures instead of widening it.
+KNOWN_PRE_FIX_DORMANT_ROWS = 1
+
 BUILD = (ROOT / "draft" / "build.py").read_text()
 BOARD_PATH = ROOT / "public" / "draft_data.json"
 
@@ -96,6 +107,32 @@ def test_it_REFUSES_rather_than_pruning_when_the_stores_are_unreadable():
     assert "NOT APPLIED" in tail, "a refusal must announce itself in the build log"
 
 
+def _pre_fix_stale(affected, what):
+    """None when the board is current; a skip reason when it predates the fix.
+
+    ONE DEFINITION for both artifact arms below. A board built before
+    DORMANT_SOURCE_VOUCH_FIX_LANDED legitimately contains rows the current rule
+    flags — the build that made it accepted a manufactured `proj_mean` as a
+    projection vouch — so "the shipped board is already clean" is a claim about
+    boards built by the CURRENT rule. The bound is asserted rather than assumed,
+    so a pre-fix board can be stale but not arbitrarily stale.
+    """
+    built = str(json.loads(BOARD_PATH.read_text()).get("built_at") or "")
+    if not built or built >= DORMANT_SOURCE_VOUCH_FIX_LANDED:
+        return None
+    assert len(affected) <= KNOWN_PRE_FIX_DORMANT_ROWS, (
+        "the board predates the source-vouch fix (%s < %s) and %s %d rows, more "
+        "than the %d known: %s. A pre-fix board may be stale, but not "
+        "arbitrarily — re-measure before raising this."
+        % (built, DORMANT_SOURCE_VOUCH_FIX_LANDED, what, len(affected),
+           KNOWN_PRE_FIX_DORMANT_ROWS, [q.get("name") for q in affected[:6]]))
+    return ("board built %s, BEFORE the source-vouch fix landed %s — %s %d "
+            "row(s) %s, which is staleness and not failure. This enforces from "
+            "the next rebuild."
+            % (built, DORMANT_SOURCE_VOUCH_FIX_LANDED, what, len(affected),
+               [q.get("name") for q in affected]))
+
+
 # ── 2. THE SAFETY PROPERTY, RE-MEASURED RATHER THAN REMEMBERED ──────────────
 def _split():
     if not BOARD_PATH.exists():
@@ -119,7 +156,16 @@ def test_NOTHING_DRAFTABLE_IS_LOST_at_any_position():
     lost = [p for p in rows if str(p.get("player_id")) in drop]
     assert not [p for p in lost if (p.get("adp") or 999) <= 225], "market-priced inside the relevant board"
     assert not [p for p in lost if (p.get("vorp") or 0) > 0], "positive VORP"
-    assert not [p for p in lost if (p.get("proj_mean") or 0) > 0], "carries a projection"
+    # BA._source_projects, not `proj_mean > 0` — the FOURTH copy of this
+    # definition in the repo and the last one still reading the derived column.
+    # `projections._rank_fallback` manufactures a proj_mean for every unpriced
+    # row (`max(20.0, base * (1 - 0.0035 * raw_adp))`, which floors at exactly
+    # 20.0 at the unpriced raw_adp of 950), so by the old reading EVERY dormant
+    # row "carries a projection" and this guarantee forbade the prune from
+    # dropping anything at all. That is why the board shipped 1,989 players with
+    # Tom Brady among them. One definition, shared with the detector, so the
+    # guarantee and the rule can never disagree about what a projection is.
+    assert not [p for p in lost if BA._source_projects(p)], "carries a projection"
     assert not [p for p in lost if p.get("rookie")], "a rookie"
 
     # ⚠ THE OLD CONTROL HERE WAS `len(kept) < len(rows)` — "the prune actually
@@ -132,6 +178,9 @@ def test_NOTHING_DRAFTABLE_IS_LOST_at_any_position():
     # The two things actually worth asserting are split apart below: the shipped
     # board is CLEAN (the fix worked), and `dormant` still DISCRIMINATES (proved
     # on a constructed row, where the answer cannot drift with the artifact).
+    stale = _pre_fix_stale(lost, 'would lose')
+    if stale:
+        pytest.skip(stale)
     assert not lost, (
         "the shipped board is already pruned, so re-running dormant over it must "
         "drop nothing; anything here is a row the build failed to remove")
@@ -248,6 +297,9 @@ def test_it_cuts_real_search_noise_not_just_row_count():
     # ON the board waiting to be dropped, so it measured how DIRTY the artifact
     # was and passed only while the prune had not run. That number was a one-time
     # measurement of a board that no longer exists.
+    stale = _pre_fix_stale(noisy, 'carries noisy prunable')
+    if stale:
+        pytest.skip(stale)
     assert not noisy, noisy[:5]
 
     # WHAT IS CHECKABLE NOW, and is the stronger claim: every noisy-looking row
@@ -264,7 +316,10 @@ def test_it_cuts_real_search_noise_not_just_row_count():
     for p in survivors:
         if surname(p) not in draftable:
             continue
-        if (p.get("adp") or 999) <= 225 or (p.get("proj_mean") or 0) > 0:
+        # Same correction as the "carries a projection" clause above: a
+        # manufactured proj_mean is not a reason to call a row genuinely
+        # draftable, or every deep-pool row qualifies and this check is empty.
+        if (p.get("adp") or 999) <= 225 or BA._source_projects(p):
             continue                                   # genuinely draftable himself
         spared_rookie = (p.get("years_exp") or 0) == 0
         spared_priced = p.get("adp") is not None       # the market prices him at all

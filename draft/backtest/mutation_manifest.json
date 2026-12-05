@@ -973,12 +973,13 @@
      "verdict": "KILLED"
     },
     {
-     "old": "        if (_num(p.get(\"proj_mean\")) or 0) > 0:\n            continue",
+     "old": "        if _source_projects(p):\n            continue",
      "new": "        if False:\n            continue",
      "must_fail": [
       "test_a_PROJECTION_IS_WHAT_SPARES_A_KICKER_not_his_position"
      ],
-     "verdict": "KILLED"
+     "verdict": "KILLED",
+     "_retargeted": "2026-12-05: the projection vouch moved from the derived proj_mean to _source_projects, because projections._rank_fallback manufactures a proj_mean for every unpriced row and it spared eight retired players. Same branch, same must_fail test; the mutation still deletes the vouch. VERIFIED 2026-12-05 by applying the mutation: test_a_PROJECTION_IS_WHAT_SPARES_A_KICKER_not_his_position and test_PRUNING_A_BOARD_REMOVES_NOTHING_ACTIONABLE[fixture,shipped] all fail under it, and the module restores to 21 passed."
     },
     {
      "old": "    if (_num(p.get(\"vorp\")) or 0) > 0:\n        hit.append(\"vorp > 0\")",
@@ -1045,12 +1046,13 @@
      "verdict": "KILLED"
     },
     {
-     "old": "        if (_num(p.get(\"proj_mean\")) or 0) > 0:\n            continue                                  # somebody projects him",
-     "new": "        if False:\n            continue                                  # somebody projects him",
+     "old": "        if _source_projects(p):\n            continue                                  # a real SOURCE projects him",
+     "new": "        if False:\n            continue                                  # a real SOURCE projects him",
      "must_fail": [
       "test_PRUNING_A_BOARD_REMOVES_NOTHING_ACTIONABLE"
      ],
-     "verdict": "KILLED"
+     "verdict": "KILLED",
+     "_retargeted": "2026-12-05: the projection vouch moved from the derived proj_mean to _source_projects, because projections._rank_fallback manufactures a proj_mean for every unpriced row and it spared eight retired players. Same branch, same must_fail test; the mutation still deletes the vouch. VERIFIED 2026-12-05 by applying the mutation: test_a_PROJECTION_IS_WHAT_SPARES_A_KICKER_not_his_position and test_PRUNING_A_BOARD_REMOVES_NOTHING_ACTIONABLE[fixture,shipped] all fail under it, and the module restores to 21 passed."
     }
    ]
   },
