@@ -131,10 +131,48 @@ def test_league_history_main_draft_is_first():
 # ── 6. the daily freezes: unique keys, ordered dates ──────────────────────
 
 def test_series_freeze_keys():
+    # ⚠️ THE KEY IS (date, source, week) AND THIS TEST USED (date, source).
+    #
+    # `draft/weekly_proj_snapshot.py:201` appends with
+    # `PS.append_snapshot(..., date, "sleeper_weekly", proj, week=week)` — the
+    # writer's identity is three fields, and a WEEKLY source legitimately
+    # captures two different NFL weeks on one calendar date. Deduping on two of
+    # the three reported nine honest pairs as duplicates: 2026-10-07 carries
+    # weeks 1 and 5, 10-18 carries 1 and 6, 10-25 carries 1 and 7.
+    #
+    # MEASURED BEFORE CHANGING IT, because "the test is wrong" is the most
+    # expensive thing to be wrong about: under (date, source, week) the store
+    # has ZERO duplicates, so the correct key is clean and this was purely a
+    # false positive. The control below pins that, so a key narrowed back to
+    # two fields fails here rather than re-refusing the board.
+    #
+    # ⚠️ THIS IS THE SECOND LOCATION OF ONE DEFECT. The identical wrong key was
+    # fixed in `test_proj_series_live_store.py::_dupes` and this copy was left
+    # behind — the exact mechanism `test_no_literal_verdict_beside_live_evidence`
+    # warns about ("fixing the instance in front of you and leaving its twin").
+    # Both read the same store; both now use the writer's key.
+    #
+    # ⚠️ AND IT WAS HIDING A REAL DEFECT, which is NOT fixed by this change and
+    # must not be read as fixed: every one of those nine pairs contains a
+    # `week=1` row on an October/November date. Something has re-recorded one
+    # frozen week-1 payload every day since 2026-10-07 — 59 rows, ONE distinct
+    # payload. That is capture damage and it stays loud in
+    # `test_proj_series_live_store.py::test_the_weekly_source_is_not_re_recording_
+    # one_frozen_week`, which is red on purpose. This test's job is duplicate
+    # KEYS; that test's job is frozen CONTENT. Different questions.
     proj = _load("draft/data/proj_series.json")["series"]
-    keys = [(e["date"], e["source"]) for e in proj]
+    keys = [(e["date"], e["source"], e.get("week")) for e in proj]
     dup = [k for k, n in Counter(keys).items() if n > 1]
-    assert not dup, f"proj_series duplicate (date, source): {dup}"
+    assert not dup, f"proj_series duplicate (date, source, week): {dup}"
+
+    # CONTROL: the detector must still fire on a genuine duplicate. Without
+    # this, a key that can never collide would pass this test forever — which
+    # is how the wrong key survived in the first place.
+    planted = proj[:1] + proj[:1]
+    planted_keys = [(e["date"], e["source"], e.get("week")) for e in planted]
+    assert [k for k, n in Counter(planted_keys).items() if n > 1], (
+        "CONTROL FAILED: the duplicate detector cannot detect a duplicate, so "
+        "its clean verdict on the real store means nothing (rule 3e)")
     assert [e["date"] for e in proj] == sorted(e["date"] for e in proj)
 
     adp = _load("draft/data/adp_series.json")["series"]

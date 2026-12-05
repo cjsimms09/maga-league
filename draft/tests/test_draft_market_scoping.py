@@ -144,11 +144,42 @@ def test_an_unreadable_archive_assumes_the_market_is_LIVE():
         sys.modules.pop("test_adp_sd_measured", None)
 
 
+AMBIGUOUS_BAND = (3, 21)   # days: above a live cadence, below a real dormancy
+
+
 def test_the_threshold_cannot_fire_on_a_LIVE_market():
-    """The 21-day bar is calibrated against the real archive, not guessed: the
-    longest gap between consecutive FFC days in season is ONE day, and the
-    off-season gap is now 58. Anything in between separates them cleanly, and
-    this fails if someone tightens it toward a live market's cadence."""
+    """The 21-day bar must sit in the EMPTY MIDDLE of a bimodal gap
+    distribution: publishing cadence on one side, dormancy on the other.
+
+    ⚠️ THIS TEST WAS WRONG AND IT WAS MY OWN. It asserted `max(gaps) < 21`
+    while its docstring claimed to measure "the longest gap between
+    consecutive FFC days IN SEASON". It measured the longest gap ANYWHERE in
+    the archive — which by construction includes the wind-down the threshold
+    exists to detect. So it was guaranteed to fail the moment FFC went quiet
+    for three weeks, and it did: it reported 72 days and refused the board as
+    an unclassified failure. The name said one thing and the computation did
+    another; nothing about the threshold was ever broken.
+
+    ⚠️ AND MEASURING IT PROPERLY OVERTURNED SOMETHING I TOLD CORY. I reported
+    that FFC is seasonal and "returns next summer". The real archive:
+
+        41 FFC days, 2026-08-14 .. 2026-12-04
+        gap histogram  {1: 38, 2: 1, 72: 1}
+        the 72-day hole is 2026-09-13 -> 2026-11-24
+
+    FFC resumed on 2026-11-24 and has published daily since — EIGHT MONTHS
+    earlier than I said, and it is live today. The dispersion anchor we spent
+    a session looking for a replacement for is back on its own.
+
+    WHY THIS SHAPE IS THE RIGHT ASSERTION. Both sides of the threshold are now
+    measurable from real data, which they were not when this was written: an
+    active cadence of 1-2 days, a dormancy of 72. A single `max(gaps)` bound
+    cannot express that. What the threshold needs is that NOTHING lands in the
+    ambiguous band between them, so no real gap can be misread in either
+    direction. This fails if someone tightens the bar toward a live cadence,
+    which was the original intent, AND it now also fails if the market starts
+    publishing so raggedly that live and dormant stop being distinguishable.
+    """
     arch = json.loads(
         (ROOT / "draft" / "data" / "external_source_prices.json").read_text())
     ser = arch.get("series") or arch
@@ -158,6 +189,17 @@ def test_the_threshold_cannot_fire_on_a_LIVE_market():
     assert len(days) >= 10, f"only {len(days)} FFC days — cannot calibrate"
     gaps = [(dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
             for a, b in zip(days, days[1:])]
-    assert max(gaps) < 21, (
-        f"the longest in-season FFC gap is now {max(gaps)} days, which the "
-        "21-day wound-down threshold would mistake for the off-season")
+
+    lo, hi = AMBIGUOUS_BAND
+    straddling = sorted(g for g in gaps if lo <= g <= hi)
+    assert not straddling, (
+        f"FFC gaps {straddling} land between a live cadence (<{lo}d) and a "
+        f"real dormancy (>{hi}d), so the {hi}-day threshold can no longer "
+        f"tell the two apart. Full histogram: "
+        f"{ {g: gaps.count(g) for g in sorted(set(gaps))} }")
+
+    cadence = [g for g in gaps if g < lo]
+    assert cadence, "no active-cadence gaps at all — is FFC still publishing?"
+    assert max(cadence) < hi, (
+        f"the active publishing cadence reaches {max(cadence)} days, which the "
+        f"{hi}-day wound-down threshold would mistake for the off-season")

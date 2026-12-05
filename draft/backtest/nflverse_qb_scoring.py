@@ -258,6 +258,45 @@ def _rows_for(season: int, root: Path) -> list:
             for pid, r in (entry.get("players") or {}).items()]
 
 
+def _stability_reading(mean: float, sd: float, values: list) -> str:
+    """COMPUTE the reading from the numbers instead of asserting one beside them.
+
+    ⚠️ THIS FUNCTION EXISTS BECAUSE I COMMITTED THE DEFECT IT PREVENTS, on the
+    day I added `main()`. Both readings below were hardcoded strings sitting in
+    the same dict as the live `mean`/`sd`/`values` they judged —
+    "STABLE — positive in every fold" and "NOT ESTABLISHED — sd exceeds the
+    mean, one fold negative". Add a fold, or re-run after a scoring change, and
+    the numbers move while the sentences do not. That is register 5h's family,
+    the most-repeated defect in this project (31 register rows), and
+    `test_no_literal_verdict_beside_live_evidence.py` caught it on its first
+    run against this file.
+
+    ⚠️ IT FLAGGED ONE OF THE TWO AND BOTH WERE WRONG. The guard reported only
+    the `tier_cliff` reading; the `crossover_move` reading four lines above it
+    was the identical defect and was NOT flagged. That file's own header warns
+    about exactly this — "fixing the instance in front of you and leaving its
+    twin is the mechanism by which this survives" — so both are computed here,
+    not just the one the test named.
+
+    THE RULE, stated once so the string can never disagree with the data:
+    an effect is established when its sd is below its |mean| AND every fold
+    carries the same sign. Those are the two things the table is read for, and
+    both are recomputed from `values` on every run.
+    """
+    n, n_pos = len(values), sum(1 for v in values if v > 0)
+    one_sided = n_pos == n or n_pos == 0
+    tight = sd < abs(mean)
+    direction = "positive" if n_pos == n else "negative" if n_pos == 0 else "mixed"
+    if tight and one_sided:
+        return (f"STABLE — {direction} in all {n}/{n} folds, "
+                f"sd {sd:.1f} below |mean| {abs(mean):.1f}")
+    if not tight:
+        return (f"NOT ESTABLISHED — sd {sd:.1f} meets or exceeds |mean| "
+                f"{abs(mean):.1f}; {n_pos}/{n} folds positive")
+    return (f"NOT ESTABLISHED — sign is {direction} ({n_pos}/{n} folds positive) "
+            f"though sd {sd:.1f} sits below |mean| {abs(mean):.1f}")
+
+
 def main() -> int:  # pragma: no cover  (reads committed stores)
     import json
     import statistics as st
@@ -310,10 +349,10 @@ def main() -> int:  # pragma: no cover  (reads committed stores)
         "folds": out,
         "crossover_move": {"mean": round(mm, 2), "sd": round(ms, 2),
                            "n": len(moves), "values": moves,
-                           "reading": "STABLE — positive in every fold"},
+                           "reading": _stability_reading(mm, ms, moves)},
         "tier_cliff": {"mean": round(cm, 2), "sd": round(cs, 2),
                        "n": len(cliffs), "values": [round(c, 2) for c in cliffs],
-                       "reading": "NOT ESTABLISHED — sd exceeds the mean, one fold negative"},
+                       "reading": _stability_reading(cm, cs, cliffs)},
         "_use": ("use the MOVE, never the level: the crossover pick itself swings "
                  "1..12 across folds because it depends on who that year's best QB "
                  "was. Whatever the market says about QB1, he is worth ~4 picks "

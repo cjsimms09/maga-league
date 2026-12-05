@@ -93,9 +93,42 @@ def test_schedule_slice_agrees_with_the_vegas_store_where_they_overlap():
     slice_games = {(g["week"], frozenset((g["home"], g["away"]))):
                    (g["home"], g["away"]) for g in SCHED["games"]}
     overlap = set(vegas_games) & set(slice_games)
-    assert overlap, ("vegas now carries playoff weeks but shares NO matchup "
-                     "with the slice — one of the two derives from a "
-                     "different schedule")
+
+    # ── THE AGREEMENT CHECK IS THE CONTENT; THE OVERLAP IS A PRECONDITION ──
+    #
+    # This asserted a non-empty overlap unconditionally and refused the board
+    # when it went empty. MEASURED: the vegas store now carries 2026 weeks
+    # 1-14 ONLY and has ZERO games in weeks 15/16/17, so an empty intersection
+    # with a 15-17 slice is arithmetic, not a defect.
+    #
+    # WHY IT CHANGED, which is the part worth knowing: in August this store
+    # was a PRESEASON snapshot and books had posted a thin scatter of
+    # late-week lines, which is what the docstring above means by "the 08-18
+    # refresh brought late-week lines". In season it is a WEEKLY capture that
+    # has advanced to week 14. The playoff weeks are not missing; they have
+    # not happened yet, and they will reappear here around week 15.
+    #
+    # ⚠️ AND THE FIX IS NOT TO DELETE THE ASSERTION. This file's own docstring
+    # records that the test began life asserting "the vacuous half" with an
+    # empty overlap, and that was treated as a defect worth fixing. So the
+    # precondition is MEASURED from the store rather than assumed in either
+    # direction: if vegas carries any slice week, a non-empty overlap is
+    # REQUIRED and a disagreement is a real defect; if it carries none, that
+    # is reported out loud instead of passing silently.
+    vegas_weeks = {g["week"] for g in VEGAS["seasons"]["2026"]}
+    carried = sorted(slice_weeks & vegas_weeks)
+    if carried:
+        assert overlap, (
+            f"vegas carries slice week(s) {carried} but shares NO matchup with "
+            f"the slice — one of the two derives from a different schedule")
+    else:
+        print(f"vegas 2026 reaches week {max(vegas_weeks)}; slice weeks "
+              f"{sorted(slice_weeks)} are not posted yet, so the cross-check "
+              f"has nothing to compare. It re-arms on its own at week "
+              f"{min(slice_weeks)}.")
+
+    # Runs whatever the overlap size, including zero — a flipped pairing is a
+    # real defect at any coverage, and this is the half that was always the point.
     flipped = [k for k in overlap if vegas_games[k] != slice_games[k]]
     assert not flipped, f"home/away disagree on: {sorted(flipped)[:4]}"
 

@@ -161,7 +161,41 @@ def test_every_weather_relevant_stadium_in_recent_real_history_has_coords():
 def test_run_against_the_real_committed_schedule_finds_the_real_2026_neutral_games():
     rows = GW._fetch_games()
     neutral_2026 = [r for r in rows if r["season"] == 2026 and r["location"] == "Neutral"]
-    assert len(neutral_2026) == 8  # verified against the real schedule by hand
+
+    # ⚠️ THIS ASSERTED `== 8`, "verified against the real schedule by hand",
+    # AND THE REAL SCHEDULE NOW CARRIES 9. It blocked the board publish as an
+    # unclassified failure while nothing was wrong with the board or with the
+    # weather store: the NFL's 2026 international slate is nine games
+    # (Melbourne, Maracana, Tottenham x2, Wembley, Stade de France, Bernabeu,
+    # Munich, Estadio Banorte), each at a real venue, every one of them
+    # resolving to coords.
+    #
+    # BUMPING 8 TO 9 WOULD ONLY RESTART THE CLOCK — the next schedule change
+    # re-refuses the board for the same non-reason. That is register 5h's
+    # family: a hand-counted constant sitting beside live data it cannot
+    # follow. So this asserts the PROPERTY that makes a neutral game handled
+    # correctly, which is what the test name actually promises, and the count
+    # is reported rather than pinned.
+    #
+    # WHAT IS DELIBERATELY *NOT* ASSERTED, measured rather than assumed:
+    # stadium DISTINCTNESS. Tottenham Hotspur Stadium hosts both week 4 and
+    # week 5, so the real slate is 8 distinct venues across 9 games and a
+    # distinctness assertion would fail on correct data.
+    assert neutral_2026, (
+        "no 2026 neutral-site games found at all — either the schedule feed "
+        "changed shape or `location` stopped being populated, and a silent "
+        "zero here would hide every international game from the weather store")
+    missing = sorted({r["stadium"] for r in neutral_2026
+                      if GW.stadium_coords(r["stadium"]) is None})
+    assert missing == [], (
+        f"neutral-site venues with no coords entry: {missing} — this is the "
+        f"FC Bayern Munich Stadium naming gap all over again, and it is the "
+        f"thing a count assertion never checked")
+    assert all(r.get("week") and r.get("stadium") for r in neutral_2026), (
+        "a neutral-site game is missing its week or stadium")
+    print(f"2026 neutral-site games: {len(neutral_2026)} at "
+          f"{len({r['stadium'] for r in neutral_2026})} distinct venues")
+
     doc = GW.build_store(rows, {})
     neutral_control = GW.verify_neutral_site_handling(rows)
     assert neutral_control["ok"] is True

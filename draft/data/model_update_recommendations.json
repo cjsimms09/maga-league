@@ -114,21 +114,21 @@
       "sources": {
        "fantasypros": {
         "status": "measured",
-        "n": 56,
+        "n": 58,
         "snapshot_date": "2026-08-22",
-        "mae": 94.02,
-        "bias": 77.05,
-        "mse": 15938.82,
-        "spearman": 0.7522
+        "mae": 86.98,
+        "bias": 66.46,
+        "mse": 14380.42,
+        "spearman": 0.7451
        },
        "sleeper": {
         "status": "measured",
-        "n": 61,
+        "n": 63,
         "snapshot_date": "2026-08-22",
-        "mae": 83.06,
-        "bias": 65.11,
-        "mse": 13314.5,
-        "spearman": 0.757
+        "mae": 76.52,
+        "bias": 55.59,
+        "mse": 12077.55,
+        "spearman": 0.7634
        },
        "sleeper_weekly": {
         "status": "unmeasurable",
@@ -136,8 +136,8 @@
        }
       },
       "proposed_weights": {
-       "fantasypros": 0.4551,
-       "sleeper": 0.5449
+       "fantasypros": 0.4565,
+       "sleeper": 0.5435
       },
       "weight_rule": "inverse-MSE over measured sources, normalised"
      },
@@ -145,21 +145,21 @@
       "sources": {
        "fantasypros": {
         "status": "measured",
-        "n": 81,
+        "n": 82,
         "snapshot_date": "2026-08-22",
-        "mae": 53.04,
-        "bias": 45.12,
-        "mse": 4813.95,
-        "spearman": 0.651
+        "mae": 49.47,
+        "bias": 38.76,
+        "mse": 4438.42,
+        "spearman": 0.667
        },
        "sleeper": {
         "status": "measured",
-        "n": 106,
+        "n": 108,
         "snapshot_date": "2026-08-22",
-        "mae": 35.71,
-        "bias": 24.14,
-        "mse": 2672.66,
-        "spearman": 0.7057
+        "mae": 34.35,
+        "bias": 19.08,
+        "mse": 2519.96,
+        "spearman": 0.7173
        },
        "sleeper_weekly": {
         "status": "unmeasurable",
@@ -167,8 +167,8 @@
        }
       },
       "proposed_weights": {
-       "fantasypros": 0.357,
-       "sleeper": 0.643
+       "fantasypros": 0.3621,
+       "sleeper": 0.6379
       },
       "weight_rule": "inverse-MSE over measured sources, normalised"
      },
@@ -178,19 +178,19 @@
         "status": "measured",
         "n": 144,
         "snapshot_date": "2026-08-22",
-        "mae": 46.28,
-        "bias": 42.33,
-        "mse": 3588.3,
-        "spearman": 0.7089
+        "mae": 43.21,
+        "bias": 38.21,
+        "mse": 3170.52,
+        "spearman": 0.7156
        },
        "sleeper": {
         "status": "measured",
-        "n": 176,
+        "n": 177,
         "snapshot_date": "2026-08-22",
-        "mae": 36.81,
-        "bias": 30.97,
-        "mse": 2586.04,
-        "spearman": 0.7397
+        "mae": 34.13,
+        "bias": 27.28,
+        "mse": 2252.27,
+        "spearman": 0.7505
        },
        "sleeper_weekly": {
         "status": "unmeasurable",
@@ -198,8 +198,8 @@
        }
       },
       "proposed_weights": {
-       "fantasypros": 0.4188,
-       "sleeper": 0.5812
+       "fantasypros": 0.4153,
+       "sleeper": 0.5847
       },
       "weight_rule": "inverse-MSE over measured sources, normalised"
      },
@@ -209,19 +209,19 @@
         "status": "measured",
         "n": 87,
         "snapshot_date": "2026-08-22",
-        "mae": 31.22,
-        "bias": 28.74,
-        "mse": 1641.59,
-        "spearman": 0.8139
+        "mae": 29.52,
+        "bias": 26.09,
+        "mse": 1479.5,
+        "spearman": 0.799
        },
        "sleeper": {
         "status": "measured",
         "n": 95,
         "snapshot_date": "2026-08-22",
-        "mae": 27.9,
-        "bias": 21.9,
-        "mse": 1398.63,
-        "spearman": 0.7898
+        "mae": 26.65,
+        "bias": 19.4,
+        "mse": 1263.06,
+        "spearman": 0.7764
        },
        "sleeper_weekly": {
         "status": "unmeasurable",
@@ -229,8 +229,8 @@
        }
       },
       "proposed_weights": {
-       "fantasypros": 0.46,
-       "sleeper": 0.54
+       "fantasypros": 0.4605,
+       "sleeper": 0.5395
       },
       "weight_rule": "inverse-MSE over measured sources, normalised"
      }
@@ -258,11 +258,11 @@
     }
    },
    "unlock_progress": {
-    "weeks_graded": 11,
+    "weeks_graded": 12,
     "weeks_needed": 17,
     "store": "draft/backtest/nflverse_weekly_points_2026.json",
     "store_exists": true,
-    "line": "REC-2: 11/17 graded 2026 weeks in the committed store \u2014 unlocks ~2027-01",
+    "line": "REC-2: 12/17 graded 2026 weeks in the committed store \u2014 unlocks ~2027-01",
     "checked_by": "draft/tools/weekly_grade_runner.js every Tuesday (GitHub Actions), which also regenerates this artifact"
    },
    "preregistered": "metric, population, cutoff and weight rule fixed 2026-08-15 in learning_loop.py, before any 2026 outcome exists \u2014 see module docstring. The January run cannot be tuned to fit.",

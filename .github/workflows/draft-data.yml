@@ -609,8 +609,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # ── THE ALERT'S NAME WAS THE REASON CORY WANTED THE JOB KILLED ──────
+          # Cory, 2026-12-05: "either fix the draft board or stop trying to
+          # build it. I get alert everyday that it never works." This notice
+          # has been arriving every morning titled "Board rebuild refused to
+          # publish" — and the job stopped being the draft board on 2026-08-31,
+          # by his own ruling ("keep the rebuild, but stop calling it the draft
+          # board — it's the waiver/wire pipeline now").
+          #
+          # The file header was renamed that day. THE ALERT WAS NOT. So the one
+          # artifact he actually sees every day went on calling it a draft
+          # board for three months after the rename, which is exactly the
+          # failure register 433 describes: "it is why nobody asked what a
+          # nightly rebuild was still FOR". He was reading the only name he was
+          # given, and concluded — reasonably — that we were still rebuilding a
+          # draft board in December.
+          #
+          # The label id is unchanged on purpose: rotating it would orphan the
+          # open issue and the auto-close path that reads it by label.
           LABEL="board-rebuild-broken"
-          gh label create "$LABEL" --color B60205 --description "Nightly board rebuild refused to publish" 2>/dev/null || true
+          gh label create "$LABEL" --color B60205 --description "Nightly waiver/wire rebuild refused to publish" 2>/dev/null || true
           EXISTING=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           BODY_FILE=$(mktemp)
@@ -618,7 +636,8 @@ jobs:
             # THE GATE RAN AND REFUSED. This is the case the step was written for.
             FAILING=$(grep -oE "^FAILED [A-Za-z0-9_./:-]+" /tmp/board_gate_output.txt | sed 's/^FAILED //' | sort -u || true)
             {
-              printf 'The board rebuild ran at %s, BUILT a candidate board, and the acceptance gate REFUSED to publish it — the previously published board is still live, untouched.\n\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              printf 'The **waiver/wire** rebuild ran at %s, BUILT a candidate player board, and the acceptance gate REFUSED to publish it — the previously published board is still live, untouched.\n\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              printf 'WHAT THIS COSTS, so this notice is worth opening: the nightly run does NOT refresh projections (measured: `proj_mean` changed on ZERO of 697 shared players over 08-26..08-31). It refreshes the MARKET and the PLAYER LIST — `adjusted_adp` on 691 of 697, and ~31 arrivals per 5 days. Every refused night is a night the Tuesday wire cannot see players who just entered the league. This is not the draft board; the draft was 2026-08-22.\n\n'
               printf '**Failing tests:**\n\x60\x60\x60\n'
               printf '%s\n' "${FAILING:-the gate ran but printed no FAILED lines — read the run log, this is itself odd}"
               printf '\x60\x60\x60\n\nRun: %s\n\n' "$RUN_URL"
@@ -630,7 +649,7 @@ jobs:
                      --jq '.jobs[].steps[] | select(.conclusion=="failure") | .name' 2>/dev/null \
                    | paste -sd '; ' - || true)
             {
-              printf 'The board rebuild FAILED BEFORE THE ACCEPTANCE GATE at %s. **No candidate board was built, so none was refused** — the previously published board is still live and is now another day staler.\n\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              printf 'The **waiver/wire** rebuild FAILED BEFORE THE ACCEPTANCE GATE at %s. **No candidate board was built, so none was refused** — the previously published board is still live and is now another day staler. This is not the draft board; the draft was 2026-08-22.\n\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
               printf '**Failing step:**\n\x60\x60\x60\n'
               printf '%s\n' "${STEP:-could not read the step name from the API — open the run}"
               printf '\x60\x60\x60\n\n'
@@ -642,7 +661,7 @@ jobs:
           if [ -n "$EXISTING" ]; then
             gh issue comment "$EXISTING" --body-file "$BODY_FILE"
           else
-            gh issue create --title "🔴 Board rebuild refused to publish" --label "$LABEL" --body-file "$BODY_FILE"
+            gh issue create --title "🔴 Waiver/wire rebuild refused to publish (NOT the draft board)" --label "$LABEL" --body-file "$BODY_FILE"
           fi
 
       - name: Diagnose the refusal in-run, where the candidate board exists

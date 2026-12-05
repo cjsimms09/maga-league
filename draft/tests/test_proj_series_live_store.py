@@ -195,6 +195,33 @@ def test_the_weekly_source_is_not_re_recording_one_frozen_week():
     sandbox cannot reach, and this test states the SYMPTOM precisely so the next
     run in CI can be read against it.
 
+    ── NARROWED 2026-12-05 BY READING ONE REAL RUN LOG (job 145751888472) ──
+    The symptom is worse and the search space is smaller. Worse: 59 rows now,
+    not 34, running 2026-10-07..2026-12-05 unbroken, still ONE payload, so this
+    has continued every day for two months.
+
+    Smaller, and this is the useful part: **the board job is NOT the writer.**
+    Read off the log in step order —
+
+        build.py step   "projection snapshot: preseason frozen —
+                         sleeper(2012), fantasypros(519) (2026-12-05)"   <- TWO
+        fill_byes step  "filled 0 player row(s)"                        <- none
+        next step       "proj_series 2026-12-05: complete
+                         (['fantasypros', 'sleeper', 'sleeper_weekly'])" <- THREE
+
+    Nothing between those two prints writes the series, so the
+    `sleeper_weekly week=1` row for today was ALREADY IN THE FILE WHEN build.py
+    LOADED IT — it came in with the checkout, from `main`. The nightly job then
+    re-commits it through the rescue step, which is why every one of these rows
+    is carried by a "Rescue the daily capture" commit and why the board job
+    looked like the culprit for a month.
+
+    SO THE QUESTION CHANGES: not "which step of the board build appends it" but
+    "which job COMMITS a `sleeper_weekly week=1` row to main every day". The
+    board build is downstream of the defect, not its source. The next reader
+    should start from `git log --format='%h %ad %s' -- draft/data/proj_series.json`
+    on a day with no board run, not from this workflow.
+
     This is also the GO sweep's standing "frozen series: 1 source(s)
     re-recording identical content" alarm, in the one store whose own note says
     it cannot be repaired after the fact (exp33).
