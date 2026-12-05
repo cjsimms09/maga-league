@@ -89,6 +89,62 @@ def main() -> int:
                   row.get("years_exp"), row.get("adp_source"), row.get("raw_adp"),
                   row.get("proj_mean"), row.get("vorp"), row.get("overall_rank")))
 
+    # ── 1b. THE POPULATION A STRICT-SOURCE RULE WOULD CATCH ─────────────────
+    #
+    # REGISTER 555. `dormant()`'s docstring defines the projection vouch as
+    # "either SOURCE putting a number on his 2026", and the code reads
+    # `proj_mean` — the DERIVED column, which carries a manufactured constant
+    # (proj_baseline 20.0, or the blend's per-position centring for kickers).
+    # That is what spares eight retired players above.
+    #
+    # The one-line fix — require a real source — is a TRAP, and this block
+    # exists to size it rather than guess. On the committed board (745 players)
+    # only 4 rows have a projection with no source behind it; on a FRESH board
+    # (1989) `test_actionable_board` counts 1670. Dormant rows are kept off
+    # every live surface, so the question that decides the fix is whether that
+    # population is retirees or ARRIVALS: a player who entered the league this
+    # week has no source projection and no ADP either, which is the same
+    # signature as Tom Brady on exactly the fields a strict rule would read —
+    # and the ~31 arrivals per 5 days are the nightly job's entire remaining
+    # purpose.
+    #
+    # The sandbox cannot answer it (Sleeper is 403 and the artifact host is
+    # proxy-denied), and this tool already walks this exact population, so the
+    # measurement is taken HERE and read off the next run's log.
+    SOURCE_FIELDS = ("proj_sleeper", "proj_fantasypros", "proj_cbs", "proj_espn",
+                     "proj_clay", "proj_fftoday", "proj_draftsharks", "proj_ds")
+
+    def _has_source(row):
+        return any((BA._num(row.get(f)) or 0) > 0 for f in SOURCE_FIELDS)
+
+    manufactured = [p for p in players
+                    if (BA._num(p.get("proj_mean")) or 0) > 0 and not _has_source(p)]
+    print("\n-- register 555: rows projected ONLY by a manufactured number: %d "
+          "of %d" % (len(manufactured), len(players)))
+    if manufactured:
+        buckets = {"rookie years_exp=0": 0, "scored recently": 0,
+                   "veteran, no recent score": 0, "years_exp unknown": 0}
+        sc = BA.scored_ids(BA.RECENT_SEASONS)
+        read = bool(sc.get("seasons_read"))
+        for p in manufactured:
+            yrs = BA._num(p.get("years_exp"))
+            if yrs is None:
+                buckets["years_exp unknown"] += 1
+            elif yrs == 0:
+                buckets["rookie years_exp=0"] += 1
+            elif read and str(p.get("player_id")) in sc["ids"]:
+                buckets["scored recently"] += 1
+            else:
+                buckets["veteran, no recent score"] += 1
+        for k, v in buckets.items():
+            print("     %-26s %d" % (k, v))
+        print("     seasons_read=%r  (if empty, 'scored recently' is 0 by "
+              "IGNORANCE and this split cannot be trusted)" % (sc.get("seasons_read"),))
+        print("     READ THIS AS: 'veteran, no recent score' is the retiree "
+              "population a strict-source rule SHOULD flag; 'rookie' and "
+              "'scored recently' are the arrivals it must NOT, and their size "
+              "is what decides whether the fix is safe.")
+
     # ── 2. REPLACEMENT SENSITIVITY on this exact board ──────────────────────
     # Mirrors test_replacement_sensitivity.py's scan and NAMES THE ARM.
     # Replacement is by construction the count-th ranked player scaled, so
