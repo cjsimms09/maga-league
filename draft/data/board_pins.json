@@ -955,50 +955,59 @@
    "n_players": 745,
    "built_at": "2026-09-10T14:47:35Z",
    "recover_with": "git show ac20da92f65bfc77d2401294fd5ea5c2d89441b1:public/draft_data.json"
+  },
+  {
+   "observed_at": "2026-12-05",
+   "commit": "f8c43a46ce331a14ce8f8b9dee07449fc48203ff",
+   "path": "public/draft_data.json",
+   "sha256": "d129178f733bd6bfbfacbe6441831a2398a35a4762f1b100a727524b5b3e1acb",
+   "n_players": 745,
+   "built_at": "2026-09-10T14:47:35Z",
+   "recover_with": "git show f8c43a46ce331a14ce8f8b9dee07449fc48203ff:public/draft_data.json"
   }
  ],
  "population": {
   "version": "field-population/v1",
-  "rows": 106,
+  "rows": 107,
   "fields": {
    "observed_at": {
-    "present": 106,
+    "present": 107,
     "null": 0,
     "missing": 0,
     "pct": 100.0
    },
    "commit": {
-    "present": 106,
+    "present": 107,
     "null": 0,
     "missing": 0,
     "pct": 100.0
    },
    "path": {
-    "present": 106,
+    "present": 107,
     "null": 0,
     "missing": 0,
     "pct": 100.0
    },
    "sha256": {
-    "present": 106,
+    "present": 107,
     "null": 0,
     "missing": 0,
     "pct": 100.0
    },
    "n_players": {
-    "present": 106,
+    "present": 107,
     "null": 0,
     "missing": 0,
     "pct": 100.0
    },
    "built_at": {
-    "present": 106,
+    "present": 107,
     "null": 0,
     "missing": 0,
     "pct": 100.0
    },
    "recover_with": {
-    "present": 106,
+    "present": 107,
     "null": 0,
     "missing": 0,
     "pct": 100.0
