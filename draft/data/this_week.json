@@ -1,6 +1,6 @@
 {
  "_rule": "THE ROSTER RULE: any statement about Cory's roster or matchup cites THIS file (fresh within 3 days) or live Sleeper \u2014 never an older artifact.",
- "generated_at": "2026-12-04T21:32:42+00:00",
+ "generated_at": "2026-12-06T19:28:31+00:00",
  "season": "2026",
  "week": 13,
  "cory": {
@@ -51,7 +51,7 @@
    "pos": "WR",
    "team": "GB",
    "starter": true,
-   "injury": "Questionable",
+   "injury": null,
    "game": "at NO (Sun)",
    "home": false,
    "kickoff_utc": "2026-12-06T18:00:00.000Z"
@@ -62,7 +62,7 @@
    "pos": "TE",
    "team": "CLE",
    "starter": true,
-   "injury": "Questionable",
+   "injury": null,
    "game": "vs CIN (Sun)",
    "home": true,
    "kickoff_utc": "2026-12-06T18:00:00.000Z"
@@ -284,7 +284,7 @@
    "pos": "TE",
    "team": "PHI",
    "starter": false,
-   "injury": "Doubtful",
+   "injury": "Out",
    "game": "at ARI (Sun)",
    "home": false,
    "kickoff_utc": "2026-12-06T21:05:00.000Z"
@@ -350,7 +350,7 @@
    "pos": "WR",
    "team": "HOU",
    "starter": false,
-   "injury": null,
+   "injury": "Questionable",
    "game": "at PIT (Sun)",
    "home": false,
    "kickoff_utc": "2026-12-07T01:20:00.000Z"

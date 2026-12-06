@@ -1,6 +1,6 @@
 # THIS WEEK — coryjsimms, week 13 (2026)
 
-**Generated 2026-12-04T21:32:42+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
+**Generated 2026-12-06T19:28:31+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
 Cory's roster or matchup cites this file (fresh within 3 days) or live
 Sleeper — a frozen seat plan or tournament artifact is never a source for
 who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
@@ -16,8 +16,8 @@ who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
 | S | Rashee Rice | WR | KC | at LAR (Thu) | 22.5 (-1.5) |  |
 | S | Caleb Williams | QB | CHI | vs JAX (Sun) | 23.8 (-3) |  |
 | S | Cam Little | K | JAX | at CHI (Sun) | 20.8 (+3) |  |
-| S | Matthew Golden | WR | GB | at NO (Sun) | 25.0 (-6) | Questionable |
-| S | Harold Fannin Jr. | TE | CLE | vs CIN (Sun) | 17.8 (+7) | Questionable |
+| S | Matthew Golden | WR | GB | at NO (Sun) | 25.0 (-6) |  |
+| S | Harold Fannin Jr. | TE | CLE | vs CIN (Sun) | 17.8 (+7) |  |
 |   | Quinshon Judkins | RB | CLE | vs CIN (Sun) | 17.8 (+7) |  |
 |   | Davante Adams | WR | LAR | vs KC (Thu) | 21.0 (+1.5) | IR |
 |   | Jared Goff | QB | DET | at ATL (Sun) | 30.0 (-5) |  |
@@ -42,13 +42,13 @@ who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
 | S | Cairo Santos | K | CHI | vs JAX (Sun) | 23.8 (-3) |  |
 |   | Matthew Stafford | QB | LAR | vs KC (Thu) | 21.0 (+1.5) | Questionable |
 | S | DJ Moore | WR | BUF | at NE (Sun) | 26.5 (-9) |  |
-|   | Dallas Goedert | TE | PHI | at ARI (Sun) | 21.2 (-4.5) | Doubtful |
+|   | Dallas Goedert | TE | PHI | at ARI (Sun) | 21.2 (-4.5) | Out |
 | S | CeeDee Lamb | WR | DAL | at SEA (Mon) | 22.8 (+6.5) |  |
 |   | Travis Etienne Jr. | RB | NO | vs GB (Sun) | 19.0 (+6) |  |
 | S | Kyle Pitts Sr. | TE | ATL | vs DET (Sun) | 25.0 (+5) |  |
 | S | Javonte Williams | RB | DAL | at SEA (Mon) | 22.8 (+6.5) |  |
 | S | Kyren Williams | RB | LAR | vs KC (Thu) | 21.0 (+1.5) |  |
-|   | Tank Dell | WR | HOU | at PIT (Sun) | 20.0 (-2) |  |
+|   | Tank Dell | WR | HOU | at PIT (Sun) | 20.0 (-2) | Questionable |
 | S | WAS D/ST | DEF | WAS | at TEN (Sun) | 23.2 (-3.5) |  |
 
 ## Second opinion (props vs champion)
