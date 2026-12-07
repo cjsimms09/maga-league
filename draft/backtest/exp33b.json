@@ -2,30 +2,30 @@
   "experiment": "33b \u2014 naive as the projection source (tune-vs-replace)",
   "ranking": {
     "n_picks": 50,
-    "rho_blend": 0.307,
-    "rho_naive": 0.28,
-    "rho_adp": 0.184,
+    "rho_blend": 0.3,
+    "rho_naive": 0.271,
+    "rho_adp": 0.177,
     "naive_minus_blend": {
-      "mean": -0.026,
+      "mean": -0.028,
       "ci95": [
-        -0.074,
-        0.016
+        -0.076,
+        0.013
       ],
       "verdict": "inconclusive"
     },
     "naive_minus_adp": {
-      "mean": 0.096,
+      "mean": 0.094,
       "ci95": [
-        -0.0,
-        0.188
+        -0.002,
+        0.185
       ],
       "verdict": "inconclusive"
     },
     "blend_minus_adp": {
       "mean": 0.123,
       "ci95": [
-        0.05,
-        0.196
+        0.049,
+        0.198
       ],
       "verdict": "positive"
     }
