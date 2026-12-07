@@ -6,6 +6,26 @@
  "enrolled": "balanced",
  "leaderboard": [
   {
+   "archetype": "late_qb",
+   "mean_edge": 21.25,
+   "ci95": [
+    -5.38,
+    50.75
+   ],
+   "mean_divergence": 4.9,
+   "verdict": "parked: CI includes $0"
+  },
+  {
+   "archetype": "wr_anchor",
+   "mean_edge": 16.25,
+   "ci95": [
+    -1.75,
+    34.0
+   ],
+   "mean_divergence": 1.6,
+   "verdict": "parked: CI includes $0"
+  },
+  {
    "archetype": "robust_rb",
    "mean_edge": 0.0,
    "ci95": [
@@ -26,54 +46,34 @@
    "verdict": "parked: CI includes $0"
   },
   {
-   "archetype": "wr_anchor",
-   "mean_edge": -11.0,
-   "ci95": [
-    -32.75,
-    9.5
-   ],
-   "mean_divergence": 3.4,
-   "verdict": "parked: CI includes $0"
-  },
-  {
    "archetype": "elite_te",
-   "mean_edge": -14.25,
+   "mean_edge": -1.75,
    "ci95": [
-    -39.38,
-    11.12
+    -24.88,
+    23.25
    ],
-   "mean_divergence": 2.7,
-   "verdict": "parked: CI includes $0"
-  },
-  {
-   "archetype": "hero_rb",
-   "mean_edge": -23.38,
-   "ci95": [
-    -48.38,
-    1.5
-   ],
-   "mean_divergence": 2.4,
+   "mean_divergence": 3.0,
    "verdict": "parked: CI includes $0"
   },
   {
    "archetype": "zero_rb",
-   "mean_edge": -25.5,
+   "mean_edge": -2.5,
    "ci95": [
-    -44.38,
-    -6.88
+    -19.0,
+    14.62
    ],
-   "mean_divergence": 2.2,
-   "verdict": "LOSER \u2014 significantly worse than the control"
+   "mean_divergence": 1.4,
+   "verdict": "parked: CI includes $0"
   },
   {
-   "archetype": "late_qb",
-   "mean_edge": -73.62,
+   "archetype": "hero_rb",
+   "mean_edge": -2.5,
    "ci95": [
-    -102.12,
-    -46.25
+    -18.88,
+    15.25
    ],
-   "mean_divergence": 7.4,
-   "verdict": "LOSER \u2014 significantly worse than the control"
+   "mean_divergence": 1.4,
+   "verdict": "parked: CI includes $0"
   }
  ],
  "head_to_head": null,

@@ -1,7 +1,7 @@
 {
   "experiment": "participation regional disaggregation \u2014 did pooled negatives hide structure?",
   "rooms": 400,
-  "core_mean_dollars": 908.3,
+  "core_mean_dollars": 887.1,
   "bands": {
     "early_r4_6": "rounds 4-6",
     "mid_r7_10": "rounds 7-10",
@@ -20,10 +20,10 @@
           "separable": false
         },
         "mid_r7_10": {
-          "edge": 0.69,
+          "edge": 5.5,
           "ci95": [
-            -11.25,
-            12.25
+            -5.81,
+            16.69
           ],
           "separable": false
         },
@@ -41,26 +41,26 @@
     "tier": {
       "by_band": {
         "early_r4_6": {
-          "edge": -49.44,
+          "edge": -104.56,
           "ci95": [
-            -68.75,
-            -30.31
+            -124.44,
+            -84.38
           ],
           "separable": true
         },
         "mid_r7_10": {
-          "edge": -20.12,
+          "edge": -234.31,
           "ci95": [
-            -32.5,
-            -8.44
+            -261.38,
+            -208.5
           ],
           "separable": true
         },
         "late_r11_15": {
-          "edge": -7.69,
+          "edge": -13.56,
           "ci95": [
-            -23.44,
-            7.62
+            -28.19,
+            0.62
           ],
           "separable": false
         }
@@ -70,84 +70,84 @@
     "risk": {
       "by_band": {
         "early_r4_6": {
-          "edge": -0.75,
+          "edge": -113.69,
           "ci95": [
-            -2.12,
-            0.25
+            -133.88,
+            -94.25
           ],
-          "separable": false
+          "separable": true
         },
         "mid_r7_10": {
-          "edge": -22.88,
+          "edge": -23.5,
           "ci95": [
-            -40.94,
-            -6.44
+            -41.62,
+            -4.5
           ],
           "separable": true
         },
         "late_r11_15": {
-          "edge": -2.06,
+          "edge": -5.5,
           "ci95": [
-            -12.0,
-            7.88
+            -20.38,
+            10.0
           ],
           "separable": false
         }
       },
-      "verdict": "hurts in mid_r7_10, neutral elsewhere \u2014 drop in those bands"
+      "verdict": "hurts in early_r4_6, mid_r7_10, neutral elsewhere \u2014 drop in those bands"
     },
     "ceiling": {
       "by_band": {
         "early_r4_6": {
-          "edge": 16.25,
+          "edge": -65.06,
           "ci95": [
-            -1.69,
-            33.94
+            -86.62,
+            -44.31
           ],
-          "separable": false
+          "separable": true
         },
         "mid_r7_10": {
-          "edge": -10.62,
+          "edge": -6.38,
           "ci95": [
-            -26.25,
-            5.06
+            -24.44,
+            12.31
           ],
           "separable": false
         },
         "late_r11_15": {
-          "edge": -4.56,
+          "edge": -12.06,
           "ci95": [
-            -20.69,
-            10.44
+            -26.81,
+            2.44
           ],
           "separable": false
         }
       },
-      "verdict": "flat/neutral across all bands \u2014 no regional structure"
+      "verdict": "hurts in early_r4_6, neutral elsewhere \u2014 drop in those bands"
     },
     "bye": {
       "by_band": {
         "early_r4_6": {
-          "edge": -1.94,
+          "edge": -1.44,
           "ci95": [
-            -5.56,
+            -4.06,
             0.0
           ],
           "separable": false
         },
         "mid_r7_10": {
-          "edge": -7.69,
+          "edge": -7.06,
           "ci95": [
-            -21.19,
-            6.25
+            -17.38,
+            3.06
           ],
           "separable": false
         },
         "late_r11_15": {
-          "edge": -3.25,
+          "edge": -13.94,
           "ci95": [
-            -19.94,
-            12.25
+            -28.5,
+            0.5
           ],
           "separable": false
         }
@@ -155,5 +155,5 @@
       "verdict": "flat/neutral across all bands \u2014 no regional structure"
     }
   },
-  "headline": "need: flat/neutral across all bands \u2014 no regional structure; tier: hurts in early_r4_6, mid_r7_10, neutral elsewhere \u2014 drop in those bands; risk: hurts in mid_r7_10, neutral elsewhere \u2014 drop in those bands; ceiling: flat/neutral across all bands \u2014 no regional structure; bye: flat/neutral across all bands \u2014 no regional structure"
+  "headline": "need: flat/neutral across all bands \u2014 no regional structure; tier: hurts in early_r4_6, mid_r7_10, neutral elsewhere \u2014 drop in those bands; risk: hurts in early_r4_6, mid_r7_10, neutral elsewhere \u2014 drop in those bands; ceiling: hurts in early_r4_6, neutral elsewhere \u2014 drop in those bands; bye: flat/neutral across all bands \u2014 no regional structure"
 }

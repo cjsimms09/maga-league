@@ -6,52 +6,52 @@
  "leaderboard": [
   {
    "dose": 0.5,
-   "edge": 365.83,
+   "edge": 339.79,
    "ci95": [
-    301.67,
-    434.58
+    282.92,
+    396.46
    ],
-   "max_same_team": 3.0,
+   "max_same_team": 4.0,
    "verdict": "WINNER \u2014 dose pays"
   },
   {
    "dose": 1.0,
-   "edge": 413.12,
+   "edge": 337.29,
    "ci95": [
-    349.58,
-    482.92
+    286.67,
+    392.92
    ],
-   "max_same_team": 3.01,
+   "max_same_team": 3.06,
    "verdict": "WINNER \u2014 dose pays"
   },
   {
    "dose": 1.5,
-   "edge": 625.42,
+   "edge": 533.75,
    "ci95": [
-    558.33,
-    692.5
+    472.29,
+    594.58
    ],
-   "max_same_team": 5.71,
+   "max_same_team": 5.72,
    "verdict": "WINNER \u2014 dose pays"
   },
   {
    "dose": 2.0,
-   "edge": 693.33,
+   "edge": 579.79,
    "ci95": [
-    622.92,
-    762.08
+    515.42,
+    643.54
    ],
-   "max_same_team": 5.99,
+   "max_same_team": 6.01,
    "verdict": "WINNER \u2014 dose pays"
   },
   {
    "dose": 3.0,
-   "edge": 628.96,
+   "edge": 567.92,
    "ci95": [
-    561.67,
-    698.96
+    509.17,
+    630.0
    ],
-   "max_same_team": 6.05,
+   "max_same_team": 6.07,
    "verdict": "WINNER \u2014 dose pays"
   }
  ],

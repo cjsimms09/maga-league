@@ -4,113 +4,113 @@
   "run_min": 3
  },
  "real": {
-  "run_share": 0.424,
-  "runs_per_draft": 17.75,
-  "mean_run_len": 3.11,
+  "run_share": 0.422,
+  "runs_per_draft": 17.5,
+  "mean_run_len": 3.12,
   "timing": {
    "q1": {
-    "QB": 0.115,
-    "RB": 0.279,
-    "WR": 0.404,
-    "TE": 0.106
+    "QB": 0.117,
+    "RB": 0.272,
+    "WR": 0.408,
+    "TE": 0.107
    },
    "q2": {
-    "QB": 0.106,
-    "RB": 0.288,
+    "QB": 0.096,
+    "RB": 0.298,
     "WR": 0.375,
     "TE": 0.135
    },
    "q3": {
-    "QB": 0.114,
-    "RB": 0.267,
-    "WR": 0.295,
-    "TE": 0.124
+    "QB": 0.125,
+    "RB": 0.26,
+    "WR": 0.298,
+    "TE": 0.125
    },
    "q4": {
     "QB": 0.125,
-    "RB": 0.327,
+    "RB": 0.317,
     "WR": 0.317,
     "TE": 0.058
    },
    "q5": {
-    "QB": 0.114,
-    "RB": 0.267,
-    "WR": 0.324,
-    "TE": 0.105
+    "QB": 0.115,
+    "RB": 0.26,
+    "WR": 0.327,
+    "TE": 0.106
    }
   }
  },
  "sim_independent": {
-  "run_share": 0.369,
-  "runs_per_draft": 18.0,
+  "run_share": 0.379,
+  "runs_per_draft": 18.5,
   "mean_run_len": 3.07,
   "timing": {
    "q1": {
-    "QB": 0.153,
+    "QB": 0.156,
     "RB": 0.297,
-    "WR": 0.346,
-    "TE": 0.118
+    "WR": 0.347,
+    "TE": 0.119
    },
    "q2": {
     "QB": 0.157,
     "RB": 0.296,
-    "WR": 0.343,
-    "TE": 0.122
+    "WR": 0.35,
+    "TE": 0.124
    },
    "q3": {
-    "QB": 0.154,
-    "RB": 0.297,
-    "WR": 0.338,
-    "TE": 0.121
+    "QB": 0.157,
+    "RB": 0.299,
+    "WR": 0.339,
+    "TE": 0.122
    },
    "q4": {
-    "QB": 0.154,
-    "RB": 0.292,
-    "WR": 0.344,
-    "TE": 0.117
+    "QB": 0.16,
+    "RB": 0.293,
+    "WR": 0.343,
+    "TE": 0.121
    },
    "q5": {
-    "QB": 0.156,
+    "QB": 0.158,
     "RB": 0.29,
     "WR": 0.338,
-    "TE": 0.124
+    "TE": 0.128
    }
   }
  },
  "sim_fitted": {
-  "run_share": 0.424,
-  "runs_per_draft": 19.83,
+  "run_share": 0.432,
+  "runs_per_draft": 20.25,
   "mean_run_len": 3.2,
   "timing": {
    "q1": {
-    "QB": 0.151,
+    "QB": 0.156,
     "RB": 0.297,
-    "WR": 0.347,
-    "TE": 0.121
+    "WR": 0.35,
+    "TE": 0.119
    },
    "q2": {
     "QB": 0.157,
     "RB": 0.296,
-    "WR": 0.343,
-    "TE": 0.119
-   },
-   "q3": {
-    "QB": 0.154,
-    "RB": 0.296,
-    "WR": 0.339,
+    "WR": 0.349,
     "TE": 0.121
    },
+   "q3": {
+    "QB": 0.157,
+    "RB": 0.299,
+    "WR": 0.338,
+    "TE": 0.126
+   },
    "q4": {
-    "QB": 0.154,
-    "RB": 0.292,
-    "WR": 0.346,
-    "TE": 0.117
+    "QB": 0.16,
+    "RB": 0.293,
+    "WR": 0.343,
+    "TE": 0.121
    },
    "q5": {
     "QB": 0.156,
     "RB": 0.29,
-    "WR": 0.336,
-    "TE": 0.125
+    "WR": 0.339,
+    "TE": 0.129
    }
   }
  },
@@ -118,122 +118,122 @@
  "fit_grid": [
   {
    "cascade": 0.0,
-   "run_share": 0.369,
-   "runs_per_draft": 18.0,
-   "err": 0.055
+   "run_share": 0.379,
+   "runs_per_draft": 18.5,
+   "err": 0.043
   },
   {
    "cascade": 1.0,
-   "run_share": 0.388,
-   "runs_per_draft": 18.71,
-   "err": 0.036
+   "run_share": 0.397,
+   "runs_per_draft": 19.17,
+   "err": 0.025
   },
   {
    "cascade": 2.0,
-   "run_share": 0.398,
-   "runs_per_draft": 18.96,
-   "err": 0.026
+   "run_share": 0.409,
+   "runs_per_draft": 19.54,
+   "err": 0.013
   },
   {
    "cascade": 4.0,
-   "run_share": 0.424,
-   "runs_per_draft": 19.83,
-   "err": 0.0
+   "run_share": 0.432,
+   "runs_per_draft": 20.25,
+   "err": 0.01
   },
   {
    "cascade": 8.0,
-   "run_share": 0.474,
-   "runs_per_draft": 21.96,
-   "err": 0.05
+   "run_share": 0.48,
+   "runs_per_draft": 22.12,
+   "err": 0.058
   },
   {
    "cascade": 16.0,
-   "run_share": 0.546,
-   "runs_per_draft": 24.21,
-   "err": 0.122
+   "run_share": 0.547,
+   "runs_per_draft": 24.25,
+   "err": 0.125
   }
  ],
  "checks": [
   {
    "stat": "run_share",
-   "real": 0.424,
-   "sim": 0.424,
+   "real": 0.422,
+   "sim": 0.432,
    "tolerance": 0.05,
    "reproduces": true
   },
   {
    "stat": "runs_per_draft",
-   "real": 17.75,
-   "sim": 19.83,
+   "real": 17.5,
+   "sim": 20.25,
    "tolerance": 1.5,
    "reproduces": false
   },
   {
    "stat": "mean_run_len",
-   "real": 3.11,
+   "real": 3.12,
    "sim": 3.2,
    "tolerance": 0.5,
    "reproduces": true
   },
   {
    "stat": "timing_q1_RB",
-   "real": 0.279,
+   "real": 0.272,
    "sim": 0.297,
    "tolerance": 0.15,
    "reproduces": true
   },
   {
    "stat": "timing_q1_WR",
-   "real": 0.404,
-   "sim": 0.347,
+   "real": 0.408,
+   "sim": 0.35,
    "tolerance": 0.15,
    "reproduces": true
   },
   {
    "stat": "timing_q1_QB",
-   "real": 0.115,
-   "sim": 0.151,
+   "real": 0.117,
+   "sim": 0.156,
    "tolerance": 0.15,
    "reproduces": true
   },
   {
    "stat": "timing_q3_RB",
-   "real": 0.267,
-   "sim": 0.296,
+   "real": 0.26,
+   "sim": 0.299,
    "tolerance": 0.15,
    "reproduces": true
   },
   {
    "stat": "timing_q3_WR",
-   "real": 0.295,
-   "sim": 0.339,
+   "real": 0.298,
+   "sim": 0.338,
    "tolerance": 0.15,
    "reproduces": true
   },
   {
    "stat": "timing_q3_QB",
-   "real": 0.114,
-   "sim": 0.154,
+   "real": 0.125,
+   "sim": 0.157,
    "tolerance": 0.15,
    "reproduces": true
   },
   {
    "stat": "timing_q5_RB",
-   "real": 0.267,
+   "real": 0.26,
    "sim": 0.29,
    "tolerance": 0.15,
    "reproduces": true
   },
   {
    "stat": "timing_q5_WR",
-   "real": 0.324,
-   "sim": 0.336,
+   "real": 0.327,
+   "sim": 0.339,
    "tolerance": 0.15,
    "reproduces": true
   },
   {
    "stat": "timing_q5_QB",
-   "real": 0.114,
+   "real": 0.115,
    "sim": 0.156,
    "tolerance": 0.15,
    "reproduces": true

@@ -3,13 +3,13 @@
   "rooms": 300,
   "baseline": "mask_only (startable-cap, VORP-greedy)",
   "need_scale": 30.0,
-  "baseline_mean_dollars": 913.6,
+  "baseline_mean_dollars": 900.3,
   "power_note": "n=300; min reliably detectable ~$25-35; |edge|<that with CI spanning 0 = underpowered, not zero.",
   "mask_value_vs_no_mask": {
-    "edge": -764.42,
+    "edge": -698.92,
     "ci95": [
-      -803.58,
-      -727.33
+      -738.25,
+      -659.67
     ],
     "beats": false,
     "separable_from_zero": true
@@ -27,50 +27,50 @@
     },
     {
       "w": 0.5,
-      "edge": 0.58,
+      "edge": 1.0,
       "ci95": [
-        -1.67,
-        2.75
+        -0.67,
+        2.92
       ],
       "beats": false,
       "separable_from_zero": false
     },
     {
       "w": 1.0,
-      "edge": 2.25,
+      "edge": -0.83,
       "ci95": [
-        -12.17,
-        15.83
+        -13.58,
+        11.42
       ],
       "beats": false,
       "separable_from_zero": false
     },
     {
       "w": 1.5,
-      "edge": -90.33,
+      "edge": -107.33,
       "ci95": [
-        -114.08,
-        -66.92
+        -129.67,
+        -84.75
       ],
       "beats": false,
       "separable_from_zero": true
     },
     {
       "w": 2.0,
-      "edge": -92.58,
+      "edge": -106.17,
       "ci95": [
-        -116.58,
-        -69.83
+        -128.33,
+        -83.5
       ],
       "beats": false,
       "separable_from_zero": true
     },
     {
       "w": 3.0,
-      "edge": -90.67,
+      "edge": -106.25,
       "ci95": [
-        -114.42,
-        -67.42
+        -128.5,
+        -83.67
       ],
       "beats": false,
       "separable_from_zero": true
@@ -78,44 +78,44 @@
   ],
   "schedules_vs_mask": {
     "auto_ramp": {
-      "edge": 0.67,
+      "edge": -0.25,
       "ci95": [
-        -14.58,
-        15.17
+        -12.75,
+        12.17
       ],
       "beats": false,
       "separable_from_zero": false
     },
     "early_heavy": {
-      "edge": -103.0,
+      "edge": -115.0,
       "ci95": [
-        -126.67,
-        -79.08
+        -138.08,
+        -92.92
       ],
       "beats": false,
       "separable_from_zero": true
     },
     "late_heavy": {
-      "edge": 0.67,
+      "edge": -0.25,
       "ci95": [
-        -14.58,
-        15.17
+        -12.75,
+        12.17
       ],
       "beats": false,
       "separable_from_zero": false
     }
   },
   "best_flat": {
-    "w": 1.0,
-    "edge": 2.25,
+    "w": 0.5,
+    "edge": 1.0,
     "ci95": [
-      -12.17,
-      15.83
+      -0.67,
+      2.92
     ],
     "beats": false,
     "separable_from_zero": false
   },
-  "ramp_minus_best_flat": -1.58,
+  "ramp_minus_best_flat": -1.25,
   "small_flat_earns": false,
   "heavy_flat_earns": false,
   "auto_ramp_earns": false,

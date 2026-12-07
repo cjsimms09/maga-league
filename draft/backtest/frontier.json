@@ -3,85 +3,85 @@
  "rooms": 150,
  "seed": 20260808,
  "control": {
-  "weekly_mean": 83.4,
-  "weekly_sd": 51.6
+  "weekly_mean": 83.5,
+  "weekly_sd": 66.4
  },
  "leaderboard": [
   {
    "candidate": "flat_l0.25",
-   "mean_edge": 413.33,
+   "mean_edge": 359.33,
    "ci95": [
-    357.67,
-    467.67
+    306.5,
+    412.83
    ],
    "weekly_mean": 106.4,
-   "weekly_sd": 62.2,
+   "weekly_sd": 70.5,
    "verdict": "WINNER \u2014 install via the gates (slider change, cited)"
   },
   {
    "candidate": "late_l1.0",
-   "mean_edge": 385.0,
+   "mean_edge": 349.5,
    "ci95": [
-    327.83,
-    440.5
+    297.67,
+    400.0
    ],
-   "weekly_mean": 106.4,
-   "weekly_sd": 64.3,
+   "weekly_mean": 106.5,
+   "weekly_sd": 70.2,
    "verdict": "WINNER \u2014 install via the gates (slider change, cited)"
   },
   {
    "candidate": "flat_l0.5",
-   "mean_edge": 215.5,
+   "mean_edge": 109.5,
    "ci95": [
-    167.0,
-    267.33
+    67.83,
+    152.5
    ],
-   "weekly_mean": 96.2,
-   "weekly_sd": 61.5,
+   "weekly_mean": 91.7,
+   "weekly_sd": 66.2,
    "verdict": "WINNER \u2014 install via the gates (slider change, cited)"
   },
   {
    "candidate": "early_l1.0",
-   "mean_edge": 133.83,
+   "mean_edge": 65.0,
    "ci95": [
-    97.17,
-    172.17
+    34.0,
+    98.0
    ],
-   "weekly_mean": 92.2,
-   "weekly_sd": 62.7,
+   "weekly_mean": 92.3,
+   "weekly_sd": 60.9,
    "verdict": "WINNER \u2014 install via the gates (slider change, cited)"
   },
   {
    "candidate": "flat_l3.0",
-   "mean_edge": 1.33,
+   "mean_edge": -82.5,
    "ci95": [
-    -22.0,
-    21.5
+    -112.0,
+    -55.5
    ],
-   "weekly_mean": 77.1,
-   "weekly_sd": 68.0,
-   "verdict": "parked: CI includes $0"
+   "weekly_mean": 77.2,
+   "weekly_sd": 64.2,
+   "verdict": "LOSER \u2014 significantly worse than the control"
   },
   {
    "candidate": "flat_l2.0",
-   "mean_edge": -27.5,
+   "mean_edge": -97.0,
    "ci95": [
-    -53.5,
-    -3.17
+    -128.33,
+    -67.67
    ],
-   "weekly_mean": 77.2,
-   "weekly_sd": 62.0,
+   "weekly_mean": 76.9,
+   "weekly_sd": 62.2,
    "verdict": "LOSER \u2014 significantly worse than the control"
   },
   {
    "candidate": "flat_l1.0",
-   "mean_edge": -50.17,
+   "mean_edge": -110.17,
    "ci95": [
-    -78.33,
-    -25.33
+    -145.5,
+    -77.17
    ],
-   "weekly_mean": 74.5,
-   "weekly_sd": 61.1,
+   "weekly_mean": 74.7,
+   "weekly_sd": 60.3,
    "verdict": "LOSER \u2014 significantly worse than the control"
   }
  ],

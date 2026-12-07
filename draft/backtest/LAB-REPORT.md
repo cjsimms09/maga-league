@@ -1,6 +1,6 @@
 # THE LAB — report
 
-_git HEAD `a6d04908e0709079ebf9699eae2faf8b8be717fb` · seasons 2023, 2024, 2025 · currency: E[$] under payouts.json.by_season (era-correct)_
+_git HEAD `b56ed4fc816658c2f4eb6c7e266d91b5a662b52a` · seasons 2023, 2024, 2025 · currency: E[$] under payouts.json.by_season (era-correct)_
 
 ## 🚨 INTERVENTION RATE — the headline number
 

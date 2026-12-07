@@ -7,28 +7,28 @@
  "rivals": [
   {
    "policy": "h1_phase",
-   "edge": -3.75,
+   "edge": -118.54,
    "ci95": [
-    -50.42,
-    39.17
-   ],
-   "beats_defaults": false
-  },
-  {
-   "policy": "floor_heavy",
-   "edge": -388.33,
-   "ci95": [
-    -449.17,
-    -328.12
+    -160.42,
+    -82.29
    ],
    "beats_defaults": false
   },
   {
    "policy": "uniform_boom",
-   "edge": -402.71,
+   "edge": -142.92,
    "ci95": [
-    -467.08,
-    -335.21
+    -186.67,
+    -101.25
+   ],
+   "beats_defaults": false
+  },
+  {
+   "policy": "floor_heavy",
+   "edge": -163.33,
+   "ci95": [
+    -212.29,
+    -119.38
    ],
    "beats_defaults": false
   }
@@ -37,19 +37,19 @@
   "core": [
    {
     "ceiling_w": 0.0,
-    "edge": -230.21,
+    "edge": 24.79,
     "ci95": [
-     -290.62,
-     -170.21
+     -12.92,
+     63.33
     ],
-    "straddles_default": false
+    "straddles_default": true
    },
    {
     "ceiling_w": 0.25,
-    "edge": -252.71,
+    "edge": 289.17,
     "ci95": [
-     -315.83,
-     -184.58
+     224.38,
+     354.79
     ],
     "straddles_default": false
    },
@@ -64,19 +64,19 @@
    },
    {
     "ceiling_w": 1.0,
-    "edge": -155.83,
+    "edge": -41.88,
     "ci95": [
-     -211.04,
-     -100.62
+     -74.58,
+     -14.58
     ],
     "straddles_default": false
    },
    {
     "ceiling_w": 2.0,
-    "edge": -295.42,
+    "edge": -31.88,
     "ci95": [
-     -350.62,
-     -234.17
+     -64.58,
+     -0.62
     ],
     "straddles_default": false
    }
@@ -84,104 +84,76 @@
   "endgame": [
    {
     "ceiling_w": 0.0,
-    "edge": -5.21,
+    "edge": 14.38,
     "ci95": [
-     -42.29,
-     31.88
-    ],
-    "straddles_default": true
-   },
-   {
-    "ceiling_w": 0.5,
-    "edge": 8.33,
-    "ci95": [
-     -29.17,
-     43.96
-    ],
-    "straddles_default": true
-   },
-   {
-    "ceiling_w": 1.0,
-    "edge": -1.25,
-    "ci95": [
-     -41.67,
-     37.08
-    ],
-    "straddles_default": true
-   },
-   {
-    "ceiling_w": 2.0,
-    "edge": -3.75,
-    "ci95": [
-     -50.62,
+     -12.71,
      41.04
     ],
     "straddles_default": true
    },
    {
-    "ceiling_w": 3.0,
-    "edge": -10.83,
+    "ceiling_w": 0.5,
+    "edge": -71.46,
     "ci95": [
-     -58.75,
-     33.33
+     -105.62,
+     -40.21
     ],
-    "straddles_default": true
+    "straddles_default": false
+   },
+   {
+    "ceiling_w": 1.0,
+    "edge": -111.88,
+    "ci95": [
+     -148.96,
+     -77.29
+    ],
+    "straddles_default": false
+   },
+   {
+    "ceiling_w": 2.0,
+    "edge": -118.54,
+    "ci95": [
+     -158.54,
+     -78.96
+    ],
+    "straddles_default": false
+   },
+   {
+    "ceiling_w": 3.0,
+    "edge": -116.46,
+    "ci95": [
+     -157.29,
+     -79.17
+    ],
+    "straddles_default": false
    }
   ]
  },
  "conditional_rules": [
   {
    "state": "thin_board_early",
-   "setting": "uniform_boom",
-   "edge": -236.9,
+   "setting": "floor_heavy",
+   "edge": -126.95,
    "ci95": [
-    -388.1,
-    -96.43
+    -178.52,
+    -80.86
    ],
-   "in_minus_out": 200.98,
-   "n_rooms": 21,
+   "in_minus_out": 77.96,
+   "n_rooms": 64,
    "clears_conditional_null": false,
    "machine_detectable": true,
    "disposition": "LEAN \u2192 manual-override cheat sheet, never automated"
   },
   {
    "state": "thin_board_early",
-   "setting": "floor_heavy",
-   "edge": -270.24,
-   "ci95": [
-    -432.14,
-    -123.81
-   ],
-   "in_minus_out": 143.14,
-   "n_rooms": 21,
-   "clears_conditional_null": false,
-   "machine_detectable": true,
-   "disposition": "LEAN \u2192 manual-override cheat sheet, never automated"
-  },
-  {
-   "state": "run_pressure",
    "setting": "uniform_boom",
-   "edge": -375.57,
+   "edge": -112.89,
    "ci95": [
-    -448.3,
-    -302.27
+    -166.8,
+    -64.84
    ],
-   "in_minus_out": 101.77,
-   "n_rooms": 88,
-   "clears_conditional_null": false,
-   "machine_detectable": true,
-   "disposition": "LEAN \u2192 manual-override cheat sheet, never automated"
-  },
-  {
-   "state": "run_pressure",
-   "setting": "floor_heavy",
-   "edge": -364.2,
-   "ci95": [
-    -432.67,
-    -293.75
-   ],
-   "in_minus_out": 90.49,
-   "n_rooms": 88,
+   "in_minus_out": 64.34,
+   "n_rooms": 64,
    "clears_conditional_null": false,
    "machine_detectable": true,
    "disposition": "LEAN \u2192 manual-override cheat sheet, never automated"
@@ -189,13 +161,27 @@
   {
    "state": "thin_board_early",
    "setting": "h1_phase",
-   "edge": 44.05,
+   "edge": -98.83,
    "ci95": [
-    -67.86,
-    148.81
+    -150.39,
+    -54.69
    ],
-   "in_minus_out": 57.94,
-   "n_rooms": 21,
+   "in_minus_out": 42.24,
+   "n_rooms": 64,
+   "clears_conditional_null": false,
+   "machine_detectable": true,
+   "disposition": "LEAN \u2192 manual-override cheat sheet, never automated"
+  },
+  {
+   "state": "run_pressure",
+   "setting": "floor_heavy",
+   "edge": -176.25,
+   "ci95": [
+    -256.25,
+    -106.25
+   ],
+   "in_minus_out": -19.38,
+   "n_rooms": 40,
    "clears_conditional_null": false,
    "machine_detectable": true,
    "disposition": "LEAN \u2192 manual-override cheat sheet, never automated"
@@ -203,27 +189,27 @@
   {
    "state": "rb_drain_early",
    "setting": "uniform_boom",
-   "edge": -370.93,
+   "edge": -160.16,
    "ci95": [
-    -480.81,
-    -266.28
+    -233.59,
+    -88.28
    ],
-   "in_minus_out": 49.52,
-   "n_rooms": 43,
+   "in_minus_out": -23.51,
+   "n_rooms": 32,
    "clears_conditional_null": false,
    "machine_detectable": true,
    "disposition": "LEAN \u2192 manual-override cheat sheet, never automated"
   },
   {
-   "state": "rb_drain_early",
-   "setting": "floor_heavy",
-   "edge": -369.19,
+   "state": "run_pressure",
+   "setting": "uniform_boom",
+   "edge": -160.62,
    "ci95": [
-    -475.0,
-    -269.19
+    -245.0,
+    -86.25
    ],
-   "in_minus_out": 29.84,
-   "n_rooms": 43,
+   "in_minus_out": -26.56,
+   "n_rooms": 40,
    "clears_conditional_null": false,
    "machine_detectable": true,
    "disposition": "LEAN \u2192 manual-override cheat sheet, never automated"
@@ -231,13 +217,13 @@
   {
    "state": "run_pressure",
    "setting": "h1_phase",
-   "edge": 2.27,
+   "edge": -138.75,
    "ci95": [
-    -52.84,
-    60.51
+    -211.88,
+    -74.38
    ],
-   "in_minus_out": 22.58,
-   "n_rooms": 88,
+   "in_minus_out": -30.31,
+   "n_rooms": 40,
    "clears_conditional_null": false,
    "machine_detectable": true,
    "disposition": "LEAN \u2192 manual-override cheat sheet, never automated"
@@ -245,23 +231,37 @@
   {
    "state": "rb_drain_early",
    "setting": "h1_phase",
-   "edge": -1.74,
+   "edge": -142.97,
    "ci95": [
-    -72.67,
-    77.33
+    -208.59,
+    -79.69
    ],
-   "in_minus_out": 3.13,
-   "n_rooms": 43,
+   "in_minus_out": -33.31,
+   "n_rooms": 32,
+   "clears_conditional_null": false,
+   "machine_detectable": true,
+   "disposition": "LEAN \u2192 manual-override cheat sheet, never automated"
+  },
+  {
+   "state": "rb_drain_early",
+   "setting": "floor_heavy",
+   "edge": -191.41,
+   "ci95": [
+    -271.09,
+    -118.75
+   ],
+   "in_minus_out": -38.28,
+   "n_rooms": 32,
    "clears_conditional_null": false,
    "machine_detectable": true,
    "disposition": "LEAN \u2192 manual-override cheat sheet, never automated"
   }
  ],
- "conditional_null_p95": 190.21,
+ "conditional_null_p95": 107.18,
  "state_coverage_rooms": {
-  "run_pressure": 88,
-  "rb_drain_early": 43,
-  "thin_board_early": 21
+  "run_pressure": 40,
+  "rb_drain_early": 32,
+  "thin_board_early": 64
  },
  "rejected_states": [],
  "incidence_band": [

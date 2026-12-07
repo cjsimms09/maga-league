@@ -1,6 +1,6 @@
 # ALL-TERMS PARTICIPATION TEST — which of the 8 adjusters earn dollars?
 
-_400 paired rooms · core = mask + value anchor ($908) · full = core + all adjusters @ default ($610) · n=400; min reliably detectable ~$25; |edge|<that with CI spanning 0 = underpowered, not zero._
+_400 paired rooms · core = mask + value anchor ($887) · full = core + all adjusters @ default ($564) · n=400; min reliably detectable ~$25; |edge|<that with CI spanning 0 = underpowered, not zero._
 
 **Keeper scoped out:** KOV is a cross-season option value; a single-season money grade cannot price it BY CONSTRUCTION — bounded elsewhere, not proxied here.
 
@@ -10,12 +10,12 @@ _(core+term) − core, paired. The decision-relevant question: what to turn ON b
 
 | term added | $ vs core | 95% CI | reading |
 |---|---|---|---|
-| need | +0.7 | [-11.25, 12.25] | decoration (≤$25; CI tight around 0) |
-| tier | -99.0 | [-122.0, -75.56] | HURTS (-99, CI excludes 0) |
-| risk | -56.1 | [-75.19, -38.12] | HURTS (-56, CI excludes 0) |
-| ceiling | -3.8 | [-22.19, 14.31] | decoration (≤$25; CI tight around 0) |
-| bye | -19.1 | [-36.88, -1.88] | HURTS (-19, CI excludes 0) |
-| stack | -14.8 | [-26.88, -3.38] | INSTRUMENT-LIMITED — grade_room has no within-team weekly correlation — the stack mechanism is absent, so this arm can't reward it. Sound instrument = exp6/stack_sweep (WINNER +$196 @ dose 0.5). |
+| need | +5.5 | [-5.81, 16.69] | decoration (≤$25; CI tight around 0) |
+| tier | -127.4 | [-149.12, -105.06] | HURTS (-127, CI excludes 0) |
+| risk | -166.2 | [-189.62, -142.62] | HURTS (-166, CI excludes 0) |
+| ceiling | -110.3 | [-132.06, -87.88] | HURTS (-110, CI excludes 0) |
+| bye | -21.0 | [-36.31, -6.0] | HURTS (-21, CI excludes 0) |
+| stack | +0.2 | [-12.06, 12.5] | INSTRUMENT-LIMITED — grade_room has no within-team weekly correlation — the stack mechanism is absent, so this arm can't reward it. Sound instrument = exp6/stack_sweep (WINNER +$196 @ dose 0.5). |
 
 ## ABLATION — full − term-off (confounded: 'full' carries the harmful tilts)
 
@@ -23,14 +23,14 @@ _Kept for comparison. Where a term hurts here but is ~0 in build-up, the ablatio
 
 | term | full − off | 95% CI | reading |
 |---|---|---|---|
-| value | +307.3 | [276.38, 339.44] | EARNS (+307, CI excludes 0) |
-| need | -4.1 | [-21.0, 14.25] | decoration (≤$25; CI tight around 0) |
-| tier | -298.1 | [-329.19, -267.56] | HURTS (-298, CI excludes 0) |
-| risk | -105.9 | [-134.75, -78.06] | HURTS (-106, CI excludes 0) |
-| ceiling | +149.9 | [120.94, 180.0] | EARNS (+150, CI excludes 0) |
-| bye | +8.9 | [-9.06, 26.88] | decoration (≤$25; CI tight around 0) |
-| stack | +13.9 | [4.0, 24.12] | EARNS (+14, CI excludes 0) |
-| **all adjusters together** | -298.6 | [-330.69, -267.56] | separable |
+| value | +155.8 | [132.12, 181.31] | EARNS (+156, CI excludes 0) |
+| need | -3.6 | [-14.31, 6.94] | decoration (≤$25; CI tight around 0) |
+| tier | -70.4 | [-93.62, -48.06] | HURTS (-70, CI excludes 0) |
+| risk | -201.9 | [-228.38, -174.56] | HURTS (-202, CI excludes 0) |
+| ceiling | -44.7 | [-66.31, -21.62] | HURTS (-45, CI excludes 0) |
+| bye | +12.2 | [-4.94, 28.44] | decoration (≤$25; CI tight around 0) |
+| stack | -0.0 | [-0.0, -0.0] | decoration (≤$25; CI tight around 0) |
+| **all adjusters together** | -323.6 | [-354.0, -293.94] | separable |
 
 ## Weight curves vs the CLEAN core (95% CI) — the value-relative trade-offs
 
@@ -41,31 +41,31 @@ _value MAGNITUDE is ill-posed in isolation (with no competing term any w>0 gives
 | w | edge $ | 95% CI |
 |---|---|---|
 | 0.0 | +0.0 | [0.0, 0.0] |
-| 0.5 | +0.4 | [-1.25, 2.06] |
-| 1.0 | +0.7 | [-11.25, 12.25] |
-| 1.5 | -87.5 | [-107.31, -67.81] |
-| 2.0 | -90.1 | [-109.56, -69.94] |
-| 3.0 | -89.6 | [-108.94, -69.5] |
+| 0.5 | +0.8 | [-0.56, 2.25] |
+| 1.0 | +5.5 | [-5.81, 16.69] |
+| 1.5 | -96.1 | [-115.94, -76.5] |
+| 2.0 | -95.0 | [-115.38, -75.25] |
+| 3.0 | -97.0 | [-117.31, -78.0] |
 
 ### Ceiling weight (vs the value anchor) — how hard to lean on upside
 
 | w | edge $ | 95% CI |
 |---|---|---|
 | 0.0 | +0.0 | [0.0, 0.0] |
-| 0.5 | -24.2 | [-41.94, -6.62] |
-| 1.0 | -93.2 | [-117.0, -70.0] |
-| 1.5 | -122.9 | [-146.44, -98.69] |
-| 2.0 | -159.6 | [-185.81, -133.25] |
-| 3.0 | -216.8 | [-245.5, -190.0] |
+| 0.5 | -11.1 | [-27.06, 5.44] |
+| 1.0 | -128.8 | [-152.81, -104.69] |
+| 1.5 | -134.1 | [-158.19, -110.62] |
+| 2.0 | -230.7 | [-257.44, -203.69] |
+| 3.0 | -324.5 | [-354.81, -295.31] |
 
 ## Ceiling by payout component (does shape pay in weekly-high?)
 
 | component | edge $ | 95% CI |
 |---|---|---|
-| weekly-high (37.5% of pot) | +13.2 | [6.5, 20.25] |
-| regular-season | -7.5 | [-13.12, -1.56] |
+| weekly-high (37.5% of pot) | -30.8 | [-37.5, -23.75] |
+| regular-season | -33.1 | [-40.94, -25.62] |
 
-**Verdict:** Core (mask + value anchor) = $908. Adding to the core: EARNS nothing; HURTS tier, risk, bye; decoration need, ceiling; stack INSTRUMENT-LIMITED (defer to exp6/stack_sweep, WINNER +$196). Ceiling's gain IS via weekly-high (+13 CI[6.5, 20.25]), ~0 on RS (-8 CI[-13.12, -1.56]) — the shape mechanism. Value anchor is decisive (removing it from full costs +307 CI[276.38, 339.44]).
+**Verdict:** Core (mask + value anchor) = $887. Adding to the core: EARNS nothing; HURTS tier, risk, ceiling, bye; decoration need; stack INSTRUMENT-LIMITED (defer to exp6/stack_sweep, WINNER +$196). Ceiling shows NO clean weekly-high gain on the core (wk-high -31 CI[-37.5, -23.75], RS -33 CI[-40.94, -25.62]) — my prereg guess did NOT survive de-confounding. Value anchor is decisive (removing it from full costs +156 CI[132.12, 181.31]).
 
 **Stack reconciliation (instrument limit):** stack reads −$63 HERE but that is an instrument artifact — grade_room draws weekly scores independently (no within-team correlation), so this harness can't reward a stack. exp6/stack_sweep models rho=0.35 and found stack a WINNER (+$196 @ dose 0.5, CI[131,268]). stack_sweep is authoritative for stack; the exp6 'dose pays' verdict STANDS, not retired.
 

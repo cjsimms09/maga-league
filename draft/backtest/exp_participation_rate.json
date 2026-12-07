@@ -25,23 +25,23 @@
       "flip_rate": 0.161,
       "flips": 387,
       "decisions": 2400,
-      "avg_vorp_cost_when_flips": 20.0
+      "avg_vorp_cost_when_flips": 19.9
     },
     {
       "term": "ceiling",
       "weight": 0.65,
-      "flip_rate": 0.801,
-      "flips": 1923,
+      "flip_rate": 0.876,
+      "flips": 2103,
       "decisions": 2400,
-      "avg_vorp_cost_when_flips": 23.4
+      "avg_vorp_cost_when_flips": 23.7
     },
     {
       "term": "ceiling",
       "weight": 1.0,
-      "flip_rate": 0.998,
-      "flips": 2395,
+      "flip_rate": 1.0,
+      "flips": 2399,
       "decisions": 2400,
-      "avg_vorp_cost_when_flips": 36.5
+      "avg_vorp_cost_when_flips": 35.8
     },
     {
       "term": "ceiling",
@@ -49,23 +49,23 @@
       "flip_rate": 1.0,
       "flips": 2400,
       "decisions": 2400,
-      "avg_vorp_cost_when_flips": 71.8
+      "avg_vorp_cost_when_flips": 70.0
     },
     {
       "term": "bye",
       "weight": 1.0,
-      "flip_rate": 0.272,
-      "flips": 653,
+      "flip_rate": 0.19,
+      "flips": 455,
       "decisions": 2400,
-      "avg_vorp_cost_when_flips": 3.6
+      "avg_vorp_cost_when_flips": 5.8
     },
     {
       "term": "bye",
       "weight": 3.0,
-      "flip_rate": 0.29,
-      "flips": 697,
+      "flip_rate": 0.208,
+      "flips": 499,
       "decisions": 2400,
-      "avg_vorp_cost_when_flips": 5.2
+      "avg_vorp_cost_when_flips": 7.9
     },
     {
       "term": "stack",
@@ -78,19 +78,19 @@
     {
       "term": "tier",
       "weight": 1.0,
-      "flip_rate": 0.769,
-      "flips": 1845,
+      "flip_rate": 0.858,
+      "flips": 2059,
       "decisions": 2400,
-      "avg_vorp_cost_when_flips": 97.8
+      "avg_vorp_cost_when_flips": 119.6
     },
     {
       "term": "risk",
       "weight": 1.0,
-      "flip_rate": 0.485,
-      "flips": 1163,
+      "flip_rate": 0.769,
+      "flips": 1846,
       "decisions": 2400,
-      "avg_vorp_cost_when_flips": 7.8
+      "avg_vorp_cost_when_flips": 14.0
     }
   ],
-  "reading": "need: barely moves picks at default (0%) but does at w=3.0 (16%) \u2014 default was a SCALE finding; higher strengths are UNtested, not refuted \u00b7 ceiling: participates at default (80% of picks) \u2014 its flat money is a REAL null, not a scale artifact \u00b7 bye: participates at default (27% of picks) \u2014 its flat money is a REAL null, not a scale artifact"
+  "reading": "need: barely moves picks at default (0%) but does at w=3.0 (16%) \u2014 default was a SCALE finding; higher strengths are UNtested, not refuted \u00b7 ceiling: participates at default (88% of picks) \u2014 its flat money is a REAL null, not a scale artifact \u00b7 bye: participates at default (19% of picks) \u2014 its flat money is a REAL null, not a scale artifact"
 }

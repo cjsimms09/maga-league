@@ -2,138 +2,138 @@
   "experiment": "all-terms participation test \u2014 which of the 8 adjusters earn $?",
   "rooms": 400,
   "baseline": "full = mask + value anchor + every adjuster at engine default",
-  "baseline_mean_dollars": 609.7,
+  "baseline_mean_dollars": 563.5,
   "nudge": 30.0,
   "power_note": "n=400; min reliably detectable ~$25; |edge|<that with CI spanning 0 = underpowered, not zero.",
   "keeper_scoped_out": "KOV is a cross-season option value; a single-season money grade cannot price it BY CONSTRUCTION \u2014 bounded elsewhere, not proxied here.",
-  "core_mean_dollars": 908.3,
+  "core_mean_dollars": 887.1,
   "build_up_from_core": {
     "need": {
-      "edge": 0.69,
+      "edge": 5.5,
       "ci95": [
-        -11.25,
-        12.25
+        -5.81,
+        16.69
       ],
       "separable_from_zero": false,
       "reading": "decoration (\u2264$25; CI tight around 0)"
     },
     "tier": {
-      "edge": -99.0,
+      "edge": -127.44,
       "ci95": [
-        -122.0,
-        -75.56
+        -149.12,
+        -105.06
       ],
       "separable_from_zero": true,
-      "reading": "HURTS (-99, CI excludes 0)"
+      "reading": "HURTS (-127, CI excludes 0)"
     },
     "risk": {
-      "edge": -56.12,
+      "edge": -166.25,
       "ci95": [
-        -75.19,
-        -38.12
+        -189.62,
+        -142.62
       ],
       "separable_from_zero": true,
-      "reading": "HURTS (-56, CI excludes 0)"
+      "reading": "HURTS (-166, CI excludes 0)"
     },
     "ceiling": {
-      "edge": -3.81,
+      "edge": -110.31,
       "ci95": [
-        -22.19,
-        14.31
+        -132.06,
+        -87.88
       ],
-      "separable_from_zero": false,
-      "reading": "decoration (\u2264$25; CI tight around 0)"
+      "separable_from_zero": true,
+      "reading": "HURTS (-110, CI excludes 0)"
     },
     "bye": {
-      "edge": -19.12,
+      "edge": -21.0,
       "ci95": [
-        -36.88,
-        -1.88
+        -36.31,
+        -6.0
       ],
       "separable_from_zero": true,
-      "reading": "HURTS (-19, CI excludes 0)"
+      "reading": "HURTS (-21, CI excludes 0)"
     },
     "stack": {
-      "edge": -14.75,
+      "edge": 0.25,
       "ci95": [
-        -26.88,
-        -3.38
+        -12.06,
+        12.5
       ],
-      "separable_from_zero": true,
+      "separable_from_zero": false,
       "reading": "INSTRUMENT-LIMITED \u2014 grade_room has no within-team weekly correlation \u2014 the stack mechanism is absent, so this arm can't reward it. Sound instrument = exp6/stack_sweep (WINNER +$196 @ dose 0.5).",
       "instrument_limited": true
     }
   },
   "ablation_from_full": {
     "value": {
-      "edge": 307.31,
+      "edge": 155.75,
       "ci95": [
-        276.38,
-        339.44
+        132.12,
+        181.31
       ],
       "separable_from_zero": true,
-      "reading": "EARNS (+307, CI excludes 0)"
+      "reading": "EARNS (+156, CI excludes 0)"
     },
     "need": {
-      "edge": -4.06,
+      "edge": -3.62,
       "ci95": [
-        -21.0,
-        14.25
+        -14.31,
+        6.94
       ],
       "separable_from_zero": false,
       "reading": "decoration (\u2264$25; CI tight around 0)"
     },
     "tier": {
-      "edge": -298.06,
+      "edge": -70.38,
       "ci95": [
-        -329.19,
-        -267.56
+        -93.62,
+        -48.06
       ],
       "separable_from_zero": true,
-      "reading": "HURTS (-298, CI excludes 0)"
+      "reading": "HURTS (-70, CI excludes 0)"
     },
     "risk": {
-      "edge": -105.94,
+      "edge": -201.94,
       "ci95": [
-        -134.75,
-        -78.06
+        -228.38,
+        -174.56
       ],
       "separable_from_zero": true,
-      "reading": "HURTS (-106, CI excludes 0)"
+      "reading": "HURTS (-202, CI excludes 0)"
     },
     "ceiling": {
-      "edge": 149.94,
+      "edge": -44.69,
       "ci95": [
-        120.94,
-        180.0
+        -66.31,
+        -21.62
       ],
       "separable_from_zero": true,
-      "reading": "EARNS (+150, CI excludes 0)"
+      "reading": "HURTS (-45, CI excludes 0)"
     },
     "bye": {
-      "edge": 8.94,
+      "edge": 12.25,
       "ci95": [
-        -9.06,
-        26.88
+        -4.94,
+        28.44
       ],
       "separable_from_zero": false,
       "reading": "decoration (\u2264$25; CI tight around 0)"
     },
     "stack": {
-      "edge": 13.88,
+      "edge": -0.0,
       "ci95": [
-        4.0,
-        24.12
+        -0.0,
+        -0.0
       ],
-      "separable_from_zero": true,
-      "reading": "EARNS (+14, CI excludes 0)"
+      "separable_from_zero": false,
+      "reading": "decoration (\u2264$25; CI tight around 0)"
     }
   },
   "all_adjusters_together": {
-    "edge": -298.62,
+    "edge": -323.62,
     "ci95": [
-      -330.69,
-      -267.56
+      -354.0,
+      -293.94
     ],
     "separable_from_zero": true
   },
@@ -150,46 +150,46 @@
     },
     {
       "w": 0.5,
-      "edge": 0.44,
+      "edge": 0.75,
       "ci95": [
-        -1.25,
-        2.06
+        -0.56,
+        2.25
       ],
       "separable_from_zero": false
     },
     {
       "w": 1.0,
-      "edge": 0.69,
+      "edge": 5.5,
       "ci95": [
-        -11.25,
-        12.25
+        -5.81,
+        16.69
       ],
       "separable_from_zero": false
     },
     {
       "w": 1.5,
-      "edge": -87.5,
+      "edge": -96.06,
       "ci95": [
-        -107.31,
-        -67.81
+        -115.94,
+        -76.5
       ],
       "separable_from_zero": true
     },
     {
       "w": 2.0,
-      "edge": -90.06,
+      "edge": -95.0,
       "ci95": [
-        -109.56,
-        -69.94
+        -115.38,
+        -75.25
       ],
       "separable_from_zero": true
     },
     {
       "w": 3.0,
-      "edge": -89.56,
+      "edge": -97.0,
       "ci95": [
-        -108.94,
-        -69.5
+        -117.31,
+        -78.0
       ],
       "separable_from_zero": true
     }
@@ -206,64 +206,64 @@
     },
     {
       "w": 0.5,
-      "edge": -24.25,
+      "edge": -11.06,
       "ci95": [
-        -41.94,
-        -6.62
+        -27.06,
+        5.44
       ],
-      "separable_from_zero": true
+      "separable_from_zero": false
     },
     {
       "w": 1.0,
-      "edge": -93.19,
+      "edge": -128.75,
       "ci95": [
-        -117.0,
-        -70.0
+        -152.81,
+        -104.69
       ],
       "separable_from_zero": true
     },
     {
       "w": 1.5,
-      "edge": -122.94,
+      "edge": -134.06,
       "ci95": [
-        -146.44,
-        -98.69
+        -158.19,
+        -110.62
       ],
       "separable_from_zero": true
     },
     {
       "w": 2.0,
-      "edge": -159.56,
+      "edge": -230.69,
       "ci95": [
-        -185.81,
-        -133.25
+        -257.44,
+        -203.69
       ],
       "separable_from_zero": true
     },
     {
       "w": 3.0,
-      "edge": -216.75,
+      "edge": -324.5,
       "ci95": [
-        -245.5,
-        -190.0
+        -354.81,
+        -295.31
       ],
       "separable_from_zero": true
     }
   ],
   "ceiling_by_payout_component": {
     "weekly_high": {
-      "edge": 13.25,
+      "edge": -30.75,
       "ci95": [
-        6.5,
-        20.25
+        -37.5,
+        -23.75
       ],
       "separable_from_zero": true
     },
     "regular_season": {
-      "edge": -7.5,
+      "edge": -33.12,
       "ci95": [
-        -13.12,
-        -1.56
+        -40.94,
+        -25.62
       ],
       "separable_from_zero": true
     }
@@ -272,11 +272,11 @@
   "hurts": [
     "tier",
     "risk",
+    "ceiling",
     "bye"
   ],
   "decoration": [
-    "need",
-    "ceiling"
+    "need"
   ],
   "instrument_limited": {
     "stack": "grade_room has no within-team weekly correlation \u2014 the stack mechanism is absent, so this arm can't reward it. Sound instrument = exp6/stack_sweep (WINNER +$196 @ dose 0.5)."
@@ -287,5 +287,5 @@
   "frame_note": "Build-up (add one term to the core) is the truth; ablation (remove one from 'full') is CONFOUNDED because 'full' carries the harmful tilts \u2014 e.g. ceiling reads +150 in ablation but \u22125 in build-up: in 'full' it looks good only by partially offsetting tier/risk damage. Read build-up.",
   "prereg_outcome": "Cory's prior (need earns, most others don't) \u2014 CONFIRMED, with one correction: even the additive need-WEIGHT is decoration; it's the MASK (always on) that earns. My prereg guess that CEILING earns via weekly-high \u2014 NOT supported on the clean core (weekly-high ~0); the apparent weekly-high gain was a confound of the ablation-from-full frame.",
   "draft_day_auto": "mask ON (earner) + value anchor 1.0 (earner) + STACK ~0.5 (exp6 winner, the one adjuster that earns \u2014 its mechanism just isn't in THIS harness); need/ceiling/bye ~0 (decoration), tier/risk 0 (measured drag). The panel collapses to mask + value + a stack tilt.",
-  "verdict": "Core (mask + value anchor) = $908. Adding to the core: EARNS nothing; HURTS tier, risk, bye; decoration need, ceiling; stack INSTRUMENT-LIMITED (defer to exp6/stack_sweep, WINNER +$196). Ceiling's gain IS via weekly-high (+13 CI[6.5, 20.25]), ~0 on RS (-8 CI[-13.12, -1.56]) \u2014 the shape mechanism. Value anchor is decisive (removing it from full costs +307 CI[276.38, 339.44])."
+  "verdict": "Core (mask + value anchor) = $887. Adding to the core: EARNS nothing; HURTS tier, risk, ceiling, bye; decoration need; stack INSTRUMENT-LIMITED (defer to exp6/stack_sweep, WINNER +$196). Ceiling shows NO clean weekly-high gain on the core (wk-high -31 CI[-37.5, -23.75], RS -33 CI[-40.94, -25.62]) \u2014 my prereg guess did NOT survive de-confounding. Value anchor is decisive (removing it from full costs +156 CI[132.12, 181.31])."
 }

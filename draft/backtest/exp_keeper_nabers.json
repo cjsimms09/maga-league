@@ -10,22 +10,22 @@
   "candidates": {
     "Chase": {
       "pos": "WR",
-      "proj_mean": 271.8,
-      "vorp": 101.5,
+      "proj_mean": 257.3,
+      "vorp": 86.97,
       "adp": 3.0,
       "years_exp": 5
     },
     "Henry": {
       "pos": "RB",
-      "proj_mean": 259.1,
-      "vorp": 78.05,
+      "proj_mean": 254.6,
+      "vorp": 73.47,
       "adp": 16.3,
       "years_exp": 10
     },
     "Walker": {
       "pos": "RB",
-      "proj_mean": 233.8,
-      "vorp": 52.72,
+      "proj_mean": 255.2,
+      "vorp": 74.09,
       "adp": 15.7,
       "years_exp": 4
     },
@@ -45,39 +45,12 @@
         "Walker"
       ],
       "k": 3,
-      "keeper_vorp": 232.27,
+      "keeper_vorp": 234.53,
       "cost_vorp": 202.19,
-      "surplus": 30.08,
+      "surplus": 32.34,
       "has_nabers": false,
       "rb_kept": 2,
       "wr_kept": 1
-    },
-    {
-      "slate": [
-        "Chase",
-        "Henry"
-      ],
-      "k": 2,
-      "keeper_vorp": 179.55,
-      "cost_vorp": 165.99,
-      "surplus": 13.56,
-      "has_nabers": false,
-      "rb_kept": 1,
-      "wr_kept": 1
-    },
-    {
-      "slate": [
-        "Chase",
-        "Henry",
-        "Nabers"
-      ],
-      "k": 3,
-      "keeper_vorp": 204.75,
-      "cost_vorp": 202.19,
-      "surplus": 2.56,
-      "has_nabers": true,
-      "rb_kept": 1,
-      "wr_kept": 2
     },
     {
       "slate": [],
@@ -91,25 +64,26 @@
     },
     {
       "slate": [
-        "Chase"
+        "Chase",
+        "Walker"
       ],
-      "k": 1,
-      "keeper_vorp": 101.5,
-      "cost_vorp": 103.91,
-      "surplus": -2.41,
+      "k": 2,
+      "keeper_vorp": 161.06,
+      "cost_vorp": 165.99,
+      "surplus": -4.93,
       "has_nabers": false,
-      "rb_kept": 0,
+      "rb_kept": 1,
       "wr_kept": 1
     },
     {
       "slate": [
         "Chase",
-        "Walker"
+        "Henry"
       ],
       "k": 2,
-      "keeper_vorp": 154.22,
+      "keeper_vorp": 160.44,
       "cost_vorp": 165.99,
-      "surplus": -11.77,
+      "surplus": -5.55,
       "has_nabers": false,
       "rb_kept": 1,
       "wr_kept": 1
@@ -121,36 +95,88 @@
         "Nabers"
       ],
       "k": 3,
-      "keeper_vorp": 179.42,
+      "keeper_vorp": 186.26,
       "cost_vorp": 202.19,
-      "surplus": -22.77,
+      "surplus": -15.93,
       "has_nabers": true,
       "rb_kept": 1,
       "wr_kept": 2
+    },
+    {
+      "slate": [
+        "Chase",
+        "Henry",
+        "Nabers"
+      ],
+      "k": 3,
+      "keeper_vorp": 185.64,
+      "cost_vorp": 202.19,
+      "surplus": -16.55,
+      "has_nabers": true,
+      "rb_kept": 1,
+      "wr_kept": 2
+    },
+    {
+      "slate": [
+        "Chase"
+      ],
+      "k": 1,
+      "keeper_vorp": 86.97,
+      "cost_vorp": 103.91,
+      "surplus": -16.94,
+      "has_nabers": false,
+      "rb_kept": 0,
+      "wr_kept": 1
+    },
+    {
+      "slate": [
+        "Henry",
+        "Walker"
+      ],
+      "k": 2,
+      "keeper_vorp": 147.56,
+      "cost_vorp": 165.99,
+      "surplus": -18.43,
+      "has_nabers": false,
+      "rb_kept": 2,
+      "wr_kept": 0
+    },
+    {
+      "slate": [
+        "Henry",
+        "Walker",
+        "Nabers"
+      ],
+      "k": 3,
+      "keeper_vorp": 172.76,
+      "cost_vorp": 202.19,
+      "surplus": -29.43,
+      "has_nabers": true,
+      "rb_kept": 2,
+      "wr_kept": 1
+    },
+    {
+      "slate": [
+        "Walker"
+      ],
+      "k": 1,
+      "keeper_vorp": 74.09,
+      "cost_vorp": 103.91,
+      "surplus": -29.82,
+      "has_nabers": false,
+      "rb_kept": 1,
+      "wr_kept": 0
     },
     {
       "slate": [
         "Henry"
       ],
       "k": 1,
-      "keeper_vorp": 78.05,
+      "keeper_vorp": 73.47,
       "cost_vorp": 103.91,
-      "surplus": -25.86,
+      "surplus": -30.44,
       "has_nabers": false,
       "rb_kept": 1,
-      "wr_kept": 0
-    },
-    {
-      "slate": [
-        "Henry",
-        "Walker"
-      ],
-      "k": 2,
-      "keeper_vorp": 130.77,
-      "cost_vorp": 165.99,
-      "surplus": -35.22,
-      "has_nabers": false,
-      "rb_kept": 2,
       "wr_kept": 0
     },
     {
@@ -159,38 +185,25 @@
         "Nabers"
       ],
       "k": 2,
-      "keeper_vorp": 126.7,
+      "keeper_vorp": 112.17,
       "cost_vorp": 165.99,
-      "surplus": -39.29,
+      "surplus": -53.82,
       "has_nabers": true,
       "rb_kept": 0,
       "wr_kept": 2
     },
     {
       "slate": [
-        "Henry",
         "Walker",
         "Nabers"
       ],
-      "k": 3,
-      "keeper_vorp": 155.97,
-      "cost_vorp": 202.19,
-      "surplus": -46.22,
+      "k": 2,
+      "keeper_vorp": 99.29,
+      "cost_vorp": 165.99,
+      "surplus": -66.7,
       "has_nabers": true,
-      "rb_kept": 2,
-      "wr_kept": 1
-    },
-    {
-      "slate": [
-        "Walker"
-      ],
-      "k": 1,
-      "keeper_vorp": 52.72,
-      "cost_vorp": 103.91,
-      "surplus": -51.19,
-      "has_nabers": false,
       "rb_kept": 1,
-      "wr_kept": 0
+      "wr_kept": 1
     },
     {
       "slate": [
@@ -198,9 +211,9 @@
         "Nabers"
       ],
       "k": 2,
-      "keeper_vorp": 103.25,
+      "keeper_vorp": 98.67,
       "cost_vorp": 165.99,
-      "surplus": -62.74,
+      "surplus": -67.32,
       "has_nabers": true,
       "rb_kept": 1,
       "wr_kept": 1
@@ -216,24 +229,11 @@
       "has_nabers": true,
       "rb_kept": 0,
       "wr_kept": 1
-    },
-    {
-      "slate": [
-        "Walker",
-        "Nabers"
-      ],
-      "k": 2,
-      "keeper_vorp": 77.92,
-      "cost_vorp": 165.99,
-      "surplus": -88.07,
-      "has_nabers": true,
-      "rb_kept": 1,
-      "wr_kept": 1
     }
   ],
   "nabers_breakeven_vorp": {
-    "displace_Walker": 52.72,
-    "displace_Henry": 78.05,
+    "displace_Walker": 74.09,
+    "displace_Henry": 73.47,
     "current_nabers_vorp": 25.2
   },
   "nabers_market_implied_vorp": {
@@ -251,7 +251,7 @@
           "Henry",
           "Walker"
         ],
-        "mean_dollars": 863.0,
+        "mean_dollars": 835.5,
         "vs_current": {
           "mean": 0.0,
           "ci95": [
@@ -261,42 +261,15 @@
           "beats": false
         },
         "rb_kept": 2,
-        "rb_drafted_mean": 2.32,
-        "rb_drafted_mean_vorp": -65.4,
+        "rb_drafted_mean": 2.33,
+        "rb_drafted_mean_vorp": -65.5,
         "avg_roster_comp": {
           "DEF": 1.1,
-          "K": 1.2,
+          "K": 1.1,
           "QB": 1.7,
           "RB": 4.3,
-          "TE": 2.6,
-          "WR": 4.1
-        }
-      },
-      {
-        "slate": [
-          "Chase",
-          "Henry",
-          "Nabers"
-        ],
-        "mean_dollars": 788.25,
-        "vs_current": {
-          "mean": -74.75,
-          "ci95": [
-            -96.0,
-            -54.62
-          ],
-          "beats": false
-        },
-        "rb_kept": 1,
-        "rb_drafted_mean": 3.35,
-        "rb_drafted_mean_vorp": -62.8,
-        "avg_roster_comp": {
-          "DEF": 1.1,
-          "K": 1.2,
-          "QB": 1.7,
-          "RB": 4.3,
-          "TE": 2.6,
-          "WR": 4.1
+          "TE": 2.5,
+          "WR": 4.2
         }
       },
       {
@@ -305,25 +278,52 @@
           "Nabers",
           "Walker"
         ],
-        "mean_dollars": 758.5,
+        "mean_dollars": 745.38,
         "vs_current": {
-          "mean": -104.5,
+          "mean": -90.12,
           "ci95": [
-            -130.75,
-            -78.62
+            -115.75,
+            -66.12
           ],
           "beats": false
         },
         "rb_kept": 1,
-        "rb_drafted_mean": 3.35,
-        "rb_drafted_mean_vorp": -62.8,
+        "rb_drafted_mean": 3.36,
+        "rb_drafted_mean_vorp": -63.1,
         "avg_roster_comp": {
           "DEF": 1.1,
-          "K": 1.2,
+          "K": 1.1,
           "QB": 1.7,
-          "RB": 4.3,
-          "TE": 2.6,
-          "WR": 4.1
+          "RB": 4.4,
+          "TE": 2.5,
+          "WR": 4.2
+        }
+      },
+      {
+        "slate": [
+          "Chase",
+          "Henry",
+          "Nabers"
+        ],
+        "mean_dollars": 744.38,
+        "vs_current": {
+          "mean": -91.12,
+          "ci95": [
+            -116.62,
+            -67.5
+          ],
+          "beats": false
+        },
+        "rb_kept": 1,
+        "rb_drafted_mean": 3.36,
+        "rb_drafted_mean_vorp": -63.1,
+        "avg_roster_comp": {
+          "DEF": 1.1,
+          "K": 1.1,
+          "QB": 1.7,
+          "RB": 4.4,
+          "TE": 2.5,
+          "WR": 4.2
         }
       },
       {
@@ -331,25 +331,25 @@
           "Chase",
           "Henry"
         ],
-        "mean_dollars": 736.12,
+        "mean_dollars": 673.88,
         "vs_current": {
-          "mean": -126.88,
+          "mean": -161.62,
           "ci95": [
-            -159.88,
-            -94.75
+            -195.25,
+            -130.25
           ],
           "beats": false
         },
         "rb_kept": 1,
-        "rb_drafted_mean": 3.08,
+        "rb_drafted_mean": 3.1,
         "rb_drafted_mean_vorp": -61.9,
         "avg_roster_comp": {
           "DEF": 1.0,
-          "K": 1.2,
-          "QB": 1.6,
+          "K": 1.1,
+          "QB": 1.5,
           "RB": 4.1,
           "TE": 2.5,
-          "WR": 3.6
+          "WR": 3.7
         }
       }
     ]
@@ -362,30 +362,30 @@
     },
     "Chase|Henry|Nabers": {
       "vs_current_no_oppkeepers": {
-        "mean": -87.5,
+        "mean": -121.0,
         "ci95": [
-          -121.25,
-          -55.75
+          -161.0,
+          -84.0
         ],
         "beats": false
       }
     },
     "Chase|Nabers|Walker": {
       "vs_current_no_oppkeepers": {
-        "mean": -125.0,
+        "mean": -120.0,
         "ci95": [
-          -164.75,
-          -88.0
+          -160.25,
+          -82.5
         ],
         "beats": false
       }
     },
     "Chase|Henry": {
       "vs_current_no_oppkeepers": {
-        "mean": -150.5,
+        "mean": -158.5,
         "ci95": [
-          -194.5,
-          -104.5
+          -205.75,
+          -111.0
         ],
         "beats": false
       }
@@ -393,20 +393,20 @@
   },
   "experience_bias_probe": {
     "rookie(0)": {
-      "n": 92,
-      "mean_rank_gap_vorp_minus_adp": 20.1
+      "n": 152,
+      "mean_rank_gap_vorp_minus_adp": 33.9
     },
     "2nd-yr(1)": {
-      "n": 84,
-      "mean_rank_gap_vorp_minus_adp": 19.3
+      "n": 105,
+      "mean_rank_gap_vorp_minus_adp": -9.3
     },
     "3rd-yr(2)": {
-      "n": 65,
-      "mean_rank_gap_vorp_minus_adp": 14.7
+      "n": 85,
+      "mean_rank_gap_vorp_minus_adp": 22.1
     },
     "vet(3+)": {
-      "n": 332,
-      "mean_rank_gap_vorp_minus_adp": -13.3
+      "n": 349,
+      "mean_rank_gap_vorp_minus_adp": -17.4
     }
   },
   "caveats": [
