@@ -12,7 +12,7 @@
         "cards": {
           "our_blend": {
             "n": 458,
-            "mae": 57.13,
+            "mae": 57.15,
             "rank_corr": 0.577,
             "top_decile": {
               "n": 458,
@@ -23,7 +23,7 @@
               "QB": {
                 "n": 68,
                 "mae": 125.47,
-                "rank_corr": 0.541,
+                "rank_corr": 0.539,
                 "top_decile": {
                   "n": 68,
                   "k": 7,
@@ -32,8 +32,8 @@
               },
               "RB": {
                 "n": 105,
-                "mae": 58.85,
-                "rank_corr": 0.693,
+                "mae": 58.93,
+                "rank_corr": 0.692,
                 "top_decile": {
                   "n": 105,
                   "k": 10,
@@ -43,7 +43,7 @@
               "WR": {
                 "n": 172,
                 "mae": 46.6,
-                "rank_corr": 0.667,
+                "rank_corr": 0.668,
                 "top_decile": {
                   "n": 172,
                   "k": 17,
@@ -52,8 +52,8 @@
               },
               "TE": {
                 "n": 97,
-                "mae": 33.42,
-                "rank_corr": 0.614,
+                "mae": 33.45,
+                "rank_corr": 0.611,
                 "top_decile": {
                   "n": 97,
                   "k": 10,
@@ -96,7 +96,7 @@
               "QB": {
                 "n": 68,
                 "mae": 91.05,
-                "rank_corr": 0.616,
+                "rank_corr": 0.615,
                 "top_decile": {
                   "n": 68,
                   "k": 7,
@@ -106,7 +106,7 @@
               "RB": {
                 "n": 105,
                 "mae": 46.68,
-                "rank_corr": 0.757,
+                "rank_corr": 0.758,
                 "top_decile": {
                   "n": 105,
                   "k": 10,
@@ -126,7 +126,7 @@
               "TE": {
                 "n": 97,
                 "mae": 27.36,
-                "rank_corr": 0.685,
+                "rank_corr": 0.684,
                 "top_decile": {
                   "n": 97,
                   "k": 10,
@@ -270,7 +270,7 @@
         "cards": {
           "our_blend": {
             "n": 455,
-            "mae": 56.75,
+            "mae": 56.77,
             "rank_corr": 0.603,
             "top_decile": {
               "n": 455,
@@ -290,8 +290,8 @@
               },
               "RB": {
                 "n": 112,
-                "mae": 60.02,
-                "rank_corr": 0.524,
+                "mae": 60.1,
+                "rank_corr": 0.523,
                 "top_decile": {
                   "n": 112,
                   "k": 11,
@@ -301,7 +301,7 @@
               "WR": {
                 "n": 164,
                 "mae": 46.97,
-                "rank_corr": 0.754,
+                "rank_corr": 0.753,
                 "top_decile": {
                   "n": 164,
                   "k": 16,
@@ -310,8 +310,8 @@
               },
               "TE": {
                 "n": 91,
-                "mae": 33.59,
-                "rank_corr": 0.642,
+                "mae": 33.6,
+                "rank_corr": 0.645,
                 "top_decile": {
                   "n": 91,
                   "k": 9,
@@ -384,7 +384,7 @@
               "TE": {
                 "n": 91,
                 "mae": 26.97,
-                "rank_corr": 0.723,
+                "rank_corr": 0.724,
                 "top_decile": {
                   "n": 91,
                   "k": 9,
