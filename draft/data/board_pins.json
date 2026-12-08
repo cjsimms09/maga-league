@@ -976,12 +976,12 @@
   },
   {
    "observed_at": "2026-12-08",
-   "commit": "f707e6dcb7146ab5634818919659a7314321cfae",
+   "commit": "3da3fbfe3622c0a144c1d4c0b2c1f56cd7bec5b3",
    "path": "public/draft_data.json",
    "sha256": "939a2e8f5d4b20e8dcdd0853eb736a7c2387aace6aac581d2962ac3332dd21c2",
    "n_players": 806,
    "built_at": "2026-12-05T22:00:06Z",
-   "recover_with": "git show f707e6dcb7146ab5634818919659a7314321cfae:public/draft_data.json"
+   "recover_with": "git show 3da3fbfe3622c0a144c1d4c0b2c1f56cd7bec5b3:public/draft_data.json"
   }
  ],
  "population": {
