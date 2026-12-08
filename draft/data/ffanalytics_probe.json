@@ -3,10 +3,10 @@
   "_note": "RAW ROWS ONLY. Nothing here is averaged, scored, or allowed near proj_mean. ffanalytics does NOT scrape Draft Sharks — it scrapes FantasySharks, a different company.",
   "season": 2026,
   "week": 0,
-  "scraped_at": "2026-12-07T19:06:21Z",
+  "scraped_at": "2026-12-08T18:08:44Z",
   "sources_asked": ["CBS", "ESPN", "FantasyPros", "FantasySharks", "FFToday", "FleaFlicker", "NumberFire", "FantasyFootballNerd", "NFL", "RTSports", "Walterfootball", "FantasyData"],
   "sources_returning_rows": ["CBS", "ESPN", "NumberFire"],
-  "total_rows": 1516,
+  "total_rows": 1517,
   "per_source": {
     "CBS": {
       "ok": true,
@@ -81,9 +81,9 @@
     },
     "NumberFire": {
       "ok": true,
-      "rows": 680,
+      "rows": 681,
       "positions": {
-        "QB": 91,
+        "QB": 92,
         "RB": 156,
         "WR": 223,
         "TE": 146,
