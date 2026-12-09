@@ -361,12 +361,42 @@
    "props_vs_actual": 0.9,
    "props_priced": 11,
    "props_would_flip": false
+  },
+  {
+   "week": 13,
+   "actual": 143.76,
+   "ceiling": 149.16,
+   "left_on_bench": 5.4,
+   "starters_actual": [
+    "QB:11560",
+    "RB:8151",
+    "RB:9753",
+    "WR:7564",
+    "WR:10229",
+    "TE:12506",
+    "WR:12501",
+    "K:11786",
+    "DEF:TB"
+   ],
+   "opponent": "Sadbru",
+   "opponent_points": 96.22,
+   "result": "W",
+   "margin": 47.54,
+   "ceiling_would_flip": false,
+   "champion": 88.02,
+   "champion_vs_actual": -55.74,
+   "champion_priced": 12,
+   "champion_would_flip": false,
+   "props": 136.12,
+   "props_vs_actual": -7.64,
+   "props_priced": 10,
+   "props_would_flip": false
   }
  ],
  "summary": {
-  "weeks_graded": 12,
-  "left_on_bench_per_week": 11.58,
-  "champion_vs_actual_per_week": -14.85,
-  "props_vs_actual_per_week": 0.68
+  "weeks_graded": 13,
+  "left_on_bench_per_week": 11.11,
+  "champion_vs_actual_per_week": -18.0,
+  "props_vs_actual_per_week": -0.07
  }
 }
