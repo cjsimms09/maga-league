@@ -21,17 +21,19 @@
   ],
   "td_fold": "0.5/1.5 TD over-unders de-vigged and folded to EXPECTED TDs (Poisson); every position (register 467, since 2026-09-02); any_td scored as rush_td unless a per-type TD line is quoted",
   "counts": {
-   "sleeper_players": 187,
-   "underdog_filled_players": 40,
-   "priced": 204,
+   "sleeper_players": 194,
+   "underdog_filled_players": 38,
+   "priced": 208,
    "sleeper_qbs_with_pass_yds": 29,
-   "unmatched": 2
+   "unmatched": 2,
+   "carried_from_earlier_run": 1
   },
   "self_check": "passed",
+  "merge": "players no longer quoted keep their earlier row (carried_from); quoted players take the new line",
   "spread": {
    "source": "draft/data/props_residual_sd.json",
-   "stamped": 204,
-   "of": 204
+   "stamped": 209,
+   "of": 209
   }
  },
  "players": {
@@ -39,12 +41,12 @@
    "name": "Tommy DeVito",
    "team": "NE",
    "pos": "QB",
-   "points": 10.69,
+   "points": 10.79,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 0.5,
     "pass_yd": 178.5,
-    "rush_yd": 15.5
+    "rush_yd": 16.5
    },
    "markets_used": [
     "player_pass_interceptions",
@@ -56,7 +58,7 @@
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 0.5,
     "player_pass_yds": 178.5,
-    "player_rush_yds": 15.5
+    "player_rush_yds": 16.5
    },
    "sources": {
     "player_pass_interceptions": "sleeper_picks",
@@ -70,11 +72,11 @@
    "name": "Kirk Cousins",
    "team": "MIN",
    "pos": "QB",
-   "points": 17.47,
+   "points": 17.51,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 1.5,
-    "pass_yd": 235.5,
+    "pass_yd": 236.5,
     "rush_yd": 0.5
    },
    "markets_used": [
@@ -86,7 +88,7 @@
    "lines": {
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
-    "player_pass_yds": 235.5,
+    "player_pass_yds": 236.5,
     "player_rush_yds": 0.5
    },
    "sources": {
@@ -123,6 +125,29 @@
     "player_receptions": "underdog"
    },
    "sd": 4.57
+  },
+  "12496": {
+   "name": "Tai Felton",
+   "team": "MIN",
+   "pos": "WR",
+   "points": 1.8,
+   "stat_line": {
+    "rec_yd": 10.5,
+    "rec": 1.5
+   },
+   "markets_used": [
+    "player_reception_yds",
+    "player_receptions"
+   ],
+   "lines": {
+    "player_reception_yds": 10.5,
+    "player_receptions": 1.5
+   },
+   "sources": {
+    "player_reception_yds": "sleeper_picks",
+    "player_receptions": "sleeper_picks"
+   },
+   "sd": 4.21
   },
   "13421": {
    "name": "Eli Raridon",
@@ -174,9 +199,9 @@
    "name": "Mack Hollins",
    "team": "NE",
    "pos": "WR",
-   "points": 4.1,
+   "points": 4.2,
    "stat_line": {
-    "rec_yd": 28.5,
+    "rec_yd": 29.5,
     "rec": 2.5
    },
    "markets_used": [
@@ -184,25 +209,25 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 28.5,
+    "player_reception_yds": 29.5,
     "player_receptions": 2.5
    },
    "sources": {
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 4.86
+   "sd": 4.89
   },
   "4199": {
    "name": "Aaron Jones Sr.",
    "team": "MIN",
    "pos": "RB",
-   "points": 8.09,
+   "points": 8.21,
    "stat_line": {
-    "any_td": 0.49,
+    "any_td": 0.494,
     "rec_yd": 9.5,
     "rec": 1.5,
-    "rush_yd": 34.5
+    "rush_yd": 35.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -211,10 +236,10 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.4895,
+    "player_anytime_td": 0.4939,
     "player_reception_yds": 9.5,
     "player_receptions": 1.5,
-    "player_rush_yds": 34.5
+    "player_rush_yds": 35.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
@@ -222,16 +247,16 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 5.75
+   "sd": 5.78
   },
   "5844": {
    "name": "T.J. Hockenson",
    "team": "MIN",
    "pos": "TE",
-   "points": 8.7,
+   "points": 8.62,
    "stat_line": {
-    "any_td": 0.333,
-    "rec_yd": 44.5,
+    "any_td": 0.336,
+    "rec_yd": 43.5,
     "rec": 4.5
    },
    "markets_used": [
@@ -240,8 +265,8 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3332,
-    "player_reception_yds": 44.5,
+    "player_anytime_td": 0.3365,
+    "player_reception_yds": 43.5,
     "player_receptions": 4.5
    },
    "sources": {
@@ -249,16 +274,16 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.12
+   "sd": 6.09
   },
   "6794": {
    "name": "Justin Jefferson",
    "team": "MIN",
    "pos": "WR",
-   "points": 15.11,
+   "points": 15.28,
    "stat_line": {
-    "any_td": 0.502,
-    "rec_yd": 83.5,
+    "any_td": 0.514,
+    "rec_yd": 84.5,
     "rec": 7.5
    },
    "markets_used": [
@@ -267,8 +292,8 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.5019,
-    "player_reception_yds": 83.5,
+    "player_anytime_td": 0.5145,
+    "player_reception_yds": 84.5,
     "player_receptions": 7.5
    },
    "sources": {
@@ -276,15 +301,15 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 7.95
+   "sd": 8.0
   },
   "7611": {
    "name": "Rhamondre Stevenson",
    "team": "NE",
    "pos": "RB",
-   "points": 12.83,
+   "points": 12.81,
    "stat_line": {
-    "any_td": 0.613,
+    "any_td": 0.61,
     "rec_yd": 20.5,
     "rec": 3.5,
     "rush_yd": 53.5
@@ -296,7 +321,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.6127,
+    "player_anytime_td": 0.6103,
     "player_reception_yds": 20.5,
     "player_receptions": 3.5,
     "player_rush_yds": 53.5
@@ -336,12 +361,12 @@
    "name": "Jordan Mason",
    "team": "MIN",
    "pos": "RB",
-   "points": 7.77,
+   "points": 7.82,
    "stat_line": {
-    "any_td": 0.436,
+    "any_td": 0.429,
     "rec": 0.5,
     "rush_yd": 48.5,
-    "rec_yd": 0.5
+    "rec_yd": 1.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -350,10 +375,10 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.4358,
+    "player_anytime_td": 0.429,
     "player_receptions": 0.5,
     "player_rush_yds": 48.5,
-    "player_reception_yds": 0.5
+    "player_reception_yds": 1.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
@@ -361,39 +386,39 @@
     "player_rush_yds": "sleeper_picks",
     "player_reception_yds": "underdog"
    },
-   "sd": 5.69
+   "sd": 5.7
   },
   "9501": {
    "name": "DeMario Douglas",
    "team": "NE",
    "pos": "WR",
-   "points": 4.6,
+   "points": 4.0,
    "stat_line": {
-    "rec_yd": 28.5,
-    "rec": 3.5
+    "rec_yd": 27.5,
+    "rec": 2.5
    },
    "markets_used": [
     "player_reception_yds",
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 28.5,
-    "player_receptions": 3.5
+    "player_reception_yds": 27.5,
+    "player_receptions": 2.5
    },
    "sources": {
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 5.0
+   "sd": 4.83
   },
   "9756": {
    "name": "Jordan Addison",
    "team": "MIN",
    "pos": "WR",
-   "points": 7.34,
+   "points": 7.47,
    "stat_line": {
-    "any_td": 0.29,
-    "rec_yd": 38.5,
+    "any_td": 0.295,
+    "rec_yd": 39.5,
     "rec": 3.5
    },
    "markets_used": [
@@ -402,8 +427,8 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.2899,
-    "player_reception_yds": 38.5,
+    "player_anytime_td": 0.2951,
+    "player_reception_yds": 39.5,
     "player_receptions": 3.5
    },
    "sources": {
@@ -411,15 +436,15 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 5.77
+   "sd": 5.8
   },
   "11584": {
    "name": "Bucky Irving",
    "team": "TB",
    "pos": "RB",
-   "points": 17.56,
+   "points": 17.47,
    "stat_line": {
-    "any_td": 0.835,
+    "any_td": 0.82,
     "rec_yd": 19.5,
     "rec": 3.5,
     "rush_yd": 88.5
@@ -431,7 +456,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.8354,
+    "player_anytime_td": 0.82,
     "player_reception_yds": 19.5,
     "player_receptions": 3.5,
     "player_rush_yds": 88.5
@@ -448,9 +473,9 @@
    "name": "Emeka Egbuka",
    "team": "TB",
    "pos": "WR",
-   "points": 7.92,
+   "points": 7.78,
    "stat_line": {
-    "any_td": 0.353,
+    "any_td": 0.33,
     "rec_yd": 40.5,
     "rec": 3.5
    },
@@ -460,7 +485,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3529,
+    "player_anytime_td": 0.3295,
     "player_reception_yds": 40.5,
     "player_receptions": 3.5
    },
@@ -469,7 +494,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 5.93
+   "sd": 5.89
   },
   "13293": {
    "name": "Ja'Kobi Lane",
@@ -498,9 +523,9 @@
    "name": "Ted Hurst III",
    "team": "TB",
    "pos": "WR",
-   "points": 3.2,
+   "points": 3.3,
    "stat_line": {
-    "rec_yd": 24.5,
+    "rec_yd": 25.5,
     "rec": 1.5
    },
    "markets_used": [
@@ -508,14 +533,14 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 24.5,
+    "player_reception_yds": 25.5,
     "player_receptions": 1.5
    },
    "sources": {
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 4.61
+   "sd": 4.63
   },
   "13324": {
    "name": "Matt Hibner",
@@ -544,9 +569,9 @@
    "name": "Derrick Henry",
    "team": "BAL",
    "pos": "RB",
-   "points": 13.09,
+   "points": 13.18,
    "stat_line": {
-    "any_td": 0.79,
+    "any_td": 0.805,
     "rec_yd": 10.5,
     "rec": 2.5,
     "rush_yd": 60.5
@@ -558,7 +583,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.7896,
+    "player_anytime_td": 0.8047,
     "player_reception_yds": 10.5,
     "player_receptions": 2.5,
     "player_rush_yds": 60.5
@@ -569,18 +594,18 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 6.77
+   "sd": 6.79
   },
   "3257": {
    "name": "Jacoby Brissett",
    "team": "BAL",
    "pos": "QB",
-   "points": 18.17,
+   "points": 18.27,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 1.5,
     "pass_yd": 245.5,
-    "rush_yd": 3.5
+    "rush_yd": 4.5
    },
    "markets_used": [
     "player_pass_interceptions",
@@ -592,7 +617,7 @@
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
     "player_pass_yds": 245.5,
-    "player_rush_yds": 3.5
+    "player_rush_yds": 4.5
    },
    "sources": {
     "player_pass_interceptions": "sleeper_picks",
@@ -600,7 +625,7 @@
     "player_pass_yds": "sleeper_picks",
     "player_rush_yds": "underdog"
    },
-   "sd": 9.19
+   "sd": 9.2
   },
   "4037": {
    "name": "Chris Godwin Jr.",
@@ -629,11 +654,11 @@
    "name": "Baker Mayfield",
    "team": "TB",
    "pos": "QB",
-   "points": 17.77,
+   "points": 17.81,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 1.5,
-    "pass_yd": 205.5,
+    "pass_yd": 206.5,
     "rush_yd": 15.5
    },
    "markets_used": [
@@ -645,7 +670,7 @@
    "lines": {
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
-    "player_pass_yds": 205.5,
+    "player_pass_yds": 206.5,
     "player_rush_yds": 15.5
    },
    "sources": {
@@ -683,9 +708,9 @@
    "name": "Justice Hill",
    "team": "BAL",
    "pos": "RB",
-   "points": 6.79,
+   "points": 6.69,
    "stat_line": {
-    "any_td": 0.323,
+    "any_td": 0.307,
     "rec_yd": 16.5,
     "rec": 2.5,
     "rush_yd": 19.5
@@ -697,7 +722,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.3228,
+    "player_anytime_td": 0.3073,
     "player_reception_yds": 16.5,
     "player_receptions": 2.5,
     "player_rush_yds": 19.5
@@ -708,7 +733,7 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 5.49
+   "sd": 5.47
   },
   "7571": {
    "name": "Rashod Bateman",
@@ -760,9 +785,9 @@
    "name": "Zay Flowers",
    "team": "BAL",
    "pos": "WR",
-   "points": 13.01,
+   "points": 12.92,
    "stat_line": {
-    "any_td": 0.451,
+    "any_td": 0.437,
     "rec_yd": 75.5,
     "rec": 5.5
    },
@@ -772,7 +797,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.4512,
+    "player_anytime_td": 0.4372,
     "player_reception_yds": 75.5,
     "player_receptions": 5.5
    },
@@ -781,18 +806,18 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 7.36
+   "sd": 7.33
   },
   "11562": {
    "name": "Spencer Rattler",
    "team": "NO",
    "pos": "QB",
-   "points": 17.47,
+   "points": 17.37,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 1.5,
     "pass_yd": 190.5,
-    "rush_yd": 18.5
+    "rush_yd": 17.5
    },
    "markets_used": [
     "player_pass_interceptions",
@@ -804,7 +829,7 @@
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
     "player_pass_yds": 190.5,
-    "player_rush_yds": 18.5
+    "player_rush_yds": 17.5
    },
    "sources": {
     "player_pass_interceptions": "sleeper_picks",
@@ -812,16 +837,16 @@
     "player_pass_yds": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 9.1
+   "sd": 9.09
   },
   "11579": {
    "name": "Audric Estime",
    "team": "NO",
    "pos": "RB",
-   "points": 6.24,
+   "points": 6.05,
    "stat_line": {
-    "any_td": 0.299,
-    "rush_yd": 39.5,
+    "any_td": 0.3,
+    "rush_yd": 37.5,
     "rec_yd": 2.5,
     "rec": 0.5
    },
@@ -832,8 +857,8 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.2988,
-    "player_rush_yds": 39.5,
+    "player_anytime_td": 0.2996,
+    "player_rush_yds": 37.5,
     "player_reception_yds": 2.5,
     "player_receptions": 0.5
    },
@@ -843,15 +868,15 @@
     "player_reception_yds": "underdog",
     "player_receptions": "underdog"
    },
-   "sd": 5.38
+   "sd": 5.34
   },
   "11646": {
    "name": "Jalen Coker",
    "team": "CAR",
    "pos": "WR",
-   "points": 8.58,
+   "points": 8.75,
    "stat_line": {
-    "any_td": 0.33,
+    "any_td": 0.359,
     "rec_yd": 48.5,
     "rec": 3.5
    },
@@ -861,7 +886,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3304,
+    "player_anytime_td": 0.3594,
     "player_reception_yds": 48.5,
     "player_receptions": 3.5
    },
@@ -870,7 +895,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.12
+   "sd": 6.16
   },
   "11834": {
    "name": "Devaughn Vele",
@@ -899,9 +924,9 @@
    "name": "Tetairoa McMillan",
    "team": "CAR",
    "pos": "WR",
-   "points": 12.46,
+   "points": 12.48,
    "stat_line": {
-    "any_td": 0.494,
+    "any_td": 0.497,
     "rec_yd": 67.5,
     "rec": 5.5
    },
@@ -911,7 +936,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.4939,
+    "player_anytime_td": 0.4974,
     "player_reception_yds": 67.5,
     "player_receptions": 5.5
    },
@@ -1018,9 +1043,9 @@
    "name": "Travis Etienne Jr.",
    "team": "NO",
    "pos": "RB",
-   "points": 9.71,
+   "points": 9.42,
    "stat_line": {
-    "any_td": 0.527,
+    "any_td": 0.478,
     "rec_yd": 8.5,
     "rec": 1.5,
     "rush_yd": 49.5
@@ -1032,7 +1057,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.5274,
+    "player_anytime_td": 0.4775,
     "player_reception_yds": 8.5,
     "player_receptions": 1.5,
     "player_rush_yds": 49.5
@@ -1043,7 +1068,7 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 6.08
+   "sd": 6.02
   },
   "7594": {
    "name": "Chuba Hubbard",
@@ -1103,9 +1128,9 @@
    "name": "Chris Olave",
    "team": "NO",
    "pos": "WR",
-   "points": 10.63,
+   "points": 10.65,
    "stat_line": {
-    "any_td": 0.355,
+    "any_td": 0.359,
     "rec_yd": 57.5,
     "rec": 5.5
    },
@@ -1115,7 +1140,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.355,
+    "player_anytime_td": 0.3594,
     "player_reception_yds": 57.5,
     "player_receptions": 5.5
    },
@@ -1124,7 +1149,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.69
+   "sd": 6.7
   },
   "9228": {
    "name": "Bryce Young",
@@ -1257,11 +1282,11 @@
    "name": "Emmett Johnson",
    "team": "KC",
    "pos": "RB",
-   "points": 3.65,
+   "points": 3.75,
    "stat_line": {
     "rec_yd": 15.5,
     "rec": 2.5,
-    "rush_yd": 8.5
+    "rush_yd": 9.5
    },
    "markets_used": [
     "player_reception_yds",
@@ -1271,14 +1296,14 @@
    "lines": {
     "player_reception_yds": 15.5,
     "player_receptions": 2.5,
-    "player_rush_yds": 8.5
+    "player_rush_yds": 9.5
    },
    "sources": {
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 4.85
+   "sd": 4.87
   },
   "13413": {
    "name": "Cyrus Allen",
@@ -1307,10 +1332,10 @@
    "name": "Travis Kelce",
    "team": "KC",
    "pos": "TE",
-   "points": 8.41,
+   "points": 8.29,
    "stat_line": {
-    "any_td": 0.351,
-    "rec_yd": 45.5,
+    "any_td": 0.348,
+    "rec_yd": 44.5,
     "rec": 3.5
    },
    "markets_used": [
@@ -1319,8 +1344,8 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3509,
-    "player_reception_yds": 45.5,
+    "player_anytime_td": 0.3475,
+    "player_reception_yds": 44.5,
     "player_receptions": 3.5
    },
    "sources": {
@@ -1328,17 +1353,17 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.01
+   "sd": 5.96
   },
   "4046": {
    "name": "Patrick Mahomes",
    "team": "KC",
    "pos": "QB",
-   "points": 19.73,
+   "points": 19.69,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 1.5,
-    "pass_yd": 264.5,
+    "pass_yd": 263.5,
     "rush_yd": 11.5
    },
    "markets_used": [
@@ -1350,7 +1375,7 @@
    "lines": {
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
-    "player_pass_yds": 264.5,
+    "player_pass_yds": 263.5,
     "player_rush_yds": 11.5
    },
    "sources": {
@@ -1359,15 +1384,15 @@
     "player_pass_yds": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 9.39
+   "sd": 9.38
   },
   "4147": {
    "name": "Samaje Perine",
    "team": "CIN",
    "pos": "RB",
-   "points": 6.57,
+   "points": 6.54,
    "stat_line": {
-    "any_td": 0.336,
+    "any_td": 0.332,
     "rec": 1.5,
     "rush_yd": 32.5,
     "rec_yd": 5.5
@@ -1379,7 +1404,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.3365,
+    "player_anytime_td": 0.3323,
     "player_receptions": 1.5,
     "player_rush_yds": 32.5,
     "player_reception_yds": 5.5
@@ -1390,7 +1415,7 @@
     "player_rush_yds": "sleeper_picks",
     "player_reception_yds": "underdog"
    },
-   "sd": 5.45
+   "sd": 5.44
   },
   "4993": {
    "name": "Mike Gesicki",
@@ -1477,10 +1502,10 @@
    "name": "Ja'Marr Chase",
    "team": "CIN",
    "pos": "WR",
-   "points": 15.97,
+   "points": 16.15,
    "stat_line": {
-    "any_td": 0.628,
-    "rec_yd": 84.5,
+    "any_td": 0.641,
+    "rec_yd": 85.5,
     "rec": 7.5
    },
    "markets_used": [
@@ -1489,8 +1514,8 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.6283,
-    "player_reception_yds": 84.5,
+    "player_anytime_td": 0.6413,
+    "player_reception_yds": 85.5,
     "player_receptions": 7.5
    },
    "sources": {
@@ -1498,7 +1523,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 8.19
+   "sd": 8.24
   },
   "7828": {
    "name": "Noah Gray",
@@ -1527,12 +1552,12 @@
    "name": "Kenneth Walker III",
    "team": "KC",
    "pos": "RB",
-   "points": 16.72,
+   "points": 16.36,
    "stat_line": {
-    "any_td": 0.895,
-    "rec_yd": 17.5,
+    "any_td": 0.869,
+    "rec_yd": 16.5,
     "rec": 2.5,
-    "rush_yd": 83.5
+    "rush_yd": 82.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -1541,10 +1566,10 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.8947,
-    "player_reception_yds": 17.5,
+    "player_anytime_td": 0.8695,
+    "player_reception_yds": 16.5,
     "player_receptions": 2.5,
-    "player_rush_yds": 83.5
+    "player_rush_yds": 82.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
@@ -1558,9 +1583,9 @@
    "name": "Chase Brown",
    "team": "CIN",
    "pos": "RB",
-   "points": 8.9,
+   "points": 8.87,
    "stat_line": {
-    "any_td": 0.408,
+    "any_td": 0.404,
     "rec_yd": 18.5,
     "rec": 3.5,
     "rush_yd": 28.5
@@ -1572,7 +1597,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.408,
+    "player_anytime_td": 0.4042,
     "player_reception_yds": 18.5,
     "player_receptions": 3.5,
     "player_rush_yds": 28.5
@@ -1583,7 +1608,7 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 5.92
+   "sd": 5.91
   },
   "9500": {
    "name": "Josh Downs",
@@ -1616,30 +1641,30 @@
    "name": "Dylan Sampson",
    "team": "CLE",
    "pos": "RB",
-   "points": 2.12,
+   "points": 2.33,
    "stat_line": {
-    "any_td": 0.354
+    "any_td": 0.389
    },
    "markets_used": [
     "player_anytime_td"
    ],
    "lines": {
-    "player_anytime_td": 0.3539
+    "player_anytime_td": 0.3893
    },
    "sources": {
     "player_anytime_td": "sleeper_picks"
    },
-   "sd": 4.54
+   "sd": 4.59
   },
   "12506": {
    "name": "Harold Fannin Jr.",
    "team": "CLE",
    "pos": "TE",
-   "points": 8.61,
+   "points": 7.99,
    "stat_line": {
-    "any_td": 0.352,
+    "any_td": 0.331,
     "rec_yd": 42.5,
-    "rec": 4.5
+    "rec": 3.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -1647,27 +1672,27 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3519,
+    "player_anytime_td": 0.3314,
     "player_reception_yds": 42.5,
-    "player_receptions": 4.5
+    "player_receptions": 3.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.09
+   "sd": 5.85
   },
   "12512": {
    "name": "Quinshon Judkins",
    "team": "CLE",
    "pos": "RB",
-   "points": 10.38,
+   "points": 10.42,
    "stat_line": {
-    "any_td": 0.539,
+    "any_td": 0.545,
+    "rush_yd": 54.5,
     "rec_yd": 9.5,
-    "rec": 1.5,
-    "rush_yd": 54.5
+    "rec": 1.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -1676,29 +1701,29 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.5386,
+    "player_anytime_td": 0.5453,
+    "player_rush_yds": 54.5,
     "player_reception_yds": 9.5,
-    "player_receptions": 1.5,
-    "player_rush_yds": 54.5
+    "player_receptions": 1.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
-    "player_reception_yds": "sleeper_picks",
-    "player_receptions": "sleeper_picks",
-    "player_rush_yds": "sleeper_picks"
+    "player_rush_yds": "underdog",
+    "player_reception_yds": "underdog",
+    "player_receptions": "underdog"
    },
-   "sd": 6.22
+   "sd": 6.23
   },
   "12524": {
    "name": "Shedeur Sanders",
    "team": "CLE",
    "pos": "QB",
-   "points": 18.17,
+   "points": 18.19,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 1.5,
-    "pass_yd": 190.5,
-    "rush_yd": 25.5
+    "pass_yd": 188.5,
+    "rush_yd": 26.5
    },
    "markets_used": [
     "player_pass_interceptions",
@@ -1709,8 +1734,8 @@
    "lines": {
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
-    "player_pass_yds": 190.5,
-    "player_rush_yds": 25.5
+    "player_pass_yds": 188.5,
+    "player_rush_yds": 26.5
    },
    "sources": {
     "player_pass_interceptions": "sleeper_picks",
@@ -1724,10 +1749,10 @@
    "name": "KC Concepcion Jr.",
    "team": "CLE",
    "pos": "WR",
-   "points": 7.67,
+   "points": 7.43,
    "stat_line": {
-    "any_td": 0.345,
-    "rec_yd": 38.5,
+    "any_td": 0.322,
+    "rec_yd": 37.5,
     "rec": 3.5
    },
    "markets_used": [
@@ -1736,8 +1761,8 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3446,
-    "player_reception_yds": 38.5,
+    "player_anytime_td": 0.3219,
+    "player_reception_yds": 37.5,
     "player_receptions": 3.5
    },
    "sources": {
@@ -1745,7 +1770,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 5.86
+   "sd": 5.79
   },
   "13346": {
    "name": "Denzel Boston",
@@ -1797,9 +1822,9 @@
    "name": "Drake London",
    "team": "ATL",
    "pos": "WR",
-   "points": 10.09,
+   "points": 9.71,
    "stat_line": {
-    "any_td": 0.348,
+    "any_td": 0.285,
     "rec_yd": 57.5,
     "rec": 4.5
    },
@@ -1809,7 +1834,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3475,
+    "player_anytime_td": 0.2848,
     "player_reception_yds": 57.5,
     "player_receptions": 4.5
    },
@@ -1818,17 +1843,17 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.54
+   "sd": 6.43
   },
   "829": {
    "name": "Andy Dalton",
    "team": "ATL",
    "pos": "QB",
-   "points": 9.21,
+   "points": 9.13,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 0.5,
-    "pass_yd": 176.5,
+    "pass_yd": 174.5,
     "rush_yd": 1.5
    },
    "markets_used": [
@@ -1840,7 +1865,7 @@
    "lines": {
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 0.5,
-    "player_pass_yds": 176.5,
+    "player_pass_yds": 174.5,
     "player_rush_yds": 1.5
    },
    "sources": {
@@ -1886,9 +1911,9 @@
    "name": "Sam LaPorta",
    "team": "DET",
    "pos": "TE",
-   "points": 8.38,
+   "points": 8.4,
    "stat_line": {
-    "any_td": 0.414,
+    "any_td": 0.416,
     "rec_yd": 41.5,
     "rec": 3.5
    },
@@ -1898,7 +1923,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.4144,
+    "player_anytime_td": 0.4157,
     "player_reception_yds": 41.5,
     "player_receptions": 3.5
    },
@@ -1907,15 +1932,15 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.0
+   "sd": 6.01
   },
   "12499": {
    "name": "Elic Ayomanor",
    "team": "TEN",
    "pos": "WR",
-   "points": 6.42,
+   "points": 6.39,
    "stat_line": {
-    "any_td": 0.303,
+    "any_td": 0.298,
     "rec_yd": 33.5,
     "rec": 2.5
    },
@@ -1925,7 +1950,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3027,
+    "player_anytime_td": 0.298,
     "player_reception_yds": 33.5,
     "player_receptions": 2.5
    },
@@ -1934,7 +1959,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 5.51
+   "sd": 5.5
   },
   "12502": {
    "name": "Gunnar Helm",
@@ -1963,9 +1988,9 @@
    "name": "12520",
    "team": "TEN",
    "pos": "WR",
-   "points": 5.3,
+   "points": 5.2,
    "stat_line": {
-    "rec_yd": 35.5,
+    "rec_yd": 34.5,
     "rec": 3.5
    },
    "markets_used": [
@@ -1973,23 +1998,23 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 35.5,
+    "player_reception_yds": 34.5,
     "player_receptions": 3.5
    },
    "sources": {
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 5.2
+   "sd": 5.17
   },
   "12522": {
    "name": "Cam Ward",
    "team": "TEN",
    "pos": "QB",
-   "points": 19.29,
+   "points": 19.25,
    "stat_line": {
     "pass_td": 1.5,
-    "pass_yd": 238.5,
+    "pass_yd": 237.5,
     "rush_yd": 17.5,
     "pass_int": 0.5
    },
@@ -2001,7 +2026,7 @@
    ],
    "lines": {
     "player_pass_tds": 1.5,
-    "player_pass_yds": 238.5,
+    "player_pass_yds": 237.5,
     "player_rush_yds": 17.5,
     "player_pass_interceptions": 0.5
    },
@@ -2017,9 +2042,9 @@
    "name": "Carnell Tate",
    "team": "TEN",
    "pos": "WR",
-   "points": 13.41,
+   "points": 13.33,
    "stat_line": {
-    "any_td": 0.502,
+    "any_td": 0.488,
     "rec_yd": 76.5,
     "rec": 5.5
    },
@@ -2029,7 +2054,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.5019,
+    "player_anytime_td": 0.4879,
     "player_reception_yds": 76.5,
     "player_receptions": 5.5
    },
@@ -2038,7 +2063,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 7.47
+   "sd": 7.45
   },
   "3163": {
    "name": "Jared Goff",
@@ -2075,9 +2100,9 @@
    "name": "Calvin Ridley",
    "team": "TEN",
    "pos": "WR",
-   "points": 2.4,
+   "points": 2.3,
    "stat_line": {
-    "rec_yd": 16.5,
+    "rec_yd": 15.5,
     "rec": 1.5
    },
    "markets_used": [
@@ -2085,22 +2110,22 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 16.5,
+    "player_reception_yds": 15.5,
     "player_receptions": 1.5
    },
    "sources": {
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 4.38
+   "sd": 4.35
   },
   "5967": {
    "name": "Tony Pollard",
    "team": "TEN",
    "pos": "RB",
-   "points": 14.9,
+   "points": 14.79,
    "stat_line": {
-    "any_td": 0.775,
+    "any_td": 0.757,
     "rec_yd": 17.5,
     "rec": 3.5,
     "rush_yd": 67.5
@@ -2112,7 +2137,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.7746,
+    "player_anytime_td": 0.7566,
     "player_reception_yds": 17.5,
     "player_receptions": 3.5,
     "player_rush_yds": 67.5
@@ -2123,16 +2148,16 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 7.13
+   "sd": 7.11
   },
   "7547": {
    "name": "Amon-Ra St. Brown",
    "team": "DET",
    "pos": "WR",
-   "points": 15.95,
+   "points": 16.14,
    "stat_line": {
-    "any_td": 0.742,
-    "rec_yd": 82.5,
+    "any_td": 0.757,
+    "rec_yd": 83.5,
     "rec": 6.5
    },
    "markets_used": [
@@ -2141,8 +2166,8 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.7419,
-    "player_reception_yds": 82.5,
+    "player_anytime_td": 0.7566,
+    "player_reception_yds": 83.5,
     "player_receptions": 6.5
    },
    "sources": {
@@ -2150,15 +2175,15 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 8.19
+   "sd": 8.24
   },
   "8148": {
    "name": "Jameson Williams",
    "team": "DET",
    "pos": "WR",
-   "points": 10.81,
+   "points": 10.84,
    "stat_line": {
-    "any_td": 0.485,
+    "any_td": 0.49,
     "rec_yd": 61.5,
     "rec": 3.5
    },
@@ -2168,7 +2193,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.4852,
+    "player_anytime_td": 0.4895,
     "player_reception_yds": 61.5,
     "player_receptions": 3.5
    },
@@ -2177,7 +2202,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.74
+   "sd": 6.75
   },
   "8225": {
    "name": "Daniel Bellinger",
@@ -2206,9 +2231,9 @@
    "name": "Jahmyr Gibbs",
    "team": "DET",
    "pos": "RB",
-   "points": 23.22,
+   "points": 23.25,
    "stat_line": {
-    "any_td": 1.478,
+    "any_td": 1.483,
     "rec_yd": 31.5,
     "rec": 3.5,
     "rush_yd": 94.5
@@ -2220,7 +2245,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 1.4784,
+    "player_anytime_td": 1.483,
     "player_reception_yds": 31.5,
     "player_receptions": 3.5,
     "player_rush_yds": 94.5
@@ -2237,9 +2262,9 @@
    "name": "Dalton Kincaid",
    "team": "BUF",
    "pos": "TE",
-   "points": 6.72,
+   "points": 6.74,
    "stat_line": {
-    "any_td": 0.286,
+    "any_td": 0.29,
     "rec_yd": 37.5,
     "rec": 2.5
    },
@@ -2249,7 +2274,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.2855,
+    "player_anytime_td": 0.2899,
     "player_reception_yds": 37.5,
     "player_receptions": 2.5
    },
@@ -2258,7 +2283,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 5.36
+   "sd": 5.37
   },
   "11637": {
    "name": "Keon Coleman",
@@ -2310,9 +2335,9 @@
    "name": "Matthew Golden",
    "team": "GB",
    "pos": "WR",
-   "points": 12.74,
+   "points": 12.73,
    "stat_line": {
-    "any_td": 0.574,
+    "any_td": 0.571,
     "rec_yd": 70.5,
     "rec": 4.5
    },
@@ -2322,7 +2347,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.5735,
+    "player_anytime_td": 0.5708,
     "player_reception_yds": 70.5,
     "player_receptions": 4.5
    },
@@ -2333,33 +2358,14 @@
    },
    "sd": 7.28
   },
-  "12504": {
-   "name": "Kaleb Johnson",
-   "team": "GB",
-   "pos": "RB",
-   "points": 0.85,
-   "stat_line": {
-    "rush_yd": 8.5
-   },
-   "markets_used": [
-    "player_rush_yds"
-   ],
-   "lines": {
-    "player_rush_yds": 8.5
-   },
-   "sources": {
-    "player_rush_yds": "sleeper_picks"
-   },
-   "sd": 4.29
-  },
   "4983": {
    "name": "DJ Moore",
    "team": "BUF",
    "pos": "WR",
-   "points": 9.77,
+   "points": 9.71,
    "stat_line": {
-    "any_td": 0.362,
-    "rec_yd": 53.5,
+    "any_td": 0.368,
+    "rec_yd": 52.5,
     "rec": 4.5
    },
    "markets_used": [
@@ -2368,8 +2374,8 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3615,
-    "player_reception_yds": 53.5,
+    "player_anytime_td": 0.3683,
+    "player_reception_yds": 52.5,
     "player_receptions": 4.5
    },
    "sources": {
@@ -2377,18 +2383,18 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.45
+   "sd": 6.43
   },
   "4984": {
    "name": "Josh Allen",
    "team": "BUF",
    "pos": "QB",
-   "points": 24.29,
+   "points": 24.19,
    "stat_line": {
-    "any_td": 0.736,
+    "any_td": 0.727,
     "pass_int": 0.5,
     "pass_td": 1.5,
-    "pass_yd": 220.5,
+    "pass_yd": 219.5,
     "rush_yd": 30.5
    },
    "markets_used": [
@@ -2399,10 +2405,10 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.7361,
+    "player_anytime_td": 0.7274,
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
-    "player_pass_yds": 220.5,
+    "player_pass_yds": 219.5,
     "player_rush_yds": 30.5
    },
    "sources": {
@@ -2418,12 +2424,12 @@
    "name": "Josh Jacobs",
    "team": "GB",
    "pos": "RB",
-   "points": 13.05,
+   "points": 13.13,
    "stat_line": {
-    "any_td": 0.733,
+    "any_td": 0.73,
     "rec_yd": 17.5,
     "rec": 2.5,
-    "rush_yd": 56.5
+    "rush_yd": 57.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -2432,10 +2438,10 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.7333,
+    "player_anytime_td": 0.7302,
     "player_reception_yds": 17.5,
     "player_receptions": 2.5,
-    "player_rush_yds": 56.5
+    "player_rush_yds": 57.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
@@ -2443,7 +2449,30 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 6.76
+   "sd": 6.78
+  },
+  "5906": {
+   "name": "Dawson Knox",
+   "team": "BUF",
+   "pos": "TE",
+   "points": 1.7,
+   "stat_line": {
+    "rec_yd": 9.5,
+    "rec": 1.5
+   },
+   "markets_used": [
+    "player_reception_yds",
+    "player_receptions"
+   ],
+   "lines": {
+    "player_reception_yds": 9.5,
+    "player_receptions": 1.5
+   },
+   "sources": {
+    "player_reception_yds": "sleeper_picks",
+    "player_receptions": "sleeper_picks"
+   },
+   "sd": 3.49
   },
   "6039": {
    "name": "Ty Johnson",
@@ -2476,12 +2505,12 @@
    "name": "Jordan Love",
    "team": "GB",
    "pos": "QB",
-   "points": 18.63,
+   "points": 18.59,
    "stat_line": {
+    "pass_int": 0.5,
     "pass_td": 1.5,
-    "pass_yd": 259.5,
-    "rush_yd": 2.5,
-    "pass_int": 0.5
+    "pass_yd": 258.5,
+    "rush_yd": 2.5
    },
    "markets_used": [
     "player_pass_interceptions",
@@ -2490,18 +2519,18 @@
     "player_rush_yds"
    ],
    "lines": {
+    "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
-    "player_pass_yds": 259.5,
-    "player_rush_yds": 2.5,
-    "player_pass_interceptions": 0.5
+    "player_pass_yds": 258.5,
+    "player_rush_yds": 2.5
    },
    "sources": {
+    "player_pass_interceptions": "sleeper_picks",
     "player_pass_tds": "sleeper_picks",
     "player_pass_yds": "sleeper_picks",
-    "player_rush_yds": "underdog",
-    "player_pass_interceptions": "underdog"
+    "player_rush_yds": "underdog"
    },
-   "sd": 9.25
+   "sd": 9.24
   },
   "8134": {
    "name": "Khalil Shakir",
@@ -2530,9 +2559,9 @@
    "name": "James Cook III",
    "team": "BUF",
    "pos": "RB",
-   "points": 15.45,
+   "points": 15.41,
    "stat_line": {
-    "any_td": 0.783,
+    "any_td": 0.777,
     "rec_yd": 6.5,
     "rec": 1.5,
     "rush_yd": 93.5
@@ -2544,7 +2573,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.7835,
+    "player_anytime_td": 0.7774,
     "player_reception_yds": 6.5,
     "player_receptions": 1.5,
     "player_rush_yds": 93.5
@@ -2555,7 +2584,7 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 7.25
+   "sd": 7.24
   },
   "8167": {
    "name": "Christian Watson",
@@ -2615,12 +2644,12 @@
    "name": "Caleb Williams",
    "team": "CHI",
    "pos": "QB",
-   "points": 18.85,
+   "points": 18.41,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 1.5,
-    "pass_yd": 232.5,
-    "rush_yd": 15.5
+    "pass_yd": 231.5,
+    "rush_yd": 11.5
    },
    "markets_used": [
     "player_pass_interceptions",
@@ -2631,8 +2660,8 @@
    "lines": {
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
-    "player_pass_yds": 232.5,
-    "player_rush_yds": 15.5
+    "player_pass_yds": 231.5,
+    "player_rush_yds": 11.5
    },
    "sources": {
     "player_pass_interceptions": "sleeper_picks",
@@ -2640,15 +2669,15 @@
     "player_pass_yds": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 9.28
+   "sd": 9.22
   },
   "11620": {
    "name": "Rome Odunze",
    "team": "CHI",
    "pos": "WR",
-   "points": 10.01,
+   "points": 10.07,
    "stat_line": {
-    "any_td": 0.468,
+    "any_td": 0.478,
     "rec_yd": 54.5,
     "rec": 3.5
    },
@@ -2658,7 +2687,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.4684,
+    "player_anytime_td": 0.4775,
     "player_reception_yds": 54.5,
     "player_receptions": 3.5
    },
@@ -2667,7 +2696,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.52
+   "sd": 6.53
   },
   "12495": {
    "name": "Ollie Gordon II",
@@ -2700,10 +2729,10 @@
    "name": "Luther Burden III",
    "team": "CHI",
    "pos": "WR",
-   "points": 10.08,
+   "points": 10.58,
    "stat_line": {
     "any_td": 0.43,
-    "rec_yd": 52.5,
+    "rec_yd": 57.5,
     "rec": 4.5
    },
    "markets_used": [
@@ -2713,7 +2742,7 @@
    ],
    "lines": {
     "player_anytime_td": 0.4304,
-    "player_reception_yds": 52.5,
+    "player_reception_yds": 57.5,
     "player_receptions": 4.5
    },
    "sources": {
@@ -2721,15 +2750,15 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.54
+   "sd": 6.68
   },
   "12534": {
    "name": "Kyle Monangai",
    "team": "CHI",
    "pos": "RB",
-   "points": 9.02,
+   "points": 8.88,
    "stat_line": {
-    "any_td": 0.628,
+    "any_td": 0.605,
     "rush_yd": 45.5,
     "rec_yd": 4.5,
     "rec": 0.5
@@ -2741,7 +2770,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.6283,
+    "player_anytime_td": 0.6052,
     "player_rush_yds": 45.5,
     "player_reception_yds": 4.5,
     "player_receptions": 0.5
@@ -2752,18 +2781,106 @@
     "player_reception_yds": "underdog",
     "player_receptions": "underdog"
    },
-   "sd": 5.94
+   "sd": 5.91
+  },
+  "13322": {
+   "name": "Sam Roush",
+   "team": "CHI",
+   "pos": "TE",
+   "points": 2.1,
+   "stat_line": {
+    "rec_yd": 13.5,
+    "rec": 1.5
+   },
+   "markets_used": [
+    "player_reception_yds",
+    "player_receptions"
+   ],
+   "lines": {
+    "player_reception_yds": 13.5,
+    "player_receptions": 1.5
+   },
+   "sources": {
+    "player_reception_yds": "sleeper_picks",
+    "player_receptions": "sleeper_picks"
+   },
+   "sd": 3.59
+  },
+  "13411": {
+   "name": "Zavion Thomas",
+   "team": "CHI",
+   "pos": "WR",
+   "points": 2.6,
+   "stat_line": {
+    "rec_yd": 18.5,
+    "rec": 1.5
+   },
+   "markets_used": [
+    "player_reception_yds",
+    "player_receptions"
+   ],
+   "lines": {
+    "player_reception_yds": 18.5,
+    "player_receptions": 1.5
+   },
+   "sources": {
+    "player_reception_yds": "sleeper_picks",
+    "player_receptions": "sleeper_picks"
+   },
+   "sd": 4.44
+  },
+  "3634": {
+   "name": "Kalif Raymond",
+   "team": "CHI",
+   "pos": "WR",
+   "points": 1.25,
+   "stat_line": {
+    "rec": 2.5
+   },
+   "markets_used": [
+    "player_receptions"
+   ],
+   "lines": {
+    "player_receptions": 2.5
+   },
+   "sources": {
+    "player_receptions": "sleeper_picks"
+   },
+   "sd": 4.06
+  },
+  "6451": {
+   "name": "6451",
+   "team": "CHI",
+   "pos": "TE",
+   "points": 1.9,
+   "stat_line": {
+    "rec_yd": 11.5,
+    "rec": 1.5
+   },
+   "markets_used": [
+    "player_reception_yds",
+    "player_receptions"
+   ],
+   "lines": {
+    "player_reception_yds": 11.5,
+    "player_receptions": 1.5
+   },
+   "sources": {
+    "player_reception_yds": "sleeper_picks",
+    "player_receptions": "sleeper_picks"
+   },
+   "sd": 3.51
   },
   "6790": {
    "name": "D'Andre Swift",
    "team": "CHI",
    "pos": "RB",
-   "points": 12.51,
+   "points": 12.89,
    "stat_line": {
-    "any_td": 0.777,
-    "rec_yd": 14.5,
+    "any_td": 0.79,
+    "rec_yd": 13.5,
     "rec": 2.5,
-    "rush_yd": 51.5
+    "rush_yd": 55.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -2772,10 +2889,10 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.7774,
-    "player_reception_yds": 14.5,
+    "player_anytime_td": 0.7896,
+    "player_reception_yds": 13.5,
     "player_receptions": 2.5,
-    "player_rush_yds": 51.5
+    "player_rush_yds": 55.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
@@ -2783,17 +2900,17 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 6.65
+   "sd": 6.73
   },
   "11563": {
    "name": "Bo Nix",
    "team": "DEN",
    "pos": "QB",
-   "points": 17.11,
+   "points": 17.07,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 1.5,
-    "pass_yd": 206.5,
+    "pass_yd": 205.5,
     "rush_yd": 8.5
    },
    "markets_used": [
@@ -2805,7 +2922,7 @@
    "lines": {
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
-    "player_pass_yds": 206.5,
+    "player_pass_yds": 205.5,
     "player_rush_yds": 8.5
    },
    "sources": {
@@ -2820,9 +2937,9 @@
    "name": "Braelon Allen",
    "team": "NYJ",
    "pos": "RB",
-   "points": 8.23,
+   "points": 8.21,
    "stat_line": {
-    "any_td": 0.397,
+    "any_td": 0.394,
     "rec_yd": 7.5,
     "rec": 1.5,
     "rush_yd": 43.5
@@ -2834,7 +2951,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.3967,
+    "player_anytime_td": 0.3943,
     "player_reception_yds": 7.5,
     "player_receptions": 1.5,
     "player_rush_yds": 43.5
@@ -2847,40 +2964,9 @@
    },
    "sd": 5.78
   },
-  "12489": {
-   "name": "RJ Harvey",
-   "team": "DEN",
-   "pos": "RB",
-   "points": 7.31,
-   "stat_line": {
-    "any_td": 0.294,
-    "rec_yd": 21.5,
-    "rec": 3.5,
-    "rush_yd": 16.5
-   },
-   "markets_used": [
-    "player_anytime_td",
-    "player_reception_yds",
-    "player_receptions",
-    "player_rush_yds"
-   ],
-   "lines": {
-    "player_anytime_td": 0.2943,
-    "player_reception_yds": 21.5,
-    "player_receptions": 3.5,
-    "player_rush_yds": 16.5
-   },
-   "sources": {
-    "player_anytime_td": "sleeper_picks",
-    "player_reception_yds": "sleeper_picks",
-    "player_receptions": "sleeper_picks",
-    "player_rush_yds": "sleeper_picks"
-   },
-   "sd": 5.6
-  },
-  "12492": {
-   "name": "Pat Bryant",
-   "team": "DEN",
+  "11625": {
+   "name": "Adonai Mitchell",
+   "team": "NYJ",
    "pos": "WR",
    "points": 4.3,
    "stat_line": {
@@ -2901,13 +2987,44 @@
    },
    "sd": 4.91
   },
-  "12498": {
-   "name": "Mason Taylor",
-   "team": "NYJ",
-   "pos": "TE",
-   "points": 3.3,
+  "12489": {
+   "name": "RJ Harvey",
+   "team": "DEN",
+   "pos": "RB",
+   "points": 7.28,
    "stat_line": {
-    "rec_yd": 20.5,
+    "any_td": 0.288,
+    "rec_yd": 21.5,
+    "rec": 3.5,
+    "rush_yd": 16.5
+   },
+   "markets_used": [
+    "player_anytime_td",
+    "player_reception_yds",
+    "player_receptions",
+    "player_rush_yds"
+   ],
+   "lines": {
+    "player_anytime_td": 0.2877,
+    "player_reception_yds": 21.5,
+    "player_receptions": 3.5,
+    "player_rush_yds": 16.5
+   },
+   "sources": {
+    "player_anytime_td": "sleeper_picks",
+    "player_reception_yds": "sleeper_picks",
+    "player_receptions": "sleeper_picks",
+    "player_rush_yds": "sleeper_picks"
+   },
+   "sd": 5.59
+  },
+  "12492": {
+   "name": "Pat Bryant",
+   "team": "DEN",
+   "pos": "WR",
+   "points": 4.5,
+   "stat_line": {
+    "rec_yd": 32.5,
     "rec": 2.5
    },
    "markets_used": [
@@ -2915,23 +3032,69 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 20.5,
+    "player_reception_yds": 32.5,
     "player_receptions": 2.5
    },
    "sources": {
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 4.05
+   "sd": 4.97
+  },
+  "12498": {
+   "name": "Mason Taylor",
+   "team": "NYJ",
+   "pos": "TE",
+   "points": 3.2,
+   "stat_line": {
+    "rec_yd": 19.5,
+    "rec": 2.5
+   },
+   "markets_used": [
+    "player_reception_yds",
+    "player_receptions"
+   ],
+   "lines": {
+    "player_reception_yds": 19.5,
+    "player_receptions": 2.5
+   },
+   "sources": {
+    "player_reception_yds": "sleeper_picks",
+    "player_receptions": "sleeper_picks"
+   },
+   "sd": 4.01
+  },
+  "13276": {
+   "name": "Omar Cooper Jr.",
+   "team": "NYJ",
+   "pos": "WR",
+   "points": 4.2,
+   "stat_line": {
+    "rec_yd": 29.5,
+    "rec": 2.5
+   },
+   "markets_used": [
+    "player_reception_yds",
+    "player_receptions"
+   ],
+   "lines": {
+    "player_reception_yds": 29.5,
+    "player_receptions": 2.5
+   },
+   "sources": {
+    "player_reception_yds": "sleeper_picks",
+    "player_receptions": "sleeper_picks"
+   },
+   "sd": 4.89
   },
   "13330": {
    "name": "Kenyon Sadiq",
    "team": "NYJ",
    "pos": "TE",
-   "points": 3.0,
+   "points": 2.5,
    "stat_line": {
     "rec_yd": 17.5,
-    "rec": 2.5
+    "rec": 1.5
    },
    "markets_used": [
     "player_reception_yds",
@@ -2939,22 +3102,22 @@
    ],
    "lines": {
     "player_reception_yds": 17.5,
-    "player_receptions": 2.5
+    "player_receptions": 1.5
    },
    "sources": {
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 3.93
+   "sd": 3.74
   },
   "13345": {
    "name": "Jonah Coleman",
    "team": "DEN",
    "pos": "RB",
-   "points": 14.46,
+   "points": 14.2,
    "stat_line": {
-    "any_td": 0.769,
-    "rec_yd": 14.5,
+    "any_td": 0.742,
+    "rec_yd": 13.5,
     "rec": 2.5,
     "rush_yd": 71.5
    },
@@ -2965,8 +3128,8 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.7685,
-    "player_reception_yds": 14.5,
+    "player_anytime_td": 0.7419,
+    "player_reception_yds": 13.5,
     "player_receptions": 2.5,
     "player_rush_yds": 71.5
    },
@@ -2976,7 +3139,7 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 7.04
+   "sd": 6.99
   },
   "1373": {
    "name": "Geno Smith",
@@ -3059,9 +3222,9 @@
    "name": "Jaylen Waddle",
    "team": "DEN",
    "pos": "WR",
-   "points": 7.67,
+   "points": 7.66,
    "stat_line": {
-    "any_td": 0.311,
+    "any_td": 0.31,
     "rec_yd": 40.5,
     "rec": 3.5
    },
@@ -3071,7 +3234,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3106,
+    "player_anytime_td": 0.3097,
     "player_reception_yds": 40.5,
     "player_receptions": 3.5
    },
@@ -3086,10 +3249,10 @@
    "name": "Garrett Wilson",
    "team": "NYJ",
    "pos": "WR",
-   "points": 9.38,
+   "points": 9.48,
    "stat_line": {
     "any_td": 0.363,
-    "rec_yd": 49.5,
+    "rec_yd": 50.5,
     "rec": 4.5
    },
    "markets_used": [
@@ -3099,7 +3262,7 @@
    ],
    "lines": {
     "player_anytime_td": 0.3626,
-    "player_reception_yds": 49.5,
+    "player_reception_yds": 50.5,
     "player_receptions": 4.5
    },
    "sources": {
@@ -3107,15 +3270,15 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.34
+   "sd": 6.37
   },
   "8155": {
    "name": "Breece Hall",
    "team": "NYJ",
    "pos": "RB",
-   "points": 10.81,
+   "points": 10.69,
    "stat_line": {
-    "any_td": 0.51,
+    "any_td": 0.49,
     "rec_yd": 17.5,
     "rec": 2.5,
     "rush_yd": 47.5
@@ -3127,7 +3290,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.5099,
+    "player_anytime_td": 0.4895,
     "player_reception_yds": 17.5,
     "player_receptions": 2.5,
     "player_rush_yds": 47.5
@@ -3138,7 +3301,7 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 6.31
+   "sd": 6.28
   },
   "10213": {
    "name": "Tre Tucker",
@@ -3195,7 +3358,7 @@
    "pos": "WR",
    "points": 10.09,
    "stat_line": {
-    "any_td": 0.381,
+    "any_td": 0.382,
     "rec_yd": 55.5,
     "rec": 4.5
    },
@@ -3205,7 +3368,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.381,
+    "player_anytime_td": 0.3822,
     "player_reception_yds": 55.5,
     "player_receptions": 4.5
    },
@@ -3220,9 +3383,9 @@
    "name": "Omarion Hampton",
    "team": "LAC",
    "pos": "RB",
-   "points": 12.01,
+   "points": 11.98,
    "stat_line": {
-    "any_td": 0.593,
+    "any_td": 0.588,
     "rec_yd": 6.5,
     "rec": 1.5,
     "rush_yd": 70.5
@@ -3234,7 +3397,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.5928,
+    "player_anytime_td": 0.5878,
     "player_reception_yds": 6.5,
     "player_receptions": 1.5,
     "player_rush_yds": 70.5
@@ -3245,39 +3408,43 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 6.55
+   "sd": 6.54
   },
   "12509": {
    "name": "Tre' Harris",
    "team": "LAC",
    "pos": "WR",
-   "points": 4.2,
+   "points": 5.9,
    "stat_line": {
+    "any_td": 0.283,
     "rec_yd": 29.5,
     "rec": 2.5
    },
    "markets_used": [
+    "player_anytime_td",
     "player_reception_yds",
     "player_receptions"
    ],
    "lines": {
+    "player_anytime_td": 0.2827,
     "player_reception_yds": 29.5,
     "player_receptions": 2.5
    },
    "sources": {
+    "player_anytime_td": "sleeper_picks",
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 4.89
+   "sd": 5.36
   },
   "12527": {
    "name": "Ashton Jeanty",
    "team": "LV",
    "pos": "RB",
-   "points": 13.11,
+   "points": 13.01,
    "stat_line": {
     "any_td": 0.676,
-    "rec_yd": 27.5,
+    "rec_yd": 26.5,
     "rec": 3.5,
     "rush_yd": 45.5
    },
@@ -3289,7 +3456,7 @@
    ],
    "lines": {
     "player_anytime_td": 0.6764,
-    "player_reception_yds": 27.5,
+    "player_reception_yds": 26.5,
     "player_receptions": 3.5,
     "player_rush_yds": 45.5
    },
@@ -3299,7 +3466,7 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 6.77
+   "sd": 6.75
   },
   "13269": {
    "name": "Fernando Mendoza",
@@ -3336,9 +3503,9 @@
    "name": "Mike Washington Jr.",
    "team": "LV",
    "pos": "RB",
-   "points": 5.33,
+   "points": 5.15,
    "stat_line": {
-    "any_td": 0.33,
+    "any_td": 0.3,
     "rush_yd": 30.5,
     "rec_yd": 0.5,
     "rec": 0.5
@@ -3350,7 +3517,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.3295,
+    "player_anytime_td": 0.2996,
     "player_rush_yds": 30.5,
     "player_reception_yds": 0.5,
     "player_receptions": 0.5
@@ -3361,15 +3528,15 @@
     "player_reception_yds": "underdog",
     "player_receptions": "underdog"
    },
-   "sd": 5.19
+   "sd": 5.16
   },
   "4033": {
    "name": "David Njoku",
    "team": "LAC",
    "pos": "TE",
-   "points": 4.99,
+   "points": 4.97,
    "stat_line": {
-    "any_td": 0.298,
+    "any_td": 0.295,
     "rec_yd": 19.5,
     "rec": 2.5
    },
@@ -3379,7 +3546,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.298,
+    "player_anytime_td": 0.2951,
     "player_reception_yds": 19.5,
     "player_receptions": 2.5
    },
@@ -3388,7 +3555,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 4.7
+   "sd": 4.69
   },
   "6797": {
    "name": "Justin Herbert",
@@ -3452,9 +3619,9 @@
    "name": "Quentin Johnston",
    "team": "LAC",
    "pos": "WR",
-   "points": 3.0,
+   "points": 2.9,
    "stat_line": {
-    "rec_yd": 22.5,
+    "rec_yd": 21.5,
     "rec": 1.5
    },
    "markets_used": [
@@ -3462,26 +3629,26 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 22.5,
+    "player_reception_yds": 21.5,
     "player_receptions": 1.5
    },
    "sources": {
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 4.55
+   "sd": 4.52
   },
   "11557": {
    "name": "Joe Milton",
    "team": "PHI",
    "pos": "QB",
-   "points": 20.15,
+   "points": 20.14,
    "stat_line": {
-    "any_td": 0.347,
+    "any_td": 0.315,
     "pass_int": 0.5,
     "pass_td": 1.5,
-    "pass_yd": 205.5,
-    "rush_yd": 18.5
+    "pass_yd": 207.5,
+    "rush_yd": 19.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -3491,11 +3658,11 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.3465,
+    "player_anytime_td": 0.3153,
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
-    "player_pass_yds": 205.5,
-    "player_rush_yds": 18.5
+    "player_pass_yds": 207.5,
+    "player_rush_yds": 19.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
@@ -3510,10 +3677,10 @@
    "name": "Tyler Warren",
    "team": "IND",
    "pos": "TE",
-   "points": 8.28,
+   "points": 8.13,
    "stat_line": {
-    "any_td": 0.33,
-    "rec_yd": 40.5,
+    "any_td": 0.322,
+    "rec_yd": 39.5,
     "rec": 4.5
    },
    "markets_used": [
@@ -3522,8 +3689,8 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3304,
-    "player_reception_yds": 40.5,
+    "player_anytime_td": 0.3219,
+    "player_reception_yds": 39.5,
     "player_receptions": 4.5
    },
    "sources": {
@@ -3531,7 +3698,30 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 5.96
+   "sd": 5.9
+  },
+  "13150": {
+   "name": "Darius Cooper",
+   "team": "PHI",
+   "pos": "WR",
+   "points": 4.3,
+   "stat_line": {
+    "rec_yd": 30.5,
+    "rec": 2.5
+   },
+   "markets_used": [
+    "player_reception_yds",
+    "player_receptions"
+   ],
+   "lines": {
+    "player_reception_yds": 30.5,
+    "player_receptions": 2.5
+   },
+   "sources": {
+    "player_reception_yds": "sleeper_picks",
+    "player_receptions": "sleeper_picks"
+   },
+   "sd": 4.91
   },
   "13294": {
    "name": "Makai Lemon",
@@ -3560,9 +3750,9 @@
    "name": "Laquon Treadwell",
    "team": "IND",
    "pos": "WR",
-   "points": 2.7,
+   "points": 2.8,
    "stat_line": {
-    "rec_yd": 19.5,
+    "rec_yd": 20.5,
     "rec": 1.5
    },
    "markets_used": [
@@ -3570,25 +3760,25 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 19.5,
+    "player_reception_yds": 20.5,
     "player_receptions": 1.5
    },
    "sources": {
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 4.47
+   "sd": 4.49
   },
   "4866": {
    "name": "Saquon Barkley",
    "team": "PHI",
    "pos": "RB",
-   "points": 11.01,
+   "points": 11.26,
    "stat_line": {
-    "any_td": 0.644,
-    "rec_yd": 7.5,
+    "any_td": 0.652,
+    "rec_yd": 6.5,
     "rec": 1.5,
-    "rush_yd": 56.5
+    "rush_yd": 59.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -3597,10 +3787,10 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.6441,
-    "player_reception_yds": 7.5,
+    "player_anytime_td": 0.652,
+    "player_reception_yds": 6.5,
     "player_receptions": 1.5,
-    "player_rush_yds": 56.5
+    "player_rush_yds": 59.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
@@ -3608,37 +3798,18 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 6.35
-  },
-  "5022": {
-   "name": "Dallas Goedert",
-   "team": "PHI",
-   "pos": "TE",
-   "points": 1.7,
-   "stat_line": {
-    "any_td": 0.284
-   },
-   "markets_used": [
-    "player_anytime_td"
-   ],
-   "lines": {
-    "player_anytime_td": 0.2841
-   },
-   "sources": {
-    "player_anytime_td": "sleeper_picks"
-   },
-   "sd": 3.49
+   "sd": 6.4
   },
   "6813": {
    "name": "Jonathan Taylor",
    "team": "IND",
    "pos": "RB",
-   "points": 14.84,
+   "points": 15.01,
    "stat_line": {
-    "any_td": 0.748,
+    "any_td": 0.76,
     "rec_yd": 18.5,
     "rec": 2.5,
-    "rush_yd": 72.5
+    "rush_yd": 73.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -3647,10 +3818,10 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.7478,
+    "player_anytime_td": 0.7597,
     "player_reception_yds": 18.5,
     "player_receptions": 2.5,
-    "player_rush_yds": 72.5
+    "player_rush_yds": 73.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
@@ -3658,16 +3829,16 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 7.12
+   "sd": 7.16
   },
   "7525": {
    "name": "DeVonta Smith",
    "team": "PHI",
    "pos": "WR",
-   "points": 12.38,
+   "points": 12.65,
    "stat_line": {
-    "any_td": 0.514,
-    "rec_yd": 65.5,
+    "any_td": 0.508,
+    "rec_yd": 68.5,
     "rec": 5.5
    },
    "markets_used": [
@@ -3676,8 +3847,8 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.5145,
-    "player_reception_yds": 65.5,
+    "player_anytime_td": 0.5081,
+    "player_reception_yds": 68.5,
     "player_receptions": 5.5
    },
    "sources": {
@@ -3685,19 +3856,19 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 7.18
+   "sd": 7.26
   },
   "9229": {
    "name": "Anthony Richardson Sr.",
    "team": "IND",
    "pos": "QB",
-   "points": 15.28,
+   "points": 15.32,
    "stat_line": {
-    "any_td": 0.369,
+    "any_td": 0.368,
     "pass_int": 0.5,
     "pass_td": 0.5,
-    "pass_yd": 165.5,
-    "rush_yd": 44.5
+    "pass_yd": 171.5,
+    "rush_yd": 42.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -3707,11 +3878,11 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.3694,
+    "player_anytime_td": 0.3683,
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 0.5,
-    "player_pass_yds": 165.5,
-    "player_rush_yds": 44.5
+    "player_pass_yds": 171.5,
+    "player_rush_yds": 42.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
@@ -3726,11 +3897,11 @@
    "name": "J.J. McCarthy",
    "team": "NYG",
    "pos": "QB",
-   "points": 11.91,
+   "points": 11.87,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 0.5,
-    "pass_yd": 211.5,
+    "pass_yd": 210.5,
     "rush_yd": 14.5
    },
    "markets_used": [
@@ -3742,7 +3913,7 @@
    "lines": {
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 0.5,
-    "player_pass_yds": 211.5,
+    "player_pass_yds": 210.5,
     "player_rush_yds": 14.5
    },
    "sources": {
@@ -3811,9 +3982,9 @@
    "name": "Cam Skattebo",
    "team": "NYG",
    "pos": "RB",
-   "points": 7.87,
+   "points": 7.82,
    "stat_line": {
-    "any_td": 0.436,
+    "any_td": 0.429,
     "rec_yd": 9.5,
     "rec": 1.5,
     "rush_yd": 35.5
@@ -3825,7 +3996,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.4358,
+    "player_anytime_td": 0.429,
     "player_reception_yds": 9.5,
     "player_receptions": 1.5,
     "player_rush_yds": 35.5
@@ -3836,7 +4007,7 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 5.71
+   "sd": 5.7
   },
   "13285": {
    "name": "Malachi Fields",
@@ -3919,10 +4090,10 @@
    "name": "Isaiah Likely",
    "team": "NYG",
    "pos": "TE",
-   "points": 9.04,
+   "points": 9.14,
    "stat_line": {
     "any_td": 0.307,
-    "rec_yd": 49.5,
+    "rec_yd": 50.5,
     "rec": 4.5
    },
    "markets_used": [
@@ -3932,7 +4103,7 @@
    ],
    "lines": {
     "player_anytime_td": 0.3073,
-    "player_reception_yds": 49.5,
+    "player_reception_yds": 50.5,
     "player_receptions": 4.5
    },
    "sources": {
@@ -3940,7 +4111,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.25
+   "sd": 6.29
   },
   "8676": {
    "name": "Rashid Shaheed",
@@ -4050,12 +4221,12 @@
    "name": "Blake Corum",
    "team": "LAR",
    "pos": "RB",
-   "points": 14.59,
+   "points": 14.67,
    "stat_line": {
-    "any_td": 0.707,
+    "any_td": 0.704,
     "rec_yd": 15.5,
     "rec": 2.5,
-    "rush_yd": 75.5
+    "rush_yd": 76.5
    },
    "markets_used": [
     "player_anytime_td",
@@ -4064,10 +4235,10 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.7073,
+    "player_anytime_td": 0.7044,
     "player_reception_yds": 15.5,
     "player_receptions": 2.5,
-    "player_rush_yds": 75.5
+    "player_rush_yds": 76.5
    },
    "sources": {
     "player_anytime_td": "sleeper_picks",
@@ -4075,38 +4246,42 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 7.07
+   "sd": 7.09
   },
   "12718": {
    "name": "Konata Mumpfield",
    "team": "LAR",
    "pos": "WR",
-   "points": 6.8,
+   "points": 8.5,
    "stat_line": {
+    "any_td": 0.283,
     "rec_yd": 50.5,
     "rec": 3.5
    },
    "markets_used": [
+    "player_anytime_td",
     "player_reception_yds",
     "player_receptions"
    ],
    "lines": {
+    "player_anytime_td": 0.2827,
     "player_reception_yds": 50.5,
     "player_receptions": 3.5
    },
    "sources": {
+    "player_anytime_td": "sleeper_picks",
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 5.62
+   "sd": 6.09
   },
   "13270": {
    "name": "CJ Daniels",
    "team": "LAR",
    "pos": "WR",
-   "points": 1.0,
+   "points": 1.1,
    "stat_line": {
-    "rec_yd": 7.5,
+    "rec_yd": 8.5,
     "rec": 0.5
    },
    "markets_used": [
@@ -4114,7 +4289,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 7.5,
+    "player_reception_yds": 8.5,
     "player_receptions": 0.5
    },
    "sources": {
@@ -4150,28 +4325,28 @@
    "name": "Keenan Allen",
    "team": "SF",
    "pos": "WR",
-   "points": 1.84,
+   "points": 1.94,
    "stat_line": {
-    "any_td": 0.306
+    "any_td": 0.323
    },
    "markets_used": [
     "player_anytime_td"
    ],
    "lines": {
-    "player_anytime_td": 0.3057
+    "player_anytime_td": 0.3228
    },
    "sources": {
     "player_anytime_td": "sleeper_picks"
    },
-   "sd": 4.22
+   "sd": 4.25
   },
   "2216": {
    "name": "Mike Evans",
    "team": "SF",
    "pos": "WR",
-   "points": 10.3,
+   "points": 10.29,
    "stat_line": {
-    "any_td": 0.483,
+    "any_td": 0.482,
     "rec_yd": 56.5,
     "rec": 3.5
    },
@@ -4181,7 +4356,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.4835,
+    "player_anytime_td": 0.4818,
     "player_reception_yds": 56.5,
     "player_receptions": 3.5
    },
@@ -4219,10 +4394,10 @@
    "name": "Christian McCaffrey",
    "team": "SF",
    "pos": "RB",
-   "points": 16.4,
+   "points": 16.26,
    "stat_line": {
-    "any_td": 0.908,
-    "rec_yd": 33.5,
+    "any_td": 0.869,
+    "rec_yd": 34.5,
     "rec": 3.5,
     "rush_yd": 58.5
    },
@@ -4233,8 +4408,8 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.9081,
-    "player_reception_yds": 33.5,
+    "player_anytime_td": 0.8695,
+    "player_reception_yds": 34.5,
     "player_receptions": 3.5,
     "player_rush_yds": 58.5
    },
@@ -4497,9 +4672,9 @@
    "name": "Marvin Harrison Jr.",
    "team": "HOU",
    "pos": "WR",
-   "points": 6.19,
+   "points": 6.2,
    "stat_line": {
-    "any_td": 0.299,
+    "any_td": 0.3,
     "rec_yd": 31.5,
     "rec": 2.5
    },
@@ -4509,7 +4684,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.2988,
+    "player_anytime_td": 0.3003,
     "player_reception_yds": 31.5,
     "player_receptions": 2.5
    },
@@ -4524,10 +4699,10 @@
    "name": "Woody Marks",
    "team": "HOU",
    "pos": "RB",
-   "points": 12.58,
+   "points": 12.48,
    "stat_line": {
     "any_td": 0.655,
-    "rec_yd": 17.5,
+    "rec_yd": 16.5,
     "rec": 2.5,
     "rush_yd": 56.5
    },
@@ -4539,7 +4714,7 @@
    ],
    "lines": {
     "player_anytime_td": 0.6546,
-    "player_reception_yds": 17.5,
+    "player_reception_yds": 16.5,
     "player_receptions": 2.5,
     "player_rush_yds": 56.5
    },
@@ -4549,15 +4724,15 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 6.66
+   "sd": 6.64
   },
   "12533": {
    "name": "Jacory Croskey-Merritt",
    "team": "WAS",
    "pos": "RB",
-   "points": 9.98,
+   "points": 10.23,
    "stat_line": {
-    "any_td": 0.605,
+    "any_td": 0.647,
     "rec_yd": 8.5,
     "rec": 1.5,
     "rush_yd": 47.5
@@ -4569,7 +4744,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.6052,
+    "player_anytime_td": 0.6466,
     "player_reception_yds": 8.5,
     "player_receptions": 1.5,
     "player_rush_yds": 47.5
@@ -4580,15 +4755,15 @@
     "player_receptions": "sleeper_picks",
     "player_rush_yds": "sleeper_picks"
    },
-   "sd": 6.14
+   "sd": 6.19
   },
   "2449": {
    "name": "Stefon Diggs",
    "team": "WAS",
    "pos": "WR",
-   "points": 9.28,
+   "points": 9.32,
    "stat_line": {
-    "any_td": 0.347,
+    "any_td": 0.353,
     "rec_yd": 49.5,
     "rec": 4.5
    },
@@ -4598,7 +4773,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.3465,
+    "player_anytime_td": 0.3529,
     "player_reception_yds": 49.5,
     "player_receptions": 4.5
    },
@@ -4607,7 +4782,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.31
+   "sd": 6.32
   },
   "4663": {
    "name": "Austin Ekeler",
@@ -4663,9 +4838,9 @@
    "name": "6803",
    "team": "WAS",
    "pos": "WR",
-   "points": 2.2,
+   "points": 2.3,
    "stat_line": {
-    "rec_yd": 14.5,
+    "rec_yd": 15.5,
     "rec": 1.5
    },
    "markets_used": [
@@ -4673,22 +4848,22 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 14.5,
+    "player_reception_yds": 15.5,
     "player_receptions": 1.5
    },
    "sources": {
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 4.32
+   "sd": 4.35
   },
   "7569": {
    "name": "Nico Collins",
    "team": "HOU",
    "pos": "WR",
-   "points": 11.3,
+   "points": 11.4,
    "stat_line": {
-    "any_td": 0.466,
+    "any_td": 0.483,
     "rec_yd": 62.5,
     "rec": 4.5
    },
@@ -4698,7 +4873,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_anytime_td": 0.4658,
+    "player_anytime_td": 0.4835,
     "player_reception_yds": 62.5,
     "player_receptions": 4.5
    },
@@ -4707,7 +4882,7 @@
     "player_reception_yds": "sleeper_picks",
     "player_receptions": "sleeper_picks"
    },
-   "sd": 6.88
+   "sd": 6.91
   },
   "8135": {
    "name": "Treylon Burks",
@@ -4786,11 +4961,11 @@
    "name": "C.J. Stroud",
    "team": "HOU",
    "pos": "QB",
-   "points": 19.47,
+   "points": 19.51,
    "stat_line": {
     "pass_int": 0.5,
     "pass_td": 1.5,
-    "pass_yd": 260.5,
+    "pass_yd": 261.5,
     "rush_yd": 10.5
    },
    "markets_used": [
@@ -4802,7 +4977,7 @@
    "lines": {
     "player_pass_interceptions": 0.5,
     "player_pass_tds": 1.5,
-    "player_pass_yds": 260.5,
+    "player_pass_yds": 261.5,
     "player_rush_yds": 10.5
    },
    "sources": {
@@ -4913,20 +5088,20 @@
    "name": "Jakobi Meyers",
    "team": "JAX",
    "pos": "WR",
-   "points": 2.3,
+   "points": 2.48,
    "stat_line": {
-    "any_td": 0.383
+    "any_td": 0.414
    },
    "markets_used": [
     "player_anytime_td"
    ],
    "lines": {
-    "player_anytime_td": 0.3833
+    "player_anytime_td": 0.4144
    },
    "sources": {
     "player_anytime_td": "sleeper_picks"
    },
-   "sd": 4.35
+   "sd": 4.4
   },
   "7523": {
    "name": "Trevor Lawrence",
@@ -4986,9 +5161,9 @@
    "name": "Jaylen Warren",
    "team": "PIT",
    "pos": "RB",
-   "points": 8.78,
+   "points": 8.74,
    "stat_line": {
-    "any_td": 0.488,
+    "any_td": 0.482,
     "rush_yd": 58.5
    },
    "markets_used": [
@@ -4996,7 +5171,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_anytime_td": 0.4879,
+    "player_anytime_td": 0.4818,
     "player_rush_yds": 58.5
    },
    "sources": {
@@ -5051,9 +5226,9 @@
    "name": "Alvin Kamara",
    "team": "NO",
    "pos": "RB",
-   "points": 1.85,
+   "points": 1.75,
    "stat_line": {
-    "rush_yd": 4.5,
+    "rush_yd": 3.5,
     "rec_yd": 6.5,
     "rec": 1.5
    },
@@ -5063,7 +5238,7 @@
     "player_rush_yds"
    ],
    "lines": {
-    "player_rush_yds": 4.5,
+    "player_rush_yds": 3.5,
     "player_reception_yds": 6.5,
     "player_receptions": 1.5
    },
@@ -5072,7 +5247,26 @@
     "player_reception_yds": "underdog",
     "player_receptions": "underdog"
    },
-   "sd": 4.49
+   "sd": 4.47
+  },
+  "12504": {
+   "name": "Kaleb Johnson",
+   "team": "GB",
+   "pos": "RB",
+   "points": 0.65,
+   "stat_line": {
+    "rush_yd": 6.5
+   },
+   "markets_used": [
+    "player_rush_yds"
+   ],
+   "lines": {
+    "player_rush_yds": 6.5
+   },
+   "sources": {
+    "player_rush_yds": "underdog"
+   },
+   "sd": 4.25
   },
   "7090": {
    "name": "Darnell Mooney",
@@ -5120,59 +5314,13 @@
    },
    "sd": 4.18
   },
-  "12496": {
-   "name": "Tai Felton",
-   "team": "MIN",
-   "pos": "WR",
-   "points": 2.2,
-   "stat_line": {
-    "rec_yd": 14.5,
-    "rec": 1.5
-   },
-   "markets_used": [
-    "player_reception_yds",
-    "player_receptions"
-   ],
-   "lines": {
-    "player_reception_yds": 14.5,
-    "player_receptions": 1.5
-   },
-   "sources": {
-    "player_reception_yds": "underdog",
-    "player_receptions": "underdog"
-   },
-   "sd": 4.32
-  },
-  "5906": {
-   "name": "Dawson Knox",
-   "team": "BUF",
-   "pos": "TE",
-   "points": 1.7,
-   "stat_line": {
-    "rec_yd": 9.5,
-    "rec": 1.5
-   },
-   "markets_used": [
-    "player_reception_yds",
-    "player_receptions"
-   ],
-   "lines": {
-    "player_reception_yds": 9.5,
-    "player_receptions": 1.5
-   },
-   "sources": {
-    "player_reception_yds": "underdog",
-    "player_receptions": "underdog"
-   },
-   "sd": 3.49
-  },
   "12547": {
    "name": "Kyle Williams",
    "team": "NE",
    "pos": "WR",
-   "points": 0.6,
+   "points": 0.3,
    "stat_line": {
-    "rec_yd": 3.5,
+    "rec_yd": 0.5,
     "rec": 0.5
    },
    "markets_used": [
@@ -5180,7 +5328,7 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 3.5,
+    "player_reception_yds": 0.5,
     "player_receptions": 0.5
    },
    "sources": {
@@ -5193,10 +5341,10 @@
    "name": "Chris Brooks",
    "team": "GB",
    "pos": "RB",
-   "points": 2.15,
+   "points": 2.25,
    "stat_line": {
     "rush_yd": 6.5,
-    "rec_yd": 7.5,
+    "rec_yd": 8.5,
     "rec": 1.5
    },
    "markets_used": [
@@ -5206,7 +5354,7 @@
    ],
    "lines": {
     "player_rush_yds": 6.5,
-    "player_reception_yds": 7.5,
+    "player_reception_yds": 8.5,
     "player_receptions": 1.5
    },
    "sources": {
@@ -5214,15 +5362,15 @@
     "player_reception_yds": "underdog",
     "player_receptions": "underdog"
    },
-   "sd": 4.55
+   "sd": 4.57
   },
   "11762": {
    "name": "Anthony Gould",
    "team": "IND",
    "pos": "WR",
-   "points": 2.5,
+   "points": 2.6,
    "stat_line": {
-    "rec_yd": 17.5,
+    "rec_yd": 18.5,
     "rec": 1.5
    },
    "markets_used": [
@@ -5230,37 +5378,14 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 17.5,
+    "player_reception_yds": 18.5,
     "player_receptions": 1.5
    },
    "sources": {
     "player_reception_yds": "underdog",
     "player_receptions": "underdog"
    },
-   "sd": 4.41
-  },
-  "13150": {
-   "name": "Darius Cooper",
-   "team": "PHI",
-   "pos": "WR",
-   "points": 4.5,
-   "stat_line": {
-    "rec_yd": 32.5,
-    "rec": 2.5
-   },
-   "markets_used": [
-    "player_reception_yds",
-    "player_receptions"
-   ],
-   "lines": {
-    "player_reception_yds": 32.5,
-    "player_receptions": 2.5
-   },
-   "sources": {
-    "player_reception_yds": "underdog",
-    "player_receptions": "underdog"
-   },
-   "sd": 4.97
+   "sd": 4.44
   },
   "8161": {
    "name": "Malik Willis",
@@ -5280,33 +5405,6 @@
     "player_pass_tds": "underdog"
    },
    "sd": 8.39
-  },
-  "13414": {
-   "name": "Kaelon Black",
-   "team": "SF",
-   "pos": "RB",
-   "points": 2.85,
-   "stat_line": {
-    "rush_yd": 25.5,
-    "rec_yd": 0.5,
-    "rec": 0.5
-   },
-   "markets_used": [
-    "player_reception_yds",
-    "player_receptions",
-    "player_rush_yds"
-   ],
-   "lines": {
-    "player_rush_yds": 25.5,
-    "player_reception_yds": 0.5,
-    "player_receptions": 0.5
-   },
-   "sources": {
-    "player_rush_yds": "underdog",
-    "player_reception_yds": "underdog",
-    "player_receptions": "underdog"
-   },
-   "sd": 4.69
   },
   "11583": {
    "name": "Jonathon Brooks",
@@ -5335,28 +5433,32 @@
    },
    "sd": 4.49
   },
-  "13333": {
-   "name": "Deion Burks",
-   "team": "IND",
-   "pos": "WR",
-   "points": 2.1,
+  "13414": {
+   "name": "Kaelon Black",
+   "team": "SF",
+   "pos": "RB",
+   "points": 2.85,
    "stat_line": {
-    "rec_yd": 13.5,
-    "rec": 1.5
+    "rush_yd": 25.5,
+    "rec_yd": 0.5,
+    "rec": 0.5
    },
    "markets_used": [
     "player_reception_yds",
-    "player_receptions"
+    "player_receptions",
+    "player_rush_yds"
    ],
    "lines": {
-    "player_reception_yds": 13.5,
-    "player_receptions": 1.5
+    "player_rush_yds": 25.5,
+    "player_reception_yds": 0.5,
+    "player_receptions": 0.5
    },
    "sources": {
+    "player_rush_yds": "underdog",
     "player_reception_yds": "underdog",
     "player_receptions": "underdog"
    },
-   "sd": 4.3
+   "sd": 4.69
   },
   "8172": {
    "name": "Greg Dulcich",
@@ -5381,13 +5483,13 @@
    },
    "sd": 4.13
   },
-  "13322": {
-   "name": "Sam Roush",
-   "team": "CHI",
-   "pos": "TE",
-   "points": 3.2,
+  "13311": {
+   "name": "Chris Bell",
+   "team": "MIA",
+   "pos": "WR",
+   "points": 3.6,
    "stat_line": {
-    "rec_yd": 19.5,
+    "rec_yd": 23.5,
     "rec": 2.5
    },
    "markets_used": [
@@ -5395,14 +5497,14 @@
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 19.5,
+    "player_reception_yds": 23.5,
     "player_receptions": 2.5
    },
    "sources": {
     "player_reception_yds": "underdog",
     "player_receptions": "underdog"
    },
-   "sd": 4.01
+   "sd": 4.72
   },
   "13296": {
    "name": "Caleb Douglas",
@@ -5427,28 +5529,48 @@
    },
    "sd": 5.5
   },
-  "13311": {
-   "name": "Chris Bell",
-   "team": "MIA",
+  "13333": {
+   "name": "Deion Burks",
+   "team": "IND",
    "pos": "WR",
-   "points": 3.6,
+   "points": 2.1,
    "stat_line": {
-    "rec_yd": 23.5,
-    "rec": 2.5
+    "rec_yd": 13.5,
+    "rec": 1.5
    },
    "markets_used": [
     "player_reception_yds",
     "player_receptions"
    ],
    "lines": {
-    "player_reception_yds": 23.5,
-    "player_receptions": 2.5
+    "player_reception_yds": 13.5,
+    "player_receptions": 1.5
    },
    "sources": {
     "player_reception_yds": "underdog",
     "player_receptions": "underdog"
    },
-   "sd": 4.72
+   "sd": 4.3
+  },
+  "5022": {
+   "name": "Dallas Goedert",
+   "team": "PHI",
+   "pos": "TE",
+   "points": 1.7,
+   "stat_line": {
+    "any_td": 0.284
+   },
+   "markets_used": [
+    "player_anytime_td"
+   ],
+   "lines": {
+    "player_anytime_td": 0.2841
+   },
+   "sources": {
+    "player_anytime_td": "sleeper_picks"
+   },
+   "sd": 3.49,
+   "carried_from": "2026-12-10"
   }
  },
  "unmatched": [
