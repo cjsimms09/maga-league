@@ -1,6 +1,6 @@
 {
  "_rule": "THE ROSTER RULE: any statement about Cory's roster or matchup cites THIS file (fresh within 3 days) or live Sleeper \u2014 never an older artifact.",
- "generated_at": "2026-12-09T00:12:24+00:00",
+ "generated_at": "2026-12-10T02:43:06+00:00",
  "season": "2026",
  "week": 14,
  "cory": {
@@ -29,7 +29,7 @@
    "pos": "QB",
    "team": "CHI",
    "starter": true,
-   "injury": "Questionable",
+   "injury": null,
    "game": "at MIA (Sun)",
    "home": false,
    "kickoff_utc": "2026-12-13T18:00:00.000Z"
@@ -62,7 +62,7 @@
    "pos": "TE",
    "team": "CLE",
    "starter": true,
-   "injury": null,
+   "injury": "Questionable",
    "game": "vs ATL (Sun)",
    "home": true,
    "kickoff_utc": "2026-12-13T18:00:00.000Z"
@@ -150,7 +150,7 @@
    "pos": "WR",
    "team": "JAX",
    "starter": false,
-   "injury": "Out",
+   "injury": "Questionable",
    "game": "vs PIT (Mon)",
    "home": true,
    "kickoff_utc": "2026-12-15T01:15:00.000Z"
@@ -191,6 +191,17 @@
  ],
  "opponent_roster": [
   {
+   "id": "12492",
+   "name": "Pat Bryant",
+   "pos": "WR",
+   "team": "DEN",
+   "starter": false,
+   "injury": null,
+   "game": "at NYJ (Sun)",
+   "home": false,
+   "kickoff_utc": "2026-12-13T18:00:00.000Z"
+  },
+  {
    "id": "12507",
    "name": "Omarion Hampton",
    "pos": "RB",
@@ -213,17 +224,6 @@
    "kickoff_utc": "2026-12-13T18:00:00.000Z"
   },
   {
-   "id": "13281",
-   "name": "Jordyn Tyson",
-   "pos": "WR",
-   "team": "NO",
-   "starter": true,
-   "injury": null,
-   "game": "at CAR (Sun)",
-   "home": false,
-   "kickoff_utc": "2026-12-13T18:00:00.000Z"
-  },
-  {
    "id": "13345",
    "name": "Jonah Coleman",
    "pos": "RB",
@@ -240,10 +240,21 @@
    "pos": "WR",
    "team": "CLE",
    "starter": false,
-   "injury": null,
+   "injury": "Questionable",
    "game": "vs ATL (Sun)",
    "home": true,
    "kickoff_utc": "2026-12-13T18:00:00.000Z"
+  },
+  {
+   "id": "1479",
+   "name": "Keenan Allen",
+   "pos": "WR",
+   "team": "SF",
+   "starter": false,
+   "injury": null,
+   "game": "vs LAR (Sun)",
+   "home": true,
+   "kickoff_utc": "2026-12-13T21:25:00.000Z"
   },
   {
    "id": "4217",
@@ -273,7 +284,7 @@
    "pos": "RB",
    "team": "GB",
    "starter": true,
-   "injury": null,
+   "injury": "Questionable",
    "game": "vs BUF (Sun)",
    "home": true,
    "kickoff_utc": "2026-12-14T01:20:00.000Z"
@@ -288,17 +299,6 @@
    "game": "vs PIT (Mon)",
    "home": true,
    "kickoff_utc": "2026-12-15T01:15:00.000Z"
-  },
-  {
-   "id": "7526",
-   "name": "Jaylen Waddle",
-   "pos": "WR",
-   "team": "DEN",
-   "starter": false,
-   "injury": null,
-   "game": "at NYJ (Sun)",
-   "home": false,
-   "kickoff_utc": "2026-12-13T18:00:00.000Z"
   },
   {
    "id": "7839",
@@ -317,7 +317,7 @@
    "pos": "WR",
    "team": "DET",
    "starter": true,
-   "injury": "Questionable",
+   "injury": null,
    "game": "vs TEN (Sun)",
    "home": true,
    "kickoff_utc": "2026-12-13T18:00:00.000Z"
