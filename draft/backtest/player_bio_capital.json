@@ -11,8 +11,8 @@
  ],
  "population": {
   "total_bio_rows": 6527,
-  "matched_to_sleeper": 3947,
-  "unmatched_no_sleeper_id": 2580
+  "matched_to_sleeper": 3972,
+  "unmatched_no_sleeper_id": 2555
  },
  "unmatched_sample": [
   {
@@ -64285,6 +64285,34 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "8775": {
+   "gsis_id": "00-0037065",
+   "name": "Andrew Mevis",
+   "position": "K",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2022.0,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": true,
+    "2023": false,
+    "2024": false,
+    "2025": false,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "8193": {
    "gsis_id": "00-0037068",
    "name": "E.J. Perry",
@@ -69493,6 +69521,34 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "8824": {
+   "gsis_id": "00-0037398",
+   "name": "Samson Nacua",
+   "position": "WR",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2022.0,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": true,
+    "2023": false,
+    "2024": false,
+    "2025": false,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "8184": {
    "gsis_id": "00-0037400",
    "name": "D'vonte Price",
@@ -71121,6 +71177,34 @@
    "gsis_id": "00-0037566",
    "name": "Ty Fryfogle",
    "position": "WR",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2022.0,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": true,
+    "2023": false,
+    "2024": false,
+    "2025": false,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "8812": {
+   "gsis_id": "00-0037567",
+   "name": "Jonathan Garibay",
+   "position": "K",
    "birth_date": "NaT",
    "age_by_season": {
     "2021": null,
@@ -79433,6 +79517,34 @@
    "draft_team": "ATL",
    "draft_capital": "7th"
   },
+  "11047": {
+   "gsis_id": "00-0038631",
+   "name": "Raymond Vohasek",
+   "position": "DL",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2023.0,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": true,
+    "2024": false,
+    "2025": false,
+    "2026": false
+   },
+   "draft_season": 2023,
+   "draft_round": 7,
+   "draft_pick": 227,
+   "draft_team": "JAX",
+   "draft_capital": "7th"
+  },
   "11046": {
    "gsis_id": "00-0038632",
    "name": "Colton Dowell",
@@ -85598,6 +85710,34 @@
    "name": "Jalen Redmond",
    "position": "DL",
    "birth_date": "1999-03-12 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2023.0,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": true,
+    "2024": false,
+    "2025": false,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "11077": {
+   "gsis_id": "00-0038808",
+   "name": "Jack Podlesny",
+   "position": "K",
+   "birth_date": "NaT",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -95897,6 +96037,62 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "13139": {
+   "gsis_id": "00-0040030",
+   "name": "Taylor Morin",
+   "position": "WR",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "13145": {
+   "gsis_id": "00-0040032",
+   "name": "ShunDerrick Powell",
+   "position": "RB",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "12928": {
    "gsis_id": "00-0040039",
    "name": "Amar Johnson",
@@ -96401,6 +96597,34 @@
    "draft_team": "KAN",
    "draft_capital": "7th"
   },
+  "12810": {
+   "gsis_id": "00-0040080",
+   "name": "Elijhah Badger",
+   "position": "WR",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "12817": {
    "gsis_id": "00-0040081",
    "name": "Jake Briningstool",
@@ -96434,6 +96658,34 @@
    "name": "Jay Higgins",
    "position": "LB",
    "birth_date": "2002-02-14 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "13029": {
+   "gsis_id": "00-0040114",
+   "name": "James Burnip",
+   "position": "P",
+   "birth_date": "NaT",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -99789,11 +100041,67 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "12967": {
+   "gsis_id": "00-0040281",
+   "name": "Jacolby George",
+   "position": "WR",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "13094": {
    "gsis_id": "00-0040283",
    "name": "Jared Harrison-Hunte",
    "position": "DL",
    "birth_date": "2000-07-22 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "12488": {
+   "gsis_id": "00-0040285",
+   "name": "Kobe Hudson",
+   "position": "WR",
+   "birth_date": "NaT",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -99906,6 +100214,34 @@
    "name": "Jalin Conyers",
    "position": "TE",
    "birth_date": "2001-07-25 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "12859": {
+   "gsis_id": "00-0040306",
+   "name": "Nate Noel",
+   "position": "RB",
+   "birth_date": "NaT",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -100209,6 +100545,34 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "13064": {
+   "gsis_id": "00-0040340",
+   "name": "Dorian Singer",
+   "position": "WR",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "12829": {
    "gsis_id": "00-0040352",
    "name": "Coleman Owen",
@@ -100237,11 +100601,95 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "12824": {
+   "gsis_id": "00-0040356",
+   "name": "Maddux Trujillo",
+   "position": "K",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "12765": {
    "gsis_id": "00-0040363",
    "name": "Keleki Latu",
    "position": "TE",
    "birth_date": "2002-08-13 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "13088": {
+   "gsis_id": "00-0040368",
+   "name": "Quali Conley",
+   "position": "RB",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "12752": {
+   "gsis_id": "00-0040371",
+   "name": "Eric Gregory",
+   "position": "DL",
+   "birth_date": "2000-09-13 00:00:00",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -100522,6 +100970,34 @@
    "name": "John Bullock",
    "position": "LB",
    "birth_date": "2001-04-22 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "12745": {
+   "gsis_id": "00-0040426",
+   "name": "Shilo Sanders",
+   "position": "DB",
+   "birth_date": "NaT",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -100858,6 +101334,34 @@
    "name": "Eric Rogers",
    "position": "DB",
    "birth_date": "2002-04-02 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "12815": {
+   "gsis_id": "00-0040469",
+   "name": "Stevo Klotz",
+   "position": "TE",
+   "birth_date": "NaT",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -101329,6 +101833,34 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "12546": {
+   "gsis_id": "00-0040544",
+   "name": "Marcus Yarns",
+   "position": "RB",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "12603": {
    "gsis_id": "00-0040546",
    "name": "Cobee Bryant",
@@ -101586,6 +102118,34 @@
    "name": "Lan Larison",
    "position": "RB",
    "birth_date": "2001-10-11 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "13065": {
+   "gsis_id": "00-0040569",
+   "name": "Ben Wooldridge",
+   "position": "QB",
+   "birth_date": "NaT",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -102062,6 +102622,34 @@
    "name": "Mark Redman",
    "position": "TE",
    "birth_date": "2002-01-20 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "13001": {
+   "gsis_id": "00-0040603",
+   "name": "Mario Williams",
+   "position": "WR",
+   "birth_date": "NaT",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -107713,6 +108301,34 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "13844": {
+   "gsis_id": "00-0041165",
+   "name": "Coleman Bennett",
+   "position": "RB",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2026,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": false,
+    "2026": true
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "13760": {
    "gsis_id": "00-0041176",
    "name": "Jaden Bradley",
@@ -108161,6 +108777,34 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "13943": {
+   "gsis_id": "00-0041265",
+   "name": "Squirrel White",
+   "position": "WR",
+   "birth_date": "NaT",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2026,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": false,
+    "2026": true
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "13825": {
    "gsis_id": "00-0041267",
    "name": "Malik McClain",
@@ -108469,6 +109113,34 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "13965": {
+   "gsis_id": "00-0041320",
+   "name": "Kenneth Harris",
+   "position": "DB",
+   "birth_date": "2002-05-02 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2026,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": false,
+    "2026": true
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "13915": {
    "gsis_id": "00-0041321",
    "name": "Khalil Jacobs",
@@ -108642,6 +109314,34 @@
    "name": "Khalil Dinkins",
    "position": "TE",
    "birth_date": "2002-05-29 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2026,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": false,
+    "2026": true
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
+  "13656": {
+   "gsis_id": "00-0041363",
+   "name": "James Thompson Jr.",
+   "position": "DL",
+   "birth_date": "2002-08-29 00:00:00",
    "age_by_season": {
     "2021": null,
     "2022": null,
