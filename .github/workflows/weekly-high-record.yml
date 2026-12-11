@@ -57,11 +57,42 @@ jobs:
           set -uo pipefail
           SITE="${{ github.event.inputs.site }}"; SITE="${SITE:-https://makefbgreatagain.netlify.app}"
           if [ -z "${KEY:-}" ]; then
-            echo "::warning::WEEKLY_HIGH_CRON_KEY is not set as a repo secret, so the manual door"
-            echo "stays shut by design. NOTHING IS BROKEN: the Tuesday schedule does not use a key"
-            echo "and will settle everything on its own. Set the secret (and the matching Netlify"
-            echo "env var) only if you want to catch up WITHOUT waiting for Tuesday."
-            exit 0
+            # ⚠️ THIS EXITED 0 AND REPORTED SUCCESS WHILE RECONCILING NOTHING.
+            #
+            # Cory, 2026-12-11: "Reconcile all weekly payments to date." This
+            # workflow was dispatched to do exactly that, warned that the key is
+            # unset, exited 0, and finished green in ELEVEN SECONDS. In the run
+            # list that is indistinguishable from a reconciliation that worked —
+            # which is the precise shape of the failure this whole area is built
+            # around: on 2026-09-17 a cron that had NEVER FIRED was discovered by
+            # Cory noticing his own money was wrong, not by any instrument.
+            #
+            # The old message's reasoning was sound for a SCHEDULE ("nothing is
+            # broken, Tuesday will handle it") and wrong for this file, because
+            # THIS WORKFLOW HAS NO SCHEDULE — `on:` is `workflow_dispatch` only.
+            # Every invocation is a human asking for it NOW, so a no-op is never
+            # what the invoker wanted and must not be called success. The header
+            # says it in its own words: "Waiting until Tuesday to attribute a
+            # $100 that was won a week ago is not an answer."
+            #
+            # Nothing is lost by failing: no money is at risk, the daily Netlify
+            # cron needs no key and still settles on its own, and the commissioner
+            # has a working door. The failure says only that THIS request did not
+            # happen — which is true, and was previously unsayable.
+            echo "::error::WEEKLY_HIGH_CRON_KEY is not set as a repo secret, so this"
+            echo "hand crank cannot reach settle-money and NOTHING WAS RECONCILED."
+            echo
+            echo "No money is at risk and nothing is broken upstream:"
+            echo "  * weekly-high-cron (netlify.toml, '0 11 * * *') needs NO key and"
+            echo "    records every finished, unrecorded week on its own, daily."
+            echo "  * POST /admin/settle-now settles it immediately — Cory, logged"
+            echo "    in, one tap, behind requireCommissioner."
+            echo
+            echo "To make THIS door work, set WEEKLY_HIGH_CRON_KEY as a repo secret"
+            echo "AND the matching env var on Netlify. It has been unset since at"
+            echo "least 2026-09-17, when settle_money.js's header already described"
+            echo "it as 'an HTTP twin locked behind a key that is not configured'."
+            exit 1
           fi
           code=$(curl -sS -o resp.json -w '%{http_code}' --max-time 120 \
                  "$SITE/.netlify/functions/settle-money?key=$KEY" || echo 000)
