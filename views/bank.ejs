@@ -323,7 +323,11 @@ season until settled.</p>
 
 <%# ── SETTLEMENT — the invoice: who pays whom to square everyone to zero ─────── %>
 <% const _st = (typeof settlement !== 'undefined' && settlement) ? settlement : null; %>
-<% if (_st && _st.transfers.length) { %>
+<%# ⚠️ `_st.transfers.length` ALONE HID THIS WHOLE CARD when the only open money
+    was the commissioner's own prize — the hub is absorbed out of `transfers`,
+    so his $100 produced no row and the section vanished with it. `hub_self`
+    keeps Square Up on screen for exactly that case (Cory, 2026-12-11). %>
+<% if (_st && (_st.transfers.length || _st.hub_self)) { %>
 <div class="card" id="settlement" style="margin-top:1.3rem">
   <h2>🧾 Square Up <span class="sub"><%= _st.hub != null ? 'league money runs through the bank — tap a Venmo' : 'the minimal payments that settle everyone — tap a Venmo' %></span></h2>
   <div class="body">
@@ -331,6 +335,44 @@ season until settled.</p>
       <p class="muted" style="margin:0 0 .7rem; font-size:.78rem">League finances settle through <b><%= _st.hubName %></b> — the bank. Everyone pays or gets paid by <%= _st.hubName %>, never each other. <span class="muted">(Side bets are separate — those settle person-to-person on the <a href="/bank?section=sidebets">side-bet tab</a>.)</span></p>
     <% } %>
     <ul class="settle-list">
+      <%# ── THE POT AND THE BANK ARE THE SAME PERSON ──────────────────────────
+          Cory, 2026-12-11: "It still says I owe myself $100 and no way to click
+          that I paid myself." No transfer can exist here — he is both sides —
+          so this row is deliberately NOT in `transfers`, which means money that
+          must move between two people. It is the one place the pot's debt to the
+          bank can be cleared, and it SETTLES on click rather than raising a
+          claim, matching his 2026-10-20 ruling for his own marks.
+          It posts to /admin/payment, the trusted write he already has:
+          applyPayment settles the prize it pays off and only creates a
+          standalone entry for a remainder, so this cannot double-count. %>
+      <% if (_st.hub_self && isCommish) { %>
+        <li class="settle-row">
+          <span class="settle-who">
+            <% if (_st.hub_self.direction === 'pot_owes_hub') { %>
+              <b>the pot</b> <span class="settle-arrow">→</span> <b>you</b>
+            <% } else { %>
+              <b>you</b> <span class="settle-arrow">→</span> <b>the pot</b>
+            <% } %>
+          </span>
+          <span class="settle-amt"><%= money(_st.hub_self.amount) %></span>
+          <span class="muted" style="font-size:.72rem">you are the bank — nothing to send</span>
+        </li>
+        <li class="settle-row settle-action">
+          <form method="post" action="/admin/payment" style="display:inline"
+                data-confirm="<%= _st.hub_self.direction === 'pot_owes_hub'
+                  ? 'Mark ' + money(_st.hub_self.amount) + ' as taken out of the pot? This means the money is actually yours now.'
+                  : 'Mark ' + money(_st.hub_self.amount) + ' as paid into the pot?' %>"
+                onsubmit="return confirm(this.getAttribute('data-confirm'))">
+            <input type="hidden" name="owner_id" value="<%= _st.hub_self.owner_id %>">
+            <input type="hidden" name="amount" value="<%= _st.hub_self.amount.toFixed(2) %>">
+            <input type="hidden" name="direction" value="<%= _st.hub_self.direction === 'pot_owes_hub' ? 'i_paid' : 'they_paid' %>">
+            <input type="hidden" name="note" value="commissioner's own share, settled from /bank">
+            <button class="btn small navy" type="submit">
+              <%= _st.hub_self.direction === 'pot_owes_hub' ? 'I took this from the pot →' : 'I put this in the pot →' %>
+            </button>
+          </form>
+        </li>
+      <% } %>
       <% for (const t of _st.transfers) { %>
         <li class="settle-row">
           <span class="settle-who"><b><%= t.from %></b> <span class="settle-arrow">→</span> <b><%= t.to %></b></span>

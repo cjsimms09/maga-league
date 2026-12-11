@@ -1449,6 +1449,44 @@ router.get('/bank', aw(async (req, res) => {
     t.claim = (claim && claim.direction === t.direction && Math.abs(claim.amount - t.amount) < 0.005) ? claim : null;
   }
 
+  // ⭐ THE COMMISSIONER'S OWN WINNINGS — Cory, 2026-12-11: "It still says I owe
+  // myself $100 and no way to click that I paid myself."
+  //
+  // Both halves of that are real and they have ONE cause. `settlementReport`
+  // deliberately skips the hub — "The hub's own net is absorbed (it holds the
+  // pot), so it never appears as a counterparty to itself" — which is correct
+  // for computing transfers BETWEEN people: Cory paying Cory moves no money.
+  // But every control in Square Up hangs off a TRANSFER, so when the pot owes
+  // the commissioner there is no row, no button, and nothing to press. Worse,
+  // the section's own guard is `_st.transfers.length`, so if his own prize is
+  // the only open money the whole Square Up card DISAPPEARS.
+  //
+  // Meanwhile the chart's "Still owed BY the league" total DOES include him,
+  // because `balances()` sums every owner. So the site states a debt the league
+  // owes him, offers no way to clear it, and he is the league — which is
+  // exactly "I owe myself $100 and no way to click that I paid myself".
+  //
+  // ⚠️ THIS IS THE FOURTH BUTTON'S BLIND SPOT, not a missing feature. The
+  // 2026-10-20 pass added the commissioner's mark on money the hub owes — his
+  // words then were the same as now, "can you make an easy way for me click
+  // square to confirm I paid that person" — and it reads `t.direction ===
+  // 'hub_owes'`, which still requires a transfer to exist. A payout to ANOTHER
+  // owner has one; his own never can.
+  //
+  // So the hub's own net is surfaced explicitly rather than absorbed silently.
+  // It is NOT a transfer and is not added to `transfers` — that array means
+  // "money that must move between two people", and this money does not move.
+  if (settlement && bankId != null) {
+    const hubRow = (settlement.rows || []).find(r => r.owner_id === bankId);
+    const net = hubRow ? Number(hubRow.net) || 0 : 0;
+    settlement.hub_self = Math.abs(net) > 0.005
+      ? { owner_id: bankId, name: hubRow.name, amount: Math.abs(net),
+          // `pot_owes_hub`: he won it and has not taken it out of the pot yet.
+          // `hub_owes_pot`: his own buy-in or a charge is still outstanding.
+          direction: net > 0 ? 'pot_owes_hub' : 'hub_owes_pot' }
+      : null;
+  }
+
   // Whose ledger sits at the top. Yours by default; clicking a name in the
   // league ledger below swaps it, which is how you get from "who owes what" to
   // "why does he owe that" without a separate page.
