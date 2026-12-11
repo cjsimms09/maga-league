@@ -3,11 +3,11 @@
  "_what": "REPORT ONLY. The champion weekly projection beside the props-implied points on Cory's live roster, and the lineup each would start. The second lineup uses P357's blend rule (props where a line exists, champion elsewhere) \u2014 its prior art made visible, not the arm entering the grader early.",
  "season": 2026,
  "week": 14,
- "generated": "2026-12-10T08:46:16.186866+00:00",
+ "generated": "2026-12-11T06:53:30.545854+00:00",
  "roster_source": "THIS-WEEK.md generated 2026-12-10T02:43:06+00:00",
  "champion_source": "committed snapshot own_weekly_2026_w14.json",
  "champion_arm": "v1_pull3",
- "props_source": "weekly_props_2026_w14.json (209 players)",
+ "props_source": "weekly_props_2026_w14.json (226 players)",
  "controls": [
   {
    "id": "S1",
@@ -19,7 +19,7 @@
    "id": "S2",
    "what": "the props file covers at least one rostered skill player",
    "ok": true,
-   "covered": 12,
+   "covered": 13,
    "of": 14
   },
   {
@@ -39,8 +39,8 @@
    "player_id": "10229",
    "champion": 9.17,
    "blend_prior": 10.23,
-   "props": 8.1,
-   "props_minus_champion": -1.07
+   "props": 8.11,
+   "props_minus_champion": -1.06
   },
   {
    "st": true,
@@ -75,8 +75,8 @@
    "player_id": "12501",
    "champion": 12.36,
    "blend_prior": 13.18,
-   "props": 12.73,
-   "props_minus_champion": 0.37
+   "props": 12.68,
+   "props_minus_champion": 0.32
   },
   {
    "st": true,
@@ -87,8 +87,8 @@
    "player_id": "12506",
    "champion": 9.23,
    "blend_prior": 9.29,
-   "props": 7.99,
-   "props_minus_champion": -1.24
+   "props": 7.89,
+   "props_minus_champion": -1.34
   },
   {
    "st": false,
@@ -99,8 +99,8 @@
    "player_id": "12512",
    "champion": 9.91,
    "blend_prior": 10.41,
-   "props": 10.42,
-   "props_minus_champion": 0.51
+   "props": 9.81,
+   "props_minus_champion": -0.1
   },
   {
    "st": false,
@@ -135,8 +135,8 @@
    "player_id": "3198",
    "champion": 14.48,
    "blend_prior": 14.96,
-   "props": 13.18,
-   "props_minus_champion": -1.3
+   "props": 13.41,
+   "props_minus_champion": -1.07
   },
   {
    "st": false,
@@ -159,8 +159,8 @@
    "player_id": "7564",
    "champion": 16.03,
    "blend_prior": 16.09,
-   "props": 16.15,
-   "props_minus_champion": 0.12
+   "props": 16.02,
+   "props_minus_champion": -0.01
   },
   {
    "st": true,
@@ -171,8 +171,8 @@
    "player_id": "8151",
    "champion": 19.56,
    "blend_prior": 20.65,
-   "props": 16.36,
-   "props_minus_champion": -3.2
+   "props": 16.66,
+   "props_minus_champion": -2.9
   },
   {
    "st": false,
@@ -183,8 +183,8 @@
    "player_id": "9487",
    "champion": 10.57,
    "blend_prior": 12.55,
-   "props": null,
-   "props_minus_champion": null
+   "props": 11.28,
+   "props_minus_champion": 0.71
   },
   {
    "st": false,
@@ -195,8 +195,8 @@
    "player_id": "9500",
    "champion": 6.86,
    "blend_prior": 7.09,
-   "props": 9.27,
-   "props_minus_champion": 2.41
+   "props": 9.17,
+   "props_minus_champion": 2.31
   },
   {
    "st": true,
@@ -207,8 +207,8 @@
    "player_id": "9753",
    "champion": 9.88,
    "blend_prior": 9.51,
-   "props": 13.69,
-   "props_minus_champion": 3.81
+   "props": 14.23,
+   "props_minus_champion": 4.35
   },
   {
    "st": true,
@@ -276,14 +276,14 @@
  "valuation": {
   "champion_lineup": {
    "by_champion": 104.68,
-   "by_props_blend": 102.57
+   "by_props_blend": 103.53
   },
   "props_blend_lineup": {
    "by_champion": 103.99,
-   "by_props_blend": 105.69
+   "by_props_blend": 106.48
   }
  },
- "skill_players_with_a_props_line": 12,
+ "skill_players_with_a_props_line": 13,
  "skill_players_rostered": 14,
  "opponent": {
   "name": "Schmelley",
@@ -298,8 +298,8 @@
     "player_id": "12492",
     "champion": 7.48,
     "blend_prior": 8.34,
-    "props": 4.5,
-    "props_minus_champion": -2.98
+    "props": 4.6,
+    "props_minus_champion": -2.88
    },
    {
     "st": false,
@@ -310,8 +310,8 @@
     "player_id": "12507",
     "champion": 9.69,
     "blend_prior": 10.41,
-    "props": 11.98,
-    "props_minus_champion": 2.29
+    "props": 12.0,
+    "props_minus_champion": 2.31
    },
    {
     "st": false,
@@ -322,8 +322,8 @@
     "player_id": "12533",
     "champion": 9.3,
     "blend_prior": 9.74,
-    "props": 10.23,
-    "props_minus_champion": 0.93
+    "props": 10.21,
+    "props_minus_champion": 0.91
    },
    {
     "st": true,
@@ -334,8 +334,8 @@
     "player_id": "13345",
     "champion": 11.21,
     "blend_prior": 11.38,
-    "props": 14.2,
-    "props_minus_champion": 2.99
+    "props": 14.04,
+    "props_minus_champion": 2.83
    },
    {
     "st": false,
@@ -346,8 +346,8 @@
     "player_id": "13346",
     "champion": 7.44,
     "blend_prior": 7.88,
-    "props": 4.4,
-    "props_minus_champion": -3.04
+    "props": 4.3,
+    "props_minus_champion": -3.14
    },
    {
     "st": false,
@@ -358,8 +358,8 @@
     "player_id": "1479",
     "champion": 7.27,
     "blend_prior": 6.96,
-    "props": 1.94,
-    "props_minus_champion": -5.33
+    "props": 1.93,
+    "props_minus_champion": -5.34
    },
    {
     "st": true,
@@ -370,8 +370,8 @@
     "player_id": "4217",
     "champion": 11.45,
     "blend_prior": 11.56,
-    "props": 9.83,
-    "props_minus_champion": -1.62
+    "props": 9.89,
+    "props_minus_champion": -1.56
    },
    {
     "st": true,
@@ -382,8 +382,8 @@
     "player_id": "4866",
     "champion": 10.2,
     "blend_prior": 10.71,
-    "props": 11.26,
-    "props_minus_champion": 1.06
+    "props": 11.06,
+    "props_minus_champion": 0.86
    },
    {
     "st": true,
@@ -394,8 +394,8 @@
     "player_id": "5850",
     "champion": 11.29,
     "blend_prior": 12.37,
-    "props": 13.13,
-    "props_minus_champion": 1.84
+    "props": 13.01,
+    "props_minus_champion": 1.72
    },
    {
     "st": false,
@@ -406,8 +406,8 @@
     "player_id": "7523",
     "champion": 20.72,
     "blend_prior": 21.52,
-    "props": 18.15,
-    "props_minus_champion": -2.57
+    "props": 18.05,
+    "props_minus_champion": -2.67
    },
    {
     "st": true,
@@ -430,8 +430,8 @@
     "player_id": "8148",
     "champion": 11.08,
     "blend_prior": 11.3,
-    "props": 10.84,
-    "props_minus_champion": -0.24
+    "props": 10.8,
+    "props_minus_champion": -0.28
    },
    {
     "st": true,
@@ -442,8 +442,8 @@
     "player_id": "8183",
     "champion": 25.48,
     "blend_prior": 26.77,
-    "props": 19.93,
-    "props_minus_champion": -5.55
+    "props": 19.81,
+    "props_minus_champion": -5.67
    },
    {
     "st": false,
@@ -535,11 +535,11 @@
   "valuation": {
    "champion_lineup": {
     "by_champion": 95.25,
-    "by_props_blend": 93.73
+    "by_props_blend": 93.15
    },
    "props_blend_lineup": {
     "by_champion": 94.74,
-    "by_props_blend": 94.45
+    "by_props_blend": 94.09
    }
   },
   "skill_players_with_a_props_line": 12,
@@ -553,9 +553,9 @@
    "gap": 9.43
   },
   "by_props_blend": {
-   "mine": 105.69,
-   "theirs": 94.45,
-   "gap": 11.24
+   "mine": 106.48,
+   "theirs": 94.09,
+   "gap": 12.39
   },
   "note": "each side's best lineup under that opinion; K/DEF unpriced by both, so the gap is skill slots only"
  }
