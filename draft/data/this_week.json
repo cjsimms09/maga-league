@@ -1,6 +1,6 @@
 {
  "_rule": "THE ROSTER RULE: any statement about Cory's roster or matchup cites THIS file (fresh within 3 days) or live Sleeper \u2014 never an older artifact.",
- "generated_at": "2026-12-10T02:43:06+00:00",
+ "generated_at": "2026-12-12T06:39:22+00:00",
  "season": "2026",
  "week": 14,
  "cory": {
@@ -17,7 +17,7 @@
    "name": "Rashee Rice",
    "pos": "WR",
    "team": "KC",
-   "starter": true,
+   "starter": false,
    "injury": null,
    "game": "at CIN (Sun)",
    "home": false,
@@ -51,7 +51,7 @@
    "pos": "WR",
    "team": "GB",
    "starter": true,
-   "injury": "Questionable",
+   "injury": null,
    "game": "vs BUF (Sun)",
    "home": true,
    "kickoff_utc": "2026-12-14T01:20:00.000Z"
@@ -62,7 +62,7 @@
    "pos": "TE",
    "team": "CLE",
    "starter": true,
-   "injury": "Questionable",
+   "injury": null,
    "game": "vs ATL (Sun)",
    "home": true,
    "kickoff_utc": "2026-12-13T18:00:00.000Z"
@@ -73,7 +73,7 @@
    "pos": "RB",
    "team": "CLE",
    "starter": false,
-   "injury": "Questionable",
+   "injury": "Out",
    "game": "vs ATL (Sun)",
    "home": true,
    "kickoff_utc": "2026-12-13T18:00:00.000Z"
@@ -160,7 +160,7 @@
    "name": "Josh Downs",
    "pos": "WR",
    "team": "KC",
-   "starter": false,
+   "starter": true,
    "injury": null,
    "game": "at CIN (Sun)",
    "home": false,
@@ -190,6 +190,17 @@
   }
  ],
  "opponent_roster": [
+  {
+   "id": "11646",
+   "name": "Jalen Coker",
+   "pos": "WR",
+   "team": "CAR",
+   "starter": false,
+   "injury": null,
+   "game": "vs NO (Sun)",
+   "home": true,
+   "kickoff_utc": "2026-12-13T18:00:00.000Z"
+  },
   {
    "id": "12492",
    "name": "Pat Bryant",
@@ -232,17 +243,6 @@
    "injury": null,
    "game": "at NYJ (Sun)",
    "home": false,
-   "kickoff_utc": "2026-12-13T18:00:00.000Z"
-  },
-  {
-   "id": "13346",
-   "name": "Denzel Boston",
-   "pos": "WR",
-   "team": "CLE",
-   "starter": false,
-   "injury": "Questionable",
-   "game": "vs ATL (Sun)",
-   "home": true,
    "kickoff_utc": "2026-12-13T18:00:00.000Z"
   },
   {
