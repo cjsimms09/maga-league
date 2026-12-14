@@ -2,30 +2,30 @@
   "experiment": "33b \u2014 naive as the projection source (tune-vs-replace)",
   "ranking": {
     "n_picks": 50,
-    "rho_blend": 0.3,
-    "rho_naive": 0.271,
-    "rho_adp": 0.177,
+    "rho_blend": 0.315,
+    "rho_naive": 0.286,
+    "rho_adp": 0.198,
     "naive_minus_blend": {
-      "mean": -0.028,
+      "mean": -0.029,
       "ci95": [
-        -0.076,
-        0.013
+        -0.077,
+        0.012
       ],
       "verdict": "inconclusive"
     },
     "naive_minus_adp": {
-      "mean": 0.094,
+      "mean": 0.088,
       "ci95": [
-        -0.002,
-        0.185
+        -0.007,
+        0.178
       ],
       "verdict": "inconclusive"
     },
     "blend_minus_adp": {
-      "mean": 0.123,
+      "mean": 0.117,
       "ci95": [
-        0.049,
-        0.198
+        0.045,
+        0.19
       ],
       "verdict": "positive"
     }
@@ -36,10 +36,10 @@
       "dollars": {
         "blend": 0.0,
         "naive": 0.0,
-        "adp": 100.0
+        "adp": 200.0
       },
       "naive_minus_blend": 0.0,
-      "naive_minus_adp": -100.0
+      "naive_minus_adp": -200.0
     },
     {
       "season": 2025,
