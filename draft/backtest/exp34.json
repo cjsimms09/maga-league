@@ -18,44 +18,44 @@
   "note": "n~41, underpowered; inconclusive => anchor binds HARDER (PRE-REGISTRATION-34)",
   "rank_correlation": {
     "n_picks": 34,
-    "rho_our_mean": 0.298,
+    "rho_our_mean": 0.303,
     "rho_our_ci": [
-      0.184,
-      0.393
+      0.19,
+      0.398
     ],
-    "rho_market_mean": 0.21,
+    "rho_market_mean": 0.217,
     "rho_market_ci": [
-      0.132,
-      0.278
+      0.143,
+      0.283
     ],
-    "diff_mean": 0.088,
+    "diff_mean": 0.087,
     "diff_ci": [
       0.008,
-      0.166
+      0.163
     ],
     "verdict": "beat"
   },
   "top5_set_value": {
     "n": 5,
     "picks": 33,
-    "our_mean": 261.552,
-    "market_mean": 166.847,
-    "delta_mean": 94.705,
+    "our_mean": 263.704,
+    "market_mean": 168.289,
+    "delta_mean": 95.415,
     "delta_ci": [
-      70.962,
-      117.369
+      72.186,
+      117.742
     ],
     "verdict": "beat"
   },
   "top10_set_value": {
     "n": 10,
     "picks": 30,
-    "our_mean": 227.1,
-    "market_mean": 163.053,
-    "delta_mean": 64.047,
+    "our_mean": 228.917,
+    "market_mean": 164.445,
+    "delta_mean": 64.472,
     "delta_ci": [
-      49.621,
-      78.093
+      50.164,
+      78.411
     ],
     "verdict": "beat"
   },
@@ -64,10 +64,10 @@
       "band": "value(<=0)",
       "n": 18,
       "hit_rate": 0.278,
-      "mean_delta": 23.848,
+      "mean_delta": 23.96,
       "ci": [
-        -3.048,
-        54.106
+        -2.819,
+        53.916
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -114,10 +114,10 @@
       "band": "<5",
       "n": 26,
       "hit_rate": 0.269,
-      "mean_delta": -17.021,
+      "mean_delta": -16.832,
       "ci": [
-        -53.396,
-        15.848
+        -53.103,
+        15.926
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -176,10 +176,10 @@
       "band": "r4-7",
       "n": 13,
       "hit_rate": 0.538,
-      "mean_delta": 12.931,
+      "mean_delta": 11.938,
       "ci": [
-        -0.015,
-        25.751
+        -0.4,
+        24.268
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -188,10 +188,10 @@
       "band": "r8-11",
       "n": 11,
       "hit_rate": 0.273,
-      "mean_delta": 7.838,
+      "mean_delta": 9.195,
       "ci": [
-        -34.602,
-        52.635
+        -32.233,
+        53.922
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -200,10 +200,10 @@
       "band": "r12+",
       "n": 7,
       "hit_rate": 0.0,
-      "mean_delta": -96.906,
+      "mean_delta": -96.491,
       "ci": [
-        -190.84,
-        -15.343
+        -190.254,
+        -14.929
       ],
       "verdict": "lost",
       "thin": true
@@ -226,10 +226,10 @@
       "band": "mid",
       "n": 16,
       "hit_rate": 0.312,
-      "mean_delta": -10.7,
+      "mean_delta": -11.506,
       "ci": [
-        -51.469,
-        25.164
+        -51.98,
+        24.234
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -238,10 +238,10 @@
       "band": "contested",
       "n": 14,
       "hit_rate": 0.357,
-      "mean_delta": -10.123,
+      "mean_delta": -8.85,
       "ci": [
-        -67.637,
-        39.947
+        -66.324,
+        41.367
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -271,7 +271,7 @@
   },
   "caveats": [
     "pbp unavailable for [2025, 2026] (NameError); those seasons stay skipped",
-    "2026: nflverse realized unavailable (pbp rebuild refused by cross-validation on 2024 \u2014 the gate working); RECOVERED from the harvest (league_history players_points, season totals, 244 players; roster-gated so a mid-season drop is truncated).",
+    "2026: nflverse realized unavailable (pbp rebuild refused by cross-validation on 2024 \u2014 the gate working); RECOVERED from the harvest (league_history players_points, season totals, 245 players; roster-gated so a mid-season drop is truncated).",
     "2025: nflverse realized unavailable (pbp rebuild refused by cross-validation on 2024 \u2014 the gate working); RECOVERED from the harvest (league_history players_points, season totals, 254 players; roster-gated so a mid-season drop is truncated)."
   ],
   "decisions": [
@@ -281,10 +281,10 @@
       "pick_no": 33,
       "took": "10229",
       "took_proj": 140.96,
-      "took_realized": 75.6,
+      "took_realized": 82.8,
       "adp_best": "10229",
       "adp_best_proj": 140.96,
-      "adp_best_realized": 75.6,
+      "adp_best_realized": 82.8,
       "forgone_value": 0.0,
       "adp_distance": -10.8,
       "dispersion": 2.9,
@@ -301,7 +301,7 @@
       "took_realized": 87.0,
       "adp_best": "7543",
       "adp_best_proj": 100.74,
-      "adp_best_realized": 47.3,
+      "adp_best_realized": 60.2,
       "forgone_value": -45.67,
       "adp_distance": -14.1,
       "dispersion": 4.1,
@@ -315,10 +315,10 @@
       "pick_no": 68,
       "took": "11620",
       "took_proj": 104.28,
-      "took_realized": 75.8,
+      "took_realized": 103.2,
       "adp_best": "11620",
       "adp_best_proj": 104.28,
-      "adp_best_realized": 75.8,
+      "adp_best_realized": 103.2,
       "forgone_value": 0.0,
       "adp_distance": -19.9,
       "dispersion": 5.1,
@@ -366,10 +366,10 @@
       "pick_no": 93,
       "took": "11560",
       "took_proj": 249.54,
-      "took_realized": 173.98,
+      "took_realized": 201.14,
       "adp_best": "421",
       "adp_best_proj": 215.82,
-      "adp_best_realized": 204.22,
+      "adp_best_realized": 216.46,
       "forgone_value": -33.72,
       "adp_distance": -3.7,
       "dispersion": 12.7,
@@ -383,10 +383,10 @@
       "pick_no": 128,
       "took": "9753",
       "took_proj": 135.26,
-      "took_realized": 31.4,
+      "took_realized": 56.9,
       "adp_best": "12501",
       "adp_best_proj": null,
-      "adp_best_realized": 138.8,
+      "adp_best_realized": 161.4,
       "forgone_value": null,
       "adp_distance": 4.4,
       "dispersion": 15.2,
@@ -433,12 +433,12 @@
       "round": 5,
       "pick_no": 44,
       "took": "6770",
-      "took_proj": 311.64,
+      "took_proj": 307.9,
       "took_realized": 168.46,
       "adp_best": "11566",
       "adp_best_proj": 313.68,
       "adp_best_realized": 130.28,
-      "forgone_value": 2.04,
+      "forgone_value": 5.78,
       "adp_distance": -16.0,
       "dispersion": 7.3,
       "crosses_cliff": null,
@@ -589,9 +589,9 @@
       "took_proj": 121.04,
       "took_realized": 159.4,
       "adp_best": "5846",
-      "adp_best_proj": 142.58,
+      "adp_best_proj": 138.83,
       "adp_best_realized": 158.2,
-      "forgone_value": 21.54,
+      "forgone_value": 17.79,
       "adp_distance": 6.9,
       "dispersion": 5.0,
       "crosses_cliff": null,
