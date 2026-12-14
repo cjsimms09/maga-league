@@ -6,10 +6,10 @@ _control: `arch:balanced` · seasons 2023, 2024 · null p95 **$20.00** (200 outc
 |---|---|---|---|---|
 | B0 | +70.00 | 2023:+60 · 2024:+80 | 2023:11.2 · 2024:12.3 | CANDIDATE (clears gates — flag for Phase-H shadows) |
 | arch:early_qb | +10.00 | 2023:+0 · 2024:+20 | 2023:0.5 · 2024:0.7 | parked: edge 10.00 <= null p95 20.00 |
-| arch:zero_rb | +7.50 | 2023:+15 · 2024:+0 | 2023:2.3 · 2024:1.8 | parked: edge 7.50 <= null p95 20.00 |
+| arch:zero_rb | +7.50 | 2023:+15 · 2024:+0 | 2023:2.3 · 2024:1.7 | parked: edge 7.50 <= null p95 20.00 |
 | arch:hero_rb | +5.00 | 2023:+0 · 2024:+10 | 2023:5.1 · 2024:3.0 | parked: edge 5.00 <= null p95 20.00 |
 | B3 | +0.00 | 2023:+0 · 2024:+0 | 2023:0.0 · 2024:0.0 | parked: edge 0.00 <= null p95 20.00 |
-| arch:elite_te | +0.00 | 2023:+0 · 2024:+0 | 2023:0.0 · 2024:0.5 | parked: edge 0.00 <= null p95 20.00 |
+| arch:elite_te | +0.00 | 2023:+0 · 2024:+0 | 2023:0.0 · 2024:0.4 | parked: edge 0.00 <= null p95 20.00 |
 | arch:robust_rb | +0.00 | 2023:+0 · 2024:+0 | 2023:0.0 · 2024:0.0 | parked: edge 0.00 <= null p95 20.00 |
 | arch:wr_anchor | +0.00 | 2023:+0 · 2024:+0 | 2023:0.7 · 2024:0.9 | parked: edge 0.00 <= null p95 20.00 |
 | profile:default | +0.00 | 2023:+0 · 2024:+0 | 2023:0.0 · 2024:0.0 | parked: edge 0.00 <= null p95 20.00 |
@@ -27,16 +27,16 @@ _control: `arch:balanced` · seasons 2023, 2024 · null p95 **$20.00** (200 outc
 |---|---|---|---|---|---|
 | B0 | +70.00 | 100th | YES | 2023:WR×45,QB×41,RB×26 · 2024:WR×66,QB×42,RB×15 · 2026:WR×77,QB×29,RB×10 | CANDIDATE |
 | arch:early_qb | +10.00 | 68th | no | 2023:RB×5 · 2024:QB×5,WR×2 · 2026:QB×1,RB×1 | — |
-| arch:zero_rb | +7.50 | 68th | no | 2023:QB×12,TE×6,WR×5 · 2024:QB×12,WR×2,RB×2 · 2026:WR×4,RB×4,QB×2 | — |
-| arch:hero_rb | +5.00 | 34th | no | 2023:QB×35,TE×11,WR×5 · 2024:QB×17,WR×10,RB×2 · 2026:RB×7,QB×6,WR×3 | — |
+| arch:zero_rb | +7.50 | 68th | no | 2023:QB×12,TE×6,WR×5 · 2024:QB×11,WR×3,RB×2 · 2026:WR×4,RB×4,QB×2 | — |
+| arch:hero_rb | +5.00 | 34th | no | 2023:QB×35,TE×11,WR×5 · 2024:QB×16,WR×12,RB×2 · 2026:RB×7,QB×6,WR×3 | — |
 | B3 | +0.00 | 0th | no | — | — |
-| arch:elite_te | +0.00 | 0th | no | 2024:TE×2,WR×1,RB×1 · 2026:WR×3,RB×2 | — |
+| arch:elite_te | +0.00 | 0th | no | 2024:WR×2,RB×1,TE×1 · 2026:WR×3,RB×2 | — |
 | arch:robust_rb | +0.00 | 0th | no | — | — |
 | arch:wr_anchor | +0.00 | 0th | no | 2023:WR×7 · 2024:WR×6,RB×3 · 2026:WR×1 | — |
 | profile:default | +0.00 | 0th | no | — | — |
 | profile:keeper_builder | +0.00 | 0th | no | — | — |
 | profile:need_filler | +0.00 | 0th | no | 2023:QB×4,WR×2,RB×2 · 2024:RB×3,WR×2,QB×1 · 2026:RB×1 | — |
-| profile:scarcity | +0.00 | 0th | no | 2023:WR×3,QB×1 · 2024:WR×2,QB×2,RB×2 · 2026:TE×6,WR×2,RB×1 | — |
+| profile:scarcity | +0.00 | 0th | no | 2023:WR×3,QB×1 · 2024:QB×2,WR×2,RB×2 · 2026:TE×6,WR×2,RB×1 | — |
 | profile:tier_hunter | +0.00 | 0th | no | 2023:RB×1 · 2024:QB×6 | — |
 | arch:late_qb | -5.00 | 0th | no | 2023:RB×5,QB×3,WR×2 · 2024:RB×3,TE×2,WR×1 · 2026:FB×9,RB×3,WR×3 | — |
 | profile:upside_late | -5.00 | 0th | no | 2023:RB×5,WR×2 · 2024:RB×27 · 2026:WR×5,TE×1,RB×1 | — |
