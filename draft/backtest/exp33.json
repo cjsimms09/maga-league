@@ -22,8 +22,8 @@
             "by_position": {
               "QB": {
                 "n": 68,
-                "mae": 125.47,
-                "rank_corr": 0.539,
+                "mae": 125.44,
+                "rank_corr": 0.541,
                 "top_decile": {
                   "n": 68,
                   "k": 7,
@@ -32,8 +32,8 @@
               },
               "RB": {
                 "n": 105,
-                "mae": 58.93,
-                "rank_corr": 0.692,
+                "mae": 58.89,
+                "rank_corr": 0.691,
                 "top_decile": {
                   "n": 105,
                   "k": 10,
@@ -42,8 +42,8 @@
               },
               "WR": {
                 "n": 172,
-                "mae": 46.6,
-                "rank_corr": 0.668,
+                "mae": 46.63,
+                "rank_corr": 0.667,
                 "top_decile": {
                   "n": 172,
                   "k": 17,
@@ -53,7 +53,7 @@
               "TE": {
                 "n": 97,
                 "mae": 33.45,
-                "rank_corr": 0.611,
+                "rank_corr": 0.61,
                 "top_decile": {
                   "n": 97,
                   "k": 10,
@@ -96,7 +96,7 @@
               "QB": {
                 "n": 68,
                 "mae": 91.05,
-                "rank_corr": 0.615,
+                "rank_corr": 0.616,
                 "top_decile": {
                   "n": 68,
                   "k": 7,
@@ -270,7 +270,7 @@
         "cards": {
           "our_blend": {
             "n": 455,
-            "mae": 56.77,
+            "mae": 56.75,
             "rank_corr": 0.603,
             "top_decile": {
               "n": 455,
@@ -280,7 +280,7 @@
             "by_position": {
               "QB": {
                 "n": 66,
-                "mae": 121.62,
+                "mae": 121.53,
                 "rank_corr": 0.616,
                 "top_decile": {
                   "n": 66,
@@ -290,8 +290,8 @@
               },
               "RB": {
                 "n": 112,
-                "mae": 60.1,
-                "rank_corr": 0.523,
+                "mae": 60.05,
+                "rank_corr": 0.522,
                 "top_decile": {
                   "n": 112,
                   "k": 11,
@@ -300,8 +300,8 @@
               },
               "WR": {
                 "n": 164,
-                "mae": 46.97,
-                "rank_corr": 0.753,
+                "mae": 46.99,
+                "rank_corr": 0.754,
                 "top_decile": {
                   "n": 164,
                   "k": 16,
@@ -311,7 +311,7 @@
               "TE": {
                 "n": 91,
                 "mae": 33.6,
-                "rank_corr": 0.645,
+                "rank_corr": 0.644,
                 "top_decile": {
                   "n": 91,
                   "k": 9,

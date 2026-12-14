@@ -33,7 +33,7 @@ Sources raced: our_blend, naive, ffc_adp
 
   | source | MAE | rank_corr | top-decile | in verdict |
   |---|---|---|---|---|
-  | our_blend | 56.77 | 0.603 | 0.413 | yes |
+  | our_blend | 56.75 | 0.603 | 0.413 | yes |
   | naive | 46.25 | 0.704 | 0.565 | yes |
   | ffc_adp | None | 0.446 | 0.222 | yes |
 
