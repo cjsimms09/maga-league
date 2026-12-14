@@ -1,6 +1,6 @@
 # THIS WEEK — coryjsimms, week 14 (2026)
 
-**Generated 2026-12-12T06:39:22+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
+**Generated 2026-12-14T02:37:13+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
 Cory's roster or matchup cites this file (fresh within 3 days) or live
 Sleeper — a frozen seat plan or tournament artifact is never a source for
 who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
@@ -14,19 +14,19 @@ who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
 | st | player | pos | team | game | implied | injury |
 |---|---|---|---|---|---|---|
 |   | Rashee Rice | WR | KC | at CIN (Sun) | 25.2 (-2.5) |  |
-| S | Caleb Williams | QB | CHI | at MIA (Sun) | 28.0 (-15) |  |
+|   | Caleb Williams | QB | CHI | at MIA (Sun) | 28.0 (-15) |  |
 | S | Cam Little | K | JAX | vs PIT (Mon) | 22.5 (-6.5) |  |
 | S | Matthew Golden | WR | GB | vs BUF (Sun) | 24.2 (+2.5) |  |
 | S | Harold Fannin Jr. | TE | CLE | vs ATL (Sun) | 19.5 (-3) |  |
 |   | Quinshon Judkins | RB | CLE | vs ATL (Sun) | 19.5 (-3) | Out |
 |   | Davante Adams | WR | LAR | at SF (Sun) | 20.2 (+6) | IR |
-|   | Jared Goff | QB | DET | vs TEN (Sun) | 31.5 (-9.5) |  |
-|   | Derrick Henry | RB | BAL | vs TB (Sun) | 23.0 (-2.5) |  |
+| S | Jared Goff | QB | DET | vs TEN (Sun) | 31.5 (-9.5) |  |
+| S | Derrick Henry | RB | BAL | vs TB (Sun) | 23.0 (-2.5) |  |
 |   | Juwan Johnson | TE | NO | at CAR (Sun) | 20.0 (+5.5) |  |
 | S | Ja'Marr Chase | WR | CIN | vs KC (Sun) | 22.8 (+2.5) |  |
 | S | Kenneth Walker III | RB | KC | at CIN (Sun) | 25.2 (-2.5) |  |
-|   | Parker Washington | WR | JAX | vs PIT (Mon) | 22.5 (-6.5) | Questionable |
-| S | Josh Downs | WR | KC | at CIN (Sun) | 25.2 (-2.5) |  |
+|   | Parker Washington | WR | JAX | vs PIT (Mon) | 22.5 (-6.5) | Out |
+|   | Josh Downs | WR | KC | at CIN (Sun) | 25.2 (-2.5) |  |
 | S | Zach Charbonnet | RB | SEA | vs NYG (Sun) | 24.2 (-8.5) |  |
 | S | TB D/ST | DEF | TB | at BAL (Sun) | 20.5 (+2.5) |  |
 
@@ -34,15 +34,15 @@ who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
 
 | st | player | pos | team | game | implied | injury |
 |---|---|---|---|---|---|---|
-|   | Jalen Coker | WR | CAR | vs NO (Sun) | 25.5 (-5.5) |  |
+| S | Jalen Coker | WR | CAR | vs NO (Sun) | 25.5 (-5.5) |  |
 |   | Pat Bryant | WR | DEN | at NYJ (Sun) | 23.0 (-3) |  |
-|   | Omarion Hampton | RB | LAC | at LV (Sun) | 20.0 (+3) |  |
+| S | Omarion Hampton | RB | LAC | at LV (Sun) | 20.0 (+3) |  |
 |   | Jacory Croskey-Merritt | RB | WAS | vs HOU (Sun) | 20.8 (+3) |  |
 | S | Jonah Coleman | RB | DEN | at NYJ (Sun) | 23.0 (-3) |  |
 |   | Keenan Allen | WR | SF | vs LAR (Sun) | 26.2 (-6) |  |
 | S | George Kittle | TE | SF | vs LAR (Sun) | 26.2 (-6) |  |
 | S | Saquon Barkley | RB | PHI | vs IND (Sun) | 22.5 (-3) |  |
-| S | Josh Jacobs | RB | GB | vs BUF (Sun) | 24.2 (+2.5) | Questionable |
+|   | Josh Jacobs | RB | GB | vs BUF (Sun) | 24.2 (+2.5) |  |
 |   | Trevor Lawrence | QB | JAX | vs PIT (Mon) | 22.5 (-6.5) |  |
 | S | Evan McPherson | K | CIN | vs KC (Sun) | 22.8 (+2.5) |  |
 | S | Jameson Williams | WR | DET | vs TEN (Sun) | 31.5 (-9.5) |  |
