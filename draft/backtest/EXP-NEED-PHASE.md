@@ -11,16 +11,16 @@ _300 paired rooms · baseline = the live MASK (startable-cap, VORP-greedy) · ne
 | 0.0 | +0.0 | [0.0, 0.0] | ≈0 / underpowered |
 | 0.5 | +1.0 | [-0.67, 2.92] | ≈0 / underpowered |
 | 1.0 | -0.8 | [-13.58, 11.42] | ≈0 / underpowered |
-| 1.5 | -107.3 | [-129.67, -84.75] | separable from 0 |
-| 2.0 | -106.2 | [-128.33, -83.5] | separable from 0 |
-| 3.0 | -106.2 | [-128.5, -83.67] | separable from 0 |
+| 1.5 | -107.0 | [-129.08, -84.42] | separable from 0 |
+| 2.0 | -105.8 | [-128.0, -83.5] | separable from 0 |
+| 3.0 | -105.9 | [-128.08, -83.5] | separable from 0 |
 
 ## Schedules (edge vs mask)
 
 | schedule | edge $ | 95% CI |
 |---|---|---|
 | auto_ramp | -0.2 | [-12.75, 12.17] |
-| early_heavy | -115.0 | [-138.08, -92.92] |
+| early_heavy | -114.7 | [-138.0, -92.67] |
 | late_heavy | -0.2 | [-12.75, 12.17] |
 
 **Verdict:** The MASK is the earner. Auto's need-WEIGHT ramp is NOT separable from zero and is beaten by a flat w≈0.5 — near-DECORATION. Simplify Auto: keep the mask, replace the need-weight ramp with a small flat weight (~0.5) or drop it.

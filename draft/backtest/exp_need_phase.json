@@ -47,19 +47,19 @@
     },
     {
       "w": 1.5,
-      "edge": -107.33,
+      "edge": -107.0,
       "ci95": [
-        -129.67,
-        -84.75
+        -129.08,
+        -84.42
       ],
       "beats": false,
       "separable_from_zero": true
     },
     {
       "w": 2.0,
-      "edge": -106.17,
+      "edge": -105.83,
       "ci95": [
-        -128.33,
+        -128.0,
         -83.5
       ],
       "beats": false,
@@ -67,10 +67,10 @@
     },
     {
       "w": 3.0,
-      "edge": -106.25,
+      "edge": -105.92,
       "ci95": [
-        -128.5,
-        -83.67
+        -128.08,
+        -83.5
       ],
       "beats": false,
       "separable_from_zero": true
@@ -87,10 +87,10 @@
       "separable_from_zero": false
     },
     "early_heavy": {
-      "edge": -115.0,
+      "edge": -114.67,
       "ci95": [
-        -138.08,
-        -92.92
+        -138.0,
+        -92.67
       ],
       "beats": false,
       "separable_from_zero": true

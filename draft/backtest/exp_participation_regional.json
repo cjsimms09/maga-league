@@ -115,10 +115,10 @@
           "separable": false
         },
         "late_r11_15": {
-          "edge": -12.06,
+          "edge": -12.31,
           "ci95": [
-            -26.81,
-            2.44
+            -27.06,
+            2.12
           ],
           "separable": false
         }
