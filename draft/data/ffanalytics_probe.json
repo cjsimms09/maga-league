@@ -3,22 +3,15 @@
   "_note": "RAW ROWS ONLY. Nothing here is averaged, scored, or allowed near proj_mean. ffanalytics does NOT scrape Draft Sharks — it scrapes FantasySharks, a different company.",
   "season": 2026,
   "week": 0,
-  "scraped_at": "2026-12-16T02:16:40Z",
+  "scraped_at": "2026-12-16T17:05:44Z",
   "sources_asked": ["CBS", "ESPN", "FantasyPros", "FantasySharks", "FFToday", "FleaFlicker", "NumberFire", "FantasyFootballNerd", "NFL", "RTSports", "Walterfootball", "FantasyData"],
-  "sources_returning_rows": ["CBS", "ESPN", "NumberFire"],
-  "total_rows": 1485,
+  "sources_returning_rows": ["ESPN", "NumberFire", "Walterfootball"],
+  "total_rows": 1373,
   "per_source": {
     "CBS": {
       "ok": true,
-      "rows": 391,
-      "positions": {
-        "QB": 37,
-        "RB": 100,
-        "WR": 100,
-        "TE": 90,
-        "K": 32,
-        "DST": 32
-      },
+      "rows": 0,
+      "positions": [],
       "error": {}
     },
     "ESPN": {
@@ -37,14 +30,7 @@
     "FantasyPros": {
       "ok": true,
       "rows": 0,
-      "positions": {
-        "QB": 0,
-        "RB": 0,
-        "WR": 0,
-        "TE": 0,
-        "K": 0,
-        "DST": 0
-      },
+      "positions": [],
       "error": {}
     },
     "FantasySharks": {
@@ -63,14 +49,7 @@
     "FFToday": {
       "ok": true,
       "rows": 0,
-      "positions": {
-        "QB": 0,
-        "RB": 0,
-        "WR": 0,
-        "TE": 0,
-        "K": 0,
-        "DST": 0
-      },
+      "positions": [],
       "error": {}
     },
     "FleaFlicker": {
@@ -101,14 +80,7 @@
     "NFL": {
       "ok": true,
       "rows": 0,
-      "positions": {
-        "QB": 0,
-        "RB": 0,
-        "WR": 0,
-        "TE": 0,
-        "K": 0,
-        "DST": 0
-      },
+      "positions": [],
       "error": {}
     },
     "RTSports": {
@@ -126,13 +98,13 @@
     },
     "Walterfootball": {
       "ok": true,
-      "rows": 0,
+      "rows": 279,
       "positions": {
-        "QB": 0,
-        "RB": 0,
-        "WR": 0,
-        "TE": 0,
-        "K": 0
+        "QB": 35,
+        "RB": 73,
+        "WR": 95,
+        "TE": 44,
+        "K": 32
       },
       "error": {}
     },
