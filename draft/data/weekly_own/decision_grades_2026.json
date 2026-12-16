@@ -391,12 +391,42 @@
    "props_vs_actual": -7.64,
    "props_priced": 10,
    "props_would_flip": false
+  },
+  {
+   "week": 14,
+   "actual": 132.74,
+   "ceiling": 134.14,
+   "left_on_bench": 1.4,
+   "starters_actual": [
+    "QB:3163",
+    "RB:8151",
+    "RB:3198",
+    "WR:7564",
+    "WR:12501",
+    "TE:12506",
+    "RB:9753",
+    "K:11786",
+    "DEF:TB"
+   ],
+   "opponent": "Schmelley",
+   "opponent_points": 127.88,
+   "result": "W",
+   "margin": 4.86,
+   "ceiling_would_flip": false,
+   "champion": 116.84,
+   "champion_vs_actual": -15.9,
+   "champion_priced": 14,
+   "champion_would_flip": false,
+   "props": 132.74,
+   "props_vs_actual": 0.0,
+   "props_priced": 13,
+   "props_would_flip": false
   }
  ],
  "summary": {
-  "weeks_graded": 13,
-  "left_on_bench_per_week": 11.11,
-  "champion_vs_actual_per_week": -18.0,
+  "weeks_graded": 14,
+  "left_on_bench_per_week": 10.41,
+  "champion_vs_actual_per_week": -17.85,
   "props_vs_actual_per_week": -0.07
  }
 }
