@@ -3158177,7 +3158177,6 @@
     "10219": {
      "adp": 145.0,
      "depth_chart_order": 5,
-     "injury_status": "Out",
      "position": "RB",
      "team": "JAX",
      "years_exp": 3
@@ -3158185,7 +3158184,7 @@
     "10220": {
      "adp": 950.0,
      "depth_chart_order": 7,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "TE",
      "team": "IND",
      "years_exp": 3
@@ -3158207,7 +3158206,7 @@
     "10225": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "DAL",
      "years_exp": 3
@@ -3158308,9 +3158307,9 @@
     },
     "11056": {
      "adp": 950.0,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
-     "team": "MIA",
+     "team": "FA",
      "years_exp": 3
     },
     "11082": {
@@ -3158350,7 +3158349,7 @@
     "11210": {
      "adp": 950.0,
      "position": "WR",
-     "team": "FA",
+     "team": "WAS",
      "years_exp": 3
     },
     "11237": {
@@ -3158377,7 +3158376,7 @@
     },
     "11299": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "RB",
      "team": "CHI",
@@ -3158442,7 +3158441,6 @@
     "11439": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
      "position": "RB",
      "team": "LAC",
      "years_exp": 3
@@ -3158485,7 +3158483,7 @@
     },
     "11564": {
      "adp": 51.67,
-     "depth_chart_order": 2,
+     "depth_chart_order": 3,
      "injury_status": "Out",
      "position": "QB",
      "team": "NE",
@@ -3158563,7 +3158561,6 @@
     "11581": {
      "adp": 84.33,
      "depth_chart_order": 4,
-     "injury_status": "Out",
      "position": "RB",
      "team": "GB",
      "years_exp": 2
@@ -3158578,6 +3158575,7 @@
     "11584": {
      "adp": 44.67,
      "depth_chart_order": 1,
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "TB",
      "years_exp": 2
@@ -3158630,7 +3158628,6 @@
     "11597": {
      "adp": 292.0,
      "depth_chart_order": 4,
-     "injury_status": "Out",
      "position": "TE",
      "team": "NYG",
      "years_exp": 2
@@ -3158672,7 +3158669,7 @@
     },
     "11610": {
      "adp": 187.5,
-     "depth_chart_order": 7,
+     "depth_chart_order": 6,
      "injury_status": "IR",
      "position": "WR",
      "team": "MIA",
@@ -3158681,7 +3158678,6 @@
     "11616": {
      "adp": 950.0,
      "depth_chart_order": 9,
-     "injury_status": "Out",
      "position": "WR",
      "team": "SF",
      "years_exp": 2
@@ -3158811,7 +3158807,7 @@
     "11647": {
      "adp": 222.0,
      "depth_chart_order": 7,
-     "injury_status": "Out",
+     "injury_status": "Doubtful",
      "position": "RB",
      "team": "LAC",
      "years_exp": 2
@@ -3158863,7 +3158859,7 @@
     "11729": {
      "adp": 950.0,
      "depth_chart_order": 1,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "DET",
      "years_exp": 2
@@ -3158939,7 +3158935,7 @@
     },
     "12171": {
      "adp": 950.0,
-     "depth_chart_order": 4,
+     "depth_chart_order": 6,
      "injury_status": "IR",
      "position": "RB",
      "team": "HOU",
@@ -3159103,7 +3159099,7 @@
     "12495": {
      "adp": 281.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "MIA",
      "years_exp": 1
@@ -3159160,7 +3159156,6 @@
     "12503": {
      "adp": 950.0,
      "depth_chart_order": 7,
-     "injury_status": "Out",
      "position": "WR",
      "team": "CLE",
      "years_exp": 1
@@ -3159204,8 +3159199,8 @@
     },
     "12509": {
      "adp": 217.0,
-     "depth_chart_order": 6,
-     "injury_status": "Out",
+     "depth_chart_order": 7,
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "LAC",
      "years_exp": 1
@@ -3159227,7 +3159222,7 @@
     "12512": {
      "adp": 45.67,
      "depth_chart_order": 5,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "CLE",
      "years_exp": 1
@@ -3159348,7 +3159343,7 @@
     },
     "12536": {
      "adp": 280.0,
-     "depth_chart_order": 7,
+     "depth_chart_order": 8,
      "injury_status": "IR",
      "position": "WR",
      "team": "HOU",
@@ -3159363,7 +3159358,7 @@
     },
     "12539": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 8,
      "injury_status": "IR",
      "position": "WR",
      "team": "NYJ",
@@ -3159371,7 +3159366,7 @@
     },
     "12540": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 9,
      "injury_status": "IR",
      "position": "WR",
      "team": "TEN",
@@ -3159379,8 +3159374,7 @@
     },
     "12541": {
      "adp": 950.0,
-     "depth_chart_order": 6,
-     "injury_status": "Out",
+     "depth_chart_order": 7,
      "position": "WR",
      "team": "LV",
      "years_exp": 1
@@ -3159416,8 +3159410,7 @@
     },
     "12547": {
      "adp": 950.0,
-     "depth_chart_order": 6,
-     "injury_status": "Out",
+     "depth_chart_order": 7,
      "position": "WR",
      "team": "NE",
      "years_exp": 1
@@ -3159496,7 +3159489,6 @@
     "13011": {
      "adp": 950.0,
      "depth_chart_order": 10,
-     "injury_status": "Out",
      "position": "WR",
      "team": "LAR",
      "years_exp": 1
@@ -3159518,7 +3159510,6 @@
     "13122": {
      "adp": 950.0,
      "depth_chart_order": 4,
-     "injury_status": "Out",
      "position": "TE",
      "team": "LV",
      "years_exp": 1
@@ -3159576,7 +3159567,7 @@
     "13272": {
      "adp": 222.0,
      "depth_chart_order": 4,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "QB",
      "team": "ARI",
      "years_exp": 0
@@ -3159598,7 +3159589,6 @@
     "13275": {
      "adp": 950.0,
      "depth_chart_order": 3,
-     "injury_status": "Out",
      "position": "QB",
      "team": "LAR",
      "years_exp": 0
@@ -3159671,7 +3159661,6 @@
     "13289": {
      "adp": 950.0,
      "depth_chart_order": 3,
-     "injury_status": "Out",
      "position": "QB",
      "team": "PIT",
      "years_exp": 0
@@ -3159722,14 +3159711,13 @@
     "13302": {
      "adp": 950.0,
      "depth_chart_order": 5,
-     "injury_status": "Out",
      "position": "RB",
      "team": "BAL",
      "years_exp": 0
     },
     "13303": {
      "adp": 950.0,
-     "depth_chart_order": 2,
+     "depth_chart_order": 3,
      "position": "QB",
      "team": "NYJ",
      "years_exp": 0
@@ -3159793,8 +3159781,7 @@
     },
     "13329": {
      "adp": 950.0,
-     "depth_chart_order": 7,
-     "injury_status": "Out",
+     "depth_chart_order": 8,
      "position": "WR",
      "team": "LV",
      "years_exp": 0
@@ -3159837,7 +3159824,7 @@
     "13346": {
      "adp": 181.67,
      "depth_chart_order": 2,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "CLE",
      "years_exp": 0
@@ -3159859,7 +3159846,7 @@
     },
     "13380": {
      "adp": 950.0,
-     "depth_chart_order": 8,
+     "depth_chart_order": 9,
      "injury_status": "IR",
      "position": "WR",
      "team": "LAC",
@@ -3159881,8 +3159868,7 @@
     },
     "13402": {
      "adp": 258.0,
-     "depth_chart_order": 7,
-     "injury_status": "Out",
+     "depth_chart_order": 9,
      "position": "WR",
      "team": "BUF",
      "years_exp": 0
@@ -3159933,7 +3159919,6 @@
     "13420": {
      "adp": 271.0,
      "depth_chart_order": 10,
-     "injury_status": "Out",
      "position": "WR",
      "team": "NO",
      "years_exp": 0
@@ -3159948,7 +3159933,6 @@
     "13423": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
      "position": "RB",
      "team": "PIT",
      "years_exp": 0
@@ -3159956,7 +3159940,7 @@
     "13424": {
      "adp": 256.0,
      "depth_chart_order": 4,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "IND",
      "years_exp": 0
@@ -3159994,7 +3159978,6 @@
     "13491": {
      "adp": 950.0,
      "depth_chart_order": 11,
-     "injury_status": "Out",
      "position": "WR",
      "team": "PIT",
      "years_exp": 0
@@ -3160017,7 +3160000,6 @@
     "13577": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
      "position": "TE",
      "team": "DEN",
      "years_exp": 0
@@ -3160074,7 +3160056,6 @@
     "2197": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
      "position": "WR",
      "team": "SF",
      "years_exp": 12
@@ -3160118,7 +3160099,7 @@
     "2505": {
      "adp": 266.0,
      "depth_chart_order": 5,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "TE",
      "team": "CAR",
      "years_exp": 11
@@ -3160240,7 +3160221,6 @@
     "4037": {
      "adp": 85.33,
      "depth_chart_order": 6,
-     "injury_status": "Out",
      "position": "WR",
      "team": "TB",
      "years_exp": 9
@@ -3160368,8 +3160348,7 @@
     },
     "4351": {
      "adp": 950.0,
-     "depth_chart_order": 5,
-     "injury_status": "Out",
+     "depth_chart_order": 6,
      "position": "WR",
      "team": "NYJ",
      "years_exp": 9
@@ -3160492,7 +3160471,7 @@
     "5022": {
      "adp": 119.67,
      "depth_chart_order": 5,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "TE",
      "team": "PHI",
      "years_exp": 8
@@ -3160605,7 +3160584,7 @@
     },
     "5892": {
      "adp": 46.33,
-     "depth_chart_order": 3,
+     "depth_chart_order": 4,
      "injury_status": "IR",
      "position": "RB",
      "team": "HOU",
@@ -3160686,7 +3160665,7 @@
     "6012": {
      "adp": 950.0,
      "depth_chart_order": 5,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "PIT",
      "years_exp": 7
@@ -3160785,7 +3160764,6 @@
     "6790": {
      "adp": 43.0,
      "depth_chart_order": 4,
-     "injury_status": "Out",
      "position": "RB",
      "team": "CHI",
      "years_exp": 6
@@ -3161061,7 +3161039,7 @@
     "7571": {
      "adp": 284.0,
      "depth_chart_order": 8,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "BAL",
      "years_exp": 5
@@ -3161141,7 +3161119,7 @@
     },
     "7670": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "WR",
      "team": "BUF",
@@ -3161207,7 +3161185,7 @@
     "8110": {
      "adp": 121.67,
      "depth_chart_order": 4,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "TE",
      "team": "DAL",
      "years_exp": 4
@@ -3161249,7 +3161227,7 @@
     },
     "8126": {
      "adp": 130.33,
-     "depth_chart_order": 5,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "WR",
      "team": "TEN",
@@ -3161421,7 +3161399,7 @@
     "8168": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "GB",
      "years_exp": 4
@@ -3161574,7 +3161552,7 @@
     },
     "8423": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 6,
      "injury_status": "IR",
      "position": "RB",
      "team": "CHI",
@@ -3161643,7 +3161621,7 @@
     "8917": {
      "adp": 950.0,
      "depth_chart_order": 7,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "DAL",
      "years_exp": 4
@@ -3161651,7 +3161629,7 @@
     "9221": {
      "adp": 1.0,
      "depth_chart_order": 3,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "DET",
      "years_exp": 3
@@ -3161665,7 +3161643,7 @@
     },
     "9225": {
      "adp": 161.0,
-     "depth_chart_order": 3,
+     "depth_chart_order": 4,
      "position": "RB",
      "team": "PHI",
      "years_exp": 3
@@ -3161753,7 +3161731,7 @@
     "9487": {
      "adp": 67.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "JAX",
      "years_exp": 3
@@ -3161804,7 +3161782,7 @@
     "9504": {
      "adp": 161.33,
      "depth_chart_order": 6,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "HOU",
      "years_exp": 3
@@ -3161818,7 +3161796,7 @@
     },
     "9508": {
      "adp": 165.67,
-     "depth_chart_order": 4,
+     "depth_chart_order": 5,
      "injury_status": "IR",
      "position": "RB",
      "team": "TEN",
@@ -3165612,11 +3165590,11 @@
      "proj_sd_source": "measured-2023-25-error"
     },
     "4227": {
-     "proj_ceiling": 54.28,
+     "proj_ceiling": 52.85,
      "proj_ceiling_source": "gaussian_z",
-     "proj_floor": 32.31,
+     "proj_floor": 33.24,
      "proj_floor_source": "gaussian_z",
-     "proj_sd": 12.85,
+     "proj_sd": 11.47,
      "proj_sd_source": "position_variance"
     },
     "4274": {
@@ -3168229,7 +3168207,6 @@
     "10219": {
      "adp": 145.0,
      "depth_chart_order": 5,
-     "injury_status": "Out",
      "position": "RB",
      "team": "JAX",
      "years_exp": 3
@@ -3168237,7 +3168214,7 @@
     "10220": {
      "adp": 950.0,
      "depth_chart_order": 7,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "TE",
      "team": "IND",
      "years_exp": 3
@@ -3168259,7 +3168236,7 @@
     "10225": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "DAL",
      "years_exp": 3
@@ -3168360,9 +3168337,9 @@
     },
     "11056": {
      "adp": 950.0,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
-     "team": "MIA",
+     "team": "FA",
      "years_exp": 3
     },
     "11082": {
@@ -3168402,7 +3168379,7 @@
     "11210": {
      "adp": 950.0,
      "position": "WR",
-     "team": "FA",
+     "team": "WAS",
      "years_exp": 3
     },
     "11237": {
@@ -3168422,7 +3168399,7 @@
     },
     "11299": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "RB",
      "team": "CHI",
@@ -3168487,7 +3168464,6 @@
     "11439": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
      "position": "RB",
      "team": "LAC",
      "years_exp": 3
@@ -3168537,7 +3168513,7 @@
     },
     "11564": {
      "adp": 51.67,
-     "depth_chart_order": 2,
+     "depth_chart_order": 3,
      "injury_status": "Out",
      "position": "QB",
      "team": "NE",
@@ -3168615,7 +3168591,6 @@
     "11581": {
      "adp": 84.33,
      "depth_chart_order": 4,
-     "injury_status": "Out",
      "position": "RB",
      "team": "GB",
      "years_exp": 2
@@ -3168630,6 +3168605,7 @@
     "11584": {
      "adp": 44.67,
      "depth_chart_order": 1,
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "TB",
      "years_exp": 2
@@ -3168682,7 +3168658,6 @@
     "11597": {
      "adp": 292.0,
      "depth_chart_order": 4,
-     "injury_status": "Out",
      "position": "TE",
      "team": "NYG",
      "years_exp": 2
@@ -3168724,7 +3168699,7 @@
     },
     "11610": {
      "adp": 187.5,
-     "depth_chart_order": 7,
+     "depth_chart_order": 6,
      "injury_status": "IR",
      "position": "WR",
      "team": "MIA",
@@ -3168733,7 +3168708,6 @@
     "11616": {
      "adp": 950.0,
      "depth_chart_order": 9,
-     "injury_status": "Out",
      "position": "WR",
      "team": "SF",
      "years_exp": 2
@@ -3168863,7 +3168837,7 @@
     "11647": {
      "adp": 222.0,
      "depth_chart_order": 7,
-     "injury_status": "Out",
+     "injury_status": "Doubtful",
      "position": "RB",
      "team": "LAC",
      "years_exp": 2
@@ -3168915,7 +3168889,7 @@
     "11729": {
      "adp": 950.0,
      "depth_chart_order": 1,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "DET",
      "years_exp": 2
@@ -3169011,7 +3168985,7 @@
     },
     "12171": {
      "adp": 950.0,
-     "depth_chart_order": 4,
+     "depth_chart_order": 6,
      "injury_status": "IR",
      "position": "RB",
      "team": "HOU",
@@ -3169168,7 +3169142,7 @@
     "12495": {
      "adp": 281.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "MIA",
      "years_exp": 1
@@ -3169218,7 +3169192,6 @@
     "12503": {
      "adp": 950.0,
      "depth_chart_order": 7,
-     "injury_status": "Out",
      "position": "WR",
      "team": "CLE",
      "years_exp": 1
@@ -3169262,8 +3169235,8 @@
     },
     "12509": {
      "adp": 217.0,
-     "depth_chart_order": 6,
-     "injury_status": "Out",
+     "depth_chart_order": 7,
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "LAC",
      "years_exp": 1
@@ -3169278,7 +3169251,7 @@
     "12512": {
      "adp": 45.67,
      "depth_chart_order": 5,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "CLE",
      "years_exp": 1
@@ -3169399,7 +3169372,7 @@
     },
     "12536": {
      "adp": 280.0,
-     "depth_chart_order": 7,
+     "depth_chart_order": 8,
      "injury_status": "IR",
      "position": "WR",
      "team": "HOU",
@@ -3169407,7 +3169380,7 @@
     },
     "12539": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 8,
      "injury_status": "IR",
      "position": "WR",
      "team": "NYJ",
@@ -3169415,7 +3169388,7 @@
     },
     "12540": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 9,
      "injury_status": "IR",
      "position": "WR",
      "team": "TEN",
@@ -3169423,8 +3169396,7 @@
     },
     "12541": {
      "adp": 950.0,
-     "depth_chart_order": 6,
-     "injury_status": "Out",
+     "depth_chart_order": 7,
      "position": "WR",
      "team": "LV",
      "years_exp": 1
@@ -3169460,8 +3169432,7 @@
     },
     "12547": {
      "adp": 950.0,
-     "depth_chart_order": 6,
-     "injury_status": "Out",
+     "depth_chart_order": 7,
      "position": "WR",
      "team": "NE",
      "years_exp": 1
@@ -3169567,7 +3169538,6 @@
     "13011": {
      "adp": 950.0,
      "depth_chart_order": 10,
-     "injury_status": "Out",
      "position": "WR",
      "team": "LAR",
      "years_exp": 1
@@ -3169607,7 +3169577,6 @@
     "13122": {
      "adp": 950.0,
      "depth_chart_order": 4,
-     "injury_status": "Out",
      "position": "TE",
      "team": "LV",
      "years_exp": 1
@@ -3169704,7 +3169673,7 @@
     "13272": {
      "adp": 222.0,
      "depth_chart_order": 4,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "QB",
      "team": "ARI",
      "years_exp": 0
@@ -3169732,7 +3169701,7 @@
     },
     "13277": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "RB",
      "team": "NO",
@@ -3169831,7 +3169800,7 @@
     },
     "13295": {
      "adp": 950.0,
-     "depth_chart_order": 3,
+     "depth_chart_order": 4,
      "position": "QB",
      "team": "NE",
      "years_exp": 0
@@ -3169875,7 +3169844,7 @@
     "13301": {
      "adp": 266.5,
      "depth_chart_order": 10,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "WAS",
      "years_exp": 0
@@ -3169883,7 +3169852,6 @@
     "13302": {
      "adp": 950.0,
      "depth_chart_order": 5,
-     "injury_status": "Out",
      "position": "RB",
      "team": "BAL",
      "years_exp": 0
@@ -3169933,7 +3169901,7 @@
     "13312": {
      "adp": 950.0,
      "position": "TE",
-     "team": "FA",
+     "team": "MIN",
      "years_exp": 0
     },
     "13313": {
@@ -3169985,7 +3169953,7 @@
     },
     "13321": {
      "adp": 950.0,
-     "depth_chart_order": 7,
+     "depth_chart_order": 8,
      "injury_status": "Out",
      "position": "TE",
      "team": "LAR",
@@ -3170033,8 +3170001,7 @@
     },
     "13329": {
      "adp": 950.0,
-     "depth_chart_order": 7,
-     "injury_status": "Out",
+     "depth_chart_order": 8,
      "position": "WR",
      "team": "LV",
      "years_exp": 0
@@ -3170116,7 +3170083,7 @@
     "13346": {
      "adp": 181.67,
      "depth_chart_order": 2,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "CLE",
      "years_exp": 0
@@ -3170172,12 +3170139,12 @@
     "13357": {
      "adp": 950.0,
      "position": "TE",
-     "team": "FA",
+     "team": "NE",
      "years_exp": 0
     },
     "13380": {
      "adp": 950.0,
-     "depth_chart_order": 8,
+     "depth_chart_order": 9,
      "injury_status": "IR",
      "position": "WR",
      "team": "LAC",
@@ -3170213,8 +3170180,7 @@
     },
     "13402": {
      "adp": 258.0,
-     "depth_chart_order": 7,
-     "injury_status": "Out",
+     "depth_chart_order": 9,
      "position": "WR",
      "team": "BUF",
      "years_exp": 0
@@ -3170270,7 +3170236,7 @@
     },
     "13412": {
      "adp": 950.0,
-     "depth_chart_order": 9,
+     "depth_chart_order": 10,
      "injury_status": "IR",
      "position": "WR",
      "team": "DET",
@@ -3170293,7 +3170259,6 @@
     "13415": {
      "adp": 950.0,
      "depth_chart_order": 3,
-     "injury_status": "Out",
      "position": "QB",
      "team": "CAR",
      "years_exp": 0
@@ -3170315,7 +3170280,6 @@
     "13418": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
      "position": "RB",
      "team": "WAS",
      "years_exp": 0
@@ -3170330,7 +3170294,6 @@
     "13420": {
      "adp": 271.0,
      "depth_chart_order": 10,
-     "injury_status": "Out",
      "position": "WR",
      "team": "NO",
      "years_exp": 0
@@ -3170344,7 +3170307,7 @@
     },
     "13422": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 6,
      "injury_status": "IR",
      "position": "TE",
      "team": "TEN",
@@ -3170353,7 +3170316,6 @@
     "13423": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
      "position": "RB",
      "team": "PIT",
      "years_exp": 0
@@ -3170361,7 +3170323,7 @@
     "13424": {
      "adp": 256.0,
      "depth_chart_order": 4,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "IND",
      "years_exp": 0
@@ -3170369,7 +3170331,6 @@
     "13428": {
      "adp": 950.0,
      "depth_chart_order": 5,
-     "injury_status": "Out",
      "position": "QB",
      "team": "ARI",
      "years_exp": 0
@@ -3170431,7 +3170392,7 @@
     },
     "13437": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 7,
      "injury_status": "Out",
      "position": "RB",
      "team": "HOU",
@@ -3170454,7 +3170415,6 @@
     "13491": {
      "adp": 950.0,
      "depth_chart_order": 11,
-     "injury_status": "Out",
      "position": "WR",
      "team": "PIT",
      "years_exp": 0
@@ -3170490,7 +3170450,6 @@
     "13554": {
      "adp": 950.0,
      "depth_chart_order": 8,
-     "injury_status": "Out",
      "position": "WR",
      "team": "JAX",
      "years_exp": 0
@@ -3170498,7 +3170457,6 @@
     "13557": {
      "adp": 950.0,
      "depth_chart_order": 4,
-     "injury_status": "Out",
      "position": "QB",
      "team": "WAS",
      "years_exp": 0
@@ -3170506,7 +3170464,6 @@
     "13577": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
      "position": "TE",
      "team": "DEN",
      "years_exp": 0
@@ -3170571,7 +3170528,6 @@
     "13621": {
      "adp": 950.0,
      "depth_chart_order": 9,
-     "injury_status": "Out",
      "position": "WR",
      "team": "CLE",
      "years_exp": 0
@@ -3170657,7 +3170613,7 @@
     },
     "13712": {
      "adp": 950.0,
-     "depth_chart_order": 7,
+     "depth_chart_order": 8,
      "injury_status": "IR",
      "position": "TE",
      "team": "CHI",
@@ -3170771,7 +3170727,7 @@
     },
     "13825": {
      "adp": 950.0,
-     "depth_chart_order": 7,
+     "depth_chart_order": 10,
      "position": "WR",
      "team": "NYJ",
      "years_exp": 0
@@ -3170851,7 +3170807,7 @@
     },
     "13890": {
      "adp": 950.0,
-     "depth_chart_order": 7,
+     "depth_chart_order": 10,
      "injury_status": "Out",
      "position": "WR",
      "team": "MIN",
@@ -3170902,7 +3170858,7 @@
     "13923": {
      "adp": 950.0,
      "position": "RB",
-     "team": "FA",
+     "team": "HOU",
      "years_exp": 0
     },
     "13929": {
@@ -3170943,7 +3170899,7 @@
     },
     "13964": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "RB",
      "team": "NE",
@@ -3171033,7 +3170989,7 @@
     "14058": {
      "adp": 950.0,
      "position": "WR",
-     "team": "MIA",
+     "team": "FA",
      "years_exp": 0
     },
     "14061": {
@@ -3171136,7 +3171092,6 @@
     "2197": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
      "position": "WR",
      "team": "SF",
      "years_exp": 12
@@ -3171166,7 +3171121,7 @@
     "2505": {
      "adp": 266.0,
      "depth_chart_order": 5,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "TE",
      "team": "CAR",
      "years_exp": 11
@@ -3171316,7 +3171271,6 @@
     "4037": {
      "adp": 85.33,
      "depth_chart_order": 6,
-     "injury_status": "Out",
      "position": "WR",
      "team": "TB",
      "years_exp": 9
@@ -3171439,7 +3171393,6 @@
     "4227": {
      "adp": 195.67,
      "depth_chart_order": 1,
-     "injury_status": "Out",
      "position": "K",
      "team": "KC",
      "years_exp": 9
@@ -3171459,8 +3171412,7 @@
     },
     "4351": {
      "adp": 950.0,
-     "depth_chart_order": 5,
-     "injury_status": "Out",
+     "depth_chart_order": 6,
      "position": "WR",
      "team": "NYJ",
      "years_exp": 9
@@ -3171583,7 +3171535,7 @@
     "5022": {
      "adp": 119.67,
      "depth_chart_order": 5,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "TE",
      "team": "PHI",
      "years_exp": 8
@@ -3171696,7 +3171648,7 @@
     },
     "5892": {
      "adp": 46.33,
-     "depth_chart_order": 3,
+     "depth_chart_order": 4,
      "injury_status": "IR",
      "position": "RB",
      "team": "HOU",
@@ -3171769,7 +3171721,7 @@
     "6012": {
      "adp": 950.0,
      "depth_chart_order": 5,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "PIT",
      "years_exp": 7
@@ -3171874,7 +3171826,6 @@
     "6790": {
      "adp": 43.0,
      "depth_chart_order": 4,
-     "injury_status": "Out",
      "position": "RB",
      "team": "CHI",
      "years_exp": 6
@@ -3172149,7 +3172100,7 @@
     "7571": {
      "adp": 284.0,
      "depth_chart_order": 8,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "BAL",
      "years_exp": 5
@@ -3172229,7 +3172180,7 @@
     },
     "7670": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "WR",
      "team": "BUF",
@@ -3172302,7 +3172253,7 @@
     "8110": {
      "adp": 121.67,
      "depth_chart_order": 4,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "TE",
      "team": "DAL",
      "years_exp": 4
@@ -3172344,7 +3172295,7 @@
     },
     "8126": {
      "adp": 130.33,
-     "depth_chart_order": 5,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "WR",
      "team": "TEN",
@@ -3172516,7 +3172467,7 @@
     "8168": {
      "adp": 950.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "GB",
      "years_exp": 4
@@ -3172676,7 +3172627,7 @@
     },
     "8423": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 6,
      "injury_status": "IR",
      "position": "RB",
      "team": "CHI",
@@ -3172745,7 +3172696,7 @@
     "8917": {
      "adp": 950.0,
      "depth_chart_order": 7,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "DAL",
      "years_exp": 4
@@ -3172753,7 +3172704,7 @@
     "9221": {
      "adp": 1.0,
      "depth_chart_order": 3,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "DET",
      "years_exp": 3
@@ -3172767,7 +3172718,7 @@
     },
     "9225": {
      "adp": 161.0,
-     "depth_chart_order": 3,
+     "depth_chart_order": 4,
      "position": "RB",
      "team": "PHI",
      "years_exp": 3
@@ -3172848,7 +3172799,7 @@
     "9487": {
      "adp": 67.0,
      "depth_chart_order": 6,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "JAX",
      "years_exp": 3
@@ -3172899,7 +3172850,7 @@
     "9504": {
      "adp": 161.33,
      "depth_chart_order": 6,
-     "injury_status": "Out",
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "HOU",
      "years_exp": 3
@@ -3172913,7 +3172864,7 @@
     },
     "9508": {
      "adp": 165.67,
-     "depth_chart_order": 4,
+     "depth_chart_order": 5,
      "injury_status": "IR",
      "position": "RB",
      "team": "TEN",
