@@ -10,9 +10,9 @@
   2026
  ],
  "population": {
-  "total_bio_rows": 6527,
-  "matched_to_sleeper": 3972,
-  "unmatched_no_sleeper_id": 2555
+  "total_bio_rows": 6528,
+  "matched_to_sleeper": 3975,
+  "unmatched_no_sleeper_id": 2553
  },
  "unmatched_sample": [
   {
@@ -17379,11 +17379,11 @@
     "2025": false,
     "2026": false
    },
-   "draft_season": null,
-   "draft_round": null,
-   "draft_pick": null,
-   "draft_team": null,
-   "draft_capital": "UDFA"
+   "draft_season": 2016,
+   "draft_round": 6,
+   "draft_pick": 216,
+   "draft_team": "DAL",
+   "draft_capital": "6th"
   },
   "3215": {
    "gsis_id": "00-0033050",
@@ -96233,6 +96233,34 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "12848": {
+   "gsis_id": "00-0040049",
+   "name": "Josh Kelly",
+   "position": "WR",
+   "birth_date": "2001-07-01 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2025,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": true,
+    "2026": false
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "13048": {
    "gsis_id": "00-0040056",
    "name": "Jared Ivey",
@@ -97413,7 +97441,7 @@
    "gsis_id": "00-0040153",
    "name": "Sai'vion Jones",
    "position": "DL",
-   "birth_date": "2003-06-03 00:00:00",
+   "birth_date": "2003-07-03 00:00:00",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -97497,7 +97525,7 @@
    "gsis_id": "00-0040156",
    "name": "Billy Bowman Jr.",
    "position": "DB",
-   "birth_date": "2003-01-13 00:00:00",
+   "birth_date": "2003-01-29 00:00:00",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -98281,7 +98309,7 @@
    "gsis_id": "00-0040187",
    "name": "Mitchell Evans",
    "position": "TE",
-   "birth_date": "2003-03-18 00:00:00",
+   "birth_date": "2003-05-18 00:00:00",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -99709,7 +99737,7 @@
    "gsis_id": "00-0040249",
    "name": "Fadil Diggs",
    "position": "LB",
-   "birth_date": "2001-10-15 00:00:00",
+   "birth_date": "2001-10-05 00:00:00",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -101977,7 +102005,7 @@
    "gsis_id": "00-0040553",
    "name": "Quincy Skinner Jr.",
    "position": "WR",
-   "birth_date": "NaT",
+   "birth_date": "2003-02-28 00:00:00",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -102201,7 +102229,7 @@
    "gsis_id": "00-0040574",
    "name": "Elijah Ponder",
    "position": "LB",
-   "birth_date": "2002-08-24 00:00:00",
+   "birth_date": "2002-08-29 00:00:00",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -102985,7 +103013,7 @@
    "gsis_id": "00-0040643",
    "name": "Jonas Sanker",
    "position": "DB",
-   "birth_date": "2001-11-23 00:00:00",
+   "birth_date": "2002-11-23 00:00:00",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -103601,7 +103629,7 @@
    "gsis_id": "00-0040677",
    "name": "Abdul Carter",
    "position": "LB",
-   "birth_date": "2004-01-02 00:00:00",
+   "birth_date": "2003-10-03 00:00:00",
    "age_by_season": {
     "2021": null,
     "2022": null,
@@ -109113,6 +109141,34 @@
    "draft_team": null,
    "draft_capital": "UDFA"
   },
+  "13963": {
+   "gsis_id": "00-0041317",
+   "name": "Nick DeGennaro",
+   "position": "WR",
+   "birth_date": "2000-12-29 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2026,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": false,
+    "2026": true
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
+  },
   "13965": {
    "gsis_id": "00-0041320",
    "name": "Kenneth Harris",
@@ -111240,6 +111296,34 @@
    "draft_pick": 1,
    "draft_team": "LVR",
    "draft_capital": "1st"
+  },
+  "13970": {
+   "gsis_id": "00-0041564",
+   "name": "Riley Wilson III",
+   "position": "LB",
+   "birth_date": "2002-05-30 00:00:00",
+   "age_by_season": {
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "rookie_year": 2026,
+   "is_rookie_by_season": {
+    "2021": false,
+    "2022": false,
+    "2023": false,
+    "2024": false,
+    "2025": false,
+    "2026": true
+   },
+   "draft_season": null,
+   "draft_round": null,
+   "draft_pick": null,
+   "draft_team": null,
+   "draft_capital": "UDFA"
   },
   "13289": {
    "gsis_id": "00-0041565",
