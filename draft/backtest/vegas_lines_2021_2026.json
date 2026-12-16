@@ -9,7 +9,7 @@
     "ok": true
    }
   ],
-  "fetched": "2026-12-09",
+  "fetched": "2026-12-16",
   "season_type": "REG",
   "games_per_season": {
    "2021": 272,
@@ -17,9 +17,9 @@
    "2023": 272,
    "2024": 272,
    "2025": 272,
-   "2026": 224
+   "2026": 240
   },
-  "games_without_lines_dropped": 48
+  "games_without_lines_dropped": 32
  },
  "seasons": {
   "2021": [
@@ -10908,7 +10908,7 @@
     "week": 14,
     "home": "CAR",
     "away": "NO",
-    "spread_line": 5.5,
+    "spread_line": 6.0,
     "total_line": 45.5
    },
    {
@@ -10916,35 +10916,35 @@
     "home": "CIN",
     "away": "KC",
     "spread_line": -2.5,
-    "total_line": 47.5
+    "total_line": 49.5
    },
    {
     "week": 14,
     "home": "CLE",
     "away": "ATL",
-    "spread_line": 4.5,
-    "total_line": 36.5
+    "spread_line": 3.5,
+    "total_line": 37.5
    },
    {
     "week": 14,
     "home": "DET",
     "away": "TEN",
-    "spread_line": 7.5,
-    "total_line": 54.5
+    "spread_line": 9.5,
+    "total_line": 53.5
    },
    {
     "week": 14,
     "home": "GB",
     "away": "BUF",
     "spread_line": -2.5,
-    "total_line": 49.5
+    "total_line": 51.5
    },
    {
     "week": 14,
     "home": "JAX",
     "away": "PIT",
-    "spread_line": 6.5,
-    "total_line": 39.5
+    "spread_line": 5.5,
+    "total_line": 37.5
    },
    {
     "week": 14,
@@ -10958,7 +10958,7 @@
     "home": "MIA",
     "away": "CHI",
     "spread_line": -16.5,
-    "total_line": 43.5
+    "total_line": 39.5
    },
    {
     "week": 14,
@@ -10972,7 +10972,7 @@
     "home": "NYJ",
     "away": "DEN",
     "spread_line": -3.0,
-    "total_line": 42.5
+    "total_line": 43.5
    },
    {
     "week": 14,
@@ -10985,105 +10985,105 @@
     "week": 14,
     "home": "SEA",
     "away": "NYG",
-    "spread_line": 7.0,
-    "total_line": 40.5
+    "spread_line": 9.5,
+    "total_line": 39.5
    },
    {
     "week": 14,
     "home": "SF",
     "away": "LA",
-    "spread_line": 5.5,
+    "spread_line": 4.5,
     "total_line": 46.5
    },
    {
     "week": 14,
     "home": "WAS",
     "away": "HOU",
-    "spread_line": -2.5,
+    "spread_line": -3.0,
     "total_line": 44.5
    },
    {
     "week": 15,
     "home": "ARI",
     "away": "NYJ",
-    "spread_line": -3.0,
-    "total_line": 45.5
+    "spread_line": -4.5,
+    "total_line": 43.5
    },
    {
     "week": 15,
     "home": "BUF",
     "away": "CHI",
-    "spread_line": 1.5,
-    "total_line": 52.5
+    "spread_line": 3.0,
+    "total_line": 56.5
    },
    {
     "week": 15,
     "home": "CAR",
     "away": "CIN",
     "spread_line": -3.5,
-    "total_line": 50.5
+    "total_line": 55.5
    },
    {
     "week": 15,
     "home": "GB",
     "away": "MIA",
-    "spread_line": 14.5,
+    "spread_line": 13.5,
     "total_line": 42.5
    },
    {
     "week": 15,
     "home": "HOU",
     "away": "JAX",
-    "spread_line": -1.5,
-    "total_line": 47.5
+    "spread_line": 3.5,
+    "total_line": 42.5
    },
    {
     "week": 15,
     "home": "KC",
     "away": "NE",
-    "spread_line": 9.5,
-    "total_line": 42.5
+    "spread_line": 10.5,
+    "total_line": 38.5
    },
    {
     "week": 15,
     "home": "LA",
     "away": "DAL",
-    "spread_line": 6.5,
+    "spread_line": 3.5,
     "total_line": 51.5
    },
    {
     "week": 15,
     "home": "LAC",
     "away": "SF",
-    "spread_line": -13.5,
-    "total_line": 46.5
+    "spread_line": -10.5,
+    "total_line": 50.5
    },
    {
     "week": 15,
     "home": "LV",
     "away": "DEN",
-    "spread_line": -4.5,
-    "total_line": 43.5
+    "spread_line": -6.5,
+    "total_line": 44.5
    },
    {
     "week": 15,
     "home": "MIN",
     "away": "DET",
-    "spread_line": 2.5,
+    "spread_line": 4.5,
     "total_line": 45.5
    },
    {
     "week": 15,
     "home": "NYG",
     "away": "CLE",
-    "spread_line": 2.5,
-    "total_line": 40.5
+    "spread_line": 3.0,
+    "total_line": 41.5
    },
    {
     "week": 15,
     "home": "PHI",
     "away": "SEA",
-    "spread_line": -7.5,
+    "spread_line": -11.5,
     "total_line": 39.5
    },
    {
@@ -11091,28 +11091,140 @@
     "home": "PIT",
     "away": "BAL",
     "spread_line": 2.5,
-    "total_line": 40.5
+    "total_line": 38.5
    },
    {
     "week": 15,
     "home": "TB",
     "away": "NO",
-    "spread_line": 6.0,
+    "spread_line": 6.5,
     "total_line": 42.5
    },
    {
     "week": 15,
     "home": "TEN",
     "away": "IND",
-    "spread_line": 2.5,
-    "total_line": 46.5
+    "spread_line": 1.5,
+    "total_line": 47.5
    },
    {
     "week": 15,
     "home": "WAS",
     "away": "ATL",
     "spread_line": 5.5,
+    "total_line": 41.5
+   },
+   {
+    "week": 16,
+    "home": "ATL",
+    "away": "TB",
+    "spread_line": -3.5,
+    "total_line": 43.5
+   },
+   {
+    "week": 16,
+    "home": "BAL",
+    "away": "CLE",
+    "spread_line": 2.5,
     "total_line": 42.5
+   },
+   {
+    "week": 16,
+    "home": "CHI",
+    "away": "GB",
+    "spread_line": 4.5,
+    "total_line": 49.5
+   },
+   {
+    "week": 16,
+    "home": "DAL",
+    "away": "JAX",
+    "spread_line": -3.5,
+    "total_line": 54.5
+   },
+   {
+    "week": 16,
+    "home": "DEN",
+    "away": "BUF",
+    "spread_line": -2.5,
+    "total_line": 48.5
+   },
+   {
+    "week": 16,
+    "home": "DET",
+    "away": "NYG",
+    "spread_line": 6.5,
+    "total_line": 49.5
+   },
+   {
+    "week": 16,
+    "home": "IND",
+    "away": "CIN",
+    "spread_line": -7.5,
+    "total_line": 51.5
+   },
+   {
+    "week": 16,
+    "home": "KC",
+    "away": "SF",
+    "spread_line": -2.5,
+    "total_line": 48.5
+   },
+   {
+    "week": 16,
+    "home": "LV",
+    "away": "TEN",
+    "spread_line": 2.5,
+    "total_line": 49.5
+   },
+   {
+    "week": 16,
+    "home": "MIA",
+    "away": "LAC",
+    "spread_line": -3.5,
+    "total_line": 41.5
+   },
+   {
+    "week": 16,
+    "home": "MIN",
+    "away": "WAS",
+    "spread_line": 6.5,
+    "total_line": 43.5
+   },
+   {
+    "week": 16,
+    "home": "NO",
+    "away": "ARI",
+    "spread_line": 3.5,
+    "total_line": 43.5
+   },
+   {
+    "week": 16,
+    "home": "NYJ",
+    "away": "NE",
+    "spread_line": 2.5,
+    "total_line": 41.5
+   },
+   {
+    "week": 16,
+    "home": "PHI",
+    "away": "HOU",
+    "spread_line": -6.5,
+    "total_line": 41.5
+   },
+   {
+    "week": 16,
+    "home": "PIT",
+    "away": "CAR",
+    "spread_line": 1.5,
+    "total_line": 43.5
+   },
+   {
+    "week": 16,
+    "home": "SEA",
+    "away": "LA",
+    "spread_line": 4.5,
+    "total_line": 40.5
    }
   ]
  }
