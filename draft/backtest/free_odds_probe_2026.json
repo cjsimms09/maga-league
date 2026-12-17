@@ -1,142 +1,62 @@
 {
  "_territory": "relay probe; C consumes; results are the free-odds census",
  "_ask": "Cory 2026-08-21: Explore free Vegas odds we can get",
- "captured_at": "2026-12-11T06:00:46.313922Z",
+ "captured_at": "2026-12-17T17:59:19.104278Z",
  "sources": {
   "espn": {
    "status": 200,
-   "bytes": 262069,
-   "events": 15,
+   "bytes": 288231,
+   "events": 16,
    "known_positive": [
     {
-     "game": "KC @ CIN",
-     "provider": "Draft Kings",
-     "spread": 2.5,
-     "total": 47.5
+     "game": "SF @ LAC",
+     "provider": "DraftKings",
+     "spread": 10.0,
+     "total": 50.5
     },
     {
-     "game": "ATL @ CLE",
-     "provider": "Draft Kings",
+     "game": "SEA @ PHI",
+     "provider": "DraftKings",
+     "spread": 11.5,
+     "total": 38.5
+    },
+    {
+     "game": "CHI @ BUF",
+     "provider": "DraftKings",
      "spread": -3.0,
-     "total": 35.5
-    },
-    {
-     "game": "TEN @ DET",
-     "provider": "Draft Kings",
-     "spread": -9.5,
-     "total": 53.5
+     "total": 56.5
     }
    ],
-   "games_with_lines": 14,
+   "games_with_lines": 16,
    "verdict": "POSITIVE \u2014 real lines on real games"
   },
   "bovada": {
    "status": 200,
-   "bytes": 3889755,
-   "known_positive": [
-    {
-     "game": "Atlanta Falcons @ Cleveland Browns",
-     "market": "Moneyline",
-     "handicap": null
-    },
-    {
-     "game": "Atlanta Falcons @ Cleveland Browns",
-     "market": "Point Spread",
-     "handicap": "3.0"
-    },
-    {
-     "game": "Atlanta Falcons @ Cleveland Browns",
-     "market": "Total",
-     "handicap": "36.0"
-    }
-   ],
-   "markets_seen": 210,
-   "prop_mentions": 4643,
-   "verdict": "POSITIVE \u2014 real lines on real games"
+   "bytes": 2,
+   "known_positive": [],
+   "markets_seen": 0,
+   "prop_mentions": 0,
+   "verdict": "REACHABLE-NO-POSITIVE (status 200) \u2014 treat as untested, not as no"
   },
   "bovada_event_props": {
    "status": 200,
-   "bytes": 3889755,
-   "event_link": "/football/nfl/atlanta-falcons-cleveland-browns-202612131300",
-   "event_status": 200,
-   "event_bytes": 208858,
-   "prop_markets": 13,
-   "anytime_td_mentions": 6,
-   "known_positive": [
-    {
-     "prop": "Total Passing Touchdowns - Andy Dalton (CAR)"
-    },
-    {
-     "prop": "Total Passing Touchdowns - Shedeur Sanders (CLE)"
-    },
-    {
-     "prop": "Total Passing Yards - Andy Dalton (CAR)"
-    }
-   ],
-   "verdict": "POSITIVE \u2014 real lines on real games"
+   "bytes": 2,
+   "note": "no event link found in main payload",
+   "verdict": "REACHABLE-NO-POSITIVE (status 200) \u2014 treat as untested, not as no"
   },
   "bovada_census": {
    "status": 200,
-   "bytes": 3889755,
-   "display_groups": {
-    "Game Lines": 14,
-    "Alternate Lines": 14,
-    "TD Scorer Props": 14,
-    "First Drive Props": 14,
-    "Passing Props": 14,
-    "Passing Yards": 14,
-    "Rushing Props": 14,
-    "Rushing Yards": 14,
-    "Receiving Props": 14,
-    "Receiving Yards": 14,
-    "Kicking Props": 10,
-    "Touchdown Props": 14,
-    "Def & ST Props": 10,
-    "Score Props": 14,
-    "Game Props": 14,
-    "Combined Yards": 14,
-    "Correct Score": 14,
-    "Specials": 7
-   },
-   "market_types": {
-    "Moneyline": 70,
-    "Point Spread": 70,
-    "Total": 70,
-    "Anytime Touchdown Scorer": 42,
-    "Winning Margin": 42,
-    "Dynamic Winning Margin": 42,
-    "Total Points Range": 42,
-    "To Win and Allow 0 Points": 42,
-    "Odd/Even Total Points": 42,
-    "Correct Score Range": 42,
-    "Both teams to score 10 or more points?": 41,
-    "Spread": 28,
-    "Total Points": 28,
-    "Total Touchdowns": 28,
-    "First Scoring Play": 28,
-    "Both Teams To Score": 28,
-    "Both teams to score 14 or more points?": 28,
-    "Both teams to score 17 or more points?": 28,
-    "Both teams to score 7 or more points?": 28,
-    "Double Chance": 28,
-    "Game Specials - Kicking": 20,
-    "First Touchdown Scorer": 14,
-    "Player to Score 2 or More Touchdowns": 14,
-    "First Drive Specials": 14,
-    "First Drive Parlays": 14
-   },
-   "known_positive": [
-    {
-     "census": "main-path"
-    }
-   ],
+   "bytes": 2,
+   "display_groups": {},
+   "market_types": {},
+   "known_positive": [],
    "futures_specials_status": 404,
    "futures_specials_bytes": 0,
-   "verdict": "POSITIVE \u2014 real lines on real games"
+   "verdict": "REACHABLE-NO-POSITIVE (status 200) \u2014 treat as untested, not as no"
   },
   "polymarket": {
    "status": 200,
-   "bytes": 1072608,
+   "bytes": 1223507,
    "events": 20,
    "known_positive": [
     {
@@ -145,7 +65,7 @@
     },
     {
      "event": "Will Cardi B and Stefon Diggs get engaged in 2026?",
-     "price_yes": 0.021
+     "price_yes": 0.009
     },
     {
      "event": "Pro Football: 2027 Champion",
