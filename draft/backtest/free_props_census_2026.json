@@ -13,91 +13,15 @@
   "player_anytime_td",
   "player_rush_rec_tds"
  ],
- "captured_at": "2026-12-11T05:54:52.407344Z",
+ "captured_at": "2026-12-17T17:56:33.462306Z",
  "sources": {
   "bovada": {
-   "status": 200,
-   "bytes": 3889755,
-   "raw_head": "[{\"path\":[{\"id\":\"241\",\"link\":\"/football/nfl\",\"description\":\"NFL\",\"type\":\"LEAGUE\",\"sportCode\":\"FOOT\",\"order\":2,\"leaf\":true,\"current\":true},{\"id\":\"1\",\"link\":\"/football\",\"description\":\"Football\",\"type\":\"SPORT\",\"sportCode\":\"FOOT\",\"order\":6,\"leaf\":false,\"current\":false}],\"events\":[{\"id\":\"29514199\",\"descr",
-   "by_market": {
-    "player_anytime_td": 1221,
-    "player_pass_tds": 27,
-    "player_pass_interceptions": 27,
-    "player_pass_yds": 27,
-    "player_rush_yds": 67,
-    "player_receptions": 152,
-    "player_reception_yds": 153
-   },
-   "samples": [
-    {
-     "market": "player_anytime_td",
-     "player": "Shedeur Sanders (CLE)",
-     "line": null,
-     "label": "Anytime Touchdown Scorer"
-    },
-    {
-     "market": "player_anytime_td",
-     "player": "Malachi Corley (CLE)",
-     "line": null,
-     "label": "Anytime Touchdown Scorer"
-    },
-    {
-     "market": "player_anytime_td",
-     "player": "Isaiah Bond (CLE)",
-     "line": null,
-     "label": "Anytime Touchdown Scorer"
-    }
-   ],
-   "notes": [],
-   "control_game_line": true,
-   "events_found": 14,
-   "market_descriptions_matched": {
-    "Anytime Touchdown Scorer": 42,
-    "First Touchdown Scorer": 14,
-    "Total Receiving Yards - Ty Johnson (BUF)": 2,
-    "First Touchdown Scorer - Atlanta Falcons": 1,
-    "First Touchdown Scorer - Cleveland Browns": 1,
-    "Total Passing Touchdowns - Andy Dalton (CAR)": 1,
-    "Total Passing Touchdowns - Shedeur Sanders (CLE)": 1,
-    "Alternate Passing Touchdowns - Andy Dalton (CAR)": 1,
-    "Alternate Passing Touchdowns - Shedeur Sanders (CLE)": 1,
-    "Total Interceptions Thrown - Andy Dalton (CAR)": 1,
-    "Total Interceptions Thrown - Shedeur Sanders (CLE)": 1,
-    "Total Passing Yards - Andy Dalton (CAR)": 1,
-    "Total Passing Yards - Shedeur Sanders (CLE)": 1,
-    "Alternate Passing Yards - Andy Dalton (CAR)": 1,
-    "Alternate Passing Yards - Shedeur Sanders (CLE)": 1,
-    "Total Passing & Rushing Yards O/U - Andy Dalton (CAR)": 1,
-    "Total Passing & Rushing Yards O/U - Shedeur Sanders (CLE)": 1,
-    "Total Rushing Yards - Andy Dalton (CAR)": 1,
-    "Total Rushing Yards - Bijan Robinson (ATL)": 1,
-    "Total Rushing Yards - Shedeur Sanders (CLE)": 1,
-    "Alternate Rushing Yards - Bijan Robinson (ATL)": 1,
-    "Alternate Rushing Yards - Quinshon Judkins (CLE)": 1,
-    "Alternate Rushing Yards - Shedeur Sanders (CLE)": 1,
-    "Total Receptions - Bijan Robinson (ATL)": 1,
-    "Total Receptions - Denzel Boston (CLE)": 1,
-    "Total Receptions - Drake London (ATL)": 1,
-    "Total Receptions - Harold Fannin Jr. (CLE)": 1,
-    "Total Receptions - Jahan Dotson (ATL)": 1,
-    "Total Receptions - KC Concepcion (CLE)": 1,
-    "Total Receptions - Kyle Pitts (ATL)": 1
-   },
-   "outcome_shape_sample": [
-    {
-     "market": "Total Passing Touchdowns - Andy Dalton (CAR)",
-     "outcome": "{\"id\": \"2504093782\", \"description\": \"Over\", \"status\": \"O\", \"type\": \"O\", \"competitorId\": \"29514199-16585331\", \"price\": {\"id\": \"42313611325\", \"handicap\": \"0.5\", \"american\": \"-180\", \"decimal\": \"1.555556\", \"fractional\": \"5/9\"}}"
-    },
-    {
-     "market": "Total Passing Touchdowns - Shedeur Sanders (CLE)",
-     "outcome": "{\"id\": \"2504092533\", \"description\": \"Over\", \"status\": \"O\", \"type\": \"O\", \"competitorId\": \"29514199-16656683\", \"price\": {\"id\": \"42284530300\", \"handicap\": \"1.5\", \"american\": \"+190\", \"decimal\": \"2.900\", \"fractional\": \"19/10\"}}"
-    },
-    {
-     "market": "Alternate Passing Touchdowns - Andy Dalton (CAR)",
-     "outcome": "{\"id\": \"2505711356\", \"description\": \"To Record 1+ Passing Touchdowns\", \"status\": \"O\", \"type\": \"X\", \"price\": {\"id\": \"42303449493\", \"american\": \"-175\", \"decimal\": \"1.571429\", \"fractional\": \"4/7\"}}"
-    }
-   ],
-   "players_total": 1407
+   "status": 404,
+   "bytes": 0,
+   "raw_head": "",
+   "by_market": {},
+   "samples": [],
+   "notes": []
   },
   "draftkings": {
    "status": 403,
@@ -128,115 +52,117 @@
   },
   "kalshi": {
    "status": 200,
-   "bytes": 7007203,
+   "bytes": 7089087,
    "raw_head": "{\"series\":[{\"additional_prohibitions\":[\"Current players, coaches, and staff of the league, association, or organization(s) governing the event. For college leagues/associations specifically, or where otherwise appropriate (as identified by the Exchange), this applies to current players/coaches/staff",
    "by_market": {
-    "player_reception_yds": 122
+    "player_pass_yds": 28,
+    "player_reception_yds": 37,
+    "player_rush_yds": 8
    },
    "samples": [
     {
-     "market": "player_reception_yds",
-     "player": "Treylon Burks",
-     "line": null,
-     "label": "Treylon Burks: most receiving yards in Pro Football Week 14"
+     "market": "player_pass_yds",
+     "player": "C.J. Stroud",
+     "line": 374.5,
+     "label": "C.J. Stroud: 375+ passing yards (Protected)"
     },
     {
-     "market": "player_reception_yds",
-     "player": "Stefon Diggs",
-     "line": null,
-     "label": "Stefon Diggs: most receiving yards in Pro Football Week 14"
+     "market": "player_pass_yds",
+     "player": "C.J. Stroud",
+     "line": 349.5,
+     "label": "C.J. Stroud: 350+ passing yards (Protected)"
     },
     {
-     "market": "player_reception_yds",
-     "player": "Chig Okonkwo",
-     "line": null,
-     "label": "Chig Okonkwo: most receiving yards in Pro Football Week 14"
+     "market": "player_pass_yds",
+     "player": "C.J. Stroud",
+     "line": 324.5,
+     "label": "C.J. Stroud: 325+ passing yards (Protected)"
     }
    ],
    "notes": [],
    "player_series": [
     {
-     "ticker": "KXNFLTOTALPRECISE",
-     "title": "Total Precise"
-    },
-    {
-     "ticker": "KXNFLTEAMYDS",
-     "title": "Pro Football Team Yards"
-    },
-    {
-     "ticker": "KXNFLPASSATT",
-     "title": "Pro Football Passing Attempts"
-    },
-    {
-     "ticker": "KXNFLTEAMTD",
-     "title": "Pro Football Team Touchdowns"
-    },
-    {
-     "ticker": "KXNFLWEEKMOSTRECYDS",
-     "title": "Weekly Most Receiving Yards"
-    },
-    {
-     "ticker": "KXNFLRSHYDSPRECISE",
-     "title": "Rushing Yards Precise"
-    },
-    {
-     "ticker": "KXNFLCAREERRSHTDS",
-     "title": "NFL Career Rushing Touchdowns"
-    },
-    {
-     "ticker": "KXNFLRSHYDSH2H",
-     "title": "Pro Football Head-to-Head Rushing Yards"
+     "ticker": "KXNFLPASSYDSPROT",
+     "title": "Passing Yards Protected"
     },
     {
      "ticker": "KXNFLTD",
      "title": "Pro Football Touchdowns"
     },
     {
-     "ticker": "KXNFLTOTALTD",
-     "title": "Pro Football Total Touchdowns"
-    },
-    {
-     "ticker": "KXNFLNONQBPASS",
-     "title": "Pro Football Non-QB Passes"
-    },
-    {
-     "ticker": "KXNFLRECYDSPROT",
-     "title": "Receiving Yards Protected"
-    },
-    {
-     "ticker": "KXNFLESCALATORREC",
-     "title": "Receptions Escalator"
+     "ticker": "KXNFLCAREERPASSTDS",
+     "title": "NFL Career Passing Touchdowns"
     },
     {
      "ticker": "KXNFLMOSTRECYDS",
      "title": "Pro Football Most Receiving Yards"
     },
     {
-     "ticker": "KXNFLRRYDS",
-     "title": "Pro Football Rush and Receiving Yards"
-    },
-    {
-     "ticker": "KXNFLCAREERRSHYDS",
-     "title": "NFL Career Rushing Yards"
-    },
-    {
      "ticker": "KXNFLESCALATORRSHYDS",
      "title": "Rushing Yards Escalator"
     },
     {
-     "ticker": "KXNFLRECYDS",
-     "title": "Pro Football Receiving Yards"
+     "ticker": "KXNFLRECYDSH2H",
+     "title": "Pro Football Head-to-Head Receiving Yards"
     },
     {
-     "ticker": "KXNFLLONGESTTDD",
-     "title": "KXNFLLONGESTTDD"
+     "ticker": "KXNFLANYTD",
+     "title": "Pro Football Anytime Touchdown"
     },
     {
-     "ticker": "KXNFLFIRSTTD",
-     "title": "Pro Football First Touchdown"
+     "ticker": "KXNFLTOTALPRECISE",
+     "title": "Total Precise"
+    },
+    {
+     "ticker": "KXNFLDSTTD",
+     "title": "Pro Football D/ST Touchdown"
+    },
+    {
+     "ticker": "KXNFLTEAM1STDOWNS",
+     "title": "Pro Football Team 1st Downs"
+    },
+    {
+     "ticker": "KXNFLESCALATORRECYDS",
+     "title": "Receiving Yards Escalator"
+    },
+    {
+     "ticker": "KXNFLCAREERRECYDS",
+     "title": "NFL Career Receiving Yards"
+    },
+    {
+     "ticker": "KXNFLPASSYDS",
+     "title": "Pro Football Passing Yards"
+    },
+    {
+     "ticker": "KXNFLRRYDS",
+     "title": "Pro Football Rush and Receiving Yards"
+    },
+    {
+     "ticker": "KXNFLLONGREC",
+     "title": "Longest Reception"
+    },
+    {
+     "ticker": "KXNFLWEEKMOSTPASSYDS",
+     "title": "Weekly Most Passing Yards"
+    },
+    {
+     "ticker": "KXNFLPASSATT",
+     "title": "Pro Football Passing Attempts"
+    },
+    {
+     "ticker": "KXNFLESCALATORREC",
+     "title": "Receptions Escalator"
+    },
+    {
+     "ticker": "KXNFLPASSINTPROT",
+     "title": "Passing Interceptions Protected"
+    },
+    {
+     "ticker": "KXNFLCAREERRSHTDS",
+     "title": "NFL Career Rushing Touchdowns"
     }
    ],
-   "players_total": 122
+   "players_total": 73
   },
   "polymarket": {
    "status": 406,
@@ -261,7 +187,7 @@
   },
   "fanduel": {
    "status": 200,
-   "bytes": 1531647,
+   "bytes": 1344788,
    "raw_head": "{\"layout\":{\"links\":{\"7593\":{\"id\":7593,\"linkIdentifier\":{\"options\":{\"title\":\"Play FanDuel Casino!\"},\"url\":\"https://sportsbook.fanduel.com/casino\"},\"linkType\":\"EXTERNAL\",\"target\":\"_self\",\"attachmentsDependent\":false,\"attachmentsFullyLoaded\":false}},\"coupons\":{\"3425\":{\"display\":[{\"marketLayoutTemplate\"",
    "by_market": {},
    "samples": [],
@@ -269,50 +195,53 @@
    "attachment_keys": {
     "eventTypes": 1,
     "competitions": 4,
-    "events": 34,
-    "markets": 183
+    "events": 35,
+    "markets": 189
    },
-   "events_listed": 34,
+   "events_listed": 35,
    "event_pages_read": 16,
    "event_market_types_seen": {
-    "MATCH_HANDICAP_(2-WAY)": 16,
     "TOTAL_POINTS_(OVER/UNDER)": 16,
     "MONEY_LINE": 16,
-    "BOTH_TEAMS_TO_SCORE_-_QTR_4": 14,
-    "4TH_QUARTER_HANDICAP": 14,
-    "4TH_QUARTER_WINNER_THREE_WAY": 14,
-    "4TH_QUARTER_TOTAL": 14,
-    "4TH_QUARTER_WINNER": 14
+    "MATCH_HANDICAP_(2-WAY)": 16,
+    "BOTH_TEAMS_TO_SCORE_-_QTR_4": 12,
+    "4TH_QUARTER_WINNER_THREE_WAY": 12,
+    "4TH_QUARTER_WINNER": 12,
+    "4TH_QUARTER_HANDICAP": 12,
+    "4TH_QUARTER_TOTAL": 12,
+    "WINNING_MARGIN_(4-WAY)": 4
    },
    "market_types_seen_page": {
     "REGULAR_SEASON_WINS_SGP": 32,
-    "MATCH_HANDICAP_(2-WAY)": 30,
-    "TOTAL_POINTS_(OVER/UNDER)": 30,
-    "MONEY_LINE": 30,
-    "ANY_TIME_TOUCHDOWN_SCORER": 14,
-    "PLAYER_X_ALT_RECEIVING_YARDS_HIGH": 11,
+    "TOTAL_POINTS_(OVER/UNDER)": 32,
+    "MATCH_HANDICAP_(2-WAY)": 32,
+    "MONEY_LINE": 32,
+    "ANY_TIME_TOUCHDOWN_SCORER": 16,
+    "PLAYER_X_ALT_RECEIVING_YARDS_HIGH": 8,
     "PLAYER_X_ALT_PASSING_YARDS_HIGH": 6,
-    "MOST_RECEIVING_YARDS_-_SUNDAY_ONLY": 2,
+    "X+_REGULAR_SEASON_RUSHING_YARDS": 5,
+    "X+_REGULAR_SEASON_RECEIVING_YARDS": 4,
+    "MOST_REGULAR_SEASON_YARDS": 3,
+    "X+_REGULAR_SEASON_PASSING_YARDS": 3,
+    "MOST_REGULAR_SEASON_TOUCHDOWNS": 2,
     "BEST_RECORD_SGP": 1,
     "NUMBER_X_OVERALL_PICK": 1,
     "MAKE_PLAYOFFS_AFC_SGP": 1,
     "MAKE_PLAYOFFS_NFC_SGP": 1,
-    "HIGHEST_SCORING_TEAM": 1,
-    "LOWEST_SCORING_GAME": 1,
-    "HIGHEST_SCORING_GAME": 1,
-    "MOST_YARDAGE_PARLAYS": 1,
-    "TOTAL_TOUCHDOWNS_FOR_SUNDAY": 1,
-    "FIRST_TOUCHDOWN_-_SUNDAY_ONLY": 1,
-    "MOST_PASSING_YARDS_-_SUNDAY_ONLY": 1,
-    "MATCH_SPECIALS_1": 1
+    "SUPER_BOWL_WINNER_SGP": 1,
+    "REGULAR_SEASON_MVP": 1,
+    "DEFENSIVE_PLAYER_OF_THE_YEAR": 1,
+    "OFFENSIVE_PLAYER_OF_THE_YEAR": 1
    },
    "by_market_season": {
-    "player_anytime_td": 402,
-    "player_rush_yds": 335,
-    "player_reception_yds": 236,
-    "player_pass_yds": 84
+    "player_anytime_td": 455,
+    "player_pass_yds": 76,
+    "player_reception_yds": 142,
+    "player_rush_yds": 25,
+    "player_pass_tds": 10,
+    "player_rush_tds": 10
    },
-   "market_shape": "{\"marketId\": \"734.201865366\", \"eventTypeId\": 6423, \"competitionId\": 12282733, \"eventId\": 36387053, \"exchangeMarketId\": \"1.266615828\", \"marketName\": \"Any Time Touchdown Scorer\", \"marketTime\": \"2026-12-13T21:06:00.000Z\", \"marketType\": \"ANY_TIME_TOUCHDOWN_SCORER\", \"bspMarket\": false, \"sgmMarket\": true, \"inPlay\": false, \"numberOfRunners\": 31, \"numberOfActiveRunners\": 31, \"numberOfWinners\": 1, \"sortPriority\": -870, \"bettingType\": \"ODDS\", \"marketStatus\": \"OPEN\", \"marketLevels\": [\"AVB_EVENT\"], \"runners\": [{\"selectionId\": 48895943, \"handicap\": 0, \"runnerName\": \"Ashton Jeanty\", \"sortPriority\": 1, \"result\": {}, \"runnerStatus\": \"ACTIVE\", \"logo\": \"https://assets.sportsbook.fanduel.com/images/team/nfl/las_vegas_raiders_jersey.png\", \"secondaryLogo\": \"https://assets.sportsbook.fanduel.com/images/team/nfl/las_vegas_raiders.png\", \"isPlayerSelection\": true, \"jersey\": {\"jerseyNumber\": \"2\", \"jerseyBg\": \"dar",
+   "market_shape": "{\"marketId\": \"734.202837313\", \"eventTypeId\": 6423, \"competitionId\": 12282733, \"eventId\": 36416015, \"marketName\": \"Any Time Touchdown Scorer\", \"marketTime\": \"2026-12-20T21:26:00.000Z\", \"marketType\": \"ANY_TIME_TOUCHDOWN_SCORER\", \"bspMarket\": false, \"sgmMarket\": true, \"inPlay\": false, \"numberOfRunners\": 28, \"numberOfActiveRunners\": 28, \"numberOfWinners\": 1, \"sortPriority\": -870, \"bettingType\": \"ODDS\", \"marketStatus\": \"OPEN\", \"marketLevels\": [\"AVB_EVENT\"], \"runners\": [{\"selectionId\": 48313335, \"handicap\": 0, \"runnerName\": \"Jonah Coleman\", \"sortPriority\": 1, \"result\": {}, \"runnerStatus\": \"ACTIVE\", \"logo\": \"https://assets.sportsbook.fanduel.com/images/team/nfl/denver_broncos_jersey.png\", \"secondaryLogo\": \"https://assets.sportsbook.fanduel.com/images/team/nfl/denver_broncos.png\", \"isPlayerSelection\": true, \"jersey\": {\"jerseyNumber\": \"20\", \"jerseyBg\": \"dark\"}, \"winRunnerOdds\": {\"americanDisplayO",
    "players_total": 0
   },
   "caesars": {
@@ -341,39 +270,39 @@
   },
   "sleeper_picks": {
    "status": 200,
-   "bytes": 3942281,
-   "raw_head": "[{\"status\":\"active\",\"options\":[{\"status\":\"active\",\"metadata\":{},\"subject_id\":\"1074\",\"outcome\":\"over\",\"season\":\"2026\",\"season_type\":\"regular\",\"sport\":\"nba\",\"market_type\":\"assists_over_under_player_1074\",\"game_id\":\"1436274171289038848\",\"subject_type\":\"player\",\"wager_type\":\"assists\",\"outcome_type\":\"ove",
+   "bytes": 5887358,
+   "raw_head": "[{\"status\":\"active\",\"options\":[{\"status\":\"active\",\"metadata\":{},\"subject_id\":\"10898\",\"outcome\":\"over\",\"season\":\"2026\",\"season_type\":\"regular\",\"sport\":\"nfl\",\"game_id\":\"202611529\",\"market_type\":\"assists_over_under_player_10898\",\"subject_type\":\"player\",\"wager_type\":\"assists\",\"outcome_type\":\"over_under\"",
    "by_market": {
-    "player_anytime_td": 95,
-    "player_reception_yds": 153,
-    "player_receptions": 154,
-    "player_rush_yds": 57,
-    "player_pass_interceptions": 27,
-    "player_pass_tds": 27,
-    "player_pass_yds": 28
+    "player_anytime_td": 118,
+    "player_reception_yds": 164,
+    "player_receptions": 161,
+    "player_rush_yds": 69,
+    "player_pass_interceptions": 28,
+    "player_pass_tds": 31,
+    "player_pass_yds": 31
    },
    "samples": [
     {
      "market": "player_anytime_td",
-     "player": "11584",
+     "player": "11635",
      "line": 0.5,
      "label": "anytime_touchdowns",
-     "pos": "RB",
-     "team": "TB",
-     "game_id": "202611403",
+     "pos": "WR",
+     "team": "LAC",
+     "game_id": "202611529",
      "payouts": [
-      "1.58",
-      "2.04"
+      "2.59",
+      "1.32"
      ]
     },
     {
      "market": "player_reception_yds",
-     "player": "11584",
-     "line": 19.5,
+     "player": "11635",
+     "line": 65.5,
      "label": "receiving_yards",
-     "pos": "RB",
-     "team": "TB",
-     "game_id": "202611403",
+     "pos": "WR",
+     "team": "LAC",
+     "game_id": "202611529",
      "payouts": [
       "1.79",
       "1.77"
@@ -381,60 +310,63 @@
     },
     {
      "market": "player_receptions",
-     "player": "11584",
-     "line": 3.5,
+     "player": "11635",
+     "line": 5.5,
      "label": "receptions",
-     "pos": "RB",
-     "team": "TB",
-     "game_id": "202611403",
+     "pos": "WR",
+     "team": "LAC",
+     "game_id": "202611529",
      "payouts": [
-      "2.01",
-      "1.60"
+      "2.04",
+      "1.57"
      ]
     }
    ],
    "notes": [],
    "sports_seen": {
-    "nba": 119,
-    "nhl": 129,
-    "cbb": 23,
-    "clubsoccer:bundesliga": 5,
-    "clubsoccer:laliga": 23,
-    "cs": 120,
-    "cfb": 157,
-    "clubsoccer:epl": 34,
-    "clubsoccer:ligue1": 7,
+    "nfl": 1454,
+    "nba": 444,
+    "nhl": 562,
+    "cbb": 36,
+    "cs": 113,
+    "cfb": 337,
+    "clubsoccer:bundesliga": 26,
+    "clubsoccer:mls": 2,
     "clubsoccer:seriea": 11,
-    "mma": 48,
-    "nfl": 1361
+    "clubsoccer:epl": 31,
+    "clubsoccer:laliga": 19
    },
    "wager_types_nfl_gameweek": {
-    "fantasy_points": 202,
-    "receptions": 154,
-    "receiving_yards": 150,
-    "longest_reception": 135,
-    "receiving_targets": 130,
-    "anytime_touchdowns": 95,
-    "rushing_yards": 57,
-    "receiving_yards_after_catch": 49,
-    "rushing_attempts": 47,
+    "fantasy_points": 240,
+    "receptions": 161,
+    "receiving_yards": 159,
+    "longest_reception": 139,
+    "anytime_touchdowns": 118,
+    "rushing_yards": 69,
+    "receiving_yards_after_catch": 67,
+    "receiving_targets": 48,
+    "rushing_attempts": 45,
     "longest_rush": 43,
-    "rushing_and_receiving_yards": 32,
-    "passing_yards": 28,
-    "extra_point_made": 28,
-    "field_goal_made": 28,
-    "kicking_points": 28,
-    "interceptions": 27,
+    "rushing_and_receiving_yards": 34,
+    "extra_point_made": 31,
+    "passing_touchdowns": 31,
+    "passing_yards": 31,
+    "field_goal_made": 30,
+    "kicking_points": 30,
+    "pass_completions": 30,
+    "passing_attempts": 30,
+    "interceptions": 28,
     "longest_passing_completion": 27,
-    "pass_completions": 27,
-    "passing_attempts": 27,
-    "passing_touchdowns": 27,
-    "passing_and_rushing_yards": 19,
-    "first_touchdown": 1
+    "passing_and_rushing_yards": 21,
+    "assists": 11,
+    "tackles": 11,
+    "tackles_and_assists": 11,
+    "sacks": 7,
+    "first_touchdown": 2
    },
    "wager_types_nfl_season": {},
-   "row_shape": "{\"status\": \"active\", \"options\": [{\"status\": \"active\", \"metadata\": {}, \"subject_id\": \"1074\", \"outcome\": \"over\", \"season\": \"2026\", \"season_type\": \"regular\", \"sport\": \"nba\", \"market_type\": \"assists_over_under_player_1074\", \"game_id\": \"1436274171289038848\", \"subject_type\": \"player\", \"wager_type\": \"assists\", \"outcome_type\": \"over_under\", \"line_type\": \"normal\", \"game_status\": \"pre_game\", \"line_id\": \"1436866263799316510\", \"outcome_value\": 3.5, \"payout_multiplier\": \"1.92\", \"subject_pos_rank\": null, \"subject_position\": \"SF\", \"subject_team\": \"BOS\"}, {\"status\": \"active\", \"metadata\": {}, \"subject_id\": \"1074\", \"outcome\": \"under\", \"season\": \"2026\", \"season_type\": \"regular\", \"sport\": \"nba\", \"market_type\": \"assists_over_under_player_1074\", \"game_id\": \"1436274171289038848\", \"subject_type\": \"player\", \"wager_type\": \"assists\", \"outcome_type\": \"over_under\", \"line_type\": \"normal\", \"game_status\": \"pre_game\", \"",
-   "players_total": 199
+   "row_shape": "{\"status\": \"active\", \"options\": [{\"status\": \"active\", \"metadata\": {}, \"subject_id\": \"10898\", \"outcome\": \"over\", \"season\": \"2026\", \"season_type\": \"regular\", \"sport\": \"nfl\", \"game_id\": \"202611529\", \"market_type\": \"assists_over_under_player_10898\", \"subject_type\": \"player\", \"wager_type\": \"assists\", \"outcome_type\": \"over_under\", \"line_type\": \"normal\", \"game_status\": \"pre_game\", \"line_id\": \"1439026074133479431\", \"outcome_value\": 1.5, \"payout_multiplier\": \"1.78\", \"subject_pos_rank\": \"DL_DT_DE1\", \"subject_position\": \"DL\", \"subject_team\": \"LAC\"}, {\"status\": \"active\", \"metadata\": {}, \"subject_id\": \"10898\", \"outcome\": \"under\", \"season\": \"2026\", \"season_type\": \"regular\", \"sport\": \"nfl\", \"game_id\": \"202611529\", \"market_type\": \"assists_over_under_player_10898\", \"subject_type\": \"player\", \"wager_type\": \"assists\", \"outcome_type\": \"over_under\", \"line_type\": \"normal\", \"game_status\": \"pre_game\", \"line_id\":",
+   "players_total": 224
   },
   "betmgm": {
    "status": 403,
@@ -446,37 +378,35 @@
   }
  },
  "controls": {
-  "C1_reachability_bovada_game_line": true,
+  "C1_reachability_bovada_game_line": false,
   "C2_any_source_named_player_numeric_line": true
  },
  "need_table": {
   "player_pass_yds": {
    "carriers": {
-    "sleeper_picks": 28,
-    "bovada": 27
+    "sleeper_picks": 31,
+    "kalshi": 28
    },
-   "best": 28
+   "best": 31
   },
   "player_pass_tds": {
    "carriers": {
-    "bovada": 27,
-    "sleeper_picks": 27
+    "sleeper_picks": 31
    },
-   "best": 27
+   "best": 31
   },
   "player_pass_interceptions": {
    "carriers": {
-    "bovada": 27,
-    "sleeper_picks": 27
+    "sleeper_picks": 28
    },
-   "best": 27
+   "best": 28
   },
   "player_rush_yds": {
    "carriers": {
-    "bovada": 67,
-    "sleeper_picks": 57
+    "sleeper_picks": 69,
+    "kalshi": 8
    },
-   "best": 67
+   "best": 69
   },
   "player_rush_tds": {
    "carriers": {},
@@ -484,18 +414,16 @@
   },
   "player_receptions": {
    "carriers": {
-    "sleeper_picks": 154,
-    "bovada": 152
+    "sleeper_picks": 161
    },
-   "best": 154
+   "best": 161
   },
   "player_reception_yds": {
    "carriers": {
-    "bovada": 153,
-    "sleeper_picks": 153,
-    "kalshi": 122
+    "sleeper_picks": 164,
+    "kalshi": 37
    },
-   "best": 153
+   "best": 164
   },
   "player_reception_tds": {
    "carriers": {},
@@ -503,15 +431,14 @@
   },
   "player_anytime_td": {
    "carriers": {
-    "bovada": 1221,
-    "sleeper_picks": 95
+    "sleeper_picks": 118
    },
-   "best": 1221
+   "best": 118
   },
   "player_rush_rec_tds": {
    "carriers": {},
    "best": 0
   }
  },
- "verdict": "GAPS \u2014 no free carrier for: player_rush_tds, player_reception_tds, player_rush_rec_tds -> find more sources (Cory's rule)"
+ "verdict": "VOID \u2014 C1 failed: the network did not reach a known-positive game line; nothing below is a props fact"
 }
