@@ -3,11 +3,11 @@
  "_what": "REPORT ONLY. The champion weekly projection beside the props-implied points on Cory's live roster, and the lineup each would start. The second lineup uses P357's blend rule (props where a line exists, champion elsewhere) \u2014 its prior art made visible, not the arm entering the grader early.",
  "season": 2026,
  "week": 15,
- "generated": "2026-12-17T01:20:45.353902+00:00",
+ "generated": "2026-12-17T18:46:58.410988+00:00",
  "roster_source": "THIS-WEEK.md generated 2026-12-16T20:55:36+00:00",
  "champion_source": "committed snapshot own_weekly_2026_w15.json",
  "champion_arm": "v1_pull3",
- "props_source": "weekly_props_2026_w15.json (226 players)",
+ "props_source": "weekly_props_2026_w15.json (237 players)",
  "controls": [
   {
    "id": "S1",
@@ -37,9 +37,9 @@
    "team": "KC",
    "injury": "\u2014",
    "player_id": "10229",
-   "champion": 8.81,
-   "blend_prior": 9.79,
-   "props": 7.23,
+   "champion": 8.76,
+   "blend_prior": 9.72,
+   "props": 7.18,
    "props_minus_champion": -1.58
   },
   {
@@ -49,10 +49,10 @@
    "team": "CHI",
    "injury": "\u2014",
    "player_id": "11560",
-   "champion": 21.48,
-   "blend_prior": 22.06,
+   "champion": 21.64,
+   "blend_prior": 22.23,
    "props": 19.75,
-   "props_minus_champion": -1.73
+   "props_minus_champion": -1.89
   },
   {
    "st": true,
@@ -73,10 +73,10 @@
    "team": "GB",
    "injury": "\u2014",
    "player_id": "12501",
-   "champion": 13.16,
-   "blend_prior": 14.04,
-   "props": 15.46,
-   "props_minus_champion": 2.3
+   "champion": 13.15,
+   "blend_prior": 14.02,
+   "props": 15.56,
+   "props_minus_champion": 2.41
   },
   {
    "st": true,
@@ -87,8 +87,8 @@
    "player_id": "12506",
    "champion": 9.5,
    "blend_prior": 9.55,
-   "props": 10.12,
-   "props_minus_champion": 0.62
+   "props": 9.3,
+   "props_minus_champion": -0.2
   },
   {
    "st": false,
@@ -97,10 +97,10 @@
    "team": "CLE",
    "injury": "18.5 (+2.5)",
    "player_id": "12512",
-   "champion": 9.77,
-   "blend_prior": 10.23,
-   "props": 3.0,
-   "props_minus_champion": -6.77
+   "champion": 9.82,
+   "blend_prior": 10.3,
+   "props": 2.98,
+   "props_minus_champion": -6.84
   },
   {
    "st": false,
@@ -109,8 +109,8 @@
    "team": "LAR",
    "injury": "27.8 (-4.5)",
    "player_id": "2133",
-   "champion": 10.18,
-   "blend_prior": 13.78,
+   "champion": 10.17,
+   "blend_prior": 13.69,
    "props": null,
    "props_minus_champion": null
   },
@@ -121,10 +121,10 @@
    "team": "DET",
    "injury": "21.2 (+3.5)",
    "player_id": "3163",
-   "champion": 21.93,
-   "blend_prior": 21.99,
+   "champion": 21.8,
+   "blend_prior": 21.86,
    "props": 17.71,
-   "props_minus_champion": -4.22
+   "props_minus_champion": -4.09
   },
   {
    "st": true,
@@ -133,10 +133,10 @@
    "team": "BAL",
    "injury": "\u2014",
    "player_id": "3198",
-   "champion": 13.86,
-   "blend_prior": 14.27,
-   "props": 12.03,
-   "props_minus_champion": -1.83
+   "champion": 13.87,
+   "blend_prior": 14.28,
+   "props": 11.87,
+   "props_minus_champion": -2.0
   },
   {
    "st": false,
@@ -147,8 +147,8 @@
    "player_id": "7002",
    "champion": 6.63,
    "blend_prior": 6.71,
-   "props": 3.5,
-   "props_minus_champion": -3.13
+   "props": 3.6,
+   "props_minus_champion": -3.03
   },
   {
    "st": true,
@@ -157,10 +157,10 @@
    "team": "CIN",
    "injury": "28.2 (-3.5)",
    "player_id": "7564",
-   "champion": 15.88,
-   "blend_prior": 15.94,
-   "props": 17.42,
-   "props_minus_champion": 1.54
+   "champion": 16.0,
+   "blend_prior": 16.06,
+   "props": 18.27,
+   "props_minus_champion": 2.27
   },
   {
    "st": true,
@@ -169,10 +169,10 @@
    "team": "KC",
    "injury": "\u2014",
    "player_id": "8151",
-   "champion": 18.79,
-   "blend_prior": 19.8,
-   "props": 16.66,
-   "props_minus_champion": -2.13
+   "champion": 18.73,
+   "blend_prior": 19.72,
+   "props": 16.7,
+   "props_minus_champion": -2.03
   },
   {
    "st": false,
@@ -181,10 +181,10 @@
    "team": "JAX",
    "injury": "\u2014",
    "player_id": "9487",
-   "champion": 10.57,
-   "blend_prior": 12.56,
+   "champion": 10.54,
+   "blend_prior": 12.32,
    "props": 2.08,
-   "props_minus_champion": -8.49
+   "props_minus_champion": -8.46
   },
   {
    "st": false,
@@ -193,10 +193,10 @@
    "team": "KC",
    "injury": "\u2014",
    "player_id": "9500",
-   "champion": 6.62,
-   "blend_prior": 6.84,
-   "props": 7.97,
-   "props_minus_champion": 1.35
+   "champion": 6.59,
+   "blend_prior": 6.8,
+   "props": 7.93,
+   "props_minus_champion": 1.34
   },
   {
    "st": true,
@@ -205,10 +205,10 @@
    "team": "SEA",
    "injury": "24.8 (-10)",
    "player_id": "9753",
-   "champion": 10.54,
-   "blend_prior": 10.22,
-   "props": 14.78,
-   "props_minus_champion": 4.24
+   "champion": 10.59,
+   "blend_prior": 10.26,
+   "props": 14.77,
+   "props_minus_champion": 4.18
   },
   {
    "st": true,
@@ -230,7 +230,7 @@
   "Ja'Marr Chase",
   "Matthew Golden",
   "Harold Fannin Jr.",
-  "Parker Washington",
+  "Zach Charbonnet",
   "Cam Little",
   "TB D/ST"
  ],
@@ -252,7 +252,7 @@
   "7564",
   "12501",
   "12506",
-  "9487",
+  "9753",
   "11786",
   "TB D/ST"
  ],
@@ -271,19 +271,15 @@
   {
    "props_starts": "Caleb Williams",
    "champion_starts": "Jared Goff"
-  },
-  {
-   "props_starts": "Zach Charbonnet",
-   "champion_starts": "Parker Washington"
   }
  ],
  "valuation": {
   "champion_lineup": {
-   "by_champion": 103.69,
-   "by_props_blend": 91.48
+   "by_champion": 103.64,
+   "by_props_blend": 104.18
   },
   "props_blend_lineup": {
-   "by_champion": 103.21,
+   "by_champion": 103.48,
    "by_props_blend": 106.22
   }
  },
@@ -312,10 +308,10 @@
     "team": "WAS",
     "injury": "23.2 (-6)",
     "player_id": "11566",
-    "champion": 17.22,
-    "blend_prior": 18.67,
-    "props": 21.33,
-    "props_minus_champion": 4.11
+    "champion": 17.25,
+    "blend_prior": 18.71,
+    "props": 21.29,
+    "props_minus_champion": 4.04
    },
    {
     "st": true,
@@ -324,10 +320,10 @@
     "team": "MIN",
     "injury": "24.8 (-3.5)",
     "player_id": "1166",
-    "champion": 17.98,
-    "blend_prior": 16.55,
-    "props": 17.71,
-    "props_minus_champion": -0.27
+    "champion": 17.95,
+    "blend_prior": 16.54,
+    "props": 17.79,
+    "props_minus_champion": -0.16
    },
    {
     "st": true,
@@ -336,10 +332,10 @@
     "team": "JAX",
     "injury": "\u2014",
     "player_id": "12490",
-    "champion": 11.67,
-    "blend_prior": 13.78,
-    "props": 10.03,
-    "props_minus_champion": -1.64
+    "champion": 11.64,
+    "blend_prior": 13.52,
+    "props": 10.11,
+    "props_minus_champion": -1.53
    },
    {
     "st": false,
@@ -360,10 +356,10 @@
     "team": "CHI",
     "injury": "\u2014",
     "player_id": "12534",
-    "champion": 10.87,
-    "blend_prior": 11.21,
-    "props": 9.19,
-    "props_minus_champion": -1.68
+    "champion": 10.94,
+    "blend_prior": 11.3,
+    "props": 9.21,
+    "props_minus_champion": -1.73
    },
    {
     "st": true,
@@ -372,10 +368,10 @@
     "team": "SF",
     "injury": "29.8 (-12)",
     "player_id": "2216",
-    "champion": 10.02,
-    "blend_prior": 11.16,
-    "props": 10.48,
-    "props_minus_champion": 0.46
+    "champion": 10.03,
+    "blend_prior": 11.17,
+    "props": 10.2,
+    "props_minus_champion": 0.17
    },
    {
     "st": false,
@@ -384,10 +380,10 @@
     "team": "CIN",
     "injury": "28.2 (-3.5)",
     "player_id": "4147",
-    "champion": 5.49,
-    "blend_prior": 5.89,
-    "props": 5.4,
-    "props_minus_champion": -0.09
+    "champion": 5.51,
+    "blend_prior": 5.93,
+    "props": 5.37,
+    "props_minus_champion": -0.14
    },
    {
     "st": false,
@@ -396,8 +392,8 @@
     "team": "NE",
     "injury": "\u2014",
     "player_id": "5859",
-    "champion": 3.15,
-    "blend_prior": 7.62,
+    "champion": 3.14,
+    "blend_prior": 7.48,
     "props": null,
     "props_minus_champion": null
    },
@@ -408,7 +404,7 @@
     "team": "HOU",
     "injury": "\u2014",
     "player_id": "5892",
-    "champion": 8.57,
+    "champion": 8.56,
     "blend_prior": 9.06,
     "props": null,
     "props_minus_champion": null
@@ -422,8 +418,8 @@
     "player_id": "8131",
     "champion": 11.51,
     "blend_prior": 11.91,
-    "props": 9.59,
-    "props_minus_champion": -1.92
+    "props": 9.57,
+    "props_minus_champion": -1.94
    },
    {
     "st": true,
@@ -432,10 +428,10 @@
     "team": "BUF",
     "injury": "\u2014",
     "player_id": "8138",
-    "champion": 18.1,
-    "blend_prior": 18.07,
-    "props": 16.58,
-    "props_minus_champion": -1.52
+    "champion": 18.24,
+    "blend_prior": 18.21,
+    "props": 16.75,
+    "props_minus_champion": -1.49
    },
    {
     "st": true,
@@ -444,10 +440,10 @@
     "team": "NO",
     "injury": "19.0 (+6.5)",
     "player_id": "8144",
-    "champion": 12.71,
-    "blend_prior": 13.01,
-    "props": 11.37,
-    "props_minus_champion": -1.34
+    "champion": 12.66,
+    "blend_prior": 12.96,
+    "props": 11.91,
+    "props_minus_champion": -0.75
    },
    {
     "st": false,
@@ -456,10 +452,10 @@
     "team": "MIN",
     "injury": "24.8 (-3.5)",
     "player_id": "9756",
-    "champion": 6.51,
-    "blend_prior": 6.94,
-    "props": 7.91,
-    "props_minus_champion": 1.4
+    "champion": 6.49,
+    "blend_prior": 6.92,
+    "props": 7.9,
+    "props_minus_champion": 1.41
    },
    {
     "st": false,
@@ -538,12 +534,12 @@
   ],
   "valuation": {
    "champion_lineup": {
-    "by_champion": 92.86,
-    "by_props_blend": 84.95
+    "by_champion": 92.97,
+    "by_props_blend": 85.54
    },
    "props_blend_lineup": {
-    "by_champion": 92.1,
-    "by_props_blend": 88.57
+    "by_champion": 92.27,
+    "by_props_blend": 89.04
    }
   },
   "skill_players_with_a_props_line": 10,
@@ -552,14 +548,14 @@
  "matchup": {
   "opponent": "Jreis",
   "by_champion": {
-   "mine": 103.69,
-   "theirs": 92.86,
-   "gap": 10.83
+   "mine": 103.64,
+   "theirs": 92.97,
+   "gap": 10.67
   },
   "by_props_blend": {
    "mine": 106.22,
-   "theirs": 88.57,
-   "gap": 17.65
+   "theirs": 89.04,
+   "gap": 17.18
   },
   "note": "each side's best lineup under that opinion; K/DEF unpriced by both, so the gap is skill slots only"
  }
