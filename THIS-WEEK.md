@@ -1,6 +1,6 @@
 # THIS WEEK — coryjsimms, week 15 (2026)
 
-**Generated 2026-12-18T18:14:52+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
+**Generated 2026-12-20T16:17:44+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
 Cory's roster or matchup cites this file (fresh within 3 days) or live
 Sleeper — a frozen seat plan or tournament artifact is never a source for
 who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
@@ -17,17 +17,17 @@ who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
 | S | Caleb Williams | QB | CHI | at BUF (Sat) | — |  |
 | S | Cam Little | K | JAX | at HOU (Sun) | — |  |
 | S | Matthew Golden | WR | GB | vs MIA (Sun) | — |  |
-| S | Harold Fannin Jr. | TE | CLE | at NYG (Sun) | 18.5 (+2.5) | Questionable |
-|   | Quinshon Judkins | RB | CLE | at NYG (Sun) | 18.5 (+2.5) | Questionable |
+| S | Harold Fannin Jr. | TE | CLE | at NYG (Sun) | 18.5 (+2.5) |  |
+|   | Quinshon Judkins | RB | CLE | at NYG (Sun) | 18.5 (+2.5) | Out |
 |   | Davante Adams | WR | LAR | vs DAL (Sun) | 27.8 (-4.5) | IR |
 |   | Jared Goff | QB | DET | at MIN (Sun) | 21.2 (+3.5) |  |
-|   | Derrick Henry | RB | BAL | at PIT (Sun) | — |  |
+| S | Derrick Henry | RB | BAL | at PIT (Sun) | — |  |
 |   | Juwan Johnson | TE | NO | at TB (Sun) | 19.0 (+6.5) |  |
 | S | Ja'Marr Chase | WR | CIN | at CAR (Sun) | 28.2 (-3.5) |  |
 | S | Kenneth Walker III | RB | KC | vs NE (Mon) | — |  |
-| S | Parker Washington | WR | JAX | at HOU (Sun) | — |  |
+|   | Parker Washington | WR | JAX | at HOU (Sun) | — |  |
 |   | Josh Downs | WR | KC | vs NE (Mon) | — |  |
-| S | Zach Charbonnet | RB | SEA | at PHI (Sat) | 24.8 (-10) | Questionable |
+| S | Zach Charbonnet | RB | SEA | at PHI (Sat) | 24.8 (-10) | Out |
 | S | TB D/ST | DEF | TB | vs NO (Sun) | 25.5 (-6.5) |  |
 
 ## Opponent's roster
@@ -37,7 +37,7 @@ who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
 | S | Jake Bates | K | DET | at MIN (Sun) | 21.2 (+3.5) |  |
 |   | Jayden Daniels | QB | WAS | vs ATL (Sun) | 23.2 (-6) |  |
 | S | Kirk Cousins | QB | MIN | vs DET (Sun) | 24.8 (-3.5) |  |
-| S | Bhayshul Tuten | RB | JAX | at HOU (Sun) | — | Questionable |
+| S | Bhayshul Tuten | RB | JAX | at HOU (Sun) | — |  |
 |   | Colston Loveland | TE | CHI | at BUF (Sat) | — | Out |
 | S | Kyle Monangai | RB | CHI | at BUF (Sat) | — |  |
 | S | Mike Evans | WR | SF | at LAC (Thu) | 29.8 (-12) | Out |

@@ -1,6 +1,6 @@
 {
  "_rule": "THE ROSTER RULE: any statement about Cory's roster or matchup cites THIS file (fresh within 3 days) or live Sleeper \u2014 never an older artifact.",
- "generated_at": "2026-12-18T18:14:52+00:00",
+ "generated_at": "2026-12-20T16:17:44+00:00",
  "season": "2026",
  "week": 15,
  "cory": {
@@ -62,7 +62,7 @@
    "pos": "TE",
    "team": "CLE",
    "starter": true,
-   "injury": "Questionable",
+   "injury": null,
    "game": "at NYG (Sun)",
    "home": false,
    "kickoff_utc": "2026-12-20T18:00:00.000Z"
@@ -73,7 +73,7 @@
    "pos": "RB",
    "team": "CLE",
    "starter": false,
-   "injury": "Questionable",
+   "injury": "Out",
    "game": "at NYG (Sun)",
    "home": false,
    "kickoff_utc": "2026-12-20T18:00:00.000Z"
@@ -105,7 +105,7 @@
    "name": "Derrick Henry",
    "pos": "RB",
    "team": "BAL",
-   "starter": false,
+   "starter": true,
    "injury": null,
    "game": "at PIT (Sun)",
    "home": false,
@@ -149,7 +149,7 @@
    "name": "Parker Washington",
    "pos": "WR",
    "team": "JAX",
-   "starter": true,
+   "starter": false,
    "injury": null,
    "game": "at HOU (Sun)",
    "home": false,
@@ -172,7 +172,7 @@
    "pos": "RB",
    "team": "SEA",
    "starter": true,
-   "injury": "Questionable",
+   "injury": "Out",
    "game": "at PHI (Sat)",
    "home": false,
    "kickoff_utc": "2026-12-19T22:00:00.000Z"
@@ -229,7 +229,7 @@
    "pos": "RB",
    "team": "JAX",
    "starter": true,
-   "injury": "Questionable",
+   "injury": null,
    "game": "at HOU (Sun)",
    "home": false,
    "kickoff_utc": "2026-12-20T18:00:00.000Z"
