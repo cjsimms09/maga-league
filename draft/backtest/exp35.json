@@ -17,7 +17,7 @@
       "n": 764,
       "top_decile": 0.513,
       "rank_corr": 0.636,
-      "mae": 47.71,
+      "mae": 47.7,
       "is_shipped": false
     },
     {
@@ -25,7 +25,7 @@
       "n": 764,
       "top_decile": 0.5,
       "rank_corr": 0.63,
-      "mae": 49.05,
+      "mae": 49.04,
       "is_shipped": false
     },
     {
@@ -33,7 +33,7 @@
       "n": 764,
       "top_decile": 0.474,
       "rank_corr": 0.622,
-      "mae": 50.52,
+      "mae": 50.51,
       "is_shipped": false
     },
     {
@@ -41,7 +41,7 @@
       "n": 764,
       "top_decile": 0.395,
       "rank_corr": 0.603,
-      "mae": 53.04,
+      "mae": 53.03,
       "is_shipped": true
     },
     {
@@ -49,7 +49,7 @@
       "n": 764,
       "top_decile": 0.355,
       "rank_corr": 0.578,
-      "mae": 55.93,
+      "mae": 55.92,
       "is_shipped": false
     },
     {
@@ -57,15 +57,15 @@
       "n": 764,
       "top_decile": 0.329,
       "rank_corr": 0.527,
-      "mae": 60.4,
+      "mae": 60.39,
       "is_shipped": false
     },
     {
       "regression_weight": 1.0,
       "n": 764,
-      "top_decile": 0.289,
+      "top_decile": 0.276,
       "rank_corr": 0.241,
-      "mae": 67.76,
+      "mae": 67.75,
       "is_shipped": false
     }
   ],
@@ -82,66 +82,66 @@
       "curve": [
         {
           "regression_weight": 0.0,
-          "n": 149,
+          "n": 152,
           "top_decile": 0.4,
-          "rank_corr": 0.549,
-          "mae": 83.22,
+          "rank_corr": 0.57,
+          "mae": 79.81,
           "is_shipped": false
         },
         {
           "regression_weight": 0.1,
-          "n": 149,
+          "n": 152,
           "top_decile": 0.333,
-          "rank_corr": 0.549,
-          "mae": 78.89,
+          "rank_corr": 0.57,
+          "mae": 76.19,
           "is_shipped": false
         },
         {
           "regression_weight": 0.2,
-          "n": 149,
+          "n": 152,
           "top_decile": 0.333,
-          "rank_corr": 0.548,
-          "mae": 75.19,
+          "rank_corr": 0.569,
+          "mae": 72.86,
           "is_shipped": false
         },
         {
           "regression_weight": 0.35,
-          "n": 149,
-          "top_decile": 0.333,
-          "rank_corr": 0.543,
-          "mae": 70.03,
+          "n": 152,
+          "top_decile": 0.4,
+          "rank_corr": 0.564,
+          "mae": 68.76,
           "is_shipped": true
         },
         {
           "regression_weight": 0.5,
-          "n": 149,
-          "top_decile": 0.333,
-          "rank_corr": 0.52,
+          "n": 152,
+          "top_decile": 0.4,
+          "rank_corr": 0.54,
           "mae": 66.14,
           "is_shipped": false
         },
         {
           "regression_weight": 0.7,
-          "n": 149,
-          "top_decile": 0.333,
-          "rank_corr": 0.474,
-          "mae": 63.72,
+          "n": 152,
+          "top_decile": 0.4,
+          "rank_corr": 0.493,
+          "mae": 65.29,
           "is_shipped": false
         },
         {
           "regression_weight": 1.0,
-          "n": 149,
+          "n": 152,
           "top_decile": 0.267,
-          "rank_corr": 0.256,
-          "mae": 65.2,
+          "rank_corr": 0.257,
+          "mae": 67.97,
           "is_shipped": false
         }
       ],
       "verdict": {
         "peak_weight": 0.0,
         "peak_top_decile": 0.4,
-        "shipped_top_decile": 0.333,
-        "verdict": "CONFIRMS the pre-registration: top-decile peaks BELOW the shipped 0.35 (peak at 0.0). Over-regression is a real lever \u2014 but installing a new value is a separate gated SHIP decision, not done here."
+        "shipped_top_decile": 0.4,
+        "verdict": "flat/mixed \u2014 no weight clearly wins; report the curve, change nothing."
       },
       "naive_top_decile": 0.333
     },
@@ -152,56 +152,56 @@
           "regression_weight": 0.0,
           "n": 172,
           "top_decile": 0.529,
-          "rank_corr": 0.628,
-          "mae": 69.77,
+          "rank_corr": 0.63,
+          "mae": 69.68,
           "is_shipped": false
         },
         {
           "regression_weight": 0.1,
           "n": 172,
           "top_decile": 0.588,
-          "rank_corr": 0.622,
-          "mae": 67.92,
+          "rank_corr": 0.624,
+          "mae": 67.84,
           "is_shipped": false
         },
         {
           "regression_weight": 0.2,
           "n": 172,
           "top_decile": 0.529,
-          "rank_corr": 0.616,
-          "mae": 66.85,
+          "rank_corr": 0.618,
+          "mae": 66.77,
           "is_shipped": false
         },
         {
           "regression_weight": 0.35,
           "n": 172,
           "top_decile": 0.529,
-          "rank_corr": 0.605,
-          "mae": 67.22,
+          "rank_corr": 0.607,
+          "mae": 67.15,
           "is_shipped": true
         },
         {
           "regression_weight": 0.5,
           "n": 172,
           "top_decile": 0.529,
-          "rank_corr": 0.587,
-          "mae": 68.74,
+          "rank_corr": 0.588,
+          "mae": 68.68,
           "is_shipped": false
         },
         {
           "regression_weight": 0.7,
           "n": 172,
           "top_decile": 0.529,
-          "rank_corr": 0.55,
-          "mae": 71.99,
+          "rank_corr": 0.552,
+          "mae": 72.0,
           "is_shipped": false
         },
         {
           "regression_weight": 1.0,
           "n": 172,
-          "top_decile": 0.353,
-          "rank_corr": 0.245,
-          "mae": 81.24,
+          "top_decile": 0.294,
+          "rank_corr": 0.251,
+          "mae": 81.26,
           "is_shipped": false
         }
       ],
@@ -221,7 +221,7 @@
           "n": 458,
           "top_decile": 0.543,
           "rank_corr": 0.615,
-          "mae": 53.6,
+          "mae": 53.62,
           "is_shipped": false
         },
         {
@@ -229,7 +229,7 @@
           "n": 458,
           "top_decile": 0.522,
           "rank_corr": 0.607,
-          "mae": 54.26,
+          "mae": 54.28,
           "is_shipped": false
         },
         {
@@ -237,15 +237,15 @@
           "n": 458,
           "top_decile": 0.522,
           "rank_corr": 0.597,
-          "mae": 55.18,
+          "mae": 55.2,
           "is_shipped": false
         },
         {
           "regression_weight": 0.35,
           "n": 458,
           "top_decile": 0.413,
-          "rank_corr": 0.577,
-          "mae": 57.15,
+          "rank_corr": 0.576,
+          "mae": 57.17,
           "is_shipped": true
         },
         {
@@ -253,7 +253,7 @@
           "n": 458,
           "top_decile": 0.391,
           "rank_corr": 0.55,
-          "mae": 59.74,
+          "mae": 59.76,
           "is_shipped": false
         },
         {
@@ -261,15 +261,15 @@
           "n": 458,
           "top_decile": 0.391,
           "rank_corr": 0.503,
-          "mae": 64.04,
+          "mae": 64.06,
           "is_shipped": false
         },
         {
           "regression_weight": 1.0,
           "n": 458,
           "top_decile": 0.304,
-          "rank_corr": 0.191,
-          "mae": 71.99,
+          "rank_corr": 0.189,
+          "mae": 72.0,
           "is_shipped": false
         }
       ],
@@ -288,8 +288,8 @@
           "regression_weight": 0.0,
           "n": 455,
           "top_decile": 0.5,
-          "rank_corr": 0.646,
-          "mae": 52.63,
+          "rank_corr": 0.645,
+          "mae": 52.62,
           "is_shipped": false
         },
         {
@@ -297,7 +297,7 @@
           "n": 455,
           "top_decile": 0.478,
           "rank_corr": 0.637,
-          "mae": 53.57,
+          "mae": 53.56,
           "is_shipped": false
         },
         {
@@ -305,7 +305,7 @@
           "n": 455,
           "top_decile": 0.457,
           "rank_corr": 0.626,
-          "mae": 54.66,
+          "mae": 54.65,
           "is_shipped": false
         },
         {
@@ -313,7 +313,7 @@
           "n": 455,
           "top_decile": 0.413,
           "rank_corr": 0.603,
-          "mae": 56.75,
+          "mae": 56.74,
           "is_shipped": true
         },
         {
@@ -321,7 +321,7 @@
           "n": 455,
           "top_decile": 0.391,
           "rank_corr": 0.574,
-          "mae": 59.34,
+          "mae": 59.33,
           "is_shipped": false
         },
         {
@@ -329,15 +329,15 @@
           "n": 455,
           "top_decile": 0.391,
           "rank_corr": 0.521,
-          "mae": 63.62,
+          "mae": 63.61,
           "is_shipped": false
         },
         {
           "regression_weight": 1.0,
           "n": 455,
           "top_decile": 0.326,
-          "rank_corr": 0.205,
-          "mae": 70.92,
+          "rank_corr": 0.206,
+          "mae": 70.91,
           "is_shipped": false
         }
       ],
