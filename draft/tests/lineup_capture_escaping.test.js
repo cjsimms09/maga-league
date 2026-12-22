@@ -70,6 +70,9 @@ const hidden = (formHtml, name) => {
   const tp = path.join(ROOT, 'views', 'lineup.ejs');
   const tpl = fs.readFileSync(tp, 'utf8').replace(/<%-\s*include\([^%]+%>/g, '');
   const html = ejs.render(tpl, {
+    // `ic` is an APP local (server-app.js) — this test renders the template
+    // directly, outside Express, so it has to supply what the view needs.
+    ic: require(path.join(ROOT, 'src', 'icons.js')).icon,
     me: { id: 1, name: 'Cory' }, owners: [], tab: 'live', season: { year: Number(season) },
     band: { median: 140 }, projSource: 'sleeper', roster: [], matchup: { week: 3 }, weekNo: 3,
     alert: null, posture: null, proof: null, eff: null, myLeak: 0, drill: null,

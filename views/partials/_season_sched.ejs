@@ -6,7 +6,7 @@
    const _vw = (typeof viewingWeek !== 'undefined' && viewingWeek) ? viewingWeek : null; %>
 <% if (_ms && _ms.length) { %>
   <div class="card" style="margin-bottom:1.2rem">
-    <h2>🗓️ Your Season <span class="sub">every week — tap one to open it</span></h2>
+    <h2><%- ic('calendar') %> Your Season <span class="sub">every week — tap one to open it</span></h2>
     <div class="body tight">
       <ul class="sched-list">
         <% for (const r of _ms) { %>

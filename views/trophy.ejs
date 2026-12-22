@@ -27,7 +27,7 @@
   <% } %>
 
   <div class="card plaque">
-    <h2>🏆 The Engraving <span class="sub">every champion, 2016 →</span></h2>
+    <h2><%- ic('trophy') %> The Engraving <span class="sub">every champion, 2016 →</span></h2>
     <div class="body">
       <% for (const c of champs) {
            const isReign = reign && c.year === reign.year; %>
@@ -35,7 +35,7 @@
           <span class="plate-year"><%= c.year %></span>
           <span class="plate-name"><%= c.champion.replace('/', ' & ') %><% if (c.asterisk) { %><span class="plate-aster" title="the disputed, shared 2022 title">*</span><% } %></span>
           <span class="plate-payout muted"><%= '$' + Number(c.payout || 0).toLocaleString('en-US') %></span>
-          <% if (isReign) { %><span class="plate-crown" title="current holder">👑</span><% } %>
+          <% if (isReign) { %><span class="plate-crown" title="current holder"><%- ic('crown') %></span><% } %>
         </a>
       <% } %>
       <p class="muted" style="font-size:.75rem; margin:.9rem 0 0; text-align:left">

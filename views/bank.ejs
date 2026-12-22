@@ -17,14 +17,14 @@
   const isMine = vc && vc.owner.id === owner.id;
 %>
 
-<h1 class="page-title" id="top">💰 League Finances</h1>
+<h1 class="page-title" id="top"><%- ic('money') %> League Finances</h1>
 
 <nav class="section-tabs">
   <a href="/bank" class="<%= section === 'money' ? 'active' : '' %>">
-    <b>🏦 League Money</b><span>buy-ins, prizes, who owes what</span>
+    <b><%- ic('bank') %> League Money</b><span>buy-ins, prizes, who owes what</span>
   </a>
   <a href="/bank?section=sidebets" class="<%= section === 'sidebets' ? 'active' : '' %>">
-    <b>🤝 Side Bets</b><span>between members — separate books</span>
+    <b><%- ic('handshake') %> Side Bets</b><span>between members — separate books</span>
   </a>
 </nav>
 
@@ -43,14 +43,14 @@
        const bad = edged.filter(b => betEdges[b.id].flag === 'against'); %>
     <% if (edged.length) { %>
       <div class="card" style="margin-bottom:1rem">
-        <h3 style="margin:0 0 .35rem">📈 Your edges <span class="muted" style="font-weight:400;font-size:.8rem">measured model · even-money stakes</span></h3>
+        <h3 style="margin:0 0 .35rem"><%- ic('trendUp') %> Your edges <span class="muted" style="font-weight:400;font-size:.8rem">measured model · even-money stakes</span></h3>
         <% if (!good.length && !bad.length) { %>
           <div class="muted" style="font-size:.85rem">Everything actionable prices near fair — no edge worth moving on.</div>
         <% } %>
         <% for (const b of [...good, ...bad]) { const e = betEdges[b.id]; %>
           <div style="padding:.45rem 0;border-top:1px solid rgba(128,128,128,.15)">
             <div>
-              <% if (e.flag === 'advantageous') { %><b class="money-up">✅ Worth it</b><% } else { %><b class="money-down">🚫 Avoid</b><% } %>
+              <% if (e.flag === 'advantageous') { %><b class="money-up"><%- ic('checkCircle') %> Worth it</b><% } else { %><b class="money-down"><%- ic('noEntry') %> Avoid</b><% } %>
               — <%= b.terms || 'pool bet' %>
               <span class="muted">(<%= b.status %>)</span>
             </div>
@@ -107,7 +107,7 @@ season until settled.</p>
             <td class="num <%= e.amount < 0 ? 'neg' : 'pos' %>"><%= (e.amount > 0 ? '+' : '') + money(e.amount) %></td>
             <%# A settled row shows a tick, not an em-dash: "—" reads as missing
                 data, when the truth is that this one is done and off the tab. %>
-            <td class="num run <%= e.settled ? 'done' : run > 0 ? 'pos' : run < 0 ? 'neg' : '' %>"><%= e.settled ? '✅' : money(run) %></td>
+            <td class="num run <%= e.settled ? 'done' : run > 0 ? 'pos' : run < 0 ? 'neg' : '' %>"><%- e.settled ? ic('checkCircle') : money(run) %></td>
             <% if (isCommish) { %>
             <td class="num" style="white-space:nowrap">
               <form class="asis" method="post" action="/admin/ledger/<%= e.id %>/settle">
@@ -135,7 +135,7 @@ season until settled.</p>
     <% if (sbOwed.rows.length) { %>
       <div class="ledger-sidebets">
         <div class="lsb-head">
-          🤝 Side bets <span class="muted">— between members, not league money</span>
+          <%- ic('handshake') %> Side bets <span class="muted">— between members, not league money</span>
         </div>
         <% for (const r of sbOwed.rows) { %>
           <div class="lsb-row">
@@ -181,7 +181,7 @@ season until settled.</p>
         <form class="asis" method="post" action="/admin/ledger/settle-all/<%= vc.owner.id %>"
               onsubmit="return confirm('Mark everything settled with <%= vc.owner.name %>? This means the money actually changed hands.')">
           <input type="hidden" name="back" value="bank">
-          <button class="btn small navy">🤝 Square up everything with <%= vc.owner.name %></button>
+          <button class="btn small navy"><%- ic('handshake') %> Square up everything with <%= vc.owner.name %></button>
         </form>
       </div>
     <% } %>
@@ -191,7 +191,7 @@ season until settled.</p>
 
 <% if (isCommish) { %>
 <details class="card entry-card" style="margin-bottom:1.3rem; border-color:rgba(245,196,69,.5)">
-  <summary>✍️ Record a payment or credit <span class="sub">cash, side bets — anything the site didn’t generate itself</span></summary>
+  <summary><%- ic('pen') %> Record a payment or credit <span class="sub">cash, side bets — anything the site didn’t generate itself</span></summary>
   <div class="body">
     <form method="post" action="/admin/ledger" class="entry-form">
       <input type="hidden" name="back" value="bank">
@@ -234,7 +234,7 @@ season until settled.</p>
 <% const CR = (typeof career !== 'undefined' && career && career.mine) ? career : null; %>
 <% if (CR) { %>
   <div class="card" style="margin-bottom:1.2rem">
-    <h2>🏦 Your career money <span class="sub">every season, all-time — the long scoreboard</span></h2>
+    <h2><%- ic('bank') %> Your career money <span class="sub">every season, all-time — the long scoreboard</span></h2>
     <div class="body">
       <div class="bk-career">
         <div class="bk-career-cell">
@@ -272,7 +272,7 @@ season until settled.</p>
 
 <%# ── The chart: who owes what, at a glance. Tap a name to open their ledger. ── %>
 <div class="card">
-  <h2>📊 Where Everyone Stands <span class="sub"><%= season.year %> — tap a name for their ledger</span></h2>
+  <h2><%- ic('chart') %> Where Everyone Stands <span class="sub"><%= season.year %> — tap a name for their ledger</span></h2>
   <div class="body tight scroll-x">
     <table class="roll ledger standings-chart">
       <thead><tr>
@@ -329,7 +329,7 @@ season until settled.</p>
     keeps Square Up on screen for exactly that case (Cory, 2026-12-11). %>
 <% if (_st && (_st.transfers.length || _st.hub_self)) { %>
 <div class="card" id="settlement" style="margin-top:1.3rem">
-  <h2>🧾 Square Up <span class="sub"><%= _st.hub != null ? 'league money runs through the bank — tap a Venmo' : 'the minimal payments that settle everyone — tap a Venmo' %></span></h2>
+  <h2><%- ic('receipt') %> Square Up <span class="sub"><%= _st.hub != null ? 'league money runs through the bank — tap a Venmo' : 'the minimal payments that settle everyone — tap a Venmo' %></span></h2>
   <div class="body">
     <% if (_st.hub != null) { %>
       <p class="muted" style="margin:0 0 .7rem; font-size:.78rem">League finances settle through <b><%= _st.hubName %></b> — the bank. Everyone pays or gets paid by <%= _st.hubName %>, never each other. <span class="muted">(Side bets are separate — those settle person-to-person on the <a href="/bank?section=sidebets">side-bet tab</a>.)</span></p>
@@ -489,7 +489,7 @@ season until settled.</p>
 <% const carriers = cards.filter(c => c.summary.carried_over !== 0); %>
 <% if (carriers.length) { %>
 <div class="card" id="carryover" style="margin-top:1.3rem">
-  <h2>↪️ Carried Over <span class="sub">brought into <%= season.year %> from previous seasons</span></h2>
+  <h2><%- ic('undo') %> Carried Over <span class="sub">brought into <%= season.year %> from previous seasons</span></h2>
   <div class="body tight">
     <% for (const c of carriers) { const s = c.summary; %>
       <div class="co-row">
@@ -502,7 +502,7 @@ season until settled.</p>
         <div class="co-amt <%= s.carried_over > 0 ? 'pos' : 'neg' %>">
           <span class="co-verb"><%= s.carried_over > 0 ? 'league owed them' : 'they owed the league' %></span>
           <b><%= money(Math.abs(s.carried_over)) %></b>
-          <% if (s.carried_open === 0) { %><span class="co-done">✅ squared</span><% } %>
+          <% if (s.carried_open === 0) { %><span class="co-done"><%- ic('checkCircle') %> squared</span><% } %>
         </div>
       </div>
     <% } %>
@@ -525,7 +525,7 @@ season until settled.</p>
     Half the reason a debt sits open for a month is that nobody can remember
     whether Bates is on Venmo or PayPal. One list, everyone's, self-maintained. %>
 <div class="card" id="pay-directory" style="margin-top:1.3rem">
-  <h2>📲 How to Pay People <span class="sub">handles only — tap to copy</span></h2>
+  <h2><%- ic('phone') %> How to Pay People <span class="sub">handles only — tap to copy</span></h2>
   <div class="body tight">
     <% const pays = owners.map(o => ({ o, has: [
          o.venmo && ['Venmo', '@' + o.venmo],
@@ -553,7 +553,7 @@ season until settled.</p>
     <% } %>
   </div>
   <details class="entry-card" style="border:0; border-top:1px solid var(--line); border-radius:0">
-    <summary>✍️ Add or change yours <span class="sub">only you can edit your own</span></summary>
+    <summary><%- ic('pen') %> Add or change yours <span class="sub">only you can edit your own</span></summary>
     <div class="body">
       <form method="post" action="/profile/contact" class="entry-form">
         <div class="ef-row">
@@ -594,7 +594,7 @@ season until settled.</p>
 
 <p class="muted" style="text-align:center; margin-top:1.1rem">
   Buy-ins, weekly wins and awards land here automatically.
-  <% if (isCommish) { %><a href="/admin/ledger.csv">⬇️ Download the whole register (CSV)</a><% } %>
+  <% if (isCommish) { %><a href="/admin/ledger.csv"><%- ic('arrowDown') %> Download the whole register (CSV)</a><% } %>
 </p>
 
 <% } %>

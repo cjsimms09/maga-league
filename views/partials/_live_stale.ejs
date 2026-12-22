@@ -5,7 +5,7 @@
 <% const _ls = (typeof liveStale !== 'undefined' && liveStale) ? liveStale : null; %>
 <% if (_ls) { %>
   <div class="alert-banner alert-warning live-stale" style="margin-bottom:1rem">
-    <span class="tag">📡</span>
+    <span class="tag"><%- ic('signal') %></span>
     <span><b>Sleeper isn't responding.</b>
       <% if (_ls.since) { %>These numbers are the last good read, from <b><%= _ls.since %></b><% if (_ls.ageMin != null && _ls.ageMin >= 1) { %> (<%= _ls.ageMin %> min ago)<% } %> — they are <b>not live</b> right now.
       <% } else { %>No scores are available right now.<% } %>

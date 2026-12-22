@@ -66,6 +66,10 @@ const css = fs.readFileSync(path.join(ROOT, 'public', 'css', 'style.css'), 'utf8
   const tplPath2 = path.join(ROOT, 'views', 'lineup.ejs');
   const tpl2 = fs.readFileSync(tplPath2, 'utf8').replace(/<%-\s*include\([^%]+%>/g, '');
   const locals2 = calls => ({
+    // `ic` is an APP local (server-app.js) — this test renders the template
+    // directly, outside Express, so it has to supply what the view needs.
+    ic: require(path.join(ROOT, 'src', 'icons.js')).icon,
+
     me: { id: 1, name: 'Cory' }, owners: [], tab: 'live', season: { year: 2026 },
     band: { median: 140 }, projSource: 'sleeper', roster: [], matchup: null, weekNo: 3,
     alert: null, posture: null, proof: null, eff: null, myLeak: 0, drill: null,
@@ -109,7 +113,10 @@ const css = fs.readFileSync(path.join(ROOT, 'public', 'css', 'style.css'), 'utf8
   // direct render bypasses the router, so this fixture has to hand over what
   // the route hands over, or it is rendering a different page than the one
   // that ships.
-  const render = rows => ejs.render(tpl, { me: { id: 1 }, rows, source: 'live', inWindow: true,
+  const render = rows => ejs.render(tpl, {
+    // `ic` is an APP local (server-app.js); a direct render must supply it.
+    ic: require(path.join(ROOT, 'src', 'icons.js')).icon,
+    me: { id: 1 }, rows, source: 'live', inWindow: true,
     weekNo: 3, band: { median: 141 }, preview: false,
     pctText: require(path.join(ROOT, 'src', 'routes', 'oddstext')).pctText }, { filename: tp });
 

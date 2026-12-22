@@ -120,7 +120,11 @@ const ck = (n, c, d) => { c ? (pass++, console.log('PASS  ' + n))
   {
     const ejs = require('ejs');
     const renderWaivers = locals => new Promise((resolve, reject) => {
-      ejs.renderFile(path.join(ROOT, 'views', 'waivers.ejs'), locals, (err, html) => err ? reject(err) : resolve(html));
+      // `ic` is an APP local (server-app.js) and renderFile bypasses Express,
+      // so the caller has to supply what the view needs.
+      const withApp = Object.assign(
+        { ic: require(path.join(ROOT, 'src', 'icons.js')).icon }, locals);
+      ejs.renderFile(path.join(ROOT, 'views', 'waivers.ejs'), withApp, (err, html) => err ? reject(err) : resolve(html));
     });
     const baseLocals = {
       title: 'x', owner: { id: cory.id, name: cory.name, is_commissioner: true },

@@ -45,6 +45,15 @@ ROOT = Path(__file__).resolve().parents[2]
 #: Tests that CANNOT indict the board: they audit the repo's own tooling
 #: and artifacts. Each entry states why it cannot be about the board.
 ADVISORY = {
+    "draft/tests/test_crosswalk_position.py":
+        "the SOURCE-TO-SLEEPER CROSSWALK, not the board. It reads "
+        "draft/adp.py's matcher and the committed Draft Sharks file and asks "
+        "whether any projection row points at a player of a different "
+        "position — the defect that put Caleb Williams's 324 points on CJ "
+        "Williams, a WR with ADP 950, and made the war room's WR VONA read "
+        "0.0 at every one of Cory's picks. A bad bind is a draft-week "
+        "problem and a crosswalk fix cannot be what stops the Tuesday wire "
+        "publishing, so it reports rather than blocks.",
     "draft/tests/test_gate_scope_declared.py":
         "repo structure, not artifact contents: it reads only the filenames "
         "under draft/tests plus one committed list, and asks whether a newly "

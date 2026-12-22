@@ -165,8 +165,10 @@ const cookieFrom = r => r.headers.getSetCookie().map(s => s.split(';')[0]).join(
   // (proposed by cory, not yet answered) to make sure the section actually
   // renders rather than passing vacuously.
   ck('hBet (sent, unanswered) renders in "Bets You\'ve Sent"', html.includes(`id="bet-${hBet.id}"`));
-  ck('"📤 Bets You\'ve Sent" (the heading) precedes "On the Board"',
-    html.includes("📤 Bets You've Sent") && at("📤 Bets You've Sent") < at('On the Board'));
+  // The 📤 that used to be pinned here is an SVG icon now (src/icons.js); the
+  // ORDER of the two headings is what this arm is about and that is unchanged.
+  ck('"Bets You\'ve Sent" (the heading) precedes "On the Board"',
+    html.includes("Bets You've Sent") && at("Bets You've Sent") < at('On the Board'));
   ck('"Your Side-Bet Ledger" (the running total) precedes "The Rest of the Book" divider',
     at('Your Side-Bet Ledger') > 0 && at('Your Side-Bet Ledger') < at('The Rest of the Book'));
   ck('"The Rest of the Book" divider precedes "On the Board"',

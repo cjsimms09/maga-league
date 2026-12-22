@@ -22,11 +22,11 @@
   const G = (typeof guide !== 'undefined' && guide) || {};
 %>
 
-<h1 class="page-title">📊 The Analyzer <span class="sub" style="font-weight:600">rest-of-season, every team</span></h1>
+<h1 class="page-title"><%- ic('chart') %> The Analyzer <span class="sub" style="font-weight:600">rest-of-season, every team</span></h1>
 
 <% if (err) { %>
   <div class="alert-banner alert-warning" style="margin-bottom:1rem">
-    <span class="tag">⚠️</span><span>The projection didn't run: <%= err %></span>
+    <span class="tag"><%- ic('alert') %></span><span>The projection didn't run: <%= err %></span>
   </div>
 <% } %>
 
@@ -81,7 +81,7 @@
       states the engine's own cut line so the classification is checkable
       against the odds beside it. %>
   <div class="card" style="margin-bottom:1.1rem">
-    <h2>🧭 The posture board <span class="sub">who is playing for what — the classification the other tools consume</span></h2>
+    <h2><%- ic('compass') %> The posture board <span class="sub">who is playing for what — the classification the other tools consume</span></h2>
     <div class="body">
       <%- include('partials/_wr_explain', { ex: G.board }) %>
       <div class="az-board">
@@ -182,7 +182,7 @@
 <% } %>
 
 <p style="text-align:center; margin-top:1rem">
-  <a class="btn navy" href="/lineup">🧮 Lineup optimizer</a>
-  <a class="btn navy" href="/scoreboard">🏈 This week</a>
+  <a class="btn navy" href="/lineup"><%- ic('calculator') %> Lineup optimizer</a>
+  <a class="btn navy" href="/scoreboard"><%- ic('football') %> This week</a>
 </p>
 <%- include('partials/footer') %>

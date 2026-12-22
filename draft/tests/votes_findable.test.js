@@ -71,7 +71,14 @@ const http = require('http');
   const cookie = (loginRes.headers['set-cookie'] || []).map(c => c.split(';')[0]).join('; ');
 
   const home = await get('/', cookie);
-  const dashMatch = home.body.match(/🗳 (\d+) votes? you haven't cast/);
+  // 🗳 is an SVG icon now, and the row moved into the single Needs You panel
+  // (the `todo-strip` that used to render it was the same component twice).
+  // The COUNT is what this file is about.
+  // ...and the apostrophe is HTML-ESCAPED now. That row used to be literal
+  // markup inside the todo-strip template; it is DATA passing through a
+  // <%= %> in the single Needs You panel, so EJS escapes it — which is the
+  // escaping working, not a defect.
+  const dashMatch = home.body.match(/(\d+) votes? you haven(?:'|&#39;)t cast/);
   check('CONTROL — the dashboard "Needs you" strip names a real, non-zero unvoted count',
     dashMatch && Number(dashMatch[1]) > 0, dashMatch);
   const dashCount = dashMatch ? Number(dashMatch[1]) : null;
@@ -88,7 +95,10 @@ const http = require('http');
   check('the ballot count is visible on the tab bar (More button badge covers it)',
     moreBadge && Number(moreBadge[1]) >= dashCount, { moreBadge, dashCount });
 
-  const moreRow = bank.body.match(/more-links[\s\S]*?href="\/votes"[\s\S]{0,120}?(\d+)/);
+  // The 120-character window was sized for an emoji between the link and the
+  // badge. An inline SVG is several hundred, so the count fell outside it —
+  // the row was fine, the ruler was short.
+  const moreRow = bank.body.match(/more-links[\s\S]*?href="\/votes"[\s\S]{0,700}?tb-badge">(\d+)/);
   check('the Votes row in More carries the exact ballot count',
     moreRow && Number(moreRow[1]) === dashCount, { moreRow, dashCount });
 

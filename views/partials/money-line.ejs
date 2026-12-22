@@ -11,7 +11,7 @@
        return n + (['th','st','nd','rd'][n % 10] || 'th'); };
 %>
 <div class="card money-board">
-  <h2>💰 The Money <span class="sub">where the pot actually stands — <%= money(mb.totalPot) %> in play</span></h2>
+  <h2><%- ic('money') %> The Money <span class="sub">where the pot actually stands — <%= money(mb.totalPot) %> in play</span></h2>
   <div class="body">
     <%# The viewer's own line first — the one number they came to see. %>
     <% if (me) { %>

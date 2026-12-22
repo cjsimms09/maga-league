@@ -87,11 +87,11 @@ function highSweat(e, bandSamples) {
  *  Null probability (no per-player feed) gets its own neutral state rather than
  *  borrowing one of the four confident ones. */
 function sweatLabel(p) {
-  if (p == null) return { icon: '🏈', word: 'in progress', level: 'live' };
-  if (Math.abs(p - 0.5) <= CFG.COINFLIP) return { icon: '🔥', word: 'coin flip', level: 'flip' };
-  if (p >= CFG.SAFE) return { icon: '🟢', word: 'in control', level: 'safe' };
-  if (p <= CFG.COOKED) return { icon: '🔴', word: 'cooked', level: 'cooked' };
-  return { icon: '🟡', word: 'sweating', level: 'sweat' };
+  if (p == null) return { icon: 'football', word: 'in progress', level: 'live' };
+  if (Math.abs(p - 0.5) <= CFG.COINFLIP) return { icon: 'flame', word: 'coin flip', level: 'flip' };
+  if (p >= CFG.SAFE) return { icon: 'dot', word: 'in control', level: 'safe' };
+  if (p <= CFG.COOKED) return { icon: 'dot', word: 'cooked', level: 'cooked' };
+  return { icon: 'dot', word: 'sweating', level: 'sweat' };
 }
 
 /** The one line: what THIS owner needs from here. */

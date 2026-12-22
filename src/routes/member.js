@@ -593,7 +593,7 @@ router.get('/', aw(async (req, res) => {
       if (!mine) continue;
       if (bb.status === SB.STATUS.PROPOSED && !mine.accepted) {
         const from = (bb.parties || []).find(pp => pp.accepted);
-        needsYou.push({ icon: '🤝', href: `/bank?section=sidebets#bet-${bb.id}`,
+        needsYou.push({ icon: 'handshake', href: `/bank?section=sidebets#bet-${bb.id}`,
           text: `${_nameOf(from && from.owner_id)} sent you a $${bb.stake} bet`, cue: 'accept or decline →',
           // Catalog item 26: "NEEDS YOU on home carries it with the Accept
           // inline" — a straight bet needs nothing else to accept, so it gets
@@ -604,13 +604,13 @@ router.get('/', aw(async (req, res) => {
           betId: bb.format !== 'pool' ? bb.id : null });
       }
       if (bb.status === SB.STATUS.AWAITING_CONFIRM && bb.declared && bb.declared.by !== req.owner.id) {
-        needsYou.push({ icon: '⚖️', href: `/bank?section=sidebets#bet-${bb.id}`,
+        needsYou.push({ icon: 'scales', href: `/bank?section=sidebets#bet-${bb.id}`,
           text: `${_nameOf(bb.declared.by)} declared a result on your $${bb.stake} bet`, cue: 'confirm or dispute →' });
       }
     }
   } catch (e) { /* the card degrades to fewer rows, never breaks the page */ }
   if (unvoted && unvoted.length) {
-    needsYou.push({ icon: '🗳', href: '/votes',
+    needsYou.push({ icon: 'vote', href: '/votes',
       text: `${unvoted.length} open ballot${unvoted.length === 1 ? '' : 's'} waiting on your vote`, cue: 'cast it →' });
   }
 
@@ -842,7 +842,7 @@ router.get('/', aw(async (req, res) => {
       // where the fix actually happens (catalog 14's deep-link rule).
       if (weekHero.lineupWarn) {
         const w = weekHero.lineupWarn;
-        needsYou.unshift({ icon: '🚨',
+        needsYou.unshift({ icon: 'alert',
           href: res.locals.sleeperLink('team') || '#',
           text: 'Lineup problem: ' + w.items.map(i => i.text).join(', ')
             + (w.count > w.items.length ? ' +' + (w.count - w.items.length) + ' more' : ''),
@@ -948,7 +948,7 @@ router.get('/', aw(async (req, res) => {
   const chatLatest = (await H.chatFeed(owners, CHAT_ON_HOME));
   const myBalance = bal[req.owner.id] ? bal[req.owner.id].balance : 0;
   if (Number(myBalance) < 0) {
-    needsYou.push({ icon: '💸', href: '/bank',
+    needsYou.push({ icon: 'money', href: '/bank',
       text: `You owe $${Math.abs(Math.round(myBalance))}`, cue: 'square up →' });
   }
   // Which teams have side-bet money riding on them, so the standings can say so.

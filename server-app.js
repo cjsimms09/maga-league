@@ -27,6 +27,17 @@ function createApp() {
   app.engine('ejs', require('ejs').__express);
   app.set('view engine', 'ejs');
   app.set('views', findViews());
+
+  /* THE ICON SET, ON THE APP AND NOT ON ONE ROUTER (src/icons.js, 2026-12-22).
+   *
+   * It was wired into the member router's locals first, and /lineup and
+   * /waivers have routers of their own — so the moment the views started
+   * calling `ic()`, those two pages threw `ic is not defined` and served a
+   * 500. A view helper belongs to the APP, because a view does not know which
+   * router rendered it; a router-scoped helper is a page that breaks the day
+   * somebody moves a route. Set here, so every view on every router has it,
+   * including partials shared with /login where there is no owner at all. */
+  app.locals.ic = require('./src/icons').icon;
   app.use(express.urlencoded({ extended: true }));
   // JSON bodies: the prediction ledger (Phase L1) and other fetch() callers post
   // application/json. Capped small — these are single records, not uploads.

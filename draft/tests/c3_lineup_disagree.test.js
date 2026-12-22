@@ -14,6 +14,10 @@ const tplPath = path.join(ROOT, 'views', 'lineup.ejs');
 const tpl = fs.readFileSync(tplPath, 'utf8').replace(/<%-\s*include\([^%]+%>/g, '');
 
 const locals = call => ({
+    // `ic` is an APP local (server-app.js) — this test renders the template
+    // directly, outside Express, so it has to supply what the view needs.
+    ic: require(path.join(ROOT, 'src', 'icons.js')).icon,
+
   me: { id: 1, name: 'Cory' }, owners: [], tab: 'live', season: { year: 2026 },
   band: { median: 140 }, projSource: 'sleeper', roster: [], matchup: null, weekNo: 3,
   alert: null, posture: null, proof: null, eff: null, myLeak: 0, drill: null,

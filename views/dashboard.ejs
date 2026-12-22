@@ -7,7 +7,7 @@
 <% const _di = (typeof draftInfo !== 'undefined' && draftInfo) ? draftInfo : null; %>
 <% if (_di && _di.configured && !_di.passed) { %>
   <a class="draft-banner<%= _di.today ? ' today' : '' %>" href="/draft" title="The draft board — spots, order, and the room">
-    <span class="draft-banner-ico">🏈</span>
+    <span class="draft-banner-ico"><%- ic('football') %></span>
     <span class="draft-banner-txt">
       <b>Draft Day — <%= _di.when %></b>
       <span class="draft-banner-sub"><%= _di.place %><% if (_di.today) { %> · it's today — be there<% } %> <span class="draft-banner-cue">→</span></span>
@@ -34,7 +34,7 @@
       class order. This banner's lifecycle is independent of the draft's (the
       keeper deadline, not the draft date) so it needs its own identity anyway. %>
   <a class="kd-banner<%= _kd.hoursLeft != null && _kd.hoursLeft <= 24 ? ' today' : '' %>" href="/draft#keepers" title="Set your keeper before it locks">
-    <span class="kd-banner-ico">🔒</span>
+    <span class="kd-banner-ico"><%- ic('lock') %></span>
     <span class="kd-banner-txt">
       <b>Keeper Deadline — <%= _kd.when %></b>
       <span class="kd-banner-sub">Set your keeper before it locks <span class="kd-banner-cue">→</span></span>
@@ -50,26 +50,59 @@
     bets waiting on your answer, results waiting on your confirm, ballots
     waiting on your vote, money you owe. Each row is one tap to the action.
     Absent entirely when nothing needs you — no empty furniture. %>
-<% const _ny = (typeof needsYou !== 'undefined' && needsYou) ? needsYou : []; %>
-<% if (_ny.length) { %>
-  <div class="card" role="region" aria-label="Needs you" style="border-left:4px solid var(--red, #b91c1c)">
-    <h2 style="display:flex;align-items:center;gap:.5rem">🎯 Needs You
-      <span class="sub"><%= _ny.length %> thing<%= _ny.length === 1 ? '' : 's' %> waiting on you</span></h2>
-    <div class="body" style="padding-top:.35rem">
-      <% for (const it of _ny) { %>
-        <div style="display:flex;align-items:center;gap:.6rem;padding:.5rem .2rem;border-bottom:1px solid var(--line,#e5e7eb)">
-          <a href="<%= it.href %>" style="display:flex;align-items:center;gap:.6rem;flex:1 1 auto;text-decoration:none;color:inherit;min-width:0">
-            <span style="font-size:1.1rem" aria-hidden="true"><%= it.icon %></span>
-            <span style="flex:1 1 auto"><%= it.text %></span>
+<%# ── ONE PANEL, NOT THREE (Cory, 2026-12-22: "make whole design of website
+    look more professional and clean"). This page used to open with SIX
+    attention-grabbers in five visual styles before a word of content: two
+    announcement bars, this card, a `todo-strip` ALSO LABELLED "Needs you"
+    sitting directly underneath it, the dispatch, two navigation cards and the
+    contact nag.
+
+    The to-do strip and this card were the same component written twice — same
+    name, same job, same rows, different markup — so they are one list now.
+    The contact nag joins it as a row rather than a seventh block. One style,
+    one border rule, one place to look. %>
+<%
+  const _ny = (typeof needsYou !== 'undefined' && needsYou) ? needsYou : [];
+  // The rows the `todo-strip` used to render, in the shape this list already
+  // takes. Order is urgency: a thing with a kickoff deadline beats a thing
+  // without one.
+  const _myTurn = draft.current && draft.current.owner_id === owner.id;
+  const _iOwe = myBalance < 0;
+  const _pk = (typeof pickemNudge !== 'undefined' && pickemNudge) ? pickemNudge : null;
+  const _extra = [];
+  if (_myTurn) _extra.push({ icon: 'target', href: '/draft',
+    text: 'Pick your draft spot', cue: 'pick →', urgent: true });
+  if (_pk) _extra.push({ icon: 'vote', href: '/pickem',
+    text: `Pick this week's games (${_pk.made} of ${_pk.total} in)`, cue: 'pick →', urgent: true });
+  if (typeof unvoted !== 'undefined' && unvoted) _extra.push({ icon: 'vote', href: '/votes',
+    text: unvoted + ' vote' + (unvoted === 1 ? '' : 's') + " you haven't cast", cue: 'vote →' });
+  if (_iOwe) _extra.push({ icon: 'money', href: '/bank',
+    text: 'You owe ' + money(-myBalance), cue: 'settle →' });
+  // NOT the contact nag: it carries real inputs (phone / email / Venmo filled
+  // in place), so flattening it to a link row would have cost a working
+  // affordance to tidy a column. It keeps its block and takes this panel's
+  // styling instead — same border, same radius, same rhythm.
+  const _rows = _ny.concat(_extra);
+%>
+<% if (_rows.length) { %>
+  <div class="card needs-you" role="region" aria-label="Needs you">
+    <h2><%- ic('target') %> Needs You
+      <span class="sub"><%= _rows.length %> thing<%= _rows.length === 1 ? '' : 's' %> waiting on you</span></h2>
+    <div class="body tight">
+      <% for (const it of _rows) { %>
+        <div class="ny-row<%= it.urgent ? ' urgent' : '' %>">
+          <a href="<%= it.href %>" class="ny-main">
+            <span class="ny-ico" aria-hidden="true"><%- ic(it.icon) %></span>
+            <span class="ny-text"><%= it.text %></span>
           </a>
           <%# Catalog item 26 — a straight bet offer accepts right here, no
               tap-through required (Rule 4: actions live on the thing). %>
           <% if (it.betId) { %>
-            <form class="asis" method="post" action="/sidebets/<%= it.betId %>/accept" style="flex:0 0 auto">
-              <button class="btn small gold" type="submit" style="padding:.3rem .6rem;font-size:.82rem">✓ Accept</button>
+            <form class="asis ny-act" method="post" action="/sidebets/<%= it.betId %>/accept">
+              <button class="btn small gold" type="submit"><%- ic('check') %> Accept</button>
             </form>
           <% } %>
-          <a href="<%= it.href %>" class="muted" style="white-space:nowrap;font-weight:700;text-decoration:none;flex:0 0 auto"><%= it.cue %></a>
+          <% if (it.cue) { %><a href="<%= it.href %>" class="ny-cue"><%= it.cue %></a><% } %>
         </div>
       <% } %>
     </div>
@@ -83,16 +116,8 @@
   const iOwe = myBalance < 0;
   const pkNudge = (typeof pickemNudge !== 'undefined' && pickemNudge) ? pickemNudge : null;
 %>
-<% if (myTurn || unvoted || iOwe || pkNudge) { %>
-<div class="todo-strip">
-  <span class="todo-label">Needs you</span>
-  <% if (myTurn) { %><a class="todo-item urgent" href="/draft">🎯 Pick your draft spot</a><% } %>
-  <%# The one item with a hard weekly deadline — unpicked games vanish at kickoff. %>
-  <% if (pkNudge) { %><a class="todo-item" href="/pickem">🗳️ Pick this week's games (<%= pkNudge.made %> of <%= pkNudge.total %> in)</a><% } %>
-  <% if (unvoted) { %><a class="todo-item" href="/votes">🗳 <%= unvoted %> vote<%= unvoted === 1 ? '' : 's' %> you haven't cast</a><% } %>
-  <% if (iOwe) { %><a class="todo-item" href="/bank">💵 You owe <%= money(-myBalance) %></a><% } %>
-</div>
-<% } %>
+<%# The `todo-strip` that stood here is now rows in the Needs You panel above
+    — it carried the same label, the same four items and a different look. %>
 
 <%# ── THE IN-SEASON HERO — your game, first thing, during a season week. Score,
     opponent, who's leading, and a lineup problem if there's a real one. Taps
@@ -101,7 +126,7 @@
 <% if (_wh) { %>
   <a class="week-hero<%= _wh.leading === 'you' ? ' up' : _wh.leading === 'them' ? ' down' : '' %>" href="/matchup" title="Your full matchup — bet, trash talk, starters">
     <div class="week-hero-top">
-      <span class="week-hero-kicker">⚔️ Week <%= _wh.weekNo %> — your game</span>
+      <span class="week-hero-kicker"><%- ic('versus') %> Week <%= _wh.weekNo %> — your game</span>
       <% if (_wh.live) { %><span class="week-hero-state <%= _wh.leading %>"><%= _wh.leading === 'you' ? 'you lead by ' + _wh.margin : _wh.leading === 'them' ? 'down ' + _wh.margin : 'dead even' %></span>
       <% } else { %><span class="week-hero-state pre">not kicked off</span><% } %>
     </div>
@@ -121,10 +146,10 @@
     <%# The Tuesday preview line — what history says about this pairing, on the
         page you land on (member-site pass, 2026-08-16). %>
     <% if (_wh.prev && _wh.prev.leadLine) { %>
-      <div class="week-hero-prev">📜 <%= _wh.prev.leadLine %><%= _wh.prev.streakLine ? ' · ' + _wh.prev.streakLine : '' %></div>
+      <div class="week-hero-prev"><%- ic('scroll') %> <%= _wh.prev.leadLine %><%= _wh.prev.streakLine ? ' · ' + _wh.prev.streakLine : '' %></div>
     <% } %>
     <% if (_wh.lineupWarn) { %>
-      <div class="week-hero-warn">⚠️ Lineup problem: <%= _wh.lineupWarn.items.map(i => i.text).join(', ') %><% if (_wh.lineupWarn.count > _wh.lineupWarn.items.length) { %> +<%= _wh.lineupWarn.count - _wh.lineupWarn.items.length %> more<% } %> — fix it before kickoff →</div>
+      <div class="week-hero-warn"><%- ic('alert') %> Lineup problem: <%= _wh.lineupWarn.items.map(i => i.text).join(', ') %><% if (_wh.lineupWarn.count > _wh.lineupWarn.items.length) { %> +<%= _wh.lineupWarn.count - _wh.lineupWarn.items.length %> more<% } %> — fix it before kickoff →</div>
     <% } else { %>
       <div class="week-hero-foot">Open your matchup — bet it, talk trash, watch the starters <span class="week-hero-cue">→</span></div>
     <% } %>
@@ -137,7 +162,7 @@
 <% if (_rb.length) { %>
   <div class="rec-watch" role="region" aria-label="Records watch">
     <% for (const ch of _rb) { %>
-      <div class="rec-watch-chip in"><span class="tag">📚</span><span><b>Into the book:</b> <%= ch.text %> — <a href="/history?section=records" style="color:inherit">the record book →</a></span></div>
+      <div class="rec-watch-chip in"><span class="tag"><%- ic('book') %></span><span><b>Into the book:</b> <%= ch.text %> — <a href="/history?section=records" style="color:inherit">the record book →</a></span></div>
     <% } %>
   </div>
 <% } %>
@@ -159,13 +184,13 @@
 <div class="dispatch-region" id="dispatch-region" data-count="<%= _dsp.length %>">
   <div class="dispatch-stack" role="region" aria-label="League dispatch">
     <div class="dispatch-head">
-      <span class="dispatch-kicker">📣 The Dispatch</span>
+      <span class="dispatch-kicker"><%- ic('megaphone') %> The Dispatch</span>
       <% if (_dsp.length > 1) { %><span class="dispatch-count muted"><%= _dsp.length %> new</span><% } %>
     </div>
     <% for (const d of _dsp) { %>
       <article class="dispatch-card" data-key="<%= d.key %>">
         <div class="dispatch-card-top">
-          <span class="dispatch-icon" aria-hidden="true"><%= d.icon %></span>
+          <span class="dispatch-icon" aria-hidden="true"><%- ic(d.icon) %></span>
           <span class="dispatch-title"><%= d.title %></span>
           <form method="post" action="/dispatch/dismiss" class="dispatch-dismiss-form" data-no-busy>
             <input type="hidden" name="key" value="<%= d.key %>">
@@ -185,7 +210,7 @@
     the rest of the week. %>
 <% if (typeof gameNight !== 'undefined' && gameNight) { %>
   <a class="gn-banner" href="/scoreboard">
-    <span class="gn-banner-ico">🔴</span>
+    <span class="gn-banner-ico"><%- ic('dot') %></span>
     <span class="gn-banner-txt"><b>Games are live</b><span class="gn-banner-sub">every score, the sweat meter, what's at stake — one screen</span></span>
     <span class="gn-banner-cue">→</span>
   </a>
@@ -193,16 +218,16 @@
 
 <%# The Sunday landing — one tap to every game. Prominent, not buried. %>
 <a class="weekhub-cta" href="/scoreboard">
-  <span class="whc-ico">🏈</span>
+  <span class="whc-ico"><%- ic('football') %></span>
   <span class="whc-txt"><b>This Week — every game on one screen</b><span class="whc-sub">scores, the pick'em split, the $100 race, what's at stake →</span></span>
 </a>
 <a class="weekhub-cta races" href="/races">
-  <span class="whc-ico">🏁</span>
+  <span class="whc-ico"><%- ic('flagRace') %></span>
   <span class="whc-txt"><b>The Races — playoff race, points crown, the toilet</b><span class="whc-sub">week-over-week movement · everyone's in one of them →</span></span>
 </a>
 
 <% if (roast) { %>
-<div class="roast-banner">🚨 <%= roast %></div>
+<div class="roast-banner"><%- ic('alert') %> <%= roast %></div>
 <% } %>
 
 <%# Contact directory nag (contact-directory.md): one banner for incomplete
@@ -211,7 +236,7 @@
 <% const _nag = (typeof contactNag !== 'undefined' && contactNag) ? contactNag : []; %>
 <% if (_nag.length) { %>
 <div class="contact-nag" id="contact-nag">
-  <span>📇 Your contact info is incomplete — add your <%= _nag.join(', ') %> so the league can reach and pay you.</span>
+  <span><%- ic('list') %> Your contact info is incomplete — add your <%= _nag.join(', ') %> so the league can reach and pay you.</span>
   <form method="post" action="/profile/contact">
     <input type="hidden" name="back" value="home">
     <% if (_nag.includes('phone')) { %><input type="tel" name="phone" maxlength="30" placeholder="phone"><% } %>
@@ -325,8 +350,10 @@
     const _poCell = id => {
       const p = _po && id != null ? _po[id] : null;
       if (!p) return '<span class="muted">—</span>';
-      if (p.status === 'clinched') return '<span class="po-badge in" title="clinched a playoff spot">🔒 IN</span>';
-      if (p.status === 'eliminated') return '<span class="po-badge out" title="mathematically eliminated">❌ OUT</span>';
+      // ic() is a local, so inside a JS block it is a CALL, not a tag — an
+      // EJS tag nested in an EJS block does not parse.
+      if (p.status === 'clinched') return '<span class="po-badge in" title="clinched a playoff spot">' + ic('lock') + ' IN</span>';
+      if (p.status === 'eliminated') return '<span class="po-badge out" title="mathematically eliminated">' + ic('x') + ' OUT</span>';
       // THE THIRD SURFACE WITH THIS DEFECT, and the one where it argues with
       // itself. simOdds is a 4,000-iteration Monte Carlo, so a long shot scores
       // a true 0 and Math.round printed "0%" — on a row the two branches above
@@ -395,9 +422,9 @@
     <h2>Week <%= reviewWeek %> in Review <span class="sub">auto-generated from Sleeper</span></h2>
     <div class="body tight">
       <table class="roll">
-        <tr><td>👑 Top score</td><td><b><%= review.top.team %></b></td><td class="num"><%= review.top.points.toFixed(2) %></td></tr>
-        <tr><td>🚽 Toilet of the week</td><td><b><%= review.low.team %></b></td><td class="num"><%= review.low.points.toFixed(2) %></td></tr>
-        <% if (review.blowout) { %><tr><td>🔨 Beatdown</td><td><b><%= review.blowout.w.team %></b> over <%= review.blowout.l.team %></td><td class="num">by <%= review.blowout.margin.toFixed(2) %></td></tr><% } %>
+        <tr><td><%- ic('crown') %> Top score</td><td><b><%= review.top.team %></b></td><td class="num"><%= review.top.points.toFixed(2) %></td></tr>
+        <tr><td><%- ic('toiletBowl') %> Toilet of the week</td><td><b><%= review.low.team %></b></td><td class="num"><%= review.low.points.toFixed(2) %></td></tr>
+        <% if (review.blowout) { %><tr><td><%- ic('gear') %> Beatdown</td><td><b><%= review.blowout.w.team %></b> over <%= review.blowout.l.team %></td><td class="num">by <%= review.blowout.margin.toFixed(2) %></td></tr><% } %>
         <% if (review.closest) { %><tr><td>😅 Nail-biter</td><td><b><%= review.closest.w.team %></b> edged <%= review.closest.l.team %></td><td class="num">by <%= review.closest.margin.toFixed(2) %></td></tr><% } %>
       </table>
     </div>
@@ -453,7 +480,7 @@
             <div class="wh-race-scale muted"><span>you: <%= whRace.mine != null ? whRace.mine.toFixed(1) : '—' %></span><span>$100 at the top</span></div>
           </div>
         <% } else { %>
-          <p class="wh-band-note">🎯 <b><%= money(season.weekly_payout) %></b> to the week's top score. The bar, from three seasons: typically <b><%= Math.round(whBand.median) %></b> wins it — range <%= Math.round(whBand.min) %>–<%= Math.round(whBand.max) %>. It comes alive here once games are on.</p>
+          <p class="wh-band-note"><%- ic('target') %> <b><%= money(season.weekly_payout) %></b> to the week's top score. The bar, from three seasons: typically <b><%= Math.round(whBand.median) %></b> wins it — range <%= Math.round(whBand.min) %>–<%= Math.round(whBand.max) %>. It comes alive here once games are on.</p>
         <% } %>
       </div>
     <% } %>
@@ -506,7 +533,7 @@
 
   <div class="col-span-2" style="margin-top:.4rem">
     <details class="reference-block" id="pot-split">
-      <summary>💵 How the <%= money(season.total_pot) %> pot splits — and everyone’s buy-in status</summary>
+      <summary><%- ic('money') %> How the <%= money(season.total_pot) %> pot splits — and everyone’s buy-in status</summary>
       <div class="grid cols-2" style="margin-top:.8rem">
   <div class="card">
     <h2>Buy-In Status <span class="sub"><a href="/bank" style="color:inherit">full ledger → League Finances</a></span></h2>
@@ -530,10 +557,10 @@
       <table class="roll">
         <tr><th>Prize</th><th class="num">Share</th><th class="num">Amount</th></tr>
         <% if (season.weekly_payout) { %>
-          <tr><td>🏈 Weekly High Point × <%= season.weeks %> weeks</td><td class="num"></td><td class="num"><%= money(season.weekly_payout) %> / wk</td></tr>
+          <tr><td><%- ic('football') %> Weekly High Point × <%= season.weeks %> weeks</td><td class="num"></td><td class="num"><%= money(season.weekly_payout) %> / wk</td></tr>
         <% } %>
         <% for (const r of payouts.reg) { %>
-          <tr><td>📈 Regular Season <%= r.place === 1 ? 'Champ' : 'Runner-up' %></td><td class="num"><%= Math.round(r.pct * 1000) / 10 %>%</td><td class="num"><b><%= money(r.amount) %></b></td></tr>
+          <tr><td><%- ic('trendUp') %> Regular Season <%= r.place === 1 ? 'Champ' : 'Runner-up' %></td><td class="num"><%= Math.round(r.pct * 1000) / 10 %>%</td><td class="num"><b><%= money(r.amount) %></b></td></tr>
         <% } %>
         <% for (const r of payouts.playoff) { %>
           <tr><td><%= ['🏆','🥈','🥉','4️⃣'][r.place - 1] %> Playoffs — <%= ['1st','2nd','3rd','4th'][r.place - 1] %></td><td class="num"><%= Math.round(r.pct * 1000) / 10 %>%</td><td class="num"><b><%= money(r.amount) %></b></td></tr>
@@ -553,7 +580,7 @@
     messages plus a box to reply, at the bottom of the page everybody lands on,
     is the difference between a group chat and a ghost town. %>
 <div class="card locker-home" id="locker" style="margin-top:1.4rem">
-  <h2>💬 Locker Room
+  <h2><%- ic('chat') %> Locker Room
     <span class="sub"><a href="/chat">see all / older →</a></span>
   </h2>
   <div class="body">
@@ -590,16 +617,16 @@
 <div class="card install-card" id="install-card" hidden style="margin-top:1.2rem">
   <div class="body">
     <button type="button" class="install-x" id="install-dismiss" aria-label="Dismiss">✕</button>
-    <div class="ic-head">📲 Put this on your phone</div>
+    <div class="ic-head"><%- ic('phone') %> Put this on your phone</div>
     <p class="ic-lede">It opens full-screen like an app — no address bar, no app store.
       One tap from your home screen to the standings, the money and your bets.</p>
     <div class="ic-steps">
       <div>
         <b> iPhone / iPad</b>
-        <span>Tap <b>Share</b> <span class="ic-glyph">⬆️</span> at the bottom of Safari, scroll down, tap <b>Add to Home Screen</b>.</span>
+        <span>Tap <b>Share</b> <span class="ic-glyph"><%- ic('arrowUp') %></span> at the bottom of Safari, scroll down, tap <b>Add to Home Screen</b>.</span>
       </div>
       <div>
-        <b>🤖 Android</b>
+        <b><%- ic('cpu') %> Android</b>
         <span>Tap <b>⋮</b> in Chrome, then <b>Add to Home screen</b> (or <b>Install app</b>).</span>
       </div>
     </div>

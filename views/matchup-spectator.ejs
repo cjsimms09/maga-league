@@ -17,7 +17,7 @@
   const bUp = aPts != null && bPts != null && bPts > aPts;
 %>
 
-<h1 class="page-title">⚔️ The Matchup <span class="sub" style="font-weight:600">Week <%= weekNo %> — you're watching</span></h1>
+<h1 class="page-title"><%- ic('versus') %> The Matchup <span class="sub" style="font-weight:600">Week <%= weekNo %> — you're watching</span></h1>
 
 <%# ── The scoreboard tile ──────────────────────────────────────────────────── %>
 <div class="card matchup-card" style="margin-bottom:1.2rem">
@@ -48,7 +48,7 @@
 
 <%# ── HEAD TO HEAD — neutral, third-person ──────────────────────────────────── %>
 <div class="card h2h-card" style="margin-bottom:1.2rem">
-  <h2>📈 Head to Head <span class="sub"><%= A.name %> vs <%= B.name %> · since 2023</span></h2>
+  <h2><%- ic('trendUp') %> Head to Head <span class="sub"><%= A.name %> vs <%= B.name %> · since 2023</span></h2>
   <div class="body">
     <% if (!r || !r.played) { %>
       <p class="muted" style="margin:0">No games on record between <b><%= A.name %></b> and <b><%= B.name %></b> yet since the box scores begin (2023). Everything before that lives in the <a href="/history">league history</a>.</p>
@@ -105,7 +105,7 @@
 
 <%# ── TRASH TALK — read-only for a spectator ───────────────────────────────── %>
 <div class="card" id="trash" style="margin-bottom:1.2rem">
-  <h2>🗣️ Trash Talk <span class="sub">their game — on the record, forever</span></h2>
+  <h2><%- ic('chat') %> Trash Talk <span class="sub">their game — on the record, forever</span></h2>
   <div class="body">
     <% const _tt = (typeof trash !== 'undefined' && trash) ? trash : []; %>
     <% if (!_tt.length) { %>

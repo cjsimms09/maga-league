@@ -12,7 +12,7 @@
     : null;
 %>
 
-<h1 class="page-title">🏈 Week <%= viewWeek %>
+<h1 class="page-title"><%- ic('football') %> Week <%= viewWeek %>
   <span class="sub" style="font-weight:600"><%= past ? (final ? 'every final' : 'the slate on file — scores pending') : 'the scheduled slate, previewed' %></span>
 </h1>
 
@@ -55,7 +55,7 @@
 <% } %>
 
 <p style="text-align:center; margin-top:1rem">
-  <a class="btn gold" href="/scoreboard">🏈 Back to this week</a>
+  <a class="btn gold" href="/scoreboard"><%- ic('football') %> Back to this week</a>
   <a class="btn navy" href="/matchup<%= viewWeek === weekNo ? '' : '?week=' + viewWeek %>">⚔️ Your week-<%= viewWeek %> game</a>
 </p>
 <%- include('partials/footer') %>

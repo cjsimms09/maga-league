@@ -10,14 +10,14 @@
 <% if (error) { %><div class="error-note" style="max-width:640px;margin:0 auto 1rem"><%= error %></div><% } %>
 
 <% if (!draft.picks.length) { %>
-  <div class="turn-banner">🚧 The commissioner hasn't opened the <%= season.year %> draft order selection yet.</div>
+  <div class="turn-banner"><%- ic('alert') %> The commissioner hasn't opened the <%= season.year %> draft order selection yet.</div>
 <% } else if (draft.complete) { %>
-  <div class="turn-banner">✅ <b>The <%= season.year %> draft order is set.</b> See the board below.</div>
+  <div class="turn-banner"><%- ic('checkCircle') %> <b>The <%= season.year %> draft order is set.</b> See the board below.</div>
 <% } else if (!season.draft_open) { %>
-  <div class="turn-banner">⏸ Draft spot selection is currently <b>closed</b>. The commissioner will open it when it's time to pick.</div>
+  <div class="turn-banner"><%- ic('pause') %> Draft spot selection is currently <b>closed</b>. The commissioner will open it when it's time to pick.</div>
 <% } else if (myTurn) { %>
   <div class="turn-banner you">
-    <div class="big">🎯 Your turn, <%= owner.name %>!</div>
+    <div class="big"><%- ic('target') %> Your turn, <%= owner.name %>!</div>
     Pick any open spot below — check the cheat sheet first if you're keeping players.
   </div>
 <% } else { %>
@@ -63,7 +63,7 @@
   <% const mySlot = ((draft.picks.find(p => p.owner_id === owner.id)) || {}).slot; %>
   <% if (draft.picks.length && !openSlots.length && mySlot) { %>
   <div class="card col-span-2">
-    <h2>🧭 Where You're Picking <span class="sub">the order is set — <%= myKeepCount %> keeper<%= myKeepCount === 1 ? '' : 's' %> on your card</span></h2>
+    <h2><%- ic('compass') %> Where You're Picking <span class="sub">the order is set — <%= myKeepCount %> keeper<%= myKeepCount === 1 ? '' : 's' %> on your card</span></h2>
     <div class="body">
       <p style="margin:.1rem 0 0">You have <b>Spot #<%= mySlot %></b>. Keeping <b><%= myKeepCount %></b>
         costs you <%= myKeepCount === 0 ? 'no rounds' : (myKeepCount === 1 ? 'round 1' : 'rounds 1–' + myKeepCount) %>,
@@ -77,7 +77,7 @@
   </div>
   <% } else if (draft.picks.length && openSlots.length) { %>
   <div class="card col-span-2">
-    <h2>🧭 Which Spot Should You Take? <span class="sub">it depends entirely on how many you keep</span></h2>
+    <h2><%- ic('compass') %> Which Spot Should You Take? <span class="sub">it depends entirely on how many you keep</span></h2>
     <div class="body">
       <p style="margin:.1rem 0 .8rem">
         Every keeper costs you that round's pick. Keep 2 and your first real selection is
@@ -184,7 +184,7 @@
     <h2>My Keepers <span class="sub">up to 3 — each costs that draft round</span></h2>
     <div class="body">
       <% if (season.keepers_locked) { %>
-        <p class="muted">🔒 Keepers are locked for <%= season.year %>.</p>
+        <p class="muted"><%- ic('lock') %> Keepers are locked for <%= season.year %>.</p>
         <% if (myKeepers.length) { %>
           <table class="roll">
             <% for (const k of myKeepers) { %><tr><td><b><%= k.player_name %></b></td><td class="num">costs Round <%= k.round %></td></tr><% } %>

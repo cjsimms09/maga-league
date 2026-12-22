@@ -44,7 +44,7 @@
 
   <!-- FINAL STANDINGS + MONEY ----------------------------------------------->
   <div class="card">
-    <h2>🏁 Final Standings <span class="sub">the money nobody knew until now</span></h2>
+    <h2><%- ic('flagRace') %> Final Standings <span class="sub">the money nobody knew until now</span></h2>
     <div class="body chron-scroll">
       <table class="ledger">
         <thead><tr>
@@ -79,7 +79,7 @@
 
   <!-- THE WEEKLY-HIGH LEDGER ------------------------------------------------>
   <div class="card">
-    <h2>💵 The Weekly-High Ledger <span class="sub">$100 a week, weeks 1–15</span></h2>
+    <h2><%- ic('money') %> The Weekly-High Ledger <span class="sub">$100 a week, weeks 1–15</span></h2>
     <div class="body">
       <%# The season's $100-a-week race at a glance — who owned it, and the
           photo-finishes. The table below keeps every number. %>
@@ -109,7 +109,7 @@
   <!-- PLAYOFF BRACKET ------------------------------------------------------->
   <% if (S.bracket) { %>
   <div class="card">
-    <h2>🏆 The Playoffs</h2>
+    <h2><%- ic('trophy') %> The Playoffs</h2>
     <div class="body">
       <div class="bracket">
         <div class="round">
@@ -144,7 +144,7 @@
   <!-- THE DRAFT ------------------------------------------------------------->
   <% if (S.draft && S.draft.firstTwo.length) { %>
   <div class="card">
-    <h2>🎯 The Draft <span class="sub">the first two rounds, pick by pick</span></h2>
+    <h2><%- ic('target') %> The Draft <span class="sub">the first two rounds, pick by pick</span></h2>
     <div class="body chron-scroll">
       <table class="ledger">
         <thead><tr><th>Pick</th><th class="name">Owner</th><th class="name">Player</th><th>Pos</th><th>Keeper</th></tr></thead>
@@ -171,7 +171,7 @@
   <!-- SUPERLATIVES ---------------------------------------------------------->
   <% const su = S.superlatives; %>
   <div class="card">
-    <h2>⭐ Season Superlatives</h2>
+    <h2><%- ic('star') %> Season Superlatives</h2>
     <div class="body">
       <div class="stat-grid">
         <div class="stat-card"><p class="label">Highest week</p><div class="big"><%= fmt(su.highest.points) %></div><div class="sub"><span class="who"><%= su.highest.owner %></span> · Week <%= su.highest.week %></div></div>
@@ -189,7 +189,7 @@
   <!-- SEASON BAD BEATS ------------------------------------------------------>
   <% if (seasonBeats.length) { %>
   <div class="card">
-    <h2>💔 Bad Beats of <%= S.year %></h2>
+    <h2><%- ic('heartBreak') %> Bad Beats of <%= S.year %></h2>
     <div class="body">
       <% for (const b of seasonBeats.slice(0, 8)) { %>
         <div class="beat">

@@ -57,7 +57,8 @@ const ck = (n, c, d) => { c ? (pass++, console.log('PASS  ' + n))
   let home = await (await fetch(b + '/', { headers: { Cookie: coryCk } })).text();
   ck('Cory sees the offer in NEEDS YOU', home.includes(`sent you a $25 bet`), 'row missing');
   ck('a real inline Accept button posts straight to the accept route',
-    new RegExp(`action="/sidebets/${bet.id}/accept"[\\s\\S]{0,200}✓ Accept`).test(home),
+    // the ✓ is an SVG icon now, which is longer than 200 characters of markup
+    new RegExp(`action="/sidebets/${bet.id}/accept"[\\s\\S]{0,600}Accept`).test(home),
     home.slice(home.indexOf('sent you a $25 bet') - 50, home.indexOf('sent you a $25 bet') + 500));
   ck('the tap-through link is deep-anchored to the specific bet card',
     home.includes(`/bank?section=sidebets#bet-${bet.id}`), 'no deep link');

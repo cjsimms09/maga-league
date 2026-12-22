@@ -66,7 +66,7 @@
 
   <!-- streaks per season -->
   <div class="card">
-    <h2>📈 Longest Streaks <span class="sub">by season</span></h2>
+    <h2><%- ic('trendUp') %> Longest Streaks <span class="sub">by season</span></h2>
     <div class="body chron-scroll">
       <table class="ledger">
         <thead><tr><th>Year</th><th class="name">Longest win streak</th><th class="name">Longest losing streak</th></tr></thead>
@@ -86,7 +86,7 @@
   <!-- THE CHIEFS-HOMER COUNTER — the reputation, audited -->
   <% const CH = A.chiefsHomers; if (CH && CH.rows && CH.rows.length) { %>
     <div class="card" id="cat-chiefs">
-      <h2>🏹 The Chiefs-Homer Counter <span class="sub">the Bates reputation, audited</span></h2>
+      <h2><%- ic('target') %> The Chiefs-Homer Counter <span class="sub">the Bates reputation, audited</span></h2>
       <div class="body">
         <p style="color:var(--muted); font-size:.85rem; margin:0 0 .8rem;">
           KC players drafted per owner, <%= CH.years[CH.years.length-1] %>–<%= CH.years[0] %> — non-keeper picks only, team defenses excluded.
@@ -99,7 +99,7 @@
               <% for (const r of CH.rows) { const isBates = r.owner === 'Bates'; const isLead = CH.leaders.includes(r.owner); %>
                 <tr<%= isBates ? ' style="background:rgba(214,42,42,.08)"' : '' %>>
                   <td class="rk"><%= r.rank %></td>
-                  <td class="name"><%= r.owner %><% if (isLead) { %> <span title="the actual Chiefs homer">🏹</span><% } %><% if (isBates) { %> <span class="muted">(the reputation)</span><% } %></td>
+                  <td class="name"><%= r.owner %><% if (isLead) { %> <span title="the actual Chiefs homer"><%- ic('target') %></span><% } %><% if (isBates) { %> <span class="muted">(the reputation)</span><% } %></td>
                   <td style="font-variant-numeric:tabular-nums; font-weight:700;"><% if (r.kc && r.kcPicks && r.kcPicks.length) {
                        const _kc = r.kcPicks.slice()
                          .sort(function (a, b) { return b.year - a.year || (a.round || 0) - (b.round || 0); })

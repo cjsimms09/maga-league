@@ -71,7 +71,15 @@ function bundle(owners, myStarters) {
     body: 'username=cory&password=pw', redirect: 'manual' }));
 
   const home = await (await fetch(b + '/', { headers: { Cookie: cc } })).text();
-  ck('the alarm row renders in NEEDS YOU', /🚨/.test(home) && /Lineup problem:/.test(home), 'no alarm row');
+// ⚠️ THIS ASSERTED ON AN EMOJI AND THE SITE'S ICONS ARE NOW SVG (A,
+// 2026-12-22, src/icons.js). The glyph was never what the check was
+// about — it is about the ROW being there and carrying the right
+// meaning. Asserted against the icon the view actually renders, which
+// also fails if somebody swaps it for the wrong one.
+  const _ALERT = require(require('path').join(__dirname, '..', '..', 'src', 'icons.js')).icon('alert');
+  ck('the alarm row renders in NEEDS YOU, carrying the alert icon',
+    home.includes(_ALERT) && /Lineup problem:/.test(home),
+    { icon: home.includes(_ALERT), text: /Lineup problem:/.test(home) });
   ck('…naming the OUT starter', /Hurt Guy \(Out\)/.test(home), 'OUT starter not named');
   ck('…and the empty slot', /empty FLEX slot/.test(home), 'empty slot not named');
   ck('…cueing straight to Sleeper', /sleeper\.com\/leagues\/ALARMTEST\/team/.test(home)

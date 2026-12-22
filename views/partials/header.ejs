@@ -80,14 +80,20 @@
 %>
 <%# The defending champ's own screen wears a thin, earned ribbon on the home page —
     subtle, not a shout. Nobody else sees it; it is his year. %>
-<% if (_isChamp && _home) { %><div class="champ-ribbon">👑 Your title to defend<%= _reign ? ' · ' + _reign + ' champion' : '' %></div><% } %>
+<% if (_isChamp && _home) { %><div class="champ-ribbon"><%- ic('crown') %> Your title to defend<%= _reign ? ' · ' + _reign + ' champion' : '' %></div><% } %>
 <a class="skip-link" href="#main">Skip to content</a>
 <% if (!_tool) { %>
 <header class="masthead <%= _home ? '' : 'compact' %>">
   <div class="eagle" title="Back-to-back World War champs. Undefeated since 1776."><img src="/icons/icon.svg" alt="MFGA" width="512" height="512" loading="eager"></div>
-  <h1><a href="/"><span class="flag">🇺🇸</span> Make Football <span class="gold">Great Again</span> <span class="flag">🇺🇸</span></a></h1>
+  <%# THE WORDMARK, 2026-12-22. The flags that used to bracket it and the row
+      of five stars underneath are gone. Neither said anything — the flags
+      were a different picture on every device (the point of the whole icon
+      pass), and the stars were decoration sitting between the brand and the
+      first real word on the page. The americana is carried by the tricolor
+      rule below, the eagle mark and the palette, which is where a brand is
+      supposed to live. %>
+  <h1><a href="/">Make Football <span class="gold">Great Again</span></a></h1>
   <p class="tagline">Fantasy Football League &nbsp;•&nbsp; Est. 2016 &nbsp;•&nbsp; The Greatest League in the History of Leagues, Maybe Ever</p>
-  <div class="stars">★ ★ ★ ★ ★</div>
 </header>
 <% } %>
 <% if (_owner) { %>
@@ -95,6 +101,13 @@
   // One source of truth for navigation. The desktop bar renders all of it; the
   // phone gets the four destinations people actually visit weekly, and the rest
   // lives behind "More". Splitting the list in two places is how they drift.
+  // `ic` is an app local (server-app.js). This partial also renders on /login
+  // and inside tests that call ejs.render directly, where there are no app
+  // locals at all — so it is reached defensively, ONCE, above its first use.
+  // (`const` is not hoisted: declared below the nav loop, this was a TDZ
+  // error on every page, which is the kind of thing that only shows up when
+  // you actually load the site.)
+  const _ic = typeof ic === 'function' ? ic : () => '';
   const _unread = typeof chatUnread !== 'undefined' ? chatUnread : 0;
   const _bets = typeof betsWaiting !== 'undefined' ? betsWaiting : 0;
   const _votes = typeof votesWaiting !== 'undefined' ? votesWaiting : 0;
@@ -124,47 +137,47 @@
      * Office rides the logo (and tops the More panel), My Team joins the bar
      * (it was the most-wanted page, buried), Votes moves to More with its
      * badge surfacing on the More button. Five tabs + More. */
-    { href: '/',        label: 'League Office', short: 'Office',  icon: '🏛' },
+    { href: '/',        label: 'League Office', short: 'Office',  icon: 'bank' },
     // PRIMARY since the 2026-08-15 member-site review: the goal is tracking
     // matchups HERE instead of on Sleeper, and Sleeper's whole pitch is the
     // matchup one tap from anywhere.
-    { href: '/matchup', label: 'The Matchup',   short: 'Matchup', icon: '⚔️', match: '/matchup', primary: true },
-    { href: '/scoreboard', label: 'This Week',   short: 'Scores',  icon: '🏈', match: '/scoreboard', primary: true },
+    { href: '/matchup', label: 'The Matchup',   short: 'Matchup', icon: 'versus', match: '/matchup', primary: true },
+    { href: '/scoreboard', label: 'This Week',   short: 'Scores',  icon: 'football', match: '/scoreboard', primary: true },
     // Races/Pick'em/Watch are NOT nav items (nav-consolidation map, ROUTES.md
     // 08-18, A-approved) — each is a real page and a real route, boxed into
     // the page it's most related to instead (Races/Pick'em on /scoreboard,
     // Watch on /matchup) so the top bar carries five destinations, not eight.
-    { href: '/team',    label: 'My Team',       short: 'Team',    icon: '🏈', primary: true },
-    { href: '/bank',    label: 'League Finances', short: 'Finances', icon: '💰',  primary: true, badge: _bets + _owed },
-    { href: '/chat',    label: 'Locker Room',   short: 'Locker',  icon: '💬',  primary: true, badge: _unread },
+    { href: '/team',    label: 'My Team',       short: 'Team',    icon: 'football', primary: true },
+    { href: '/bank',    label: 'League Finances', short: 'Finances', icon: 'money',  primary: true, badge: _bets + _owed },
+    { href: '/chat',    label: 'Locker Room',   short: 'Locker',  icon: 'chat',  primary: true, badge: _unread },
     // Draft Spot is an OFFSEASON page: hidden while the season runs (site
     // review 09-02) — the page and route stay; only the menu entry parks.
-    ...((typeof inSeason !== 'undefined' && inSeason) ? [] : [{ href: '/draft',   label: 'Draft Spot',     short: 'Draft',   icon: '🎯',  match: '/draft' }]),
-    { href: '/votes',   label: 'Voting Booth',  short: 'Votes',   icon: '🗳',  match: '/votes', badge: _votes },
+    ...((typeof inSeason !== 'undefined' && inSeason) ? [] : [{ href: '/draft',   label: 'Draft Spot',     short: 'Draft',   icon: 'target',  match: '/draft' }]),
+    { href: '/votes',   label: 'Voting Booth',  short: 'Votes',   icon: 'vote',  match: '/votes', badge: _votes },
     // Owners and Record Book are sections of /history now, not nav items.
     // Three entries answering one question ("who has won what") cost three
     // slots in a bar that was already 70% off-screen on a phone.
-    { href: '/history', label: 'History',       short: 'History', icon: '🏛', match: '/history' },
-    { href: '/rules',   label: 'Rules',         short: 'Rules',   icon: '⚖️' },
+    { href: '/history', label: 'History',       short: 'History', icon: 'bank', match: '/history' },
+    { href: '/rules',   label: 'Rules',         short: 'Rules',   icon: 'scales' },
   ];
   if (_owner.is_commissioner) {
     // Commissioner-only: the Lineup Optimizer renders per-owner efficiency/bench
     // analysis. Results are league property, analysis is the commissioner's — so
     // the link only exists for the commissioner, and the route 403s regardless.
-    _nav.push({ href: '/lineup',         label: '🎯 Lineup Optimizer', short: 'Lineup', icon: '🎯', commish: true, match: '/lineup' });
+    _nav.push({ href: '/lineup',         label: 'Lineup Optimizer', short: 'Lineup', icon: 'target', commish: true, match: '/lineup' });
     // The waiver tool. Commissioner-only for the same reason the optimizer is —
     // it generates a recommendation (ACCESS-RULE.md).
-    _nav.push({ href: '/waivers',        label: '📋 Waiver Wire', short: 'Waivers', icon: '📋', commish: true, match: '/waivers' });
-    _nav.push({ href: '/lineup/accuracy', label: '📈 Model Accuracy', short: 'Accuracy', icon: '📈', commish: true, match: '/lineup/accuracy' });
+    _nav.push({ href: '/waivers',        label: 'Waiver Wire', short: 'Waivers', icon: 'clipboard', commish: true, match: '/waivers' });
+    _nav.push({ href: '/lineup/accuracy', label: 'Model Accuracy', short: 'Accuracy', icon: 'trendUp', commish: true, match: '/lineup/accuracy' });
     // The Analyzer: league-wide playoff odds + the postures the other tools read.
     // "Who is desperate" is analysis, not a league-visible result — commish-only.
-    _nav.push({ href: '/analyzer',       label: '📊 Analyzer',      short: 'Analyzer', icon: '📊', commish: true, match: '/analyzer' });
-    _nav.push({ href: '/admin',          label: '⭐ Commish',   short: 'Commish',  icon: '⭐', commish: true });
-    _nav.push({ href: '/admin/warroom',  label: '🧠 War Room',  short: 'War Room', icon: '🧠', commish: true });
+    _nav.push({ href: '/analyzer',       label: 'Analyzer',      short: 'Analyzer', icon: 'chart', commish: true, match: '/analyzer' });
+    _nav.push({ href: '/admin',          label: 'Commish',   short: 'Commish',  icon: 'star', commish: true });
+    _nav.push({ href: '/admin/warroom',  label: 'War Room',  short: 'War Room', icon: 'brain', commish: true });
     // The recap is the only thing that reaches the whole league, and the preview
     // is how it gets read before it does. A page nobody can find is a check
     // nobody performs.
-    _nav.push({ href: '/admin/recap',     label: '📰 Weekly Recap', short: 'Recap', icon: '📰', commish: true, match: '/admin/recap' });
+    _nav.push({ href: '/admin/recap',     label: 'Weekly Recap', short: 'Recap', icon: 'book', commish: true, match: '/admin/recap' });
   }
   const _isActive = n => n.match ? _path.startsWith(n.match) : _path === n.href;
   const _primary = _nav.filter(n => n.primary);
@@ -191,14 +204,14 @@
     </div>
   </details>
   <span class="who"><%= _owner.name %></span>
-  <a href="/password" title="Change password" style="padding:.5rem .4rem">🔑</a>
+  <a href="/password" title="Change password" style="padding:.5rem .4rem"><%- ic('key') %></a>
   <form method="post" action="/logout" data-no-busy><button type="submit">Log out</button></form>
 </nav>
 
 <nav class="tabbar" aria-label="Primary">
   <% for (const n of _primary) { %>
     <a href="<%= n.href %>" class="<%= _isActive(n) ? 'active' : '' %>"<%= _isActive(n) ? ' aria-current="page"' : '' %>>
-      <span class="tb-icon" aria-hidden="true"><%= n.icon %></span>
+      <span class="tb-icon" aria-hidden="true"><%- _ic(n.icon) %></span>
       <span class="tb-label"><%= n.short %></span>
       <% if (n.badge) { %><span class="tb-badge"><%= n.badge %></span><% } %>
     </a>
@@ -214,9 +227,9 @@
       <div class="more-head"><%= _owner.name %></div>
       <div class="more-links">
         <% for (const n of _more) { %>
-          <a href="<%= n.href %>" class="<%= n.commish ? 'commish ' : '' %><%= _isActive(n) ? 'active' : '' %>"><span aria-hidden="true"><%= n.icon %></span> <%= n.short %><% if (n.badge) { %> <span class="tb-badge"><%= n.badge %></span><% } %></a>
+          <a href="<%= n.href %>" class="<%= n.commish ? 'commish ' : '' %><%= _isActive(n) ? 'active' : '' %>"><span aria-hidden="true"><%- _ic(n.icon) %></span> <%= n.short %><% if (n.badge) { %> <span class="tb-badge"><%= n.badge %></span><% } %></a>
         <% } %>
-        <a href="/password"><span aria-hidden="true">🔑</span> Password</a>
+        <a href="/password"><span aria-hidden="true"><%- ic('key') %></span> Password</a>
       </div>
       <form method="post" action="/logout" data-no-busy><button class="more-logout" type="submit">Log out</button></form>
     </div>
@@ -235,7 +248,7 @@
   const _e = s => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const _banner = a => `<div class="alert-banner alert-${_e(a.level)}"><span class="tag">`
-    + (a.level === 'urgent' ? '🚨' : a.level === 'warning' ? '⚠️' : '📣') + '</span><span>'
+    + _ic(a.level === 'urgent' ? 'alert' : a.level === 'warning' ? 'alert' : 'megaphone') + '</span><span>'
     + _e(a.message)
     + (a.href ? ` <a href="${_e(a.href)}" style="color:inherit; font-weight:800">${_e(a.linkText || 'Open →')}</a>` : '')
     + '</span></div>';

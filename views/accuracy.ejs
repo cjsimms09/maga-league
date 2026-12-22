@@ -8,7 +8,7 @@
   const G = (typeof guide !== 'undefined' && guide) || {};
 %>
 
-<h1 class="page-title">📈 Model Accuracy
+<h1 class="page-title"><%- ic('trendUp') %> Model Accuracy
   <span class="sub" style="font-weight:600"><%= season %> · commissioner only — model internals, not league results</span>
 </h1>
 
@@ -48,7 +48,7 @@
 
 <%# ── CALIBRATION — when it says 70%, does it happen 70%? ─────────────────────── %>
 <div class="card" style="margin-bottom:1.2rem">
-  <h2>🎯 Calibration <span class="sub">when it says 70%, does it happen 70%?</span></h2>
+  <h2><%- ic('target') %> Calibration <span class="sub">when it says 70%, does it happen 70%?</span></h2>
   <div class="body">
     <%- include('partials/_wr_explain', { ex: G.calibration }) %>
     <% if (!v.graded || !v.calibration) { %>
@@ -145,7 +145,7 @@
 <% const C = v.captured; %>
 <% if (C) { %>
   <div class="card" style="margin-bottom:1.2rem">
-    <h2>🙋 Your overrides <span class="sub">how often you went against the tool, and by how much</span></h2>
+    <h2><%- ic('hand') %> Your overrides <span class="sub">how often you went against the tool, and by how much</span></h2>
     <div class="body">
       <%- include('partials/_wr_explain', { ex: G.overrides }) %>
       <div class="acc-ov">
@@ -187,7 +187,7 @@
 <% const D = v.decisions; %>
 <% if (D && D.n > 0) { %>
   <div class="card" style="margin-bottom:1.2rem">
-    <h2>⚖️ Graded decisions <span class="sub">draft picks — where an outcome is joined to the recommendation</span></h2>
+    <h2><%- ic('scales') %> Graded decisions <span class="sub">draft picks — where an outcome is joined to the recommendation</span></h2>
     <div class="body">
       <div class="acc-ov">
         <div class="acc-ov-cell"><span class="acc-ov-num wr-num"><%= D.n %></span><span class="acc-ov-lbl">decisions logged</span></div>
@@ -217,7 +217,7 @@
 <% const ID = v.inseasonDecisions; %>
 <% if (ID) { %>
   <div class="card" style="margin-bottom:1.2rem">
-    <h2>📅 In-season decisions <span class="sub">start/sit, waivers and streaming — tool vs. what you'd have done without it</span></h2>
+    <h2><%- ic('calendar') %> In-season decisions <span class="sub">start/sit, waivers and streaming — tool vs. what you'd have done without it</span></h2>
     <div class="body">
       <div class="acc-ov">
         <div class="acc-ov-cell"><span class="acc-ov-num wr-num"><%= ID.n %></span><span class="acc-ov-lbl">decisions logged</span></div>
@@ -258,7 +258,7 @@
   <% const pts = S.filter(p => p.brier != null); %>
   <% if (pts.length > 1) { const worst = Math.max(...pts.map(p => p.brier), 0.25); %>
     <div class="card" style="margin-bottom:1.2rem">
-      <h2>📉 Calibration over time <span class="sub">Brier score per grading run — lower is better</span></h2>
+      <h2><%- ic('trendDown') %> Calibration over time <span class="sub">Brier score per grading run — lower is better</span></h2>
       <div class="body">
         <div class="acc-series">
           <% for (const p of pts) { const h = Math.max(4, Math.round((p.brier / worst) * 100)); %>
@@ -290,7 +290,7 @@
 
 <%# ── WHAT GOT GRADED — readable, not a data dump ────────────────────────────── %>
 <div class="card" style="margin-bottom:1.2rem">
-  <h2>🧾 Recently graded <span class="sub"><% if (v.recentlyTotal > (v.recently||[]).length) { %>the latest <%= (v.recently||[]).length %> of <%= v.recentlyTotal %><% } else { %>what it claimed · what happened · right?<% } %></span></h2>
+  <h2><%- ic('receipt') %> Recently graded <span class="sub"><% if (v.recentlyTotal > (v.recently||[]).length) { %>the latest <%= (v.recently||[]).length %> of <%= v.recentlyTotal %><% } else { %>what it claimed · what happened · right?<% } %></span></h2>
   <div class="body">
     <% if (!v.recently || !v.recently.length) { %>
       <p class="acc-empty" style="margin:0">Nothing graded yet. As predictions resolve, the latest ones land here in plain language.</p>
@@ -336,7 +336,7 @@
 
 <%# ── ATTRIBUTION — the table filling in, unmeasured cells honest ─────────────── %>
 <div class="card is-zone3" style="margin-bottom:1.2rem">
-  <h2>🧮 Attribution <span class="sub">what each component has actually been worth</span></h2>
+  <h2><%- ic('calculator') %> Attribution <span class="sub">what each component has actually been worth</span></h2>
   <div class="body">
     <%- include('partials/_wr_explain', { ex: G.attribution }) %>
     <% if (!v.attribution || !v.attribution.components.length) { %>

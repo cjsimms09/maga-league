@@ -1,7 +1,7 @@
 <%- include('partials/header', { title: 'Locker Room' }) %>
 <script>setTimeout(() => { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') location.reload(); }, 25000);</script>
 
-<h1 class="page-title">💬 The Locker Room</h1>
+<h1 class="page-title"><%- ic('chat') %> The Locker Room</h1>
 <p class="page-sub">Trash talk, trade rumors, excuses. All on the record. Refreshes on its own.</p>
 
 <div class="card" style="max-width:760px; margin:0 auto">
@@ -42,7 +42,7 @@
           </div>
           <% if (m.reply) { %>
             <div class="muted" style="border-left:3px solid var(--line);padding:.15rem .5rem;margin:.2rem 0;font-size:.82rem">
-              ↩ <b><%= m.reply.name %></b>: <%= m.reply.text %><%= (m.reply.text || '').length >= 90 ? '…' : '' %>
+              <%- ic('undo') %> <b><%= m.reply.name %></b>: <%= m.reply.text %><%= (m.reply.text || '').length >= 90 ? '…' : '' %>
             </div>
           <% } %>
           <div><%= m.text %></div>
@@ -67,7 +67,7 @@
   <div id="composer" style="padding:.8rem 1rem; border-top:1px solid var(--line)">
     <% if (typeof replyTo !== 'undefined' && replyTo) { %>
       <p class="muted" style="margin:0 0 .4rem;font-size:.8rem">
-        ↩ Replying to <b><%= replyTo.name %></b>: <%= (replyTo.text || '').slice(0, 90) %>
+        <%- ic('undo') %> Replying to <b><%= replyTo.name %></b>: <%= (replyTo.text || '').slice(0, 90) %>
         <a href="/chat#composer" style="margin-left:.4rem">cancel</a></p>
     <% } %>
     <form method="post" action="/chat" class="inline-form">

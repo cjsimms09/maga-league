@@ -86,17 +86,17 @@ function generate({ season, week, reviewWeek, review, nameOfRoster, standings = 
     const nm = r => (r ? (nameOfRoster(r.roster_id) || r.team) : '?');
     if (review.top && review.top.points > 0) {
       const key = `award:high:${season}:${reviewWeek}`;
-      items.push({ key, kind: 'award', icon: '👑', season, week: reviewWeek,
+      items.push({ key, kind: 'award', icon: 'crown', season, week: reviewWeek,
         title: `Week ${reviewWeek} — the $100`, body: pick(V.high, key)(nm(review.top)) });
     }
     if (review.low && review.low.points >= 0) {
       const key = `award:low:${season}:${reviewWeek}`;
-      items.push({ key, kind: 'award', icon: '🚽', season, week: reviewWeek,
+      items.push({ key, kind: 'award', icon: 'toiletBowl', season, week: reviewWeek,
         title: `Week ${reviewWeek} — the toilet`, body: pick(V.low, key)(nm(review.low), one(review.low.points)) });
     }
     if (review.blowout && review.blowout.margin > 0) {
       const key = `award:blowout:${season}:${reviewWeek}`;
-      items.push({ key, kind: 'award', icon: '💀', season, week: reviewWeek,
+      items.push({ key, kind: 'award', icon: 'skull', season, week: reviewWeek,
         title: `Week ${reviewWeek} — the beating`, body: pick(V.blowout, key)(nm(review.blowout.w), nm(review.blowout.l), one(review.blowout.margin)) });
     }
   }
@@ -107,7 +107,7 @@ function generate({ season, week, reviewWeek, review, nameOfRoster, standings = 
     const ranked = [...standings].sort((a, b) => (a.rank || 99) - (b.rank || 99));
     const top = ranked[0], bottom = ranked[ranked.length - 1];
     const key = `power:${season}:${week}`;
-    items.push({ key, kind: 'power', icon: '📊', season, week,
+    items.push({ key, kind: 'power', icon: 'chart', season, week,
       title: `Power poll — week ${week}`,
       body: `${pick(V.powerTop, key + ':t')(top.owner_name || top.team)} ${pick(V.powerBottom, key + ':b')(bottom.owner_name || bottom.team)}` });
   }
@@ -123,7 +123,7 @@ function generate({ season, week, reviewWeek, review, nameOfRoster, standings = 
     const y = years[0];
     const who = weeklyHistory[y][week - 1];
     const key = `vault:thisweek:${y}:${week}`;
-    items.push({ key, kind: 'vault', icon: '📜', season, week,
+    items.push({ key, kind: 'vault', icon: 'scroll', season, week,
       title: `This week, ${y}`, body: pick(V.vaultWeek, key)(who, y) });
   }
 

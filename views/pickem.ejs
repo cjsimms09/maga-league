@@ -12,16 +12,16 @@
   const goat = id => (typeof goatId !== 'undefined' && goatId === id) ? ' 🐐' : '';
 %>
 
-<h1 class="page-title">🗳️ Pick'em <span class="sub" style="font-weight:600">Week <%= weekNo %></span></h1>
+<h1 class="page-title"><%- ic('vote') %> Pick'em <span class="sub" style="font-weight:600">Week <%= weekNo %></span></h1>
 
 <% if (saved) { %>
   <div class="alert-banner" style="margin-bottom:1rem; border-color:rgba(47,213,118,.5)">
-    <span class="tag">✅</span><span>Picks saved. You can change them right up until <b><%= fmtLock(lockAt) %></b> — then they lock and the league sees who took who.</span>
+    <span class="tag"><%- ic('checkCircle') %></span><span>Picks saved. You can change them right up until <b><%= fmtLock(lockAt) %></b> — then they lock and the league sees who took who.</span>
   </div>
 <% } %>
 <% if (late) { %>
   <div class="alert-banner alert-warning" style="margin-bottom:1rem">
-    <span class="tag">🔒</span><span>Too late — Week <%= weekNo %> has kicked off, so picks are locked. A pick after kickoff isn't a pick.</span>
+    <span class="tag"><%- ic('lock') %></span><span>Too late — Week <%= weekNo %> has kicked off, so picks are locked. A pick after kickoff isn't a pick.</span>
   </div>
 <% } %>
 
@@ -57,7 +57,7 @@
         bet card wears them (the .bc-state grammar) — not buried in a .sub. %>
     <div class="pk-lockrow">
       <% if (locked) { %>
-        <span class="bc-state live">🔒 LOCKED</span>
+        <span class="bc-state live"><%- ic('lock') %> LOCKED</span>
         <span>Week <%= weekNo %> is on — the split's public, results grade themselves.</span>
       <% } else if (picksMade >= games.length) { %>
         <span class="bc-state open">✓ ALL PICKED</span>
@@ -115,7 +115,7 @@
                   odds couldn't be computed, never a guess. %>
               <% const mp = (typeof modelPicks !== 'undefined' && modelPicks) ? modelPicks[g.id] : undefined; %>
               <% if (mp != null) { %>
-                <div class="pk-splitline muted">🤖 the model took <b><%= mp === g.a.id ? g.a.name : g.b.name %></b><% if (res && winner != null && winner !== 'tie') { %> — <%= Number(mp) === Number(winner) ? '✓ right' : '✗ wrong' %><% } %></div>
+                <div class="pk-splitline muted"><%- ic('cpu') %> the model took <b><%= mp === g.a.id ? g.a.name : g.b.name %></b><% if (res && winner != null && winner !== 'tie') { %> — <%= Number(mp) === Number(winner) ? '✓ right' : '✗ wrong' %><% } %></div>
               <% } %>
             <% } else if (!locked) { %>
               <div class="pk-splitline muted">picks hidden until kickoff</div>
@@ -191,7 +191,7 @@
 
 <%# ── SEASON LEADERBOARD — the conspicuous part ─────────────────────────────── %>
 <div class="card" style="margin-bottom:1.2rem">
-  <h2>🏆 Accuracy — <%= seasonYear %> <span class="sub">who reads football, who guesses</span></h2>
+  <h2><%- ic('trophy') %> Accuracy — <%= seasonYear %> <span class="sub">who reads football, who guesses</span></h2>
   <div class="body tight">
     <% if (!seasonBoard || !seasonBoard.length || !weeksGraded) { %>
       <p class="muted" style="padding:1rem">The board fills in the moment Week 1 grades. Make your picks and check back.</p>
@@ -217,7 +217,7 @@
 <% if (worst && worst.graded) { %>
   <div class="card pk-shame-card" style="margin-bottom:1.2rem">
     <div class="body">
-      <p class="pk-shame">🚨 <b><%= worst.name %></b> is the worst picker in the league — <b><%= Math.round(worst.pct * 100) %>%</b> (<%= rec(worst) %>).
+      <p class="pk-shame"><%- ic('alert') %> <b><%= worst.name %></b> is the worst picker in the league — <b><%= Math.round(worst.pct * 100) %>%</b> (<%= rec(worst) %>).
         <% if (worst.owner_id === me.id) { %>That's you. Everyone can see this page.<% } else { %>A coin would do better, and a coin doesn't talk trash in the group chat.<% } %></p>
     </div>
   </div>
@@ -226,7 +226,7 @@
 <%# ── ALL-TIME — the number that never resets ───────────────────────────────── %>
 <% if (allTimeBoard && allTimeBoard.length && allTimeBoard.some(r => r.graded)) { %>
   <div class="card" style="margin-bottom:1.2rem">
-    <h2>📚 All-time accuracy <span class="sub">every pick, every season, kept forever</span></h2>
+    <h2><%- ic('book') %> All-time accuracy <span class="sub">every pick, every season, kept forever</span></h2>
     <div class="body tight">
       <table class="roll pk-board">
         <tr><th>#</th><th>Owner</th><th class="num">Acc</th><th class="num">Rec</th></tr>
@@ -259,7 +259,7 @@
 <% } %>
 
 <p style="text-align:center; margin-top:1rem">
-  <a class="btn navy" href="/matchup">⚔️ Your matchup</a>
-  <a class="btn navy" href="/">🏛 League Office</a>
+  <a class="btn navy" href="/matchup"><%- ic('versus') %> Your matchup</a>
+  <a class="btn navy" href="/"><%- ic('bank') %> League Office</a>
 </p>
 <%- include('partials/footer') %>

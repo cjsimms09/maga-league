@@ -119,7 +119,7 @@ const NO_STREAM_WIRE = [['f1', 'Weak Wire Kicker', 'K', 50], ['f2', 'Wire Scrub'
     let html;
     {
       html = await rawPage();
-      ck('a genuine K upgrade surfaces the streaming card', /🔁 Streaming \(K\)/.test(html), html.includes('Streaming') ? 'present but wrong pos' : 'absent');
+      ck('a genuine K upgrade surfaces the streaming card', /Streaming \(K\)/.test(html), html.includes('Streaming') ? 'present but wrong pos' : 'absent');
       ck('  names the streamer by name', /Streamer Kicker/.test(html));
       ck('  is honestly labelled season-value, not matchup-tuned',
         /season-value ranking, not matchup-tuned/.test(html));

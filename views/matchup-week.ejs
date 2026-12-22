@@ -3,7 +3,7 @@
   const goat = id => (typeof goatId !== 'undefined' && goatId === id) ? ' 🐐' : '';
 %>
 
-<h1 class="page-title">⚔️ Week <%= viewWeek %>
+<h1 class="page-title"><%- ic('versus') %> Week <%= viewWeek %>
   <span class="sub" style="font-weight:600"><%= past ? (final ? 'final — how it went' : 'in the books, scores pending') : 'upcoming — the Tuesday preview' %></span>
 </h1>
 
@@ -47,7 +47,7 @@
     <%# The trash thread as it stood that week — the record, read-only. %>
     <% if (past && trash && trash.length) { %>
       <div class="card" style="margin-bottom:1.2rem">
-        <h2>🗣️ The Trash Talk <span class="sub">as it stood, week <%= viewWeek %> — on the record</span></h2>
+        <h2><%- ic('chat') %> The Trash Talk <span class="sub">as it stood, week <%= viewWeek %> — on the record</span></h2>
         <div class="body">
           <ul class="tt-thread">
             <% for (const p of trash) { %>
@@ -68,7 +68,7 @@
 
   <%# ── THE FULL SLATE that week, previews on every card ───────────────────── %>
   <div class="card" style="margin-bottom:1.2rem">
-    <h2>🏈 The Week-<%= viewWeek %> Slate <span class="sub"><%= past ? (final ? 'every final' : 'every pairing on file') : 'every scheduled game, with the history' %></span></h2>
+    <h2><%- ic('football') %> The Week-<%= viewWeek %> Slate <span class="sub"><%= past ? (final ? 'every final' : 'every pairing on file') : 'every scheduled game, with the history' %></span></h2>
     <div class="body tight">
       <ul class="wkslate">
         <% for (const c of slateCards) { %>
@@ -91,7 +91,7 @@
 <%- include('partials/_season_sched', { mySeason: (typeof mySeason !== 'undefined' ? mySeason : null), weekNo, viewingWeek: viewWeek }) %>
 
 <p style="text-align:center; margin-top:1rem">
-  <a class="btn gold" href="/matchup">⚔️ Back to this week</a>
+  <a class="btn gold" href="/matchup"><%- ic('versus') %> Back to this week</a>
   <a class="btn navy" href="/scoreboard<%= viewWeek === weekNo ? '' : '?week=' + viewWeek %>">🏈 The whole league, week <%= viewWeek %></a>
 </p>
 <%- include('partials/footer') %>

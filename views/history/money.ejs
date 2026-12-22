@@ -14,7 +14,7 @@
   <%- include('_subnav', { active: 'money' }) %>
 
   <div class="card">
-    <h2>💰 Career Earnings <span class="sub">2016 → present, ten deep</span></h2>
+    <h2><%- ic('money') %> Career Earnings <span class="sub">2016 → present, ten deep</span></h2>
     <div class="body chron-scroll">
       <% if (!MB.rows.length) { %>
         <%# FAIL LOUD, never silent-empty. An empty earnings table reads as
@@ -22,7 +22,7 @@
             nothing alarms. If the money engine returned no rows, the source
             data did not load — say so, visibly. %>
         <div class="asterisk-note" style="border-color:var(--red)">
-          <h4>⚠️ The money data failed to load</h4>
+          <h4><%- ic('alert') %> The money data failed to load</h4>
           <p style="margin:0">The career-earnings source (the master sheet) did not
           load, so this board is empty — that is a data/deploy failure, not a real
           "nobody earned anything." Reported rather than shown as blanks.</p>
@@ -43,7 +43,7 @@
               <td class="name rk"><%= i + 1 %></td>
               <td class="name"><%= r.name %><%- include('../partials/_owner_badges', { name: r.name }) %>
                 <span class="flag<%= isGerman ? ' egg-flag' : '' %>"<% if (isGerman) { %> data-egg="wwc" title="🇩🇪" role="button" tabindex="0"<% } %>><%= flag(r.name) %></span>
-                <% if (isGerman) { %><span class="egg-medal egg-reveal" data-egg-medal="wwc">🎖️ back-to-back world war champs</span><% } %>
+                <% if (isGerman) { %><span class="egg-medal egg-reveal" data-egg-medal="wwc"><%- ic('medal') %> back-to-back world war champs</span><% } %>
               </td>
               <% // Career = the exact sum of each season's winnings (helpers.careerTotals).
                  // Tap the number to see the seasons that built it — real parts, no stale total.
@@ -84,7 +84,7 @@
         shared title.</p>
       <% } %>
       <div class="asterisk-note" style="border-color:var(--red); margin-top:.9rem;">
-        <h4>⚠️ A known attribution gap (owner turnover)</h4>
+        <h4><%- ic('alert') %> A known attribution gap (owner turnover)</h4>
         <p style="margin:0"><%= A.lore.turnover.moneyCaveat %> Until the true split
         is confirmed, these totals show what the master sheet records — flagged, not
         silently trusted. The departed owners (<%= A.lore.turnover.departed.join(', ') %>)

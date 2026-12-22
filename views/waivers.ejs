@@ -6,7 +6,7 @@
   const G = (typeof guide !== 'undefined' && guide) || {};
 %>
 
-<h1 class="page-title">📋 Waiver Wire
+<h1 class="page-title"><%- ic('clipboard') %> Waiver Wire
   <span class="sub" style="font-weight:600">what the wire adds — and what this tool cannot tell you</span></h1>
 
 <%# Found 2026-08-15 (re-audit): /waivers/log, /waivers/override, /stream/log,
@@ -20,7 +20,7 @@
     actually shown. %>
 <% if (typeof captureError !== 'undefined' && captureError) { %>
   <div class="alert-banner" style="margin-bottom:1.1rem; border-color:rgba(176,0,32,.6)">
-    <span class="tag">⚠</span><span>That didn't save. The claim/stream/override was NOT recorded to the
+    <span class="tag"><%- ic('alert') %></span><span>That didn't save. The claim/stream/override was NOT recorded to the
     ledger — try again, or note it manually for now.</span>
   </div>
 <% } %>
@@ -41,8 +41,8 @@
       manufacturing a recommendation. And on this one question the stopping rule
       IS decidable: a claim worth nothing is never worth a priority position. %>
   <div class="card lo-nochange"><div class="body">
-    <span class="wrv-chip lock" style="float:right">✋ HOLD</span>
-    <p style="margin:0"><b>✅ Nothing on the wire improves your lineup this week.</b></p>
+    <span class="wrv-chip lock" style="float:right"><%- ic('hand') %> HOLD</span>
+    <p style="margin:0"><b><%- ic('checkCircle') %> Nothing on the wire improves your lineup this week.</b></p>
     <p class="muted" style="margin:.45rem 0 0">
       Every available player scores at or below what you would have to drop, so no claim would
       put a single point on the field. <b>Hold your priority.</b> That is the one version of the
@@ -61,8 +61,8 @@
       <div class="card wv-verdict" style="margin-bottom:1.1rem">
         <div class="body">
           <div class="wrv-top">
-            <span class="wrv-chip lean">📋 BEST CLAIM</span>
-            <% if (top.contested) { %><span class="wrv-chip split">⚔ CONTESTED</span><% } %>
+            <span class="wrv-chip lean"><%- ic('clipboard') %> BEST CLAIM</span>
+            <% if (top.contested) { %><span class="wrv-chip split"><%- ic('versus') %> CONTESTED</span><% } %>
           </div>
           <div class="wv-name" style="margin-top:.35rem">
             Claim <b><%= top.name %></b> <span class="muted" style="font-size:.9rem">(<%= top.position %>)</span>
@@ -115,7 +115,7 @@
   <div class="is-cols">
     <div class="is-col">
       <div class="card" style="margin-bottom:1.1rem">
-        <h2>🔼 What the wire would add
+        <h2><%- ic('arrowUp') %> What the wire would add
           <span class="sub"><%= claims.length %> claim<%= claims.length === 1 ? '' : 's' %> that reach your lineup<% if (drop) { %> · you would drop <b><%= drop.name %></b><% } %></span></h2>
         <div class="body">
           <%# Catalog item 14: this tool is the brain, the actual claim happens
@@ -164,7 +164,7 @@
                     that is said. %>
                 <% const known = c.rivals.filter(r => r.posture); %>
                 <% if (c.contested) { %>
-                  <b style="color:#d4242f">⚔ <%= c.rivals.length %> other team<%= c.rivals.length === 1 ? '' : 's' %></b>
+                  <b style="color:#d4242f"><%- ic('versus') %> <%= c.rivals.length %> other team<%= c.rivals.length === 1 ? '' : 's' %></b>
                   <%= c.rivals.length === 1 ? 'has' : 'have' %> an open <%= c.position %> slot<% if (known.length) { %>, <%= known.length %> of them contending or desperate<% } %>.
                   <span class="muted">Whether they would actually spend their priority on him is <b>not modelled</b>. And it is <b>not in the dollar figure above</b> — the price is the same whether he is contested or not.</span>
                 <% } else { %>
@@ -231,10 +231,10 @@
           <input type="hidden" name="dollars" value="<%= top.dollars %>">
           <input type="hidden" name="recommended" value="<%= JSON.stringify({ id: top.player_id, name: top.name, pos: top.position, net_value: top.net_value }) %>">
           <div class="lo-ov-chips">
-            <button class="btn small ghost" type="submit" name="reason" value="held priority">✋ Held priority</button>
-            <button class="btn small ghost" type="submit" name="reason" value="claimed someone else">🔀 Claimed someone else</button>
-            <button class="btn small ghost" type="submit" name="reason" value="injury news">🏥 Injury news</button>
-            <button class="btn small ghost" type="submit" name="reason" value="don't buy the projection">📉 Don't buy the projection</button>
+            <button class="btn small ghost" type="submit" name="reason" value="held priority"><%- ic('hand') %> Held priority</button>
+            <button class="btn small ghost" type="submit" name="reason" value="claimed someone else"><%- ic('shuffle') %> Claimed someone else</button>
+            <button class="btn small ghost" type="submit" name="reason" value="injury news"><%- ic('medical') %> Injury news</button>
+            <button class="btn small ghost" type="submit" name="reason" value="don't buy the projection"><%- ic('trendDown') %> Don't buy the projection</button>
             <button class="btn small ghost" type="submit" name="reason" value="unstated">Just record it</button>
           </div>
           <p class="muted" style="margin:.55rem 0 0; font-size:.74rem">
@@ -259,7 +259,7 @@
   <div class="is-cols">
     <div class="is-col">
       <div class="card" style="margin-bottom:1.1rem; border-left:3px solid var(--gold)">
-        <h2>🔁 Streaming (<%= s.position %>)
+        <h2><%- ic('repeat') %> Streaming (<%= s.position %>)
           <span class="sub">season-value ranking, not matchup-tuned — a real limit, not hidden</span></h2>
         <div class="body">
           <%- include('partials/_wr_explain', { ex: G.stream }) %>
@@ -304,9 +304,9 @@
               the kept player's real week vs the recommended stream's real week. %>
           <input type="hidden" name="actual" value="<%= JSON.stringify(holding || { note: 'no current ' + s.position + ' on roster' }) %>">
           <div class="lo-ov-chips">
-            <button class="btn small ghost" type="submit" name="reason" value="kept current">✋ Kept who I have</button>
-            <button class="btn small ghost" type="submit" name="reason" value="streamed someone else">🔀 Streamed someone else</button>
-            <button class="btn small ghost" type="submit" name="reason" value="don't buy the projection">📉 Don't buy the projection</button>
+            <button class="btn small ghost" type="submit" name="reason" value="kept current"><%- ic('hand') %> Kept who I have</button>
+            <button class="btn small ghost" type="submit" name="reason" value="streamed someone else"><%- ic('shuffle') %> Streamed someone else</button>
+            <button class="btn small ghost" type="submit" name="reason" value="don't buy the projection"><%- ic('trendDown') %> Don't buy the projection</button>
             <button class="btn small ghost" type="submit" name="reason" value="unstated">Just record it</button>
           </div>
         </div>
@@ -324,7 +324,7 @@
 <% const _bw = (typeof blockWatch !== 'undefined' && blockWatch) ? blockWatch : []; %>
 <% if (live && !err && _bw.length) { %>
 <div class="card" style="margin-top:1.2rem">
-  <h2>🛡 Block Watch <span class="sub">the adds your rivals need more than you do</span></h2>
+  <h2><%- ic('shield') %> Block Watch <span class="sub">the adds your rivals need more than you do</span></h2>
   <div class="body">
     <% for (const bw of _bw) { %>
       <div style="display:flex;align-items:baseline;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--line,#e5e7eb);flex-wrap:wrap">

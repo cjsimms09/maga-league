@@ -21,12 +21,12 @@
     silently doesn't exist is worse than an error. %>
 <% if (typeof betFail !== 'undefined' && betFail) { %>
   <div class="alert-banner" style="margin-bottom:1rem; border-color:rgba(212,36,47,.55)">
-    <span class="tag">⚠️</span><span><b>That bet wasn't created.</b> <%= betFail %></span>
+    <span class="tag"><%- ic('alert') %></span><span><b>That bet wasn't created.</b> <%= betFail %></span>
   </div>
 <% } %>
 <% if (typeof late !== 'undefined' && late) { %>
   <div class="alert-banner alert-warning" style="margin-bottom:1rem">
-    <span class="tag">⏰</span><span>Too late to accept that one — the thing it was
+    <span class="tag"><%- ic('clock') %></span><span>Too late to accept that one — the thing it was
     about has already started. Nobody's money moved.</span>
   </div>
 <% } %>
@@ -45,13 +45,13 @@
 <% } %>
 <% if (typeof countered !== 'undefined' && countered) { %>
   <div class="alert-banner alert-info" style="margin-bottom:1rem">
-    <span class="tag">↩</span><span>Counter sent — their original offer is closed and
+    <span class="tag"><%- ic('undo') %></span><span>Counter sent — their original offer is closed and
     yours is in front of them now.</span>
   </div>
 <% } %>
 <% if (typeof nudged !== 'undefined' && nudged) { %>
   <div class="alert-banner alert-info" style="margin-bottom:1rem">
-    <span class="tag">🔔</span><span>Called out in the Locker Room — the whole league
+    <span class="tag"><%- ic('bell') %></span><span>Called out in the Locker Room — the whole league
     just saw who's sitting on your offer.</span>
   </div>
 <% } %>
@@ -64,13 +64,13 @@
     array), and reusing the name would TDZ-crash the whole page. %>
 <% if (typeof justSent !== 'undefined' && justSent) { %>
   <div class="alert-banner alert-info" style="margin-bottom:1rem; border-color:rgba(74,222,128,.5)">
-    <span class="tag">✅</span><span>Bet sent<% if (typeof sentTo !== 'undefined' && sentTo) { %> to <b><%= sentTo %></b><% } %><% if (typeof sentAmt !== 'undefined' && sentAmt) { %> · <b><%= money(Number(sentAmt)) %></b><% } %>.
+    <span class="tag"><%- ic('checkCircle') %></span><span>Bet sent<% if (typeof sentTo !== 'undefined' && sentTo) { %> to <b><%= sentTo %></b><% } %><% if (typeof sentAmt !== 'undefined' && sentAmt) { %> · <b><%= money(Number(sentAmt)) %></b><% } %>.
     It's in the ledger as <b>OPEN</b> — it locks in once they accept.</span>
   </div>
 <% } %>
 <% if (typeof rerun !== 'undefined' && rerun) { %>
   <div class="alert-banner alert-info" style="margin-bottom:1rem">
-    <span class="tag">🔁</span><span>It's back on the table — same bet, fresh offer,
+    <span class="tag"><%- ic('repeat') %></span><span>It's back on the table — same bet, fresh offer,
     waiting on them to accept.</span>
   </div>
 <% } %>
@@ -83,7 +83,7 @@
 <% const _os = (typeof offerSheet !== 'undefined' && offerSheet && owner.is_commissioner) ? offerSheet : []; %>
 <% if (_os.length) { %>
 <div class="card" style="margin-bottom:1.2rem; border-left:3px solid var(--gold)">
-  <h2>📤 Offers Worth Sending <span class="sub">even-money bets the model prices in your favor — P333 grades this sheet all season</span></h2>
+  <h2><%- ic('send') %> Offers Worth Sending <span class="sub">even-money bets the model prices in your favor — P333 grades this sheet all season</span></h2>
   <div class="body">
     <% for (const of_ of _os.slice(0, 3)) { %>
       <div style="padding:.45rem 0;border-bottom:1px solid var(--line,#e5e7eb)">
@@ -299,15 +299,15 @@ function betCard(b, opts) {
       const _rec = _opp ? _h2h[_opp.owner_id] : null; %>
     <% if (_rec) { %>
       <span class="muted" style="font-size:.72rem;margin-left:.4rem;white-space:nowrap"
-            title="every settled two-person bet between you two, all seasons">📊 lifetime vs <%= betNames(_opp.owner_id) %>:
+            title="every settled two-person bet between you two, all seasons"><%- ic('chart') %> lifetime vs <%= betNames(_opp.owner_id) %>:
         <b><%= _rec.aWins %>–<%= _rec.bWins %><%= _rec.pushes ? '–' + _rec.pushes : '' %></b><%= _rec.aNet ? ' · ' + (_rec.aNet > 0 ? '+$' : '−$') + Math.abs(_rec.aNet) : '' %></span>
     <% } %><% if (b.countered_from) { %>
-      <span class="muted" style="font-size:.72rem;margin-left:.4rem">↩ counter-offer — replaces an earlier one</span>
+      <span class="muted" style="font-size:.72rem;margin-left:.4rem"><%- ic('undo') %> counter-offer — replaces an earlier one</span>
     <% } %><% if (b.countered_to) { %>
-      <span class="muted" style="font-size:.72rem;margin-left:.4rem">↩ answered with a counter — see the new offer</span>
+      <span class="muted" style="font-size:.72rem;margin-left:.4rem"><%- ic('undo') %> answered with a counter — see the new offer</span>
     <% } %></div>
     <% if (sentence(b) || (b.format === 'prop' && b.conditions.length > 1)) { %>
-      <div class="bc-rule">📐 <%= sentence(b) || b.terms %><% if (b.format === 'prop' && b.conditions.length > 1) { %>
+      <div class="bc-rule"><%- ic('ruler') %> <%= sentence(b) || b.terms %><% if (b.format === 'prop' && b.conditions.length > 1) { %>
         <span class="muted">(<%= b.logic === 'any' ? 'any one of them' : 'all of them' %>, for <%= betNames(b.for_id) %>)</span><% } %></div>
     <% } %>
 
@@ -324,9 +324,9 @@ function betCard(b, opts) {
     <%# THE CLOCK — when this offer stops being acceptable, said on the card. %>
     <% if (['open', 'proposed'].includes(b.status) && dl && dl.at) { %>
       <% if (dl.open) { %>
-        <span class="bc-clock">⏱ accept before <%= fmtDL(dl.at) %> — <%= dl.why %></span>
+        <span class="bc-clock"><%- ic('clock') %> accept before <%= fmtDL(dl.at) %> — <%= dl.why %></span>
       <% } else { %>
-        <span class="bc-clock dead">⏱ <%= dl.reason %></span>
+        <span class="bc-clock dead"><%- ic('clock') %> <%= dl.reason %></span>
       <% } %>
     <% } %>
 
@@ -339,7 +339,7 @@ function betCard(b, opts) {
         <div class="pdraft">
           <div class="pdraft-head">
             <% if (d.complete) { %>
-              <span class="pdraft-badge done">✅ Draft complete — the pool is set</span>
+              <span class="pdraft-badge done"><%- ic('checkCircle') %> Draft complete — the pool is set</span>
             <% } else { %>
               <span class="pdraft-badge<%= myTurn ? ' you' : '' %>"><%= myTurn ? '🟢 YOUR PICK' : '⏳ ' + betNames(d.turn) + ' on the clock' %></span>
               <span class="pdraft-prog"><%= d.sequence.length %>/<%= d.pool.length %> drafted</span>
@@ -370,12 +370,12 @@ function betCard(b, opts) {
             <% if (adv.pending) { %>
               <%# No measured championship model yet → NO fabricated odds. Say so. %>
               <div class="pd-advisor pending">
-                <div class="pd-adv-head">🧠 Your advisor <span class="pd-adv-src">odds pending</span></div>
+                <div class="pd-adv-head"><%- ic('brain') %> Your advisor <span class="pd-adv-src">odds pending</span></div>
                 <div class="pd-adv-conf">The pick advisor ranks each franchise by its <b>marginal contribution to holding the champion</b> — VONA, with a bracket-collision discount and "likely gone before your next turn." It lights up the moment the measured league-championship model is wired in; until then it shows nothing rather than a number nobody measured.</div>
               </div>
             <% } else { %>
               <div class="pd-advisor">
-                <div class="pd-adv-head">🧠 Your advisor <span class="pd-adv-src">measured model</span></div>
+                <div class="pd-adv-head"><%- ic('brain') %> Your advisor <span class="pd-adv-src">measured model</span></div>
                 <div class="pd-adv-conf"><%= adv.confidence %></div>
                 <div class="pd-adv-meters">
                   <span>Title odds you hold: <b class="money-up"><%= Math.round(adv.pHoldChampMe * 100) %>%</b></span>
@@ -409,7 +409,7 @@ function betCard(b, opts) {
           <% } %>
         </div>
       <% } else { %>
-        <p class="pdraft-pending">🏆 <b>Franchise pool</b> — <%= (b.pool && b.pool.wins) || 'whoever holds the champion' %>.
+        <p class="pdraft-pending"><%- ic('trophy') %> <b>Franchise pool</b> — <%= (b.pool && b.pool.wins) || 'whoever holds the champion' %>.
           The draft opens the moment <b><%= waiting(b).join(', ') || 'the other side' %></b> accepts; the order comes from last season's finish, higher finisher first.</p>
       <% } %>
     <% } else { %>
@@ -489,7 +489,7 @@ function betCard(b, opts) {
         Nothing settles on its own and nothing settles silently. %>
     <% if (b.status === 'locked' && inIt(b)) { %>
       <details class="sb-declare">
-        <summary>🏁 Declare the result</summary>
+        <summary><%- ic('flagRace') %> Declare the result</summary>
         <div class="sb-declare-body">
           <p class="muted">Say who won. The other side confirms before any money moves.</p>
           <form method="post" action="/sidebets/<%= b.id %>/declare" class="sb-declare-form">
@@ -504,7 +504,7 @@ function betCard(b, opts) {
 
     <% if (b.status === 'awaiting_confirm' && b.declared) { %>
       <div class="sb-lifecycle awaiting">
-        <div class="sb-lc-head">⚖️ Awaiting confirmation<%= b.declared.source === 'sleeper' ? ' · auto-detected from Sleeper' : '' %></div>
+        <div class="sb-lc-head"><%- ic('scales') %> Awaiting confirmation<%= b.declared.source === 'sleeper' ? ' · auto-detected from Sleeper' : '' %></div>
         <div class="sb-lc-body">
           <b><%= b.declared.push ? 'Push — no winner, money goes back' : b.declared.winner_ids.map(betNames).join(' & ') + ' won' %></b>
           <span class="muted">— called by <%= betNames(b.declared.by) %><%= b.declared.why ? ' · ' + b.declared.why : '' %></span>
@@ -512,10 +512,10 @@ function betCard(b, opts) {
         <% if (inIt(b) && Number(b.declared.by) !== owner.id) { %>
           <div class="sb-lc-actions">
             <form class="asis" method="post" action="/sidebets/<%= b.id %>/confirm">
-              <button class="btn small gold" type="submit">✅ Confirm &amp; settle</button>
+              <button class="btn small gold" type="submit"><%- ic('checkCircle') %> Confirm &amp; settle</button>
             </form>
             <details class="sb-dispute">
-              <summary>✋ That's not what happened</summary>
+              <summary><%- ic('hand') %> That's not what happened</summary>
               <form method="post" action="/sidebets/<%= b.id %>/dispute" class="sb-dispute-form">
                 <input type="text" name="why" maxlength="400" placeholder="because…">
                 <button class="btn small ghost" type="submit">Dispute it</button>
@@ -530,14 +530,14 @@ function betCard(b, opts) {
 
     <% if (b.status === 'disputed' && b.dispute) { %>
       <div class="sb-lifecycle disputed">
-        <div class="sb-lc-head">⚠️ DISPUTED</div>
+        <div class="sb-lc-head"><%- ic('alert') %> DISPUTED</div>
         <div class="sb-lc-body">
           <%= betNames(b.dispute.by) %> disputed the call<%= b.dispute.why ? ': ' + b.dispute.why : '' %>.
           <span class="muted">The site records it, it doesn't referee — sort it out and declare again.</span>
         </div>
         <% if (inIt(b)) { %>
           <details class="sb-declare">
-            <summary>🏁 Declare again</summary>
+            <summary><%- ic('flagRace') %> Declare again</summary>
             <form method="post" action="/sidebets/<%= b.id %>/declare" class="sb-declare-form">
               <% for (const p of b.parties) { %>
                 <button class="btn small ghost" type="submit" name="winner" value="<%= p.owner_id %>"><%= betNames(p.owner_id) %> won</button>
@@ -553,7 +553,7 @@ function betCard(b, opts) {
     <% if (b.status === 'locked' && inIt(b)) { const bo = b.buyout; %>
       <% if (!bo) { %>
         <details class="buyout">
-          <summary>💵 Offer to call it off</summary>
+          <summary><%- ic('money') %> Offer to call it off</summary>
           <form method="post" action="/sidebets/<%= b.id %>/buyout" class="bo-form">
             <select name="direction">
               <option value="receive">They pay me</option>
@@ -568,7 +568,7 @@ function betCard(b, opts) {
         </details>
       <% } else { %>
         <div class="buyout live">
-          <b>💵 Buyout on the table</b>
+          <b><%- ic('money') %> Buyout on the table</b>
           <div class="sb-meta">
             <%= betNames(bo.by) %> offered to
             <%= bo.direction === 'pay' ? 'pay' : 'take' %> <b><%= money(bo.amount) %></b> to call it off
@@ -617,7 +617,7 @@ function betCard(b, opts) {
             flat yes/no. Two-party props only; the server refuses the rest. %>
         <% if (b.format === 'prop' && (b.parties || []).length === 2 && b.proposer_id !== owner.id) { %>
           <details class="sb-counter" style="flex-basis:100%">
-            <summary class="btn small ghost" style="display:inline-block;cursor:pointer">↩ Counter</summary>
+            <summary class="btn small ghost" style="display:inline-block;cursor:pointer"><%- ic('undo') %> Counter</summary>
             <form method="post" action="/sidebets/<%= b.id %>/counter"
                   style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.5rem">
               <label style="font-size:.76rem">$ <input type="number" name="stake" min="1" step="1"
@@ -681,7 +681,7 @@ function betCard(b, opts) {
              && b.format === 'prop' && (b.parties || []).length === 2) { %>
         <form class="asis" method="post" action="/sidebets/<%= b.id %>/rerun">
           <button class="btn small ghost" type="submit"
-                  title="Offer this exact bet again — same terms, same stake">🔁 Run it back</button>
+                  title="Offer this exact bet again — same terms, same stake"><%- ic('repeat') %> Run it back</button>
         </form>
       <% } %>
       <% if (['proposed', 'open'].includes(b.status) && b.proposer_id === owner.id) { %>
@@ -716,10 +716,10 @@ function betCard(b, opts) {
           <% if (_nAge == null || _nAge >= 24 * 3600000) { %>
             <form class="asis" method="post" action="/sidebets/<%= b.id %>/nudge">
               <button class="btn small ghost" type="submit"
-                      title="Call them out in the Locker Room — public, once a day">🔔 Nudge</button>
+                      title="Call them out in the Locker Room — public, once a day"><%- ic('bell') %> Nudge</button>
             </form>
           <% } else { %>
-            <span class="muted" style="font-size:.72rem" title="one nudge per day per bet">🔔 nudged <%= _nHours < 1 ? 'just now' : _nHours + 'h ago' %></span>
+            <span class="muted" style="font-size:.72rem" title="one nudge per day per bet"><%- ic('bell') %> nudged <%= _nHours < 1 ? 'just now' : _nHours + 'h ago' %></span>
           <% } %>
         <% } %>
       <% } %>
@@ -737,7 +737,7 @@ function betCard(b, opts) {
     (2026-08-15 design pass); they were just interleaved with the market,
     the builder and the league-wide record so "my stuff" never read as one
     place. This groups them and nothing else. ════════════════════════════ %>
-<h2 class="sb-section-title">🎲 My Bets <span class="sub">everything that's yours, in one place</span></h2>
+<h2 class="sb-section-title"><%- ic('dice') %> My Bets <span class="sub">everything that's yours, in one place</span></h2>
 
 <%# ══ THE HERO — your book at a glance ═════════════════════════════════════ %>
 <div class="hero" style="margin-bottom:1.2rem">
@@ -772,7 +772,7 @@ function betCard(b, opts) {
 <%# ══ 1. NEEDS YOU — everything only you can move, first. ══════════════════ %>
 <% if (needsYou.length) { %>
 <div class="card" style="margin-bottom:1.2rem; border-color:var(--navy); border-width:2px">
-  <h2>🎯 Needs You <span class="bc-count"><%= needsYou.length %></span>
+  <h2><%- ic('target') %> Needs You <span class="bc-count"><%= needsYou.length %></span>
     <span class="sub">answer it, confirm it, or make your pick — nothing moves without you</span></h2>
   <div class="body">
     <% for (const b of needsYou) { betCard(b, { withAccept: true }); } %>
@@ -785,7 +785,7 @@ function betCard(b, opts) {
       receiver's mark is the fact (src/sidebets.js markLeg). ═══════════════ %>
 <% if (sbOwedMine.rows.length) { %>
 <div class="card" id="unpaid" style="margin-bottom:1.2rem; border-color:rgba(15,138,77,.35)">
-  <h2>💸 Who Owes Who <span class="sub">settled bets, money not yet handed over</span></h2>
+  <h2><%- ic('money') %> Who Owes Who <span class="sub">settled bets, money not yet handed over</span></h2>
   <div class="body tight">
     <% for (const r of sbOwedMine.rows) { %>
       <div class="owe-row <%= r.net > 0 ? 'in' : r.net < 0 ? 'out' : '' %>">
@@ -852,7 +852,7 @@ function betCard(b, opts) {
     open offers between you and your own live money. ══════════════════════ %>
 <% if (live.length) { %>
 <div class="card" style="margin-bottom:1.2rem">
-  <h2>🔥 On the Books <span class="sub"><%= live.length %> live — money riding</span></h2>
+  <h2><%- ic('flame') %> On the Books <span class="sub"><%= live.length %> live — money riding</span></h2>
   <div class="body"><% for (const b of live) { betCard(b, {}); } %></div>
 </div>
 <% } %>
@@ -860,7 +860,7 @@ function betCard(b, opts) {
 <%# ══ 4. YOUR OUTBOX — offers of yours still waiting for an answer. ════════ %>
 <% if (sent.length) { %>
 <div class="card" style="margin-bottom:1.2rem">
-  <h2>📤 Bets You've Sent <span class="sub">waiting on an answer — pull them back any time</span></h2>
+  <h2><%- ic('send') %> Bets You've Sent <span class="sub">waiting on an answer — pull them back any time</span></h2>
   <div class="body"><% for (const b of sent) { betCard(b, {}); } %></div>
 </div>
 <% } %>
@@ -878,7 +878,7 @@ function betCard(b, opts) {
       live, not on the league-wide pile below (that number is about you, not
       about everyone, so it belongs on "Settled, Yours"). %>
   <% const _net = sbLedger ? Math.round(sbLedger.net || 0) : 0; %>
-  <summary>✅ Settled, Yours <span class="sub"><%= doneMine.length %> settled<% if (deadMine.length) { %>, <%= deadMine.length %> never happened<% } %></span>
+  <summary><%- ic('checkCircle') %> Settled, Yours <span class="sub"><%= doneMine.length %> settled<% if (deadMine.length) { %>, <%= deadMine.length %> never happened<% } %></span>
     <% if (doneMine.length) { %>
       <span class="<%= _net >= 0 ? 'money-up' : 'money-down' %>" style="font-weight:800;margin-left:.4rem">
         your book: <%= _net >= 0 ? '+$' + _net : '−$' + Math.abs(_net) %></span>
@@ -895,7 +895,7 @@ function betCard(b, opts) {
     tracker grid and the league-wide standings stay below, past the divider,
     because those are about everyone, not you. ═══════════════════════════ %>
 <div class="card" style="margin-bottom:1.2rem">
-  <h2>📒 Your Side-Bet Ledger <span class="sub">every bet you're in, with a running total</span></h2>
+  <h2><%- ic('ledger') %> Your Side-Bet Ledger <span class="sub">every bet you're in, with a running total</span></h2>
   <div class="body tight scroll-x">
     <% if (!sbLedger.rows.length) { %>
       <p class="muted" style="padding:1rem; margin:0">You're not in any side bets yet.</p>
@@ -943,12 +943,12 @@ function betCard(b, opts) {
     the open market anyone can take, the tool that builds a new bet, other
     people's still-negotiating offers, the league-wide tracker and standings.
     "My Bets" ended at the ledger above. ═══════════════════════════════════ %>
-<h2 class="sb-section-title sb-section-title-alt">🌐 The Rest of the Book <span class="sub">the open market, the tools, the league-wide record</span></h2>
+<h2 class="sb-section-title sb-section-title-alt"><%- ic('globe') %> The Rest of the Book <span class="sub">the open market, the tools, the league-wide record</span></h2>
 
 <%# ══ 7. THE BOARD — open bets you can take. ═══════════════════════════════ %>
 <% if (market.length) { %>
 <div class="card" style="margin-bottom:1.2rem; border-color:rgba(37,99,235,.45)">
-  <h2>📢 On the Board <span class="sub">posted open — take the other side and it's on</span></h2>
+  <h2><%- ic('megaphone') %> On the Board <span class="sub">posted open — take the other side and it's on</span></h2>
   <div class="body"><% for (const b of market) { betCard(b, { withTake: true }); } %></div>
 </div>
 <% } %>
@@ -957,13 +957,13 @@ function betCard(b, opts) {
 
 <% if (proposedOthers.length) { %>
 <div class="card" style="margin-bottom:1.2rem">
-  <h2>⏳ Proposed <span class="sub">not a bet until everyone agrees</span></h2>
+  <h2><%- ic('hourglass') %> Proposed <span class="sub">not a bet until everyone agrees</span></h2>
   <div class="body"><% for (const b of proposedOthers) { betCard(b, {}); } %></div>
 </div>
 <% } %>
 
 <details class="sb-rules" style="margin-bottom:1.2rem">
-  <summary>⏱ How long a bet offer stays live</summary>
+  <summary><%- ic('clock') %> How long a bet offer stays live</summary>
   <ul>
     <li><b>On one week's games</b> — until the first point is scored that week.
       After that nobody can take it, because they'd be betting on a score they
@@ -983,7 +983,7 @@ function betCard(b, opts) {
     records because it is one. %>
 <% if (!sbDrill && sbGrid && sbGrid.years.length) { %>
 <div class="card sb-tracker" style="margin-bottom:1.2rem">
-  <h2>🗓 The Tracker <span class="sub">side-bet net by year — tap a name, a cell, or a year</span></h2>
+  <h2><%- ic('calendar') %> The Tracker <span class="sub">side-bet net by year — tap a name, a cell, or a year</span></h2>
   <div class="body tight scroll-x">
   <table class="sb-grid">
     <thead><tr><th>Owner</th>
@@ -1015,13 +1015,13 @@ function betCard(b, opts) {
   <%# Zero-sum invariant, asserted on screen: every dollar won is a dollar lost. %>
   <% const _zs = sbGrid.rows.reduce((s, r) => s + (r.career || 0), 0); %>
   <p style="color:var(--muted);font-size:12px">Side bets are their own book — never mixed into league money.
-    <% if (Math.abs(_zs) < 0.01) { %><span class="sb-pos">✓ the book balances to zero</span><% } else { %><span class="sb-neg">⚠️ off by <%= sbMoney(_zs) %> — tell the commissioner</span><% } %></p>
+    <% if (Math.abs(_zs) < 0.01) { %><span class="sb-pos">✓ the book balances to zero</span><% } else { %><span class="sb-neg"><%- ic('alert') %> off by <%= sbMoney(_zs) %> — tell the commissioner</span><% } %></p>
   </div>
 </div>
 <% } %>
 
 <div class="card" style="margin-bottom:1.2rem">
-  <h2>💰 Who's Up, Who's Down <span class="sub">settled bets only — never league money</span></h2>
+  <h2><%- ic('money') %> Who's Up, Who's Down <span class="sub">settled bets only — never league money</span></h2>
   <div class="body tight scroll-x">
     <table class="roll ledger">
       <thead><tr><th>Owner</th><th class="num">Net</th><th class="num">Won</th><th class="num">Lost</th><th class="num">W–L</th></tr></thead>
@@ -1060,7 +1060,7 @@ function betCard(b, opts) {
 <% const doneOthers = done.filter(b => !inIt(b)), deadOthers = dead.filter(b => !inIt(b)); %>
 <% if (doneOthers.length || deadOthers.length) { %>
 <details class="card entry-card">
-  <summary>📜 Settled &amp; declined, league-wide <span class="sub"><%= doneOthers.length %> settled, <%= deadOthers.length %> never happened</span></summary>
+  <summary><%- ic('scroll') %> Settled &amp; declined, league-wide <span class="sub"><%= doneOthers.length %> settled, <%= deadOthers.length %> never happened</span></summary>
   <div class="body">
     <% for (const b of doneOthers) { betCard(b, {}); } %>
     <% for (const b of deadOthers) { betCard(b, {}); } %>
@@ -1070,7 +1070,7 @@ function betCard(b, opts) {
 
 <%# The handshake warning. Accepting is the whole mechanism, so it gets said. %>
 <dialog id="handshake" class="claim-dialog">
-  <h3>🤝 Accept this bet?</h3>
+  <h3><%- ic('handshake') %> Accept this bet?</h3>
   <p class="cd-lede" id="hs-terms"></p>
   <table class="roll"><tbody>
     <tr><td>Stake</td><td><b id="hs-stake"></b> each</td></tr>

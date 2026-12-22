@@ -19,7 +19,7 @@
   const thisWeek = (typeof currentWeek !== 'undefined' && currentWeek) ? currentWeek : 1;
 %>
 <details class="card entry-card bet-builder" id="propose" style="margin-bottom:1.2rem"<%= (typeof prefillParty !== 'undefined' && prefillParty) ? ' open' : '' %>>
-  <summary>➕ Start a bet <span class="sub">pick the kind, fill in two things, send it</span></summary>
+  <summary><%- ic('plus') %> Start a bet <span class="sub">pick the kind, fill in two things, send it</span></summary>
   <div class="body">
     <form method="post" action="/sidebets" class="entry-form" id="bet-form">
 
@@ -28,28 +28,28 @@
         <label class="ticket">
           <input type="radio" name="ticket" value="pool" checked>
           <span>
-            <b>🏆 Season pool</b>
+            <b><%- ic('trophy') %> Season pool</b>
             <small>We each pick teams. Whoever has the champion wins.</small>
           </span>
         </label>
         <label class="ticket">
           <input type="radio" name="ticket" value="matchup">
           <span>
-            <b>⚔️ Beat me this week</b>
+            <b><%- ic('versus') %> Beat me this week</b>
             <small>My team outscores yours in week <%= thisWeek %>.</small>
           </span>
         </label>
         <label class="ticket">
           <input type="radio" name="ticket" value="finish">
           <span>
-            <b>🏁 Finish above me</b>
+            <b><%- ic('flagRace') %> Finish above me</b>
             <small>Where we end up when the season's done.</small>
           </span>
         </label>
         <label class="ticket">
           <input type="radio" name="ticket" value="custom">
           <span>
-            <b>✍️ Something else</b>
+            <b><%- ic('pen') %> Something else</b>
             <small>Write it in your own words. You settle it yourselves.</small>
           </span>
         </label>
@@ -91,7 +91,7 @@
             snake draft opens once they accept. "League teams" said outright —
             "teams" alone collides with NFL franchises everywhere else. %>
         <details class="rule-box" style="margin-top:.6rem">
-          <summary style="cursor:pointer"><b>⚡ Already split the teams?</b>
+          <summary style="cursor:pointer"><b><%- ic('bolt') %> Already split the teams?</b>
             <span class="muted" style="font-size:.78rem">record your done deal — or leave empty to draft live on the site after they accept</span></summary>
           <div class="ef-row" style="margin-top:.5rem">
             <div class="field" style="flex:1 1 46%">Your league teams

@@ -6,7 +6,7 @@
 <% if (proposed) { %><div class="flash-note" style="max-width:640px;margin:0 auto 1rem">Your measure is on the ballot. Now go campaign for it.</div><% } %>
 
 <div class="card" style="margin-bottom:1.4rem">
-  <h2>📜 Propose a Rule Change <span class="sub">any owner can put a measure on the ballot</span></h2>
+  <h2><%- ic('scroll') %> Propose a Rule Change <span class="sub">any owner can put a measure on the ballot</span></h2>
   <div class="body">
     <form method="post" action="/votes/propose">
       <div class="inline-form">
@@ -24,7 +24,7 @@
   </div>
 </div>
 
-<h2 style="color:var(--navy); text-transform:uppercase; letter-spacing:.1em; font-size:1rem">🗳 On the Ballot</h2>
+<h2 style="color:var(--navy); text-transform:uppercase; letter-spacing:.1em; font-size:1rem"><%- ic('vote') %> On the Ballot</h2>
 <% if (!open.length) { %>
   <div class="card"><div class="body"><p class="muted" style="margin:0">Nothing on the ballot. The republic rests.</p></div></div>
 <% } %>
@@ -42,7 +42,7 @@
         and the card face stays clean: the question, the quorum line, your
         buttons. %>
     <details class="ledger-history">
-      <summary>🗳 See the votes — <%= v.yes %> yes / <%= v.no %> no</summary>
+      <summary><%- ic('vote') %> See the votes — <%= v.yes %> yes / <%= v.no %> no</summary>
       <div style="padding:.55rem .2rem 0">
     <div class="tally-bar" title="<%= v.yes %> yes / <%= v.no %> no">
       <% const tot = Math.max(v.cast, 1); %>
@@ -72,7 +72,7 @@
       <% if (v.myChoice) { %>
         <span class="muted">You voted <b><%= v.myChoice.toUpperCase() %></b> — change it above, or</span>
         <form class="asis" method="post" action="/votes/<%= v.id %>/rescind">
-          <button class="btn small ghost" type="submit" title="Withdraw your ballot — back to not-voted">↩ Withdraw my vote</button>
+          <button class="btn small ghost" type="submit" title="Withdraw your ballot — back to not-voted"><%- ic('undo') %> Withdraw my vote</button>
         </form>
       <% } %>
       <%# WITHDRAW THE MEASURE (catalog 10) — proposer only, and only before
@@ -90,12 +90,12 @@
         </details>
         <form class="asis" method="post" action="/votes/<%= v.id %>/withdraw"
               onsubmit="return confirm('Pull this measure off the ballot? It disappears — you can always propose it again.')">
-          <button class="btn small ghost" type="submit" title="Take your question off the ballot — nobody has voted on it yet">🗑 Withdraw the measure</button>
+          <button class="btn small ghost" type="submit" title="Take your question off the ballot — nobody has voted on it yet"><%- ic('trash') %> Withdraw the measure</button>
         </form>
       <% } %>
     </div>
     <details class="ledger-history" <%= v.comments.length ? '' : '' %>>
-      <summary>💬 <%= v.comments.length %> comment<%= v.comments.length === 1 ? '' : 's' %> — talk your talk</summary>
+      <summary><%- ic('chat') %> <%= v.comments.length %> comment<%= v.comments.length === 1 ? '' : 's' %> — talk your talk</summary>
       <div style="padding:.7rem 1rem">
         <% for (const c of v.comments) { %>
           <p style="margin:.35rem 0"><b style="color:var(--gold-bright)"><%= c.name %></b>
@@ -113,7 +113,7 @@
 <% } %>
 
 <% if (closed.length) { %>
-<h2 style="color:var(--navy); text-transform:uppercase; letter-spacing:.1em; font-size:1rem; margin-top:2rem">📜 Past Measures</h2>
+<h2 style="color:var(--navy); text-transform:uppercase; letter-spacing:.1em; font-size:1rem; margin-top:2rem"><%- ic('scroll') %> Past Measures</h2>
 <% for (const v of closed) { %>
 <div class="card vote-card" id="vote-<%= v.id %>">
   <h2><%= v.question %> <span class="badge <%= v.passed ? 'open' : 'closed' %>"><%= v.passed ? 'PASSED' : 'FAILED' %></span></h2>
@@ -139,7 +139,7 @@
       <% } %>
     </div>
     <details class="ledger-history" <%= v.comments.length ? '' : '' %>>
-      <summary>💬 <%= v.comments.length %> comment<%= v.comments.length === 1 ? '' : 's' %> — talk your talk</summary>
+      <summary><%- ic('chat') %> <%= v.comments.length %> comment<%= v.comments.length === 1 ? '' : 's' %> — talk your talk</summary>
       <div style="padding:.7rem 1rem">
         <% for (const c of v.comments) { %>
           <p style="margin:.35rem 0"><b style="color:var(--gold-bright)"><%= c.name %></b>
@@ -158,12 +158,12 @@
 <% } %>
 
 <div id="punishments" style="margin-top:2.2rem">
-  <h2 style="color:var(--navy); text-transform:uppercase; letter-spacing:.1em; font-size:1rem; text-align:center">☠️ Last-Place Punishment Wall</h2>
+  <h2 style="color:var(--navy); text-transform:uppercase; letter-spacing:.1em; font-size:1rem; text-align:center"><%- ic('skull') %> Last-Place Punishment Wall</h2>
   <p class="page-sub">Pitch a punishment for whoever finishes last. One vote each — change it as often as you like, until it locks at the start of the season.</p>
 
   <% if (punishmentsLocked) { %>
     <div class="turn-banner" style="max-width:680px; margin:0 auto 1rem">
-      🔒 <b>LOCKED.</b> The people have spoken<% const winner = punishments.find(pn => pn.leading); %><% if (winner) { %>:
+      <%- ic('lock') %> <b>LOCKED.</b> The people have spoken<% const winner = punishments.find(pn => pn.leading); %><% if (winner) { %>:
       <b>"<%= winner.text %>"</b> awaits whoever finishes last.<% } %>
     </div>
   <% } else { %>
@@ -208,7 +208,7 @@
                 </form>
                 <% if (pn.myPick) { %>
                   <form class="asis" method="post" action="/punishments/rescind">
-                    <button class="btn small ghost" type="submit" title="Withdraw your punishment vote">↩</button>
+                    <button class="btn small ghost" type="submit" title="Withdraw your punishment vote"><%- ic('undo') %></button>
                   </form>
                 <% } %>
               <% } else if (pn.myPick) { %><span class="badge gold">your pick</span><% } %>

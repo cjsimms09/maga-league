@@ -129,6 +129,9 @@ const ck = (n, c, d) => { c ? (pass++, console.log('PASS ' + n)) : (fail++, cons
     const tp = path.join(ROOT, 'views', 'lineup.ejs');
     const tpl = fs.readFileSync(tp, 'utf8').replace(/<%-\s*include\([^%]+%>/g, '');
     const out = ejs.render(tpl, {
+    // `ic` is an APP local (server-app.js) — this test renders the template
+    // directly, outside Express, so it has to supply what the view needs.
+    ic: require(path.join(ROOT, 'src', 'icons.js')).icon,
       me: { id: 1, name: 'Cory' }, owners: [], tab: 'live', season: { year: 2026 },
       band: { median: 140 }, projSource: 'sleeper', roster: [], matchup: { week: 3 }, weekNo: 3,
       alert: null, posture: null, proof: null, eff: null, myLeak: 0, drill: null,
@@ -147,7 +150,10 @@ const ck = (n, c, d) => { c ? (pass++, console.log('PASS ' + n)) : (fail++, cons
     ck('  and shows the gap in the copy so the tap is informed',
       /\$6/.test(out.slice(out.indexOf('lo-override'))));
     ck('  a near-indifferent week says the override costs about nothing', (() => {
-      const o2 = ejs.render(tpl, { me: { id: 1 }, owners: [], tab: 'live', season: { year: 2026 },
+      const o2 = ejs.render(tpl, {
+    // `ic` is an APP local (server-app.js) — this test renders the template
+    // directly, outside Express, so it has to supply what the view needs.
+    ic: require(path.join(ROOT, 'src', 'icons.js')).icon, me: { id: 1 }, owners: [], tab: 'live', season: { year: 2026 },
         band: { median: 140 }, projSource: 's', roster: [], matchup: { week: 3 }, weekNo: 3, alert: null,
         posture: null, proof: null, eff: null, myLeak: 0, drill: null, configured: true, logged: false,
         overrode: false, sent: false,

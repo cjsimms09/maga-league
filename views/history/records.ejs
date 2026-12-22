@@ -25,7 +25,7 @@
   <%- include('_subnav', { active: 'records' }) %>
 
   <div class="card">
-    <h2>👑 The Dynasty Tracker <span class="sub">titles, all time</span></h2>
+    <h2><%- ic('crown') %> The Dynasty Tracker <span class="sub">titles, all time</span></h2>
     <div class="body">
       <% const maxTitles = dynasty.length ? dynasty[0].n : 1; %>
       <div class="dynasty-ladder">
@@ -33,7 +33,7 @@
           <div class="dyn-row<%= i === 0 ? ' dyn-top' : '' %>">
             <span class="dyn-name"><%= d.name %> <span class="flag"><%= flag(d.name) %></span><% if (d.name === 'Marian') { %><a class="aster" href="/history#asterisk">*</a><% } %></span>
             <span class="dyn-crowns" aria-label="<%= d.n %> titles">
-              <% for (let k = 0; k < full; k++) { %>👑<% } %><% if (half) { %><span class="dyn-half">👑</span><% } %>
+              <% for (let k = 0; k < full; k++) { %>👑<% } %><% if (half) { %><span class="dyn-half"><%- ic('crown') %></span><% } %>
             </span>
             <span class="dyn-count"><%= d.n % 1 ? d.n.toFixed(1) : d.n %> <span class="muted">ring<%= d.n === 1 ? '' : 's' %></span></span>
           </div>
@@ -74,7 +74,7 @@
   </div>
 
   <div class="card">
-    <h2>🃏 Weird &amp; Unique <span class="sub">auto-detected absurdities</span></h2>
+    <h2><%- ic('card') %> Weird &amp; Unique <span class="sub">auto-detected absurdities</span></h2>
     <div class="body">
       <% if (R.weird.lastBeatFirst.length) { %>
         <p style="color:#cdd3e2"><b>Last beat first:</b>
@@ -93,7 +93,7 @@
   </div>
 
   <div class="card">
-    <h2>🏈 The Franchises <span class="sub">one page each — the same ten men</span></h2>
+    <h2><%- ic('football') %> The Franchises <span class="sub">one page each — the same ten men</span></h2>
     <div class="body">
       <div class="season-grid">
         <% for (const name of Object.keys(A.owners)) { const o = A.owners[name]; %>

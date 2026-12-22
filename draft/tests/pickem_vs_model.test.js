@@ -112,8 +112,9 @@ const ck = (n, c, d) => { c ? (pass++, console.log('PASS  ' + n))
     const cookie = login.headers.getSetCookie().map(s => s.split(';')[0]).join('; ');
     const html = await (await fetch(base + '/pickem', { headers: { cookie } })).text();
 
+    // 🤖 is an SVG icon now (src/icons.js); the SENTENCE is the contract.
     ck('the slate is locked (season_start is long past) and the model reveal fires',
-      /🤖 the model took/.test(html), (html.match(/🤖[^<]*/g) || []).slice(0, 3));
+      /the model took/.test(html), (html.match(/the model took[^<]*/g) || []).slice(0, 3));
 
     const seasonYear = String(H.currentSeason(await store.get('seasons')).year);
     const mDoc = await getDoc(`pickem-model:${seasonYear}:3`, null);

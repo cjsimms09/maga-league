@@ -14,7 +14,7 @@
 
   <!-- NAME LINEAGE -->
   <div class="card">
-    <h2>🏷️ The Names <span class="sub">what this league has been called</span></h2>
+    <h2><%- ic('tag') %> The Names <span class="sub">what this league has been called</span></h2>
     <div class="body">
       <div class="amend">
         <% for (const n of L.nameLineage) { %>
@@ -34,7 +34,7 @@
 
   <!-- BUY-IN LADDER + AMENDMENT LEDGER -->
   <div class="card">
-    <h2>📜 The Chronicle of Amendments <span class="sub">what changed, and what it cost</span></h2>
+    <h2><%- ic('scroll') %> The Chronicle of Amendments <span class="sub">what changed, and what it cost</span></h2>
     <div class="body">
       <p style="color:var(--muted); margin:0 0 .6rem;">The buy-in has climbed every
         step of the way, and the German has objected at every step, as is tradition:</p>
@@ -62,7 +62,7 @@
 
   <!-- PAYOUT REVISIONS -->
   <div class="card">
-    <h2>💵 Payout-Structure Revisions <span class="sub">the purse, re-cut</span></h2>
+    <h2><%- ic('money') %> Payout-Structure Revisions <span class="sub">the purse, re-cut</span></h2>
     <div class="body chron-scroll">
       <table class="ledger">
         <thead><tr><th>From</th><th>Pot</th><th>Playoffs (1–4)</th><th>Reg. season (1st / 2nd)</th></tr></thead>
@@ -83,7 +83,7 @@
 
   <!-- THE ROLLS — champions with buy-in AND winnings -->
   <div class="card">
-    <h2>👑 The Rolls <span class="sub">champions in order — and what the ring paid</span></h2>
+    <h2><%- ic('crown') %> The Rolls <span class="sub">champions in order — and what the ring paid</span></h2>
     <div class="body chron-scroll">
       <table class="ledger">
         <thead><tr><th>Year</th><th class="name">Champion</th><th>Buy-in</th><th>Title paid</th></tr></thead>
@@ -107,7 +107,7 @@
 
   <!-- MATTERS PRESENTLY BEFORE THE LEAGUE -->
   <div class="card">
-    <h2>🗳️ Matters Presently Before the League <span class="sub">the 2027 votes</span></h2>
+    <h2><%- ic('vote') %> Matters Presently Before the League <span class="sub">the 2027 votes</span></h2>
     <div class="body">
       <ul style="margin:0; padding-left:1.1rem; color:#cdd3e2;">
         <% for (const v of A.votesPending) { %><li><%= v %></li><% } %>

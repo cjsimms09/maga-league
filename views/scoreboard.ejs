@@ -13,7 +13,7 @@
   const fmt = n => n == null ? '—' : n.toFixed(1);
 %>
 
-<h1 class="page-title">🏈 This Week <span class="sub" style="font-weight:600">Week <%= weekNo %> — every game</span></h1>
+<h1 class="page-title"><%- ic('football') %> This Week <span class="sub" style="font-weight:600">Week <%= weekNo %> — every game</span></h1>
 
 <%# ── Week navigation — any past week's finals, any upcoming week's preview. %>
 <%- include('partials/_week_strip', { base: '/scoreboard', cur: weekNo, view: weekNo, regWeeks: (typeof regWeeks !== 'undefined' && regWeeks) || 14 }) %>
@@ -24,14 +24,14 @@
     panel while it's actually worth a tap; gone the rest of the week. %>
 <% if (typeof gameNight !== 'undefined' && gameNight) { %>
   <a class="gn-banner" href="/watch">
-    <span class="gn-banner-ico">📺</span>
+    <span class="gn-banner-ico"><%- ic('tv') %></span>
     <span class="gn-banner-txt"><b>What to Watch is live</b><span class="gn-banner-sub">the sweat meter, who's got the $100, what's on the line</span></span>
     <span class="gn-banner-cue">→</span>
   </a>
 <% } else { %>
   <%# the quiet-week door to the same page (site review 09-02, item 8): the
       sweat board is worth a tap any day there are projections %>
-  <p class="muted" style="text-align:center; margin:.2rem 0 .6rem; font-size:.82rem"><a href="/watch">📺 What to Watch — the sweat board, who's got the $100 →</a></p>
+  <p class="muted" style="text-align:center; margin:.2rem 0 .6rem; font-size:.82rem"><a href="/watch"><%- ic('tv') %> What to Watch — the sweat board, who's got the $100 →</a></p>
 <% } %>
 
 <%# ── RECORDS WATCH — chips only when someone is playing into the book.
@@ -40,7 +40,7 @@
 <% if (_rc.length) { %>
   <div class="rec-watch" role="region" aria-label="Records watch">
     <% for (const ch of _rc) { %>
-      <div class="rec-watch-chip <%= ch.level %>"><span class="tag">📚</span><span><b>Records watch:</b> <%= ch.text %></span></div>
+      <div class="rec-watch-chip <%= ch.level %>"><span class="tag"><%- ic('book') %></span><span><b>Records watch:</b> <%= ch.text %></span></div>
     <% } %>
   </div>
 <% } %>
@@ -57,7 +57,7 @@
   <%# the $100 race — invisible on a normal scoreboard, 37.5% of the pot ───────── %>
   <% if (whRace) { const bar = Math.max(4, Math.min(100, Math.round((whRace.top / (whBand && whBand.median ? whBand.median : whRace.top)) * 100))); %>
     <div class="sb-wh">
-      <div class="sb-wh-top"><span>🎯 <b>The Weekly $100</b></span>
+      <div class="sb-wh-top"><span><%- ic('target') %> <b>The Weekly $100</b></span>
         <span class="sb-wh-lead"><%= whRace.leaderName %><%- goat(whRace.leaderId) %> leads · <b><%= fmt(whRace.top) %></b></span></div>
       <div class="bar"><i style="width:<%= bar %>%"></i></div>
       <div class="sb-wh-foot muted"><% if (whBand && whBand.median) { %>typically <b><%= Math.round(whBand.median) %></b> wins the week<% } %> — still up for grabs in every live game</div>
@@ -97,10 +97,10 @@
         <div class="sb-detail">
           <%# Side-bet money riding on this exact game — gold only when it's YOURS. %>
           <% if (c.wager) { %><span class="sb-chip money<%= c.wager.mine ? ' mine' : '' %>" title="<%= c.wager.pairs.join(' · ') %>">💰 <%= money(c.wager.total) %> riding<%= c.wager.mine ? ' — you\'re in it' : ' (' + c.wager.pairs.join(', ') + ')' %></span><% } %>
-          <% if (c.split && c.split.total) { %><span class="sb-chip">🗳️ <%= c.split.line %></span><% } %>
-          <% if (c.inWHRace) { %><span class="sb-chip hot">🎯 in the $100 race</span><% } %>
-          <% if (c.worth) { %><span class="sb-chip">🎟️ worth <b><%= c.worth.swing %>%</b> to <%= c.worth.name %>'s playoff odds</span><% } %>
-          <% if (c.po) { for (const side of [['a',g.a],['b',g.b]]) { const p = c.po[side[0]]; if (p && p.status === 'clinched') { %><span class="sb-chip in">🔒 <%= side[1].name %> clinched</span><% } else if (p && p.status === 'eliminated') { %><span class="sb-chip out">❌ <%= side[1].name %> out</span><% } } } %>
+          <% if (c.split && c.split.total) { %><span class="sb-chip"><%- ic('vote') %> <%= c.split.line %></span><% } %>
+          <% if (c.inWHRace) { %><span class="sb-chip hot"><%- ic('target') %> in the $100 race</span><% } %>
+          <% if (c.worth) { %><span class="sb-chip"><%- ic('ticket') %> worth <b><%= c.worth.swing %>%</b> to <%= c.worth.name %>'s playoff odds</span><% } %>
+          <% if (c.po) { for (const side of [['a',g.a],['b',g.b]]) { const p = c.po[side[0]]; if (p && p.status === 'clinched') { %><span class="sb-chip in"><%- ic('lock') %> <%= side[1].name %> clinched</span><% } else if (p && p.status === 'eliminated') { %><span class="sb-chip out"><%- ic('x') %> <%= side[1].name %> out</span><% } } } %>
           <% if (c.sweat) { %><span class="sb-chip sweat"><%= c.sweat.icon %> <%= c.sweat.leader ? c.sweat.leader + ' up ' + c.sweat.margin : c.sweat.word %></span><% } %>
         </div>
         <div class="sb-open muted"><%= mine(g) ? 'Open your matchup →' : 'Watch this game →' %></div>
@@ -118,11 +118,11 @@
 <%- include('partials/money-line') %>
 
 <p style="text-align:center; margin-top:1rem">
-  <a class="btn navy" href="/pickem">🗳️ Pick'em</a>
+  <a class="btn navy" href="/pickem"><%- ic('vote') %> Pick'em</a>
   <%# Races is out of the top nav (nav-consolidation map, ROUTES.md 08-18,
       A-approved) — a real page, boxed here since it's league-wide standings
       movement, the same cadence as this page. %>
-  <a class="btn navy" href="/races">🏁 The Races</a>
-  <a class="btn navy" href="/">🏛 League Office</a>
+  <a class="btn navy" href="/races"><%- ic('flagRace') %> The Races</a>
+  <a class="btn navy" href="/"><%- ic('bank') %> League Office</a>
 </p>
 <%- include('partials/footer') %>

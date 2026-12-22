@@ -21,7 +21,7 @@
     </div>
     <div style="text-align:right;">
       <% if (titles.length) { %>
-        <div class="rings">👑 <%= titles.map(t => t.year + (t.co_championship ? '*' : '')).join(' · ') %></div>
+        <div class="rings"><%- ic('crown') %> <%= titles.map(t => t.year + (t.co_championship ? '*' : '')).join(' · ') %></div>
       <% } else { %>
         <div style="color:var(--muted)">No titles. Yet.</div>
       <% } %>
@@ -41,7 +41,7 @@
   </div>
 
   <div class="card">
-    <h2>📅 Year by Year <span class="sub">the box-score era</span></h2>
+    <h2><%- ic('calendar') %> Year by Year <span class="sub">the box-score era</span></h2>
     <div class="body chron-scroll">
       <table class="ledger">
         <thead><tr><th>Year</th><th class="name">Team</th><th>W-L</th><th>PF</th><th>PA</th><th>Eff%</th><th>Finish</th></tr></thead>
@@ -73,7 +73,7 @@
       was any way for a reader to know they were being asked two questions, one
       tap apart. %>
   <div class="card">
-    <h2>⚔️ Head to Head <span class="sub">regular season · tap a row for every meeting, playoffs included</span></h2>
+    <h2><%- ic('versus') %> Head to Head <span class="sub">regular season · tap a row for every meeting, playoffs included</span></h2>
     <div class="body chron-scroll">
       <table class="ledger h2h-grid">
         <thead><tr><th class="name">Opponent</th><th>W</th><th>L</th><th title="Regular-season meetings only — weeks 1–15. The rivalry page behind each row counts the playoff games too.">Record</th><th></th></tr></thead>
@@ -97,7 +97,7 @@
 
   <% if (o.money && o.money.by_year) { %>
   <div class="card">
-    <h2>💰 Money Ledger <span class="sub">every year, every dollar</span></h2>
+    <h2><%- ic('money') %> Money Ledger <span class="sub">every year, every dollar</span></h2>
     <div class="body chron-scroll">
       <table class="ledger">
         <thead><tr><% for (const y of Object.keys(o.money.by_year).sort()) { %><th><%= String(y).slice(2) %></th><% } %><th>Career</th></tr></thead>

@@ -16,7 +16,7 @@
   <%# ── THE DISPATCHES — the awards, power polls and vault callbacks the site issued ── %>
   <% if (dispatches.length) { %>
     <div class="card" style="margin-bottom:1.2rem">
-      <h2>📣 The Dispatches <span class="sub"><%= dispatches.length %> from <%= year %></span></h2>
+      <h2><%- ic('megaphone') %> The Dispatches <span class="sub"><%= dispatches.length %> from <%= year %></span></h2>
       <div class="body">
         <ul class="vault-dispatches">
           <% for (const d of dispatches) { %>
@@ -36,7 +36,7 @@
   <%# ── THE TRASH TALK — every thread, every week, attributed and permanent ── %>
   <% if (weeks.length) { %>
     <div class="card">
-      <h2>🗣️ Trash Talk <span class="sub"><%= total %> post<%= total === 1 ? '' : 's' %>, welded to the game they were said about</span></h2>
+      <h2><%- ic('chat') %> Trash Talk <span class="sub"><%= total %> post<%= total === 1 ? '' : 's' %>, welded to the game they were said about</span></h2>
       <div class="body">
         <% for (const wk of weeks) { %>
           <div class="vault-week">

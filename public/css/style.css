@@ -112,7 +112,6 @@ a { color: var(--gold); }
   text-transform: uppercase;
 }
 .stars { color: var(--gold); letter-spacing: .55em; font-size: .68rem; opacity: .85; }
-.masthead .flag { font-size: .55em; vertical-align: middle; filter: drop-shadow(0 0 6px rgba(76,133,255,.5)); }
 
 /* ---------- nav ---------- */
 .navbar {
@@ -1136,7 +1135,6 @@ button.is-busy, .btn.is-busy {
    it to two, so it goes when space is tight. */
 @media (max-width: 640px) {
   .masthead.compact h1 { font-size: .98rem; letter-spacing: .02em; }
-  .masthead.compact h1 .flag { display: none; }
   .masthead.compact .eagle { font-size: 1.1rem; }
   .masthead.compact { padding: .6rem 1rem .45rem; }
 }
@@ -3958,6 +3956,15 @@ a.wtw-row.clickable.mine:hover { box-shadow: inset 0 0 0 1px rgba(245,196,69,.35
 .wtw-row.live { border-left-color: #5b6b86; }
 .wtw-row.safe { border-left-color: var(--green); }
 .wtw-row.cooked { border-left-color: var(--red); }
+/* The status glyph was a coloured emoji (🟢🔴🟡), so its colour and the
+   row's colour were two unrelated decisions that happened to agree. The
+   icon takes `currentColor`, so there is now ONE definition of what
+   'cooked' looks like and it cannot drift. */
+.wtw-icon { color: var(--muted); }
+.wtw-row.flip .wtw-icon { color: #96681c; }
+.wtw-row.sweat .wtw-icon { color: #8a5f14; }
+.wtw-row.safe .wtw-icon { color: #0d7a44; }
+.wtw-row.cooked .wtw-icon { color: var(--red); }
 .wtw-row.mine { box-shadow: inset 0 0 0 1px rgba(245,196,69,.35); }
 .wtw-top { display: flex; align-items: center; gap: .5rem; }
 .wtw-icon { font-size: 1.1rem; }
@@ -4024,11 +4031,21 @@ table.roll tbody tr:hover td, table.roll tr:hover td{ background:rgba(12,26,43,.
 .masthead h1 .gold{ color:var(--red); }
 .masthead .tagline{ color:var(--muted); }
 .masthead .eagle{ filter:none; }
-.masthead .flag{ filter:none; }
 .masthead .stars{ color:var(--gold); }
-/* the tricolor accent that marks the brand as a deliberate design choice */
-.masthead::after{ display:block !important; content:""; height:3px; margin-top:.6rem;
-  background:linear-gradient(90deg,var(--red) 33%,#fff 33% 66%,var(--navy) 66%); border-radius:2px; }
+/* The tricolor accent that marks the brand as a deliberate design choice.
+   ⚠️ ITS MIDDLE THIRD WAS #fff ON A #fff PAGE (fixed 2026-12-22), so what
+   rendered was not a tricolor rule — it was TWO DISCONNECTED BARS with a hole
+   between them, which is exactly what it looked like in every screenshot and
+   is why it read as an accident rather than a mark. Gold is the league's own
+   third colour and it is visible on paper. */
+.masthead::after{ display:block !important; content:""; height:3px; margin:.55rem auto 0;
+  width:min(360px, 62%);
+  background:linear-gradient(90deg,var(--red) 0 33.34%,var(--gold) 33.34% 66.67%,var(--navy) 66.67% 100%);
+  border-radius:2px; }
+/* The masthead was 23% of a phone viewport and a fifth of a laptop one before
+   a single word of content. Tightened; the wordmark is not the product. */
+.masthead{ padding:1.15rem 1rem .75rem; }
+.masthead .tagline{ margin-top:.25rem; font-size:.72rem; letter-spacing:.11em; }
 
 /* top nav (desktop) — light bar */
 .navbar{ background:transparent; border-bottom:1px solid var(--line); }
@@ -4797,3 +4814,144 @@ body.warroom-page #tier-cliff-wrap { display: none !important; }
     font-size: 0.76rem;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE ICON SET (src/icons.js) — Cory, 2026-12-22: "make whole design of
+   website look more professional and clean like an actual professional site."
+
+   Measured: 840 emoji across 88 files, 286 of them on member views doing
+   ICON work — first thing inside a heading, button, chip or nav item. Emoji
+   fail three ways that are not taste: they are a different picture on every
+   device, they ignore `color` so a gold heading gets an icon in somebody
+   else's palette, and their metrics are not the text's, which is why headings
+   across this site sat a pixel or two out from each other for no visible
+   reason.
+
+   One rule here, and it is the reason the whole set only needs four lines:
+   an icon is 1em square and inherits `currentColor`, so it is automatically
+   the right SIZE for the text it sits in and the right COLOUR. A gold money
+   heading gets a gold icon. A red alarm gets a red one. No modifier classes,
+   nothing to keep in sync.
+
+   -0.125em is the optical correction: a 1em box centred on the baseline sits
+   visibly high next to lowercase text, because the box is the full em and the
+   letters are not.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ic {
+  width: 1em; height: 1em;
+  flex: 0 0 auto;
+  vertical-align: -0.125em;
+}
+/* In an all-caps heading the cap height fills more of the em, so the same 1em
+   icon reads SMALL beside it. Headings and buttons get a touch more. */
+.card > h2 .ic,
+h1.page-title .ic,
+.btn .ic,
+.tabbar .ic,
+.nav .ic { width: 1.08em; height: 1.08em; vertical-align: -0.16em; }
+/* An icon alone in a button or chip has no text to sit beside, so the optical
+   lift is wrong there. */
+.ic-only > .ic { vertical-align: middle; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NEEDS YOU — one panel (Cory, 2026-12-22)
+
+   The home page opened with SIX attention-grabbers in five visual styles
+   before a word of content: two announcement bars, a "Needs You" card, a
+   `todo-strip` ALSO LABELLED "Needs you" directly beneath it, the dispatch,
+   two navigation cards and the contact nag. The two "Needs you" components
+   were the same thing written twice. They are one list now, and everything
+   in the alert band shares one border rule, one radius and one rhythm, so
+   the column reads as a system rather than five decisions.
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* ⚠️ AN ICON IN A CARD HEADING IS ITS OWN FLEX ITEM, AND `.card > h2` IS
+   `justify-content: space-between` — so the moment the icons landed, every
+   heading went ICON ... far left ... TITLE ... centred ... SUB far right.
+   Caught in a screenshot, not in any test: the markup was right and the
+   layout was nonsense.
+
+   Scoped with :has() to headings that actually carry an icon, which by
+   construction is the member site only — the war room's headings still use
+   emoji, which live INSIDE the text node and so were never a second flex
+   item. Nothing here reaches the draft tool. */
+.card > h2:has(> .ic) { justify-content: flex-start; }
+.card > h2:has(> .ic) > .sub { margin-left: auto; text-align: right; }
+.card > h2:has(> .ic) > :last-child:not(.ic):not(.sub) { margin-left: auto; }
+
+/* ONE accent per card, not two: `.card > h2::before` already paints the left
+   bar, so a `border-left` here read as a second, thicker, differently-coloured
+   stripe outside the first. */
+.card.needs-you > h2::before { background: var(--red); }
+
+.ny-row {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .6rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.ny-row:last-child { border-bottom: 0; }
+.ny-row.urgent { background: rgba(185, 28, 28, .04); }
+.ny-main {
+  display: flex; align-items: center; gap: .65rem;
+  flex: 1 1 auto; min-width: 0;
+  text-decoration: none; color: inherit;
+}
+.ny-ico { color: var(--muted); display: inline-flex; font-size: 1.05rem; }
+.ny-row.urgent .ny-ico { color: var(--red); }
+.ny-text { flex: 1 1 auto; min-width: 0; }
+.ny-act { flex: 0 0 auto; }
+.ny-act .btn.small { padding: .3rem .6rem; font-size: .82rem; }
+.ny-cue {
+  flex: 0 0 auto; white-space: nowrap;
+  font-weight: 700; text-decoration: none; color: var(--muted);
+}
+.ny-main:hover + .ny-cue, .ny-cue:hover { color: var(--navy); }
+
+/* The contact nag keeps its inputs — it is an action, not a notice — but it
+   stops being a sixth visual language. */
+.contact-nag {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE ALERT BAND — one region, one width, one style (Cory, 2026-12-22)
+
+   The announcements were FULL-BLEED while every other thing on the page sits
+   in the 1100px column, so the page opened with two edge-to-edge bars and then
+   stepped inward — a width change where no section change happened, which is
+   what made the top of the page read as pieces rather than a page.
+
+   They now sit in the column, wear the same border, radius and left accent as
+   the Needs You panel beneath them, and the whole band shares one vertical
+   rhythm so nothing collides with the label of the thing below it.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.alert-region {
+  max-width: 1100px;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+  display: flex; flex-direction: column; gap: .5rem;
+}
+.alert-region .alert-banner {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+.alert-region .alert-banner .tag {
+  display: inline-flex; align-items: center;
+  color: var(--muted);
+  font-size: 1rem;              /* the tag holds an icon, not a word */
+  letter-spacing: 0;
+}
+.alert-region .alert-banner.alert-urgent .tag { color: var(--red); }
+.alert-region .alert-banner.alert-warning .tag { color: var(--gold); }
+.alert-region details > summary { padding: .35rem 1rem; color: var(--muted); font-size: .82rem; }
+
+/* VERTICAL RHYTHM. The Dispatch's kicker label sat flush against the bottom
+   edge of the card above it, because the card carried the margin and the
+   kicker carried none. One step between blocks in the band. */
+.needs-you { margin-bottom: 1.1rem; }
+.dispatch-region { margin-top: 1.1rem; }
+.contact-nag { margin: 1.1rem 0; }

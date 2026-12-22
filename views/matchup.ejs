@@ -20,7 +20,7 @@
   }
 %>
 
-<h1 class="page-title">⚔️ The Matchup <span class="sub" style="font-weight:600">Week <%= weekNo %></span></h1>
+<h1 class="page-title"><%- ic('versus') %> The Matchup <span class="sub" style="font-weight:600">Week <%= weekNo %></span></h1>
 
 <%# ── Week navigation — this week, any past week, the upcoming schedule.
     "When do I play Michael again" lives on this site now, not on Sleeper. %>
@@ -29,7 +29,7 @@
 <%# ── Pick'em hook — the whole league's games, one tap away ─────────────────── %>
 <% if (typeof pickem !== 'undefined' && pickem && pickem.games) { %>
   <a class="pk-strip" href="/pickem">
-    <span class="tag" style="font-size:1.3rem">🗳️</span>
+    <span class="tag" style="font-size:1.3rem"><%- ic('vote') %></span>
     <span class="pk-strip-txt">
       <% if (pickem.locked) { %>
         <b>Week <%= pickem.weekNo %> picks are locked.</b>
@@ -50,7 +50,7 @@
     08-18, A-approved): a real page, a real route, boxed where Cory
     actually looks for it mid-slate instead of behind a tab. ─────────── %>
 <a class="pk-strip" href="/watch">
-  <span class="tag" style="font-size:1.3rem">📺</span>
+  <span class="tag" style="font-size:1.3rem"><%- ic('tv') %></span>
   <span class="pk-strip-txt">
     <b>What to Watch</b>
     <span class="pk-strip-sub">The sweat meter — who's got the $100, what's on the line, across the whole slate →</span>
@@ -63,7 +63,7 @@
     reported. Same handler, both doors. %>
 <% if (typeof betFail !== 'undefined' && betFail) { %>
   <div class="alert-banner" style="margin-bottom:1rem; border-color:rgba(212,36,47,.55)">
-    <span class="tag">⚠️</span><span><b>That bet wasn't created.</b> <%= betFail %></span>
+    <span class="tag"><%- ic('alert') %></span><span><b>That bet wasn't created.</b> <%= betFail %></span>
   </div>
 <% } %>
 <% if (sent) { %>
@@ -71,13 +71,13 @@
       Rich · $25", not "Saved.") — sent_amt comes from member.js's propose
       route, set only on a real success. %>
   <div class="alert-banner" style="margin-bottom:1rem; border-color:rgba(74,222,128,.5)">
-    <span class="tag">✅</span><span>Bet sent<% if (opp) { %> to <b><%= opp.name %></b><% } %><% if (typeof sentAmt !== 'undefined' && sentAmt) { %> · <b><%= money(Number(sentAmt)) %></b><% } %>. It's in the ledger as <b>OPEN</b> —
+    <span class="tag"><%- ic('checkCircle') %></span><span>Bet sent<% if (opp) { %> to <b><%= opp.name %></b><% } %><% if (typeof sentAmt !== 'undefined' && sentAmt) { %> · <b><%= money(Number(sentAmt)) %></b><% } %>. It's in the ledger as <b>OPEN</b> —
     it locks in once they accept, and closes at kickoff. You'll both see who won.</span>
   </div>
 <% } %>
 <% if (late) { %>
   <div class="alert-banner alert-warning" style="margin-bottom:1rem">
-    <span class="tag">⏰</span><span>Too late — that game already started, so the bet couldn't be accepted. Nobody's money moved.</span>
+    <span class="tag"><%- ic('clock') %></span><span>Too late — that game already started, so the bet couldn't be accepted. Nobody's money moved.</span>
   </div>
 <% } %>
 
@@ -126,7 +126,7 @@
       </div>
     </div>
     <% if (typeof defendingChamps !== 'undefined' && defendingChamps.indexOf(opp.name) !== -1) { %>
-      <p class="mu-champ-note">👑 You're playing the champ — <b><%= opp.name %></b> is defending the <%= reigningYear %> title. Knock the crown off.</p>
+      <p class="mu-champ-note"><%- ic('crown') %> You're playing the champ — <b><%= opp.name %></b> is defending the <%= reigningYear %> title. Knock the crown off.</p>
     <% } %>
     <% if (!live) { %>
       <p class="muted" style="text-align:center; margin:.7rem 0 0; font-size:.76rem">
@@ -189,7 +189,7 @@
        : Math.floor(Math.max(0, pctSpan(wT)[0] - pctSpan(lT)[1]));
      const tiny = stakes.swing < 0.005 || s < 1; %>
   <div class="stakes-line">
-    <span class="tag">🎟️</span>
+    <span class="tag"><%- ic('ticket') %></span>
     <span>What this is worth: a win puts you at <b class="pos"><%= wT %></b> to make the playoffs, a loss drops you to <b class="neg"><%= lT %></b><% if (tiny) { %> — barely a swing either way<% } else { %> — <%= readable ? 'a' : 'at least a' %> <b><%= s %>-point</b> swing<% } %>.
       <span class="muted" style="font-size:.74rem">(estimate — record + points, until the model lands)</span></span>
   </div>
@@ -197,7 +197,7 @@
 
 <%# ── HEAD TO HEAD — the centrepiece ───────────────────────────────────────── %>
 <div class="card h2h-card" style="margin-bottom:1.2rem">
-  <h2>📈 Head to Head <span class="sub">all-time, since the Sleeper era (2023)</span></h2>
+  <h2><%- ic('trendUp') %> Head to Head <span class="sub">all-time, since the Sleeper era (2023)</span></h2>
   <div class="body">
     <%# A ZERO IS ONLY A ZERO IF WE COULD LOOK. `recordKnown` is false when one
         of these two could not be placed in the box-score archive at all — a
@@ -253,7 +253,7 @@
       send). The finding stands only for the FULL builder, which correctly
       lives in The Book; nothing to add here. Recorded so the spec's item 22
       doesn't send someone to build a duplicate. %>
-  <h2>🤝 Bet <%= opp.name %> on it <span class="sub">straight up, this week</span></h2>
+  <h2><%- ic('handshake') %> Bet <%= opp.name %> on it <span class="sub">straight up, this week</span></h2>
   <div class="body">
     <%# Already-placed bet on this game — show the standing wager so you don't
         double-bet, and link to the tab where you act on it. %>
@@ -270,11 +270,11 @@
        } %>
     <% if (_active) { %>
       <a class="mu-bet-standing<%= _mb.status === 'locked' ? ' on' : '' %>" href="/bank?section=sidebets">
-        <span class="tag">🎟️</span><span><b><%= _mbMsg %></b> <span class="muted"><%= _mbCue %></span></span>
+        <span class="tag"><%- ic('ticket') %></span><span><b><%= _mbMsg %></b> <span class="muted"><%= _mbCue %></span></span>
       </a>
     <% } %>
     <% if (!betWindow.open && !_active) { %>
-      <p class="mu-closed">🔒 <%= betWindow.reason %> Bets on week <%= weekNo %> are closed.</p>
+      <p class="mu-closed"><%- ic('lock') %> <%= betWindow.reason %> Bets on week <%= weekNo %> are closed.</p>
     <% } else if (!_active) { %>
       <form method="post" action="/sidebets" class="inline-form">
         <input type="hidden" name="format" value="prop">
@@ -308,7 +308,7 @@
 
 <%# ── TRASH TALK — welded to this game, permanent, quoted by the chapters later ─ %>
 <div class="card" id="trash" style="margin-bottom:1.2rem">
-  <h2>🗣️ Trash Talk <span class="sub">this game — on the record, forever</span></h2>
+  <h2><%- ic('chat') %> Trash Talk <span class="sub">this game — on the record, forever</span></h2>
   <div class="body">
     <% const _tt = (typeof trash !== 'undefined' && trash) ? trash : []; %>
     <% if (!_tt.length) { %>
@@ -343,7 +343,7 @@
     week. Only truly absent when there's no band at all. %>
 <% if (highBand) { %>
   <div class="card" style="margin-bottom:1.2rem">
-    <h2>🎯 The Weekly High <span class="sub">the $100 band this week</span></h2>
+    <h2><%- ic('target') %> The Weekly High <span class="sub">the $100 band this week</span></h2>
     <div class="body">
       <p style="margin:0"><b><%= highBand.leader != null ? highBand.leader.toFixed(1) : '—' %></b> leads ·
         typical winning score <b><%= highBand.typical != null ? highBand.typical.toFixed(1) : '—' %></b><% if (highBand.mine != null) { %> ·
@@ -352,7 +352,7 @@
   </div>
 <% } else if (whBand && whBand.n) { %>
   <div class="card" style="margin-bottom:1.2rem">
-    <h2>🎯 The Weekly High <span class="sub">the $100 you can also win this week</span></h2>
+    <h2><%- ic('target') %> The Weekly High <span class="sub">the $100 you can also win this week</span></h2>
     <div class="body">
       <%# ONE BAR, ROUNDED ONCE. The bar printed as Math.round(median) while the
           gap was measured off the UNROUNDED median: "typically 148 wins the
@@ -377,7 +377,7 @@
           <% if (toBar != null && toBar > 0) { %>You're <b><%= toBar.toFixed(1) %></b> short of that bar.<% } else if (toBar != null) { %>You're <b>already past</b> the typical winning score — hold on.<% } %>
         </p>
       <% } else { %>
-        <p class="wh-band-note" style="margin:0">🎯 <b>$100</b> to the week's top score, on top of this matchup. The bar, from three seasons: typically <b><%= bar %></b> wins it — range <%= Math.round(whBand.min) %>–<%= Math.round(whBand.max) %>. It comes alive here once games are on.</p>
+        <p class="wh-band-note" style="margin:0"><%- ic('target') %> <b>$100</b> to the week's top score, on top of this matchup. The bar, from three seasons: typically <b><%= bar %></b> wins it — range <%= Math.round(whBand.min) %>–<%= Math.round(whBand.max) %>. It comes alive here once games are on.</p>
       <% } %>
     </div>
   </div>
@@ -400,13 +400,13 @@
      };
      const B = (typeof bench !== 'undefined' && bench) ? bench : null; %>
   <div class="card" style="margin-bottom:1.2rem">
-    <h2>🏈 Starters <span class="sub">your lineup vs theirs, slot by slot<%= showProj ? ' — points vs projection' : '' %></span></h2>
+    <h2><%- ic('football') %> Starters <span class="sub">your lineup vs theirs, slot by slot<%= showProj ? ' — points vs projection' : '' %></span></h2>
     <div class="body tight scroll-x">
       <% if (!S || !S.rows.length) { %>
         <p class="muted" style="margin:0">Lineups appear here once Sleeper posts this week's starters — usually by Sunday morning. Your live score is up top; this fills in slot by slot when the games are set.</p>
       <% } else { %>
         <% if (S.misaligned) { %>
-          <p class="muted" style="margin:0 0 .6rem; font-size:.74rem">⚠️ One slot didn't line up cleanly against the opponent's — showing Sleeper's slot order as-is.</p>
+          <p class="muted" style="margin:0 0 .6rem; font-size:.74rem"><%- ic('alert') %> One slot didn't line up cleanly against the opponent's — showing Sleeper's slot order as-is.</p>
         <% } %>
         <table class="roll mu-starters">
           <tr>
@@ -454,6 +454,6 @@
 
 <p style="text-align:center; margin-top:1rem">
   <a class="btn navy" href="/team?section=week">← Full team &amp; roster</a>
-  <a class="btn navy" href="/scoreboard">🏈 Every game this week</a>
+  <a class="btn navy" href="/scoreboard"><%- ic('football') %> Every game this week</a>
 </p>
 <%- include('partials/footer') %>

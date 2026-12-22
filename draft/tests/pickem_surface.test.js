@@ -113,7 +113,10 @@ const cookieFrom = r => r.headers.getSetCookie().map(s => s.split(';')[0]).join(
   // ── LOCKED: points on the board flip everything ───────────────────────────
   await setWorld(active.map((o, i) => 40 + i));
   html = await page();
-  ck('LOCKED: the chip flips to LOCKED', /bc-state live">🔒 LOCKED/.test(html));
+  // 🔒 is an SVG icon now; the chip's CLASS and its word are the contract.
+  ck('LOCKED: the chip flips to LOCKED',
+    /bc-state live">(?:<svg[^>]*>[\s\S]*?<\/svg>)?\s*LOCKED/.test(html),
+    (html.match(/bc-state [^>]*>[\s\S]{0,160}/) || [])[0]);
   ck('LOCKED: every radio disables', !/type="radio"(?![^>]*disabled)/.test(html));
   ck('LOCKED: the save button is gone', !/id="pk-save-btn"/.test(html));
   ck('LOCKED: the league split goes public ("N of M took X" or "all N took X")',
