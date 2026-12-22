@@ -14,7 +14,7 @@
     "ok": true
    }
   ],
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-22",
   "weeks_span": [
    1,
    18
@@ -47,10 +47,10 @@
    "team"
   ],
   "crosswalk": "nfl_data_py.import_ids() gsis_id -> sleeper_id; unmapped players keyed gsis:<id>, never dropped",
-  "raw_rows": 4725,
-  "kept_player_weeks": 4725,
-  "players": 614,
-  "sleeper_mapped_players": 606,
+  "raw_rows": 5087,
+  "kept_player_weeks": 5087,
+  "players": 618,
+  "sleeper_mapped_players": 610,
   "unmapped_gsis_players": 8
  },
  "weeks": [
@@ -32591,6 +32591,12 @@
      "pos": "WR",
      "team": "TB"
     },
+    "12267": {
+     "pos": "TE",
+     "team": "CHI",
+     "tgt": 1,
+     "tgt_share": 0.0345
+    },
     "12467": {
      "pos": "RB",
      "team": "SF"
@@ -34639,12 +34645,6 @@
      "rush_att": 2,
      "rush_yd": 3,
      "team": "HOU"
-    },
-    "gsis:00-0039843": {
-     "pos": "TE",
-     "team": "CHI",
-     "tgt": 1,
-     "tgt_share": 0.0345
     },
     "gsis:00-0041376": {
      "pos": "RB",
@@ -37403,6 +37403,2880 @@
      "team": "LA",
      "tgt": 3,
      "tgt_share": 0.0882
+    }
+   }
+  },
+  {
+   "week": 15,
+   "players": {
+    "10213": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_td": 1,
+     "rec_yd": 10,
+     "rush_att": 1,
+     "rush_yd": 5,
+     "team": "LV",
+     "tgt": 2,
+     "tgt_share": 0.0909
+    },
+    "10218": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_yd": 24,
+     "team": "HOU",
+     "tgt": 6,
+     "tgt_share": 0.15
+    },
+    "10219": {
+     "pos": "RB",
+     "rush_att": 4,
+     "rush_yd": 15,
+     "team": "JAX"
+    },
+    "10226": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 12,
+     "team": "CIN",
+     "tgt": 2,
+     "tgt_share": 0.05
+    },
+    "10227": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 5,
+     "team": "TB",
+     "tgt": 1,
+     "tgt_share": 0.0333
+    },
+    "10229": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 7,
+     "team": "KC",
+     "tgt": 4,
+     "tgt_share": 0.16
+    },
+    "10231": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 23,
+     "team": "ARI",
+     "tgt": 1,
+     "tgt_share": 0.0256
+    },
+    "10234": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_td": 1,
+     "rec_yd": 44,
+     "team": "LAC",
+     "tgt": 5,
+     "tgt_share": 0.119
+    },
+    "10235": {
+     "pos": "RB",
+     "team": "CHI"
+    },
+    "10236": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 6,
+     "team": "BUF",
+     "tgt": 4,
+     "tgt_share": 0.1481
+    },
+    "10444": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 2,
+     "team": "NO",
+     "tgt": 1,
+     "tgt_share": 0.0294
+    },
+    "10859": {
+     "pos": "TE",
+     "rec": 5,
+     "rec_yd": 13,
+     "team": "DET",
+     "tgt": 8,
+     "tgt_share": 0.3077
+    },
+    "11157": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 6,
+     "team": "CAR",
+     "tgt": 1,
+     "tgt_share": 0.0333
+    },
+    "11168": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 3,
+     "rush_att": 1,
+     "rush_td": 1,
+     "rush_yd": 5,
+     "team": "LA",
+     "tgt": 1,
+     "tgt_share": 0.0357
+    },
+    "11186": {
+     "pos": "RB",
+     "team": "MIA",
+     "tgt": 1,
+     "tgt_share": 0.0833
+    },
+    "11201": {
+     "pos": "TE",
+     "team": "CLE"
+    },
+    "11237": {
+     "pos": "RB",
+     "rush_att": 2,
+     "rush_yd": 3,
+     "team": "DET"
+    },
+    "11280": {
+     "pos": "RB",
+     "team": "SEA"
+    },
+    "11292": {
+     "fum_lost": 1,
+     "pass_att": 36,
+     "pass_td": 2,
+     "pass_yd": 255,
+     "pos": "QB",
+     "rush_att": 2,
+     "rush_yd": 2,
+     "team": "NE"
+    },
+    "11306": {
+     "pos": "WR",
+     "team": "NYG"
+    },
+    "11320": {
+     "pos": "WR",
+     "team": "HOU"
+    },
+    "11370": {
+     "pos": "RB",
+     "rec": 3,
+     "rec_td": 1,
+     "rec_yd": 29,
+     "rush_att": 5,
+     "rush_yd": 25,
+     "team": "GB",
+     "tgt": 3,
+     "tgt_share": 0.0938
+    },
+    "11377": {
+     "pos": "WR",
+     "team": "BUF"
+    },
+    "11435": {
+     "pos": "RB",
+     "rec": 3,
+     "rec_yd": 37,
+     "rush_att": 9,
+     "rush_yd": 49,
+     "team": "SEA",
+     "tgt": 4,
+     "tgt_share": 0.1429
+    },
+    "11506": {
+     "pos": "WR",
+     "team": "NO"
+    },
+    "11510": {
+     "pos": "RB",
+     "team": "DAL"
+    },
+    "11557": {
+     "pass_att": 24,
+     "pass_td": 1,
+     "pass_yd": 235,
+     "pos": "QB",
+     "rush_att": 3,
+     "rush_td": 1,
+     "rush_yd": 34,
+     "team": "PHI"
+    },
+    "11560": {
+     "pass_att": 36,
+     "pass_td": 1,
+     "pass_yd": 391,
+     "pos": "QB",
+     "rec": 1,
+     "rec_yd": 11,
+     "rush_att": 5,
+     "rush_td": 1,
+     "rush_yd": 48,
+     "team": "CHI",
+     "tgt": 1,
+     "tgt_share": 0.0312
+    },
+    "11562": {
+     "pass_att": 35,
+     "pass_int": 1,
+     "pass_td": 1,
+     "pass_yd": 241,
+     "pos": "QB",
+     "rec": 1,
+     "rec_yd": -2,
+     "rush_att": 4,
+     "rush_yd": 14,
+     "team": "NO",
+     "tgt": 1,
+     "tgt_share": 0.0294
+    },
+    "11563": {
+     "pass_att": 42,
+     "pass_int": 2,
+     "pass_td": 3,
+     "pass_yd": 326,
+     "pos": "QB",
+     "rush_att": 4,
+     "team": "DEN"
+    },
+    "11565": {
+     "pass_att": 18,
+     "pass_td": 1,
+     "pass_yd": 133,
+     "pos": "QB",
+     "rush_att": 7,
+     "rush_yd": -8,
+     "team": "NYG"
+    },
+    "11566": {
+     "pass_att": 22,
+     "pass_int": 2,
+     "pass_td": 2,
+     "pass_yd": 192,
+     "pos": "QB",
+     "rush_att": 6,
+     "rush_yd": 21,
+     "team": "WAS"
+    },
+    "11571": {
+     "pos": "RB",
+     "team": "NYJ"
+    },
+    "11574": {
+     "pos": "RB",
+     "team": "LV"
+    },
+    "11575": {
+     "pos": "RB",
+     "rush_att": 1,
+     "rush_yd": -3,
+     "team": "BUF"
+    },
+    "11576": {
+     "pos": "RB",
+     "rec": 3,
+     "rec_yd": 10,
+     "rush_2pt": 1,
+     "rush_att": 24,
+     "rush_td": 1,
+     "rush_yd": 86,
+     "team": "NYJ",
+     "tgt": 3,
+     "tgt_share": 0.12
+    },
+    "11577": {
+     "pos": "RB",
+     "rush_att": 5,
+     "rush_yd": 17,
+     "team": "PHI",
+     "tgt": 2,
+     "tgt_share": 0.0769
+    },
+    "11579": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 16,
+     "rush_att": 5,
+     "rush_td": 2,
+     "rush_yd": 57,
+     "team": "NO",
+     "tgt": 2,
+     "tgt_share": 0.0588
+    },
+    "11583": {
+     "pos": "RB",
+     "rush_att": 10,
+     "rush_yd": 45,
+     "team": "CAR"
+    },
+    "11586": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 5,
+     "rush_att": 27,
+     "rush_td": 1,
+     "rush_yd": 149,
+     "team": "LA",
+     "tgt": 2,
+     "tgt_share": 0.0714
+    },
+    "11588": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 3,
+     "rush_att": 5,
+     "rush_yd": 7,
+     "team": "HOU",
+     "tgt": 1,
+     "tgt_share": 0.025
+    },
+    "11593": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 25,
+     "team": "DAL",
+     "tgt": 2,
+     "tgt_share": 0.08
+    },
+    "11596": {
+     "pos": "TE",
+     "team": "WAS",
+     "tgt": 1,
+     "tgt_share": 0.0417
+    },
+    "11599": {
+     "pos": "TE",
+     "team": "HOU"
+    },
+    "11603": {
+     "pos": "TE",
+     "rec": 3,
+     "rec_yd": 48,
+     "rush_att": 1,
+     "rush_yd": 2,
+     "team": "SEA",
+     "tgt": 3,
+     "tgt_share": 0.1071
+    },
+    "11604": {
+     "pos": "TE",
+     "rec": 9,
+     "rec_yd": 110,
+     "team": "LV",
+     "tgt": 10,
+     "tgt_share": 0.4545
+    },
+    "11608": {
+     "pos": "WR",
+     "team": "NYJ"
+    },
+    "11617": {
+     "pos": "WR",
+     "team": "CLE"
+    },
+    "11618": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 25,
+     "team": "TB",
+     "tgt": 7,
+     "tgt_share": 0.2333
+    },
+    "11620": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_yd": 102,
+     "team": "CHI",
+     "tgt": 6,
+     "tgt_share": 0.1875
+    },
+    "11624": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 10,
+     "rush_att": 1,
+     "rush_yd": 2,
+     "team": "KC",
+     "tgt": 2,
+     "tgt_share": 0.08
+    },
+    "11625": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 49,
+     "team": "NYJ",
+     "tgt": 2,
+     "tgt_share": 0.08
+    },
+    "11627": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_td": 1,
+     "rec_yd": 46,
+     "team": "DEN",
+     "tgt": 5,
+     "tgt_share": 0.1282
+    },
+    "11628": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_td": 1,
+     "rec_yd": 58,
+     "team": "HOU",
+     "tgt": 5,
+     "tgt_share": 0.125
+    },
+    "11630": {
+     "pos": "WR",
+     "team": "PIT",
+     "tgt": 2,
+     "tgt_share": 0.0541
+    },
+    "11631": {
+     "pos": "WR",
+     "team": "JAX",
+     "tgt": 2,
+     "tgt_share": 0.087
+    },
+    "11632": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_td": 1,
+     "rec_yd": 94,
+     "team": "NYG",
+     "tgt": 8,
+     "tgt_share": 0.4444
+    },
+    "11635": {
+     "fum_lost": 1,
+     "pos": "WR",
+     "rec": 3,
+     "rec_yd": 33,
+     "team": "LAC",
+     "tgt": 4,
+     "tgt_share": 0.0952
+    },
+    "11637": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_td": 1,
+     "rec_yd": 23,
+     "team": "BUF",
+     "tgt": 6,
+     "tgt_share": 0.2222
+    },
+    "11643": {
+     "pos": "RB",
+     "rush_att": 11,
+     "rush_yd": 36,
+     "team": "MIA"
+    },
+    "11646": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_yd": 18,
+     "team": "CAR",
+     "tgt": 4,
+     "tgt_share": 0.1333
+    },
+    "11648": {
+     "pass_att": 17,
+     "pass_int": 1,
+     "pass_yd": 117,
+     "pos": "QB",
+     "rush_att": 2,
+     "team": "ARI"
+    },
+    "11655": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 9,
+     "rush_att": 12,
+     "rush_td": 1,
+     "rush_yd": 52,
+     "team": "NYG",
+     "tgt": 1,
+     "tgt_share": 0.0556
+    },
+    "1166": {
+     "pass_att": 44,
+     "pass_int": 2,
+     "pass_td": 3,
+     "pass_yd": 262,
+     "pos": "QB",
+     "rush_att": 1,
+     "rush_yd": 3,
+     "team": "MIN"
+    },
+    "11762": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 26,
+     "rush_att": 1,
+     "rush_yd": 4,
+     "team": "IND",
+     "tgt": 6,
+     "tgt_share": 0.2
+    },
+    "11783": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_yd": 32,
+     "team": "DAL",
+     "tgt": 6,
+     "tgt_share": 0.24
+    },
+    "11834": {
+     "pos": "WR",
+     "team": "NO"
+    },
+    "11994": {
+     "pos": "WR",
+     "team": "TB"
+    },
+    "12356": {
+     "pos": "RB",
+     "team": "DET"
+    },
+    "12467": {
+     "pos": "RB",
+     "rush_att": 5,
+     "rush_yd": 20,
+     "team": "SF"
+    },
+    "12469": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 14,
+     "rush_att": 9,
+     "rush_yd": 48,
+     "team": "CLE",
+     "tgt": 3,
+     "tgt_share": 0.1429
+    },
+    "12472": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 14,
+     "rush_att": 11,
+     "rush_td": 1,
+     "rush_yd": 28,
+     "team": "CLE",
+     "tgt": 2,
+     "tgt_share": 0.0952
+    },
+    "12473": {
+     "pos": "TE",
+     "rec": 3,
+     "rec_yd": 19,
+     "team": "CAR",
+     "tgt": 3,
+     "tgt_share": 0.1
+    },
+    "12474": {
+     "pos": "RB",
+     "rec": 3,
+     "rec_yd": 9,
+     "rush_att": 4,
+     "rush_yd": 7,
+     "team": "HOU",
+     "tgt": 5,
+     "tgt_share": 0.125
+    },
+    "12481": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 5,
+     "rush_att": 18,
+     "rush_td": 1,
+     "rush_yd": 117,
+     "team": "NYG",
+     "tgt": 1,
+     "tgt_share": 0.0556
+    },
+    "12482": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_yd": 62,
+     "team": "GB",
+     "tgt": 6,
+     "tgt_share": 0.1875
+    },
+    "12485": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 16,
+     "rush_att": 1,
+     "rush_yd": 7,
+     "team": "TB",
+     "tgt": 2,
+     "tgt_share": 0.0667
+    },
+    "12489": {
+     "pos": "RB",
+     "rec": 6,
+     "rec_yd": 39,
+     "rush_att": 6,
+     "rush_yd": 18,
+     "team": "DEN",
+     "tgt": 6,
+     "tgt_share": 0.1538
+    },
+    "12490": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": -1,
+     "rush_att": 21,
+     "rush_td": 1,
+     "rush_yd": 70,
+     "team": "JAX",
+     "tgt": 2,
+     "tgt_share": 0.087
+    },
+    "12491": {
+     "pos": "RB",
+     "rush_att": 5,
+     "rush_yd": 22,
+     "team": "NE"
+    },
+    "12492": {
+     "pos": "WR",
+     "rec": 7,
+     "rec_td": 1,
+     "rec_yd": 84,
+     "team": "DEN",
+     "tgt": 9,
+     "tgt_share": 0.2308
+    },
+    "12493": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 7,
+     "team": "LAC",
+     "tgt": 3,
+     "tgt_share": 0.0714
+    },
+    "12496": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 6,
+     "team": "MIN",
+     "tgt": 1,
+     "tgt_share": 0.0238
+    },
+    "12497": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 9,
+     "team": "SEA",
+     "tgt": 1,
+     "tgt_share": 0.0357
+    },
+    "12498": {
+     "pos": "TE",
+     "rec": 3,
+     "rec_td": 1,
+     "rec_yd": 47,
+     "team": "NYJ",
+     "tgt": 3,
+     "tgt_share": 0.12
+    },
+    "12499": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_td": 1,
+     "rec_yd": 70,
+     "team": "TEN",
+     "tgt": 6,
+     "tgt_share": 0.1765
+    },
+    "12500": {
+     "pass_att": 23,
+     "pass_int": 1,
+     "pass_yd": 80,
+     "pos": "QB",
+     "rush_att": 4,
+     "rush_yd": 7,
+     "team": "JAX"
+    },
+    "12501": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_yd": 38,
+     "rush_att": 1,
+     "rush_yd": 6,
+     "team": "GB",
+     "tgt": 5,
+     "tgt_share": 0.1562
+    },
+    "12502": {
+     "pos": "TE",
+     "rec": 4,
+     "rec_td": 1,
+     "rec_yd": 56,
+     "team": "TEN",
+     "tgt": 7,
+     "tgt_share": 0.2059
+    },
+    "12504": {
+     "pos": "RB",
+     "rush_att": 2,
+     "rush_yd": 3,
+     "team": "GB",
+     "tgt": 2,
+     "tgt_share": 0.0625
+    },
+    "12506": {
+     "pos": "TE",
+     "rec": 7,
+     "rec_yd": 114,
+     "team": "CLE",
+     "tgt": 7,
+     "tgt_share": 0.3333
+    },
+    "12507": {
+     "fum_lost": 1,
+     "pos": "RB",
+     "rec": 4,
+     "rec_yd": 22,
+     "rush_att": 12,
+     "rush_yd": 44,
+     "team": "LAC",
+     "tgt": 5,
+     "tgt_share": 0.119
+    },
+    "12514": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 21,
+     "team": "TB",
+     "tgt": 3,
+     "tgt_share": 0.1
+    },
+    "12518": {
+     "fum_lost": 1,
+     "pos": "TE",
+     "rec": 8,
+     "rec_yd": 65,
+     "team": "IND",
+     "tgt": 10,
+     "tgt_share": 0.3333
+    },
+    "12519": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_td": 1,
+     "rec_yd": 92,
+     "team": "CHI",
+     "tgt": 8,
+     "tgt_share": 0.25
+    },
+    "12520": {
+     "pos": "WR",
+     "rec": 8,
+     "rec_yd": 66,
+     "team": "TEN",
+     "tgt": 10,
+     "tgt_share": 0.2941
+    },
+    "12522": {
+     "pass_att": 37,
+     "pass_td": 2,
+     "pass_yd": 249,
+     "pos": "QB",
+     "rush_att": 4,
+     "rush_yd": 8,
+     "team": "TEN"
+    },
+    "12524": {
+     "fum_lost": 1,
+     "pass_att": 25,
+     "pass_int": 2,
+     "pass_yd": 208,
+     "pos": "QB",
+     "rush_att": 8,
+     "rush_yd": 22,
+     "team": "CLE"
+    },
+    "12526": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_td": 2,
+     "rec_yd": 171,
+     "team": "CAR",
+     "tgt": 6,
+     "tgt_share": 0.2
+    },
+    "12527": {
+     "pos": "RB",
+     "rec": 4,
+     "rec_td": 1,
+     "rec_yd": 86,
+     "rush_att": 14,
+     "rush_yd": 39,
+     "team": "LV",
+     "tgt": 5,
+     "tgt_share": 0.2273
+    },
+    "12531": {
+     "pos": "RB",
+     "rush_att": 1,
+     "rush_yd": 1,
+     "team": "CAR"
+    },
+    "12533": {
+     "fum_lost": 1,
+     "pos": "RB",
+     "rush_att": 12,
+     "rush_yd": 34,
+     "team": "WAS"
+    },
+    "12534": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 17,
+     "rush_att": 9,
+     "rush_td": 1,
+     "rush_yd": 42,
+     "team": "CHI",
+     "tgt": 1,
+     "tgt_share": 0.0312
+    },
+    "12535": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 8,
+     "team": "DET",
+     "tgt": 2,
+     "tgt_share": 0.0769
+    },
+    "12543": {
+     "pos": "RB",
+     "rush_att": 2,
+     "rush_yd": 3,
+     "team": "CIN"
+    },
+    "12547": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 12,
+     "rush_att": 1,
+     "rush_yd": 11,
+     "team": "NE",
+     "tgt": 3,
+     "tgt_share": 0.0857
+    },
+    "12634": {
+     "pos": "WR",
+     "rush_att": 1,
+     "rush_yd": 14,
+     "team": "SF",
+     "tgt": 1,
+     "tgt_share": 0.0303
+    },
+    "12658": {
+     "pos": "TE",
+     "team": "BUF",
+     "tgt": 1,
+     "tgt_share": 0.037
+    },
+    "12670": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 20,
+     "team": "LAC",
+     "tgt": 2,
+     "tgt_share": 0.0476
+    },
+    "12718": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_td": 1,
+     "rec_yd": 45,
+     "rush_att": 1,
+     "rush_yd": 4,
+     "team": "LA",
+     "tgt": 6,
+     "tgt_share": 0.2143
+    },
+    "12787": {
+     "pos": "RB",
+     "rec": 4,
+     "rec_yd": 35,
+     "rush_att": 2,
+     "rush_yd": 7,
+     "team": "TB",
+     "tgt": 5,
+     "tgt_share": 0.1667
+    },
+    "12863": {
+     "pos": "WR",
+     "team": "KC"
+    },
+    "12939": {
+     "pos": "RB",
+     "team": "CAR"
+    },
+    "12969": {
+     "pos": "RB",
+     "rush_att": 1,
+     "rush_yd": 2,
+     "team": "NE"
+    },
+    "12971": {
+     "pos": "WR",
+     "team": "ARI"
+    },
+    "13075": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_yd": 20,
+     "team": "MIN",
+     "tgt": 5,
+     "tgt_share": 0.119
+    },
+    "13079": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 39,
+     "team": "CHI",
+     "tgt": 1,
+     "tgt_share": 0.0312
+    },
+    "13121": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 20,
+     "team": "MIN",
+     "tgt": 1,
+     "tgt_share": 0.0238
+    },
+    "13151": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 7,
+     "team": "SEA",
+     "tgt": 1,
+     "tgt_share": 0.0357
+    },
+    "13200": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 11,
+     "team": "PIT",
+     "tgt": 2,
+     "tgt_share": 0.0541
+    },
+    "13264": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 11,
+     "team": "CIN",
+     "tgt": 2,
+     "tgt_share": 0.05
+    },
+    "13269": {
+     "pass_att": 24,
+     "pass_int": 1,
+     "pass_td": 2,
+     "pass_yd": 224,
+     "pos": "QB",
+     "rush_att": 4,
+     "rush_td": 1,
+     "rush_yd": 70,
+     "team": "LV"
+    },
+    "13272": {
+     "pass_att": 22,
+     "pass_int": 1,
+     "pass_td": 2,
+     "pass_yd": 151,
+     "pos": "QB",
+     "rush_att": 1,
+     "rush_yd": 5,
+     "team": "ARI"
+    },
+    "13273": {
+     "pos": "TE",
+     "team": "BAL"
+    },
+    "13274": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_yd": 46,
+     "team": "PIT",
+     "tgt": 9,
+     "tgt_share": 0.2432
+    },
+    "13276": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 14,
+     "team": "NYJ",
+     "tgt": 1,
+     "tgt_share": 0.04
+    },
+    "13278": {
+     "pos": "TE",
+     "rec": 2,
+     "rec_yd": 25,
+     "team": "LA",
+     "tgt": 2,
+     "tgt_share": 0.0714
+    },
+    "13279": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_yd": 21,
+     "team": "TEN",
+     "tgt": 3,
+     "tgt_share": 0.0882
+    },
+    "13281": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_yd": 38,
+     "team": "NO",
+     "tgt": 5,
+     "tgt_share": 0.1471
+    },
+    "13282": {
+     "pos": "TE",
+     "team": "CIN",
+     "tgt": 1,
+     "tgt_share": 0.025
+    },
+    "13285": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 5,
+     "team": "NYG",
+     "tgt": 2,
+     "tgt_share": 0.1111
+    },
+    "13293": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_yd": 63,
+     "team": "BAL",
+     "tgt": 7,
+     "tgt_share": 0.1944
+    },
+    "13294": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_yd": 64,
+     "team": "PHI",
+     "tgt": 5,
+     "tgt_share": 0.1923
+    },
+    "13296": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 26,
+     "team": "MIA",
+     "tgt": 1,
+     "tgt_share": 0.0833
+    },
+    "13297": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_td": 1,
+     "rec_yd": 79,
+     "team": "ARI",
+     "tgt": 9,
+     "tgt_share": 0.2308
+    },
+    "13298": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 36,
+     "team": "CLE",
+     "tgt": 3,
+     "tgt_share": 0.1429
+    },
+    "13299": {
+     "pos": "TE",
+     "team": "JAX",
+     "tgt": 1,
+     "tgt_share": 0.0435
+    },
+    "13301": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_td": 1,
+     "rec_yd": 46,
+     "team": "WAS",
+     "tgt": 5,
+     "tgt_share": 0.2083
+    },
+    "13303": {
+     "pass_att": 2,
+     "pass_td": 1,
+     "pass_yd": 42,
+     "pos": "QB",
+     "team": "NYJ"
+    },
+    "13305": {
+     "pos": "RB",
+     "rush_att": 12,
+     "rush_yd": 64,
+     "team": "LV"
+    },
+    "13308": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 4,
+     "team": "TB",
+     "tgt": 1,
+     "tgt_share": 0.0333
+    },
+    "13311": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_yd": 19,
+     "team": "MIA",
+     "tgt": 4,
+     "tgt_share": 0.3333
+    },
+    "13317": {
+     "fum_lost": 1,
+     "pos": "WR",
+     "rec": 3,
+     "rec_yd": 29,
+     "team": "TB",
+     "tgt": 6,
+     "tgt_share": 0.2
+    },
+    "13319": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 10,
+     "team": "NO",
+     "tgt": 1,
+     "tgt_share": 0.0294
+    },
+    "13320": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_td": 1,
+     "rec_yd": 81,
+     "team": "ATL",
+     "tgt": 4,
+     "tgt_share": 0.1111
+    },
+    "13322": {
+     "pos": "TE",
+     "rec": 3,
+     "rec_yd": 22,
+     "team": "CHI",
+     "tgt": 3,
+     "tgt_share": 0.0938
+    },
+    "13330": {
+     "pos": "TE",
+     "rec": 4,
+     "rec_td": 1,
+     "rec_yd": 48,
+     "team": "NYJ",
+     "tgt": 4,
+     "tgt_share": 0.16
+    },
+    "13333": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 5,
+     "team": "IND",
+     "tgt": 1,
+     "tgt_share": 0.0333
+    },
+    "13337": {
+     "pos": "RB",
+     "rush_att": 4,
+     "rush_yd": 19,
+     "team": "KC",
+     "tgt": 1,
+     "tgt_share": 0.04
+    },
+    "13338": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_td": 1,
+     "rec_yd": 43,
+     "team": "MIA",
+     "tgt": 2,
+     "tgt_share": 0.1667
+    },
+    "13345": {
+     "pos": "RB",
+     "rec": 4,
+     "rec_yd": 34,
+     "rush_att": 10,
+     "rush_td": 1,
+     "rush_yd": 48,
+     "team": "DEN",
+     "tgt": 4,
+     "tgt_share": 0.1026
+    },
+    "13346": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 16,
+     "team": "CLE",
+     "tgt": 5,
+     "tgt_share": 0.2381
+    },
+    "13349": {
+     "pos": "TE",
+     "rec": 4,
+     "rec_yd": 38,
+     "team": "PHI",
+     "tgt": 5,
+     "tgt_share": 0.1923
+    },
+    "1339": {
+     "pos": "TE",
+     "rec": 2,
+     "rec_yd": 12,
+     "team": "PHI",
+     "tgt": 2,
+     "tgt_share": 0.0769
+    },
+    "13394": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 25,
+     "team": "JAX",
+     "tgt": 2,
+     "tgt_share": 0.087
+    },
+    "13405": {
+     "pos": "RB",
+     "rush_att": 5,
+     "rush_yd": 7,
+     "team": "MIA"
+    },
+    "13411": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 6,
+     "team": "CHI",
+     "tgt": 1,
+     "tgt_share": 0.0312
+    },
+    "13413": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 9,
+     "rush_att": 1,
+     "rush_yd": 6,
+     "team": "KC",
+     "tgt": 2,
+     "tgt_share": 0.08
+    },
+    "13414": {
+     "pos": "RB",
+     "rush_att": 9,
+     "rush_td": 1,
+     "rush_yd": 31,
+     "team": "SF",
+     "tgt": 1,
+     "tgt_share": 0.0303
+    },
+    "13419": {
+     "pos": "RB",
+     "team": "KC"
+    },
+    "13421": {
+     "pos": "TE",
+     "rec": 3,
+     "rec_td": 1,
+     "rec_yd": 75,
+     "team": "NE",
+     "tgt": 7,
+     "tgt_share": 0.2
+    },
+    "13424": {
+     "pos": "RB",
+     "rush_att": 4,
+     "rush_td": 1,
+     "rush_yd": 55,
+     "team": "IND"
+    },
+    "13477": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 11,
+     "rush_att": 1,
+     "rush_yd": 11,
+     "team": "CIN",
+     "tgt": 1,
+     "tgt_share": 0.025
+    },
+    "13670": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_td": 1,
+     "rec_yd": 84,
+     "team": "ARI",
+     "tgt": 10,
+     "tgt_share": 0.2564
+    },
+    "1373": {
+     "fum_lost": 2,
+     "pass_att": 23,
+     "pass_int": 1,
+     "pass_td": 2,
+     "pass_yd": 261,
+     "pos": "QB",
+     "rush_att": 2,
+     "rush_yd": -1,
+     "team": "NYJ"
+    },
+    "13760": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 8,
+     "team": "WAS",
+     "tgt": 3,
+     "tgt_share": 0.125
+    },
+    "1379": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_td": 1,
+     "rec_yd": 6,
+     "team": "SF",
+     "tgt": 2,
+     "tgt_share": 0.0606
+    },
+    "1466": {
+     "pos": "TE",
+     "rec": 5,
+     "rec_yd": 62,
+     "team": "KC",
+     "tgt": 8,
+     "tgt_share": 0.32
+    },
+    "1479": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 13,
+     "team": "SF",
+     "tgt": 3,
+     "tgt_share": 0.0909
+    },
+    "19": {
+     "pass_att": 3,
+     "pass_yd": 12,
+     "pos": "QB",
+     "rush_att": 1,
+     "team": "CIN"
+    },
+    "2216": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_yd": 106,
+     "team": "SF",
+     "tgt": 7,
+     "tgt_share": 0.2121
+    },
+    "2306": {
+     "pos": "QB",
+     "rush_att": 1,
+     "rush_yd": 2,
+     "team": "NYG"
+    },
+    "2307": {
+     "pass_att": 2,
+     "pass_yd": 23,
+     "pos": "QB",
+     "team": "WAS"
+    },
+    "2334": {
+     "pos": "WR",
+     "team": "ARI",
+     "tgt": 1,
+     "tgt_share": 0.0256
+    },
+    "2449": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_yd": 74,
+     "team": "WAS",
+     "tgt": 6,
+     "tgt_share": 0.25
+    },
+    "3155": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 12,
+     "team": "IND",
+     "tgt": 5,
+     "tgt_share": 0.1667
+    },
+    "3163": {
+     "pass_att": 26,
+     "pass_yd": 167,
+     "pos": "QB",
+     "rush_att": 1,
+     "rush_yd": -1,
+     "team": "DET"
+    },
+    "3198": {
+     "pos": "RB",
+     "rec": 3,
+     "rec_yd": 4,
+     "rush_att": 10,
+     "rush_td": 1,
+     "rush_yd": 40,
+     "team": "BAL",
+     "tgt": 4,
+     "tgt_share": 0.1111
+    },
+    "3202": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 4,
+     "team": "ATL",
+     "tgt": 2,
+     "tgt_share": 0.0556
+    },
+    "3214": {
+     "pos": "TE",
+     "rec": 5,
+     "rec_td": 1,
+     "rec_yd": 40,
+     "team": "NE",
+     "tgt": 6,
+     "tgt_share": 0.1714
+    },
+    "3257": {
+     "pass_att": 37,
+     "pass_int": 1,
+     "pass_yd": 181,
+     "pos": "QB",
+     "rush_att": 5,
+     "rush_yd": 1,
+     "team": "BAL"
+    },
+    "3271": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 4,
+     "team": "LA",
+     "tgt": 1,
+     "tgt_share": 0.0357
+    },
+    "3286": {
+     "pos": "WR",
+     "team": "SF",
+     "tgt": 1,
+     "tgt_share": 0.0303
+    },
+    "3294": {
+     "fum_lost": 1,
+     "pass_att": 25,
+     "pass_yd": 181,
+     "pos": "QB",
+     "rush_att": 7,
+     "rush_td": 3,
+     "rush_yd": 48,
+     "team": "DAL"
+    },
+    "3634": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_yd": 46,
+     "team": "CHI",
+     "tgt": 6,
+     "tgt_share": 0.1875
+    },
+    "4033": {
+     "pos": "TE",
+     "rec": 4,
+     "rec_2pt": 1,
+     "rec_yd": 48,
+     "team": "LAC",
+     "tgt": 6,
+     "tgt_share": 0.1429
+    },
+    "4034": {
+     "pos": "RB",
+     "rec": 7,
+     "rec_td": 1,
+     "rec_yd": 113,
+     "rush_att": 15,
+     "rush_yd": 39,
+     "team": "SF",
+     "tgt": 7,
+     "tgt_share": 0.2121
+    },
+    "4035": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 3,
+     "rush_att": 4,
+     "rush_yd": 6,
+     "team": "NO",
+     "tgt": 2,
+     "tgt_share": 0.0588
+    },
+    "4037": {
+     "pos": "WR",
+     "team": "TB",
+     "tgt": 1,
+     "tgt_share": 0.0333
+    },
+    "4039": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_td": 1,
+     "rec_yd": 46,
+     "team": "SEA",
+     "tgt": 7,
+     "tgt_share": 0.25
+    },
+    "4046": {
+     "pass_att": 27,
+     "pass_yd": 109,
+     "pos": "QB",
+     "rush_att": 3,
+     "rush_yd": 21,
+     "team": "KC"
+    },
+    "4066": {
+     "pos": "TE",
+     "rec": 2,
+     "rec_yd": 30,
+     "team": "DEN",
+     "tgt": 3,
+     "tgt_share": 0.0769
+    },
+    "4144": {
+     "pos": "TE",
+     "rec": 2,
+     "rec_yd": 13,
+     "team": "GB",
+     "tgt": 2,
+     "tgt_share": 0.0625
+    },
+    "4147": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 11,
+     "rush_att": 3,
+     "rush_yd": 5,
+     "team": "CIN",
+     "tgt": 2,
+     "tgt_share": 0.05
+    },
+    "4177": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_yd": 33,
+     "rush_att": 1,
+     "rush_yd": -1,
+     "team": "NE",
+     "tgt": 7,
+     "tgt_share": 0.2
+    },
+    "4189": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 2,
+     "team": "SEA",
+     "tgt": 2,
+     "tgt_share": 0.0714
+    },
+    "4199": {
+     "pos": "RB",
+     "rec": 4,
+     "rec_yd": 21,
+     "rush_att": 8,
+     "rush_yd": 32,
+     "team": "MIN",
+     "tgt": 5,
+     "tgt_share": 0.119
+    },
+    "421": {
+     "pass_att": 28,
+     "pass_td": 2,
+     "pass_yd": 180,
+     "pos": "QB",
+     "rush_att": 2,
+     "rush_yd": -2,
+     "team": "LA"
+    },
+    "4217": {
+     "pos": "TE",
+     "rec": 4,
+     "rec_td": 1,
+     "rec_yd": 38,
+     "team": "SF",
+     "tgt": 6,
+     "tgt_share": 0.1818
+    },
+    "4274": {
+     "pos": "WR",
+     "team": "CAR"
+    },
+    "4443": {
+     "pos": "TE",
+     "team": "IND"
+    },
+    "4602": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 4,
+     "team": "PIT",
+     "tgt": 1,
+     "tgt_share": 0.027
+    },
+    "4663": {
+     "pos": "RB",
+     "rush_att": 5,
+     "rush_yd": 25,
+     "team": "WAS"
+    },
+    "4866": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 19,
+     "rush_att": 11,
+     "rush_yd": 37,
+     "team": "PHI",
+     "tgt": 2,
+     "tgt_share": 0.0769
+    },
+    "4892": {
+     "fum_lost": 1,
+     "pass_att": 34,
+     "pass_int": 2,
+     "pass_yd": 167,
+     "pos": "QB",
+     "rush_att": 4,
+     "rush_yd": 32,
+     "team": "TB"
+    },
+    "4943": {
+     "pass_att": 28,
+     "pass_td": 2,
+     "pass_yd": 221,
+     "pos": "QB",
+     "rush_att": 1,
+     "rush_yd": -1,
+     "team": "SEA"
+    },
+    "4972": {
+     "pass_att": 43,
+     "pass_yd": 209,
+     "pos": "QB",
+     "rush_att": 6,
+     "rush_td": 1,
+     "rush_yd": 19,
+     "team": "PIT"
+    },
+    "4981": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 12,
+     "team": "TEN",
+     "tgt": 2,
+     "tgt_share": 0.0588
+    },
+    "4983": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_td": 2,
+     "rec_yd": 113,
+     "team": "BUF",
+     "tgt": 8,
+     "tgt_share": 0.2963
+    },
+    "4984": {
+     "pass_att": 28,
+     "pass_int": 1,
+     "pass_td": 4,
+     "pass_yd": 296,
+     "pos": "QB",
+     "rush_2pt": 1,
+     "rush_att": 7,
+     "rush_yd": 47,
+     "team": "BUF"
+    },
+    "4993": {
+     "pos": "TE",
+     "team": "CIN",
+     "tgt": 2,
+     "tgt_share": 0.05
+    },
+    "5001": {
+     "pos": "TE",
+     "rec": 5,
+     "rec_yd": 36,
+     "team": "HOU",
+     "tgt": 8,
+     "tgt_share": 0.2
+    },
+    "5012": {
+     "pos": "TE",
+     "rec": 3,
+     "rec_yd": 23,
+     "team": "BAL",
+     "tgt": 4,
+     "tgt_share": 0.1111
+    },
+    "5045": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 26,
+     "team": "DEN",
+     "tgt": 1,
+     "tgt_share": 0.0256
+    },
+    "5113": {
+     "pos": "WR",
+     "team": "DET"
+    },
+    "5133": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 15,
+     "team": "DET",
+     "tgt": 1,
+     "tgt_share": 0.0385
+    },
+    "5844": {
+     "pos": "TE",
+     "rec": 6,
+     "rec_td": 1,
+     "rec_yd": 32,
+     "team": "MIN",
+     "tgt": 8,
+     "tgt_share": 0.1905
+    },
+    "5846": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_yd": 67,
+     "team": "PIT",
+     "tgt": 7,
+     "tgt_share": 0.1892
+    },
+    "5850": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 23,
+     "rush_att": 22,
+     "rush_td": 1,
+     "rush_yd": 82,
+     "team": "GB",
+     "tgt": 2,
+     "tgt_share": 0.0625
+    },
+    "5857": {
+     "pos": "TE",
+     "rec": 2,
+     "rec_yd": 7,
+     "team": "NO",
+     "tgt": 2,
+     "tgt_share": 0.0588
+    },
+    "5872": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_yd": 51,
+     "rush_att": 1,
+     "rush_yd": 4,
+     "team": "SF",
+     "tgt": 5,
+     "tgt_share": 0.1515
+    },
+    "5906": {
+     "pos": "TE",
+     "team": "BUF",
+     "tgt": 1,
+     "tgt_share": 0.037
+    },
+    "5947": {
+     "pos": "WR",
+     "team": "JAX",
+     "tgt": 5,
+     "tgt_share": 0.2174
+    },
+    "5967": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 15,
+     "rush_att": 25,
+     "rush_yd": 143,
+     "team": "TEN",
+     "tgt": 4,
+     "tgt_share": 0.1176
+    },
+    "5970": {
+     "pos": "WR",
+     "team": "BUF"
+    },
+    "5995": {
+     "pos": "RB",
+     "rec": 6,
+     "rec_yd": 39,
+     "rush_att": 7,
+     "rush_yd": 31,
+     "team": "BAL",
+     "tgt": 7,
+     "tgt_share": 0.1944
+    },
+    "6001": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 4,
+     "team": "CIN",
+     "tgt": 3,
+     "tgt_share": 0.075
+    },
+    "6039": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 24,
+     "team": "BUF",
+     "tgt": 2,
+     "tgt_share": 0.0741
+    },
+    "6130": {
+     "pos": "RB",
+     "team": "NYG"
+    },
+    "6323": {
+     "pos": "RB",
+     "rush_att": 1,
+     "rush_yd": 2,
+     "team": "NYJ"
+    },
+    "6427": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 7,
+     "team": "IND",
+     "tgt": 3,
+     "tgt_share": 0.1
+    },
+    "6770": {
+     "pass_att": 37,
+     "pass_int": 1,
+     "pass_td": 2,
+     "pass_yd": 257,
+     "pos": "QB",
+     "rush_att": 1,
+     "rush_yd": -1,
+     "team": "CIN"
+    },
+    "6783": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 14,
+     "team": "CLE",
+     "tgt": 1,
+     "tgt_share": 0.0476
+    },
+    "6786": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 21,
+     "team": "DAL",
+     "tgt": 4,
+     "tgt_share": 0.16
+    },
+    "6790": {
+     "pos": "RB",
+     "rec": 4,
+     "rec_yd": 40,
+     "rush_att": 9,
+     "rush_td": 1,
+     "rush_yd": 25,
+     "team": "CHI",
+     "tgt": 4,
+     "tgt_share": 0.125
+    },
+    "6794": {
+     "pos": "WR",
+     "rec": 8,
+     "rec_td": 1,
+     "rec_yd": 54,
+     "team": "MIN",
+     "tgt": 10,
+     "tgt_share": 0.2381
+    },
+    "6797": {
+     "pass_2pt": 1,
+     "pass_att": 45,
+     "pass_td": 2,
+     "pass_yd": 291,
+     "pos": "QB",
+     "rush_att": 3,
+     "rush_yd": 8,
+     "team": "LAC"
+    },
+    "6801": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_td": 1,
+     "rec_yd": 96,
+     "team": "CIN",
+     "tgt": 8,
+     "tgt_share": 0.2
+    },
+    "6804": {
+     "pass_att": 31,
+     "pass_td": 2,
+     "pass_yd": 215,
+     "pos": "QB",
+     "rush_att": 6,
+     "rush_td": 1,
+     "rush_yd": 47,
+     "team": "GB"
+    },
+    "6806": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 3,
+     "rush_att": 14,
+     "rush_yd": 53,
+     "team": "JAX",
+     "tgt": 1,
+     "tgt_share": 0.0435
+    },
+    "6813": {
+     "pos": "RB",
+     "rec": 5,
+     "rec_yd": 30,
+     "rush_att": 11,
+     "rush_yd": 16,
+     "team": "IND",
+     "tgt": 5,
+     "tgt_share": 0.1667
+    },
+    "6819": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": -1,
+     "team": "PIT",
+     "tgt": 3,
+     "tgt_share": 0.0811
+    },
+    "6847": {
+     "pos": "WR",
+     "team": "BAL"
+    },
+    "6853": {
+     "pos": "WR",
+     "team": "WAS",
+     "tgt": 1,
+     "tgt_share": 0.0417
+    },
+    "6865": {
+     "pos": "TE",
+     "rec": 8,
+     "rec_yd": 71,
+     "team": "LA",
+     "tgt": 10,
+     "tgt_share": 0.3571
+    },
+    "6869": {
+     "pos": "TE",
+     "rec": 3,
+     "rec_yd": 53,
+     "team": "DEN",
+     "tgt": 3,
+     "tgt_share": 0.0769
+    },
+    "6931": {
+     "pos": "RB",
+     "team": "MIN"
+    },
+    "7002": {
+     "pos": "TE",
+     "rec": 6,
+     "rec_yd": 55,
+     "team": "NO",
+     "tgt": 10,
+     "tgt_share": 0.2941
+    },
+    "7021": {
+     "fum_lost": 1,
+     "pos": "RB",
+     "rec": 3,
+     "rec_yd": 20,
+     "rush_att": 12,
+     "rush_yd": 38,
+     "team": "PIT",
+     "tgt": 4,
+     "tgt_share": 0.1081
+    },
+    "7039": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 16,
+     "team": "MIN",
+     "tgt": 2,
+     "tgt_share": 0.0476
+    },
+    "7066": {
+     "pos": "WR",
+     "team": "TEN"
+    },
+    "7075": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 6,
+     "team": "ATL",
+     "tgt": 2,
+     "tgt_share": 0.0556
+    },
+    "7204": {
+     "pos": "RB",
+     "team": "NE"
+    },
+    "7521": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_2pt": 1,
+     "rec_yd": 13,
+     "team": "ATL",
+     "tgt": 4,
+     "tgt_share": 0.1111
+    },
+    "7525": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_td": 1,
+     "rec_yd": 99,
+     "team": "PHI",
+     "tgt": 7,
+     "tgt_share": 0.2692
+    },
+    "7526": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_td": 1,
+     "rec_yd": 14,
+     "team": "DEN",
+     "tgt": 8,
+     "tgt_share": 0.2051
+    },
+    "7527": {
+     "pos": "QB",
+     "rush_att": 2,
+     "rush_yd": -2,
+     "team": "SF"
+    },
+    "7535": {
+     "pos": "TE",
+     "team": "ARI"
+    },
+    "7536": {
+     "pos": "TE",
+     "team": "JAX"
+    },
+    "7543": {
+     "pos": "RB",
+     "rec": 3,
+     "rec_yd": 8,
+     "rush_att": 13,
+     "rush_td": 1,
+     "rush_yd": 46,
+     "team": "NO",
+     "tgt": 4,
+     "tgt_share": 0.1176
+    },
+    "7547": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_yd": 34,
+     "team": "DET",
+     "tgt": 3,
+     "tgt_share": 0.1154
+    },
+    "7553": {
+     "pos": "TE",
+     "rec": 6,
+     "rec_td": 1,
+     "rec_yd": 57,
+     "team": "ATL",
+     "tgt": 8,
+     "tgt_share": 0.2222
+    },
+    "7562": {
+     "pos": "WR",
+     "team": "LA",
+     "tgt": 1,
+     "tgt_share": 0.0357
+    },
+    "7564": {
+     "pos": "WR",
+     "rec": 9,
+     "rec_td": 1,
+     "rec_yd": 121,
+     "team": "CIN",
+     "tgt": 16,
+     "tgt_share": 0.4
+    },
+    "7568": {
+     "pos": "TE",
+     "team": "HOU",
+     "tgt": 1,
+     "tgt_share": 0.025
+    },
+    "7569": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_yd": 37,
+     "team": "HOU",
+     "tgt": 7,
+     "tgt_share": 0.175
+    },
+    "7571": {
+     "pos": "WR",
+     "team": "BAL",
+     "tgt": 2,
+     "tgt_share": 0.0556
+    },
+    "7588": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 13,
+     "rush_att": 15,
+     "rush_yd": 65,
+     "team": "DAL",
+     "tgt": 2,
+     "tgt_share": 0.08
+    },
+    "7594": {
+     "pos": "RB",
+     "rec": 3,
+     "rec_yd": 10,
+     "rush_att": 19,
+     "rush_td": 2,
+     "rush_yd": 100,
+     "team": "CAR",
+     "tgt": 5,
+     "tgt_share": 0.1667
+    },
+    "7595": {
+     "pos": "WR",
+     "team": "CLE"
+    },
+    "7596": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 22,
+     "team": "PHI",
+     "tgt": 2,
+     "tgt_share": 0.0769
+    },
+    "7600": {
+     "pos": "TE",
+     "rec": 5,
+     "rec_yd": 42,
+     "rush_att": 3,
+     "rush_yd": 2,
+     "team": "PIT",
+     "tgt": 5,
+     "tgt_share": 0.1351
+    },
+    "7608": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 19,
+     "team": "ATL",
+     "tgt": 2,
+     "tgt_share": 0.0556
+    },
+    "7611": {
+     "pos": "RB",
+     "rec": 4,
+     "rec_yd": 43,
+     "rush_att": 23,
+     "rush_yd": 81,
+     "team": "NE",
+     "tgt": 7,
+     "tgt_share": 0.2
+    },
+    "7694": {
+     "pos": "TE",
+     "rec": 6,
+     "rec_td": 1,
+     "rec_yd": 50,
+     "team": "CAR",
+     "tgt": 7,
+     "tgt_share": 0.2333
+    },
+    "7716": {
+     "pos": "TE",
+     "team": "WAS"
+    },
+    "7720": {
+     "pos": "RB",
+     "team": "NYJ"
+    },
+    "7812": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 22,
+     "team": "ARI",
+     "tgt": 5,
+     "tgt_share": 0.1282
+    },
+    "7828": {
+     "pos": "TE",
+     "rec": 2,
+     "rec_yd": 10,
+     "team": "KC",
+     "tgt": 3,
+     "tgt_share": 0.12
+    },
+    "8025": {
+     "pos": "RB",
+     "rush_att": 1,
+     "rush_yd": 6,
+     "team": "DEN"
+    },
+    "8111": {
+     "pos": "TE",
+     "rec": 2,
+     "rec_yd": 32,
+     "team": "TB",
+     "tgt": 2,
+     "tgt_share": 0.0667
+    },
+    "8112": {
+     "pos": "WR",
+     "team": "ATL",
+     "tgt": 1,
+     "tgt_share": 0.0278
+    },
+    "8117": {
+     "pos": "WR",
+     "team": "MIA",
+     "tgt": 1,
+     "tgt_share": 0.0833
+    },
+    "8119": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_td": 1,
+     "rec_yd": 80,
+     "team": "ATL",
+     "tgt": 7,
+     "tgt_share": 0.1944
+    },
+    "8121": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_yd": 27,
+     "team": "NE",
+     "tgt": 3,
+     "tgt_share": 0.0857
+    },
+    "8122": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 6,
+     "rush_att": 6,
+     "rush_yd": 18,
+     "team": "ARI",
+     "tgt": 1,
+     "tgt_share": 0.0256
+    },
+    "8127": {
+     "pos": "TE",
+     "rec": 5,
+     "rec_td": 1,
+     "rec_yd": 52,
+     "team": "LAC",
+     "tgt": 6,
+     "tgt_share": 0.1429
+    },
+    "8130": {
+     "pos": "TE",
+     "rec": 6,
+     "rec_yd": 71,
+     "team": "ARI",
+     "tgt": 11,
+     "tgt_share": 0.2821
+    },
+    "8131": {
+     "pos": "TE",
+     "rec": 2,
+     "rec_yd": 20,
+     "team": "NYG",
+     "tgt": 5,
+     "tgt_share": 0.2778
+    },
+    "8132": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 6,
+     "rush_att": 14,
+     "rush_yd": 48,
+     "team": "ARI",
+     "tgt": 1,
+     "tgt_share": 0.0256
+    },
+    "8134": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_td": 1,
+     "rec_yd": 130,
+     "rush_att": 1,
+     "rush_yd": 10,
+     "team": "BUF",
+     "tgt": 5,
+     "tgt_share": 0.1852
+    },
+    "8135": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_td": 1,
+     "rec_yd": 44,
+     "team": "WAS",
+     "tgt": 4,
+     "tgt_share": 0.1667
+    },
+    "8136": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 34,
+     "team": "WAS",
+     "tgt": 2,
+     "tgt_share": 0.0833
+    },
+    "8137": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_yd": 90,
+     "team": "DAL",
+     "tgt": 11,
+     "tgt_share": 0.44
+    },
+    "8138": {
+     "pos": "RB",
+     "rush_att": 20,
+     "rush_yd": 115,
+     "team": "BUF"
+    },
+    "8139": {
+     "pos": "RB",
+     "team": "NO"
+    },
+    "8144": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_td": 1,
+     "rec_yd": 104,
+     "team": "NO",
+     "tgt": 6,
+     "tgt_share": 0.1765
+    },
+    "8145": {
+     "pos": "TE",
+     "rec": 2,
+     "rec_yd": 49,
+     "team": "NYJ",
+     "tgt": 2,
+     "tgt_share": 0.08
+    },
+    "8146": {
+     "pos": "WR",
+     "rec": 4,
+     "rec_td": 1,
+     "rec_yd": 77,
+     "team": "NYJ",
+     "tgt": 8,
+     "tgt_share": 0.32
+    },
+    "8147": {
+     "pos": "WR",
+     "rec": 3,
+     "rec_td": 1,
+     "rec_yd": 83,
+     "team": "CAR",
+     "tgt": 4,
+     "tgt_share": 0.1333
+    },
+    "8148": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_yd": 78,
+     "team": "DET",
+     "tgt": 8,
+     "tgt_share": 0.3077
+    },
+    "8150": {
+     "pos": "RB",
+     "rec": 3,
+     "rec_td": 1,
+     "rec_yd": 15,
+     "rush_att": 6,
+     "rush_yd": 34,
+     "team": "LA",
+     "tgt": 4,
+     "tgt_share": 0.1429
+    },
+    "8151": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 5,
+     "rush_att": 25,
+     "rush_td": 2,
+     "rush_yd": 113,
+     "team": "KC",
+     "tgt": 3,
+     "tgt_share": 0.12
+    },
+    "8154": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 12,
+     "rush_att": 11,
+     "rush_yd": 36,
+     "team": "ATL",
+     "tgt": 3,
+     "tgt_share": 0.0833
+    },
+    "8155": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 9,
+     "rush_att": 13,
+     "rush_yd": 40,
+     "team": "NYJ",
+     "tgt": 2,
+     "tgt_share": 0.08
+    },
+    "8160": {
+     "pass_att": 1,
+     "pass_yd": 17,
+     "pos": "QB",
+     "rush_att": 2,
+     "rush_yd": -2,
+     "team": "CAR"
+    },
+    "8161": {
+     "pass_att": 15,
+     "pass_td": 1,
+     "pass_yd": 110,
+     "pos": "QB",
+     "rush_att": 5,
+     "rush_yd": 38,
+     "team": "MIA"
+    },
+    "8167": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_td": 1,
+     "rec_yd": 56,
+     "team": "GB",
+     "tgt": 11,
+     "tgt_share": 0.3438
+    },
+    "8168": {
+     "pos": "WR",
+     "team": "GB"
+    },
+    "8172": {
+     "pos": "TE",
+     "rec": 3,
+     "rec_yd": 22,
+     "team": "MIA",
+     "tgt": 3,
+     "tgt_share": 0.25
+    },
+    "8181": {
+     "pos": "RB",
+     "team": "LV"
+    },
+    "8183": {
+     "fum_lost": 1,
+     "pass_att": 33,
+     "pass_int": 1,
+     "pass_td": 3,
+     "pass_yd": 327,
+     "pos": "QB",
+     "rush_att": 2,
+     "rush_yd": 15,
+     "team": "SF"
+    },
+    "8194": {
+     "pos": "RB",
+     "rush_att": 1,
+     "team": "DAL"
+    },
+    "8195": {
+     "pos": "RB",
+     "team": "LA"
+    },
+    "8204": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 5,
+     "team": "GB",
+     "tgt": 1,
+     "tgt_share": 0.0312
+    },
+    "8208": {
+     "pos": "RB",
+     "team": "DEN"
+    },
+    "8210": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 9,
+     "team": "WAS",
+     "tgt": 2,
+     "tgt_share": 0.0833
+    },
+    "8223": {
+     "pos": "RB",
+     "team": "SEA"
+    },
+    "8225": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 9,
+     "team": "TEN",
+     "tgt": 2,
+     "tgt_share": 0.0588
+    },
+    "8228": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 10,
+     "rush_att": 13,
+     "rush_yd": 19,
+     "team": "PIT",
+     "tgt": 2,
+     "tgt_share": 0.0541
+    },
+    "8250": {
+     "pos": "WR",
+     "team": "DET"
+    },
+    "8253": {
+     "pos": "WR",
+     "team": "LV"
+    },
+    "8254": {
+     "pos": "RB",
+     "team": "TEN"
+    },
+    "827": {
+     "pass_att": 1,
+     "pass_yd": 11,
+     "pos": "QB",
+     "rush_att": 3,
+     "team": "GB"
+    },
+    "829": {
+     "pass_2pt": 1,
+     "pass_att": 37,
+     "pass_int": 1,
+     "pass_td": 3,
+     "pass_yd": 309,
+     "pos": "QB",
+     "rush_att": 2,
+     "rush_yd": -1,
+     "team": "ATL"
+    },
+    "8408": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 2,
+     "rush_att": 8,
+     "rush_yd": 26,
+     "team": "MIN",
+     "tgt": 1,
+     "tgt_share": 0.0238
+    },
+    "8414": {
+     "pos": "WR",
+     "rush_att": 1,
+     "rush_yd": 11,
+     "team": "PHI"
+    },
+    "8523": {
+     "pos": "TE",
+     "team": "ATL"
+    },
+    "8527": {
+     "pos": "WR",
+     "team": "LV"
+    },
+    "8676": {
+     "pos": "WR",
+     "rush_att": 1,
+     "rush_yd": 18,
+     "team": "SEA"
+    },
+    "8799": {
+     "pos": "TE",
+     "team": "CLE"
+    },
+    "8861": {
+     "pos": "WR",
+     "team": "SEA"
+    },
+    "8917": {
+     "pos": "WR",
+     "rush_att": 1,
+     "rush_yd": 2,
+     "team": "DAL"
+    },
+    "9220": {
+     "pos": "RB",
+     "rush_att": 1,
+     "rush_yd": 4,
+     "team": "ARI"
+    },
+    "9221": {
+     "pos": "RB",
+     "rec": 3,
+     "rec_yd": 19,
+     "rush_att": 26,
+     "rush_td": 2,
+     "rush_yd": 133,
+     "team": "DET",
+     "tgt": 4,
+     "tgt_share": 0.1538
+    },
+    "9224": {
+     "pos": "RB",
+     "rec": 2,
+     "rec_yd": 3,
+     "rush_att": 13,
+     "rush_yd": 88,
+     "team": "CIN",
+     "tgt": 3,
+     "tgt_share": 0.075
+    },
+    "9225": {
+     "pos": "RB",
+     "rush_att": 4,
+     "rush_yd": 13,
+     "team": "PHI",
+     "tgt": 1,
+     "tgt_share": 0.0385
+    },
+    "9228": {
+     "pass_att": 31,
+     "pass_td": 4,
+     "pass_yd": 340,
+     "pos": "QB",
+     "rush_att": 1,
+     "rush_yd": 9,
+     "team": "CAR"
+    },
+    "9229": {
+     "pass_att": 32,
+     "pass_yd": 145,
+     "pos": "QB",
+     "rush_att": 8,
+     "rush_td": 1,
+     "rush_yd": 46,
+     "team": "IND"
+    },
+    "9230": {
+     "pass_att": 6,
+     "pass_int": 1,
+     "pass_yd": 19,
+     "pos": "QB",
+     "rush_att": 2,
+     "rush_yd": 20,
+     "team": "PHI"
+    },
+    "9479": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 10,
+     "team": "PIT",
+     "tgt": 2,
+     "tgt_share": 0.0541
+    },
+    "9480": {
+     "pos": "TE",
+     "rec": 2,
+     "rec_yd": 20,
+     "team": "JAX",
+     "tgt": 2,
+     "tgt_share": 0.087
+    },
+    "9482": {
+     "pos": "TE",
+     "rec": 2,
+     "rec_yd": 18,
+     "team": "LV",
+     "tgt": 5,
+     "tgt_share": 0.2273
+    },
+    "9487": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_yd": 33,
+     "team": "JAX",
+     "tgt": 8,
+     "tgt_share": 0.3478
+    },
+    "9488": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_td": 1,
+     "rec_yd": 65,
+     "team": "SEA",
+     "tgt": 8,
+     "tgt_share": 0.2857
+    },
+    "9494": {
+     "pos": "WR",
+     "team": "DEN"
+    },
+    "9497": {
+     "pos": "WR",
+     "team": "NYG",
+     "tgt": 1,
+     "tgt_share": 0.0556
+    },
+    "9500": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 6,
+     "team": "KC",
+     "tgt": 2,
+     "tgt_share": 0.08
+    },
+    "9501": {
+     "pos": "WR",
+     "rec": 2,
+     "rec_yd": 25,
+     "team": "NE",
+     "tgt": 2,
+     "tgt_share": 0.0571
+    },
+    "9502": {
+     "pos": "WR",
+     "rec": 5,
+     "rec_yd": 68,
+     "team": "HOU",
+     "tgt": 7,
+     "tgt_share": 0.175
+    },
+    "9506": {
+     "pos": "RB",
+     "rush_att": 21,
+     "rush_td": 2,
+     "rush_yd": 93,
+     "team": "TB",
+     "tgt": 2,
+     "tgt_share": 0.0667
+    },
+    "9509": {
+     "fum_lost": 1,
+     "pos": "RB",
+     "rec": 3,
+     "rec_yd": 37,
+     "rush_att": 23,
+     "rush_yd": 68,
+     "team": "ATL",
+     "tgt": 3,
+     "tgt_share": 0.0833
+    },
+    "9510": {
+     "pos": "RB",
+     "team": "PIT"
+    },
+    "9511": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 3,
+     "rush_att": 1,
+     "rush_yd": 6,
+     "team": "LAC",
+     "tgt": 2,
+     "tgt_share": 0.0476
+    },
+    "9753": {
+     "pos": "RB",
+     "rec": 1,
+     "rec_yd": 7,
+     "rush_att": 15,
+     "rush_yd": 60,
+     "team": "SEA",
+     "tgt": 2,
+     "tgt_share": 0.0714
+    },
+    "9754": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_yd": 62,
+     "team": "LAC",
+     "tgt": 9,
+     "tgt_share": 0.2143
+    },
+    "9756": {
+     "pos": "WR",
+     "rec": 7,
+     "rec_td": 1,
+     "rec_yd": 91,
+     "rush_att": 1,
+     "rush_yd": 15,
+     "team": "MIN",
+     "tgt": 9,
+     "tgt_share": 0.2143
+    },
+    "9758": {
+     "fum_lost": 1,
+     "pass_att": 45,
+     "pass_int": 2,
+     "pass_td": 1,
+     "pass_yd": 235,
+     "pos": "QB",
+     "rush_att": 3,
+     "rush_yd": 15,
+     "team": "HOU"
+    },
+    "9997": {
+     "pos": "WR",
+     "rec": 6,
+     "rec_yd": 44,
+     "team": "BAL",
+     "tgt": 10,
+     "tgt_share": 0.2778
+    },
+    "gsis:00-0040879": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 8,
+     "team": "BAL",
+     "tgt": 2,
+     "tgt_share": 0.0556
+    },
+    "gsis:00-0041170": {
+     "pos": "TE",
+     "rec": 1,
+     "rec_yd": 16,
+     "team": "CHI",
+     "tgt": 1,
+     "tgt_share": 0.0312
+    },
+    "gsis:00-0041399": {
+     "pos": "WR",
+     "rec": 1,
+     "rec_yd": 12,
+     "team": "LA",
+     "tgt": 1,
+     "tgt_share": 0.0357
     }
    }
   }
