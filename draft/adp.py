@@ -317,11 +317,44 @@ def match_player(entry: dict, index: dict) -> tuple[str | None, str]:
     pos = _norm_pos(entry.get("position"))
     team = _norm_team(entry.get("team"))
 
-    def pick(cands: list, method: str) -> tuple[str | None, str]:
+    def pick(cands: list, method: str, strict_pos: bool = False) -> tuple[str | None, str]:
         if not cands:
             return None, ""
         if len(cands) == 1:
-            return cands[0]["id"], method
+            # ⚠️ A SINGLE CANDIDATE USED TO BE RETURNED WITHOUT LOOKING AT ITS
+            # POSITION, AND THAT BOUND A QUARTERBACK TO A WIDE RECEIVER
+            # (A, 2026-12-22). Draft Sharks writes Caleb Williams as
+            # "C Williams", QB, CHI, ds_proj 324. The initials key `cwilliams`
+            # had exactly one Sleeper candidate — CJ Williams, a WR with ADP
+            # 950 — so the branch below handed back his id and the artifact
+            # recorded `match_method: "initials"`. The position tiebreak four
+            # lines down exists for precisely this and never ran, because it
+            # only runs when there is more than one name to choose between.
+            #
+            # DOWNSTREAM, MEASURED: position_boards.js ranks each position by
+            # the Draft Sharks number, so a 324-point "WR" sat at the top of
+            # the WR list at every one of Cory's twelve picks. Nobody drafts an
+            # ADP-950 player, so he was still there at the next pick too —
+            # which made the WR column's headline VONA read 0.0 at ELEVEN of
+            # eleven picks while the per-source breakdown beside it said 10 to
+            # 44. The per-source arms were immune only because they gate on a
+            # source actually pricing enough available men.
+            #
+            # Strict only on the INITIALS path. An initials match has thrown
+            # away everything except the surname and one letter, so position is
+            # the last evidence there is; refusing costs one null projection,
+            # and accepting costs a star's points under a scrub's name. A FULL
+            # NAME match is strong enough to survive a position disagreement
+            # (sources really do disagree about TE/WR), so that path records
+            # the disagreement instead of dropping the row — measured today:
+            # exactly 1 cross-position bind across 250 Draft Sharks rows, and
+            # it is this one.
+            only = cands[0]
+            if pos and only.get("pos") and only["pos"] != pos:
+                if strict_pos:
+                    return None, ""
+                return only["id"], method + "+pos-disagrees"
+            return only["id"], method
         # Ambiguity is resolved by position first (two players share a name far
         # more often than a name and a position), then team.
         same_pos = [c for c in cands if c["pos"] == pos] or cands
@@ -347,7 +380,7 @@ def match_player(entry: dict, index: dict) -> tuple[str | None, str]:
 
     ik = _initials_key(name)
     if ik:
-        pid, method = pick(index["by_initials"].get(ik, []), "initials")
+        pid, method = pick(index["by_initials"].get(ik, []), "initials", strict_pos=True)
         if pid:
             return pid, method
 

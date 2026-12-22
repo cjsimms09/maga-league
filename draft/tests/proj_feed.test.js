@@ -119,11 +119,42 @@ const P = (over) => Object.assign(
       { week: 1, season: String(art.league.season), built_from: 'draft_data.json' });
     ck('the live board produces a feed with real coverage',
       feed.coverage.priced > 500, feed.coverage);
-    const top = (art.players || []).slice()
-      .sort((a, b) => (b.proj_mean || 0) - (a.proj_mean || 0))[0];
-    const row = feed.players[String(top.player_id)];
-    ck('  and the top projection is a plausible weekly number',
-      row.proj > 5 && row.proj < 40, { name: row.name, proj: row.proj });
+    /* ⚠️ THIS TOOK THE HIGHEST SEASON `proj_mean` ON THE BOARD AND ASSERTED
+     * ITS WEEKLY NUMBER WAS 5-40 (A, 2026-12-22). In preseason that always
+     * held, because nobody is on IR in August. In December the board's top
+     * season QB is Lamar Jackson and the feed prices him at 0 with
+     * `basis: "zeroed", zeroed_because: "injury:IR"` — which is the feed
+     * being RIGHT. The test was asserting a property of the preseason
+     * calendar, and read as a projection defect on a feed with 706 players
+     * correctly priced.
+     *
+     * What is actually worth guaranteeing is both halves, so they are both
+     * asserted: a priced player's weekly number is weekly-sized, and a
+     * zeroed one SAYS WHY rather than silently reading as "projected zero" —
+     * which, for a start/sit tool, is the difference between "sit him" and
+     * "we have no number". */
+    const ranked = (art.players || []).slice()
+      .sort((a, b) => (b.proj_mean || 0) - (a.proj_mean || 0));
+    const topPriced = ranked.find(x => {
+      const r = feed.players[String(x.player_id)];
+      return r && r.basis !== 'zeroed' && r.proj > 0;
+    });
+    ck('  CONTROL — the live board still has a priced leader at all, so the '
+      + 'plausibility check below is not skipped into silence', !!topPriced,
+      { priced: feed.coverage.priced, zeroed: feed.coverage.zeroed });
+    if (topPriced) {
+      const row = feed.players[String(topPriced.player_id)];
+      ck('  and the top PRICED projection is a plausible weekly number',
+        row.proj > 5 && row.proj < 40, { name: row.name, proj: row.proj });
+    }
+    const zeroed = ranked.map(x => feed.players[String(x.player_id)])
+      .filter(r => r && r.basis === 'zeroed');
+    ck('  and every zeroed player NAMES ITS REASON — a silent 0 reads as '
+      + '"projected zero" when it means "no number", and those are opposite '
+      + 'instructions to a man setting a lineup',
+      zeroed.length === 0 || zeroed.every(r => !!r.zeroed_because),
+      { zeroed: zeroed.length,
+        unexplained: zeroed.filter(r => !r.zeroed_because).slice(0, 4).map(r => r.name) });
     console.log(`        live: ${feed.coverage.priced} priced, `
       + `${feed.coverage.zeroed} zeroed, ${feed.coverage.absent} absent`);
   } else {
