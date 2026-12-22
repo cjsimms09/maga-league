@@ -38,7 +38,16 @@ const CHECKS = {
   'component-grading-live': () => {
     const d = readJSON('draft/data/component_grades.json');
     if (d === null) return { code: 2, why: 'component_grades.json unreadable' };
-    const rows = (Array.isArray(d) ? d : d.components) || [];
+    /* ⚠️ THIS READ `d.components`, WHICH src/component_write.js HAS NEVER
+     * WRITTEN (A, 2026-12-22). The writer emits `rows`, graduation_gate.py
+     * reads `rows`, and this verifier plus standing_check.py both asked for
+     * `components` and quietly got nothing. The commitment has read OVERDUE
+     * since 2026-09-22 on the strength of "0 row(s)" — while the artifact on
+     * disk carried six rows, one of them a real grade. This check had never
+     * once returned a positive, which rule 3e says makes a null a bug report
+     * rather than a finding; nobody treated it as one because an unmet
+     * commitment is exactly what an unmet commitment looks like. */
+    const rows = (Array.isArray(d) ? d : (d.rows || d.components)) || [];
     const graded = rows.filter(r => r && r.verdict
       && r.verdict !== 'no_data' && r.verdict !== 'too_thin');
     return graded.length
@@ -62,7 +71,8 @@ const CHECKS = {
      * participation arm covers this term" for an unjoined row, so an all-?? gate
      * is a path that exists and carries nothing. */
     const grades = readJSON('draft/data/component_grades.json');
-    const rows = (Array.isArray(grades) ? grades : (grades || {}).components) || [];
+    /* Same key bug as item 15 above — `components` is not what the writer emits. */
+    const rows = (Array.isArray(grades) ? grades : ((grades || {}).rows || (grades || {}).components)) || [];
     const live = rows.filter(r => r && r.verdict && r.verdict !== 'no_data');
     return live.length
       ? { code: 0, why: 'the gate reads the grading surface and ' + live.length

@@ -632,7 +632,20 @@ def check_components():
         rows = json.loads(p.read_text())
     except (ValueError, OSError) as e:
         return _row("components", "BLIND", f"unreadable: {type(e).__name__}")
-    rows = rows.get("components") if isinstance(rows, dict) else rows
+    # ⚠️ THIS READ `rows.get("components")` AND THE WRITER HAS NEVER EMITTED
+    # THAT KEY (A, 2026-12-22). src/component_write.js writes {"rows": [...]}
+    # and graduation_gate.py reads "rows"; this reader and commit_verify.js
+    # both asked for "components", got None, and reported a graded surface as
+    # an empty one. Each half had tests and each half passed: the fixtures in
+    # test_standing_check.py were written against this reader's own wrong
+    # assumption, so nothing in the repo ever exercised the JOIN. Register 121
+    # is the name for that — a control built from invented input tests the
+    # invention. Today the projection component carries a real verdict ("noise",
+    # 3,175 observations over 14 weeks) and this said "0 graded".
+    # Both keys are accepted so an artifact written either way still parses;
+    # "rows" wins because that is what the writer emits.
+    if isinstance(rows, dict):
+        rows = rows.get("rows") or rows.get("components")
     crossed = [r for r in (rows or [])
                if r.get("verdict") in ("earning", "hurting")]
     if crossed:

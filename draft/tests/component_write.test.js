@@ -111,16 +111,40 @@ check('feed_error is null when there is simply no feed yet (absent != broken)',
   const WK = pathx.join(__dirname, '..', '..', 'draft', 'data', 'weekly_realized.json');
   const modPath = require.resolve(pathx.join(__dirname, '..', '..', 'src', 'component_write.js'));
 
-  const SAVED = fsx.existsSync(WK) ? fsx.readFileSync(WK) : null;
+  /* ⚠️ THE INPUT WAS PROTECTED AND THE OUTPUT WAS NOT (A, 2026-12-22).
+   * This block saves and restores weekly_realized.json — the feed — and
+   * announces it as a control. But `write()` also writes the ARTIFACT,
+   * draft/data/component_grades.json, to its real committed path, and each
+   * of the three cases below calls it with a deliberately broken feed. So
+   * running this suite ERASED the season's one real component grade
+   * (projection = noise, 3,175 observations over 14 weeks) and left a
+   * no_data file behind, every time, on anyone's checkout.
+   *
+   * It survived because CI never commits the working tree, so main always
+   * looked fine while every local run quietly zeroed it — and the commitment
+   * that reads this artifact was already reporting OVERDUE for an unrelated
+   * key bug, so the one instrument that would have shouted was saying the
+   * same thing for a different reason.
+   *
+   * Both paths are saved now, by the same mechanism. */
+  const OUT = pathx.join(__dirname, '..', '..', 'draft', 'data', 'component_grades.json');
+  const snap = f => (fsx.existsSync(f) ? fsx.readFileSync(f) : null);
+  const put = (f, b) => { if (b === null) { if (fsx.existsSync(f)) fsx.unlinkSync(f); }
+                          else fsx.writeFileSync(f, b); };
+  const SAVED = snap(WK);
+  const SAVED_OUT = snap(OUT);
   const restore = () => {
-    if (SAVED === null) { if (fsx.existsSync(WK)) fsx.unlinkSync(WK); }
-    else fsx.writeFileSync(WK, SAVED);
+    put(WK, SAVED);
+    put(OUT, SAVED_OUT);
     delete require.cache[modPath];
   };
 
   check('CONTROL: the real feed path is saved before these cases, so each one '
     + 'creates the state it tests AND a committed feed survives this suite',
   SAVED === null || SAVED.length > 0);
+  check('CONTROL: the real ARTIFACT path is saved too — write() writes to the '
+    + 'committed component_grades.json, and these cases call it with broken feeds',
+  SAVED_OUT === null || SAVED_OUT.length > 0);
 
   const feedErrorFor = (obj) => {
     fsx.writeFileSync(WK, JSON.stringify(obj));
@@ -158,6 +182,15 @@ check('feed_error is null when there is simply no feed yet (absent != broken)',
     + '315/489/499)',
   (SAVED === null && after === null)
     || (SAVED !== null && after !== null && SAVED.equals(after)));
+
+  /* THE SAME GUARANTEE FOR THE OUTPUT, which did not have one and needed it
+   * more: the cases above call write() with deliberately broken feeds, so an
+   * unrestored artifact is not merely touched, it is REPLACED BY no_data. */
+  const afterOut = snap(OUT);
+  check('CONTROL: the ARTIFACT is byte-identical too — this suite cannot erase '
+    + 'a real component grade by running',
+  (SAVED_OUT === null && afterOut === null)
+    || (SAVED_OUT !== null && afterOut !== null && SAVED_OUT.equals(afterOut)));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

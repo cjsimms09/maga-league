@@ -41,7 +41,15 @@ const cookieFrom = r => r.headers.getSetCookie().map(s => s.split(';')[0]).join(
   const cfg = await store.get('config');
   cfg.sleeper_league_id = LID; cfg.sleeper_map = {};
   active.forEach((o, i) => { cfg.sleeper_map[String(i + 1)] = o.id; });
-  cfg.season_start = '2026-09-10';        // week-9 kickoff months out → OPEN
+  /* ⚠️ WAS THE LITERAL '2026-09-10', AND THE COMMENT BESIDE IT ("week-9
+   * kickoff months out → OPEN") STOPPED BEING TRUE ON 2026-11-05 (A,
+   * 2026-12-22). Week 9 kicks off at season_start + 56 days. Once that was in
+   * the past the pick'em card was LOCKED, saving picks was refused, and the
+   * needs-you strip had no live count to nag with — the arm below went red
+   * while the strip was fine. Identical to pickem_surface.test.js, which
+   * carried the same constant: both are fixed by computing the date instead
+   * of typing one. Week 9 now lands four weeks out whenever this runs. */
+  cfg.season_start = new Date(Date.now() - 28 * 86400000).toISOString().slice(0, 10);
   await store.set('config', cfg);
   const SEASON = String(H.currentSeason(await store.get('seasons')).year);
 

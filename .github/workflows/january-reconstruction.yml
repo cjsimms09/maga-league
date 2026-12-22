@@ -1,0 +1,147 @@
+name: January reconstruction — the trigger, not the intention
+
+# ─────────────────────────────────────────────────────────────────────────────
+# WHY THIS FILE EXISTS (A, 2026-12-22)
+#
+# Commitment `january-reconstruction-mandate` (draft/data/commitments.json item
+# 17, owner A, due 2026-12-01) went OVERDUE and `commitments_check.js` said so:
+# "no workflow schedules a January reconstruction. 65 cron(s) could fire in
+# January but none names the reconstruction."
+#
+# The commitment's own words name the class it belongs to: "the ORIGINAL
+# instance of the intention-with-no-trigger class". TERRITORY.md, recording
+# Cory's instruction, is blunter — "the thing that has failed four times is work
+# with a plan and no trigger, so this one has a date and a red rather than a
+# memory."
+#
+# HALF OF IT WAS ALREADY DONE. The mandate text landed in annual.yml months ago
+# (its step 3 is the reconstruction, in the MANDATE heredoc). What never landed
+# is the TRIGGER: annual.yml is `workflow_dispatch` only, so the whole January
+# cycle depended on somebody remembering to tap a button eleven months after
+# reading about it. That is the intention, exactly.
+#
+# WHY THIS IS A SEPARATE FILE AND NOT A `schedule:` ON annual.yml:
+#   1. annual.yml is B's file and the territory check refuses edits from this
+#      lane. That guard has been overridden once in this repo's history and
+#      the recorded ruling is to redraw rather than override again.
+#   2. annual.yml's inputs are `workflow_dispatch` inputs. On a `schedule`
+#      event they are UNSET, so `dry_run` — which defaults true precisely so a
+#      stray tap can never merge or install anything — would arrive empty and
+#      falsy. A cron added casually to that file would silently invert its one
+#      safety default. That is a worse bug than the one being fixed.
+#
+# SO THIS FILE DOES THE SAFE HALF ITSELF AND ASKS FOR THE OTHER HALF. It runs
+# the reconstruction (read-only, no key, no spend, no commit) and opens one
+# issue carrying the real output plus the link to tap. Cory's approval stays
+# the only human step in the cycle that costs anything, which is his design.
+#
+# A RUN THAT FINDS NOTHING IS A SUCCESSFUL RUN, and the issue says so — the
+# same standard reconstruct.py prints. "A mandate step that reports no input is
+# observably wired; one never invoked is indistinguishable from one that does
+# not exist."
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  schedule:
+    # Every Monday in January. A single-day cron is one outage away from being
+    # the intention again, which is the failure this file is about.
+    # 18:37 UTC is 10:37 Pacific — off the hour, and clear of the 6-9am Pacific
+    # window where scheduled runs queue behind everyone else's midnight crons.
+    - cron: '37 18 * 1 1'
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "Season to reconstruct (blank = the season that just ended)"
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+
+      - name: Which season
+        id: season
+        run: |
+          set -euo pipefail
+          S="${{ github.event.inputs.season }}"
+          if [ -z "$S" ]; then
+            # In January the season that just ended is LAST calendar year.
+            S="$(( $(date -u +%Y) - 1 ))"
+          fi
+          echo "season=$S" >> "$GITHUB_OUTPUT"
+          echo "reconstructing season $S"
+
+      - name: Run the reconstruction (read-only)
+        id: run
+        run: |
+          set -o pipefail
+          python3 draft/backtest/reconstruct.py --season "${{ steps.season.outputs.season }}" \
+            2>&1 | tee /tmp/recon.txt
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+        continue-on-error: true
+
+      - name: Open the January issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let body = '';
+            try { body = fs.readFileSync('/tmp/recon.txt', 'utf8'); }
+            catch (e) { body = '(the reconstruction produced no output — that is itself the finding)'; }
+            const season = '${{ steps.season.outputs.season }}';
+            const title = `🗓️ January reconstruction — ${season}`;
+            const url = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/workflows/annual.yml`;
+            const text = [
+              `The ${season} season is over, so the annual cycle is due. This issue IS the`,
+              `trigger — the thing that kept failing was a plan with no trigger.`,
+              '',
+              `**Your one tap:** [Run the Annual Improvement Cycle](${url}) — leave \`dry_run\``,
+              `on. It opens pull requests; it never commits to main, and nothing merges`,
+              `without you.`,
+              '',
+              `**What the reconstruction found, run just now (read-only, no spend):**`,
+              '',
+              '```',
+              body.trim().slice(0, 55000),
+              '```',
+              '',
+              `A run that clears nothing is a SUCCESSFUL run. The reconstruction assembles`,
+              `the candidate field from the season's own residuals rather than from a list`,
+              `guessed in advance, and reports the detectable-effect floor beside every row`,
+              `so a field that cannot resolve says so on its own face instead of ranking`,
+              `noise. Nothing here is promoted to a weight — it is discovery output and`,
+              `earns a preregistration, not a change.`,
+              '',
+              `---`,
+              `_Generated by [Claude Code](https://claude.ai/code)_`,
+            ].join('\n');
+
+            // One issue per season, reopened and updated rather than duplicated:
+            // four Mondays in January must not become four issues.
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'all', labels: 'january-reconstruction', per_page: 50,
+            });
+            const hit = existing.data.find(i => i.title === title);
+            if (hit) {
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: hit.number, body: text,
+              });
+              core.info(`updated issue #${hit.number}`);
+            } else {
+              const made = await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo,
+                title, body: text, labels: ['january-reconstruction'],
+              });
+              core.info(`opened issue #${made.data.number}`);
+            }
