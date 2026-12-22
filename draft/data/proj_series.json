@@ -3364670,7 +3364670,7 @@
     "10223": {
      "adp": 950.0,
      "position": "RB",
-     "team": "IND",
+     "team": "FA",
      "years_exp": 3
     },
     "10225": {
@@ -3367188,7 +3367188,7 @@
     "6149": {
      "adp": 950.0,
      "position": "WR",
-     "team": "FA",
+     "team": "MIN",
      "years_exp": 7
     },
     "6154": {
@@ -3367536,6 +3367536,7 @@
     "7571": {
      "adp": 284.0,
      "depth_chart_order": 2,
+     "injury_status": "NA",
      "position": "WR",
      "team": "BAL",
      "years_exp": 5
@@ -3368071,7 +3368072,7 @@
     "8500": {
      "adp": 950.0,
      "position": "TE",
-     "team": "KC",
+     "team": "FA",
      "years_exp": 4
     },
     "8527": {
@@ -3374726,7 +3374727,7 @@
     "10223": {
      "adp": 950.0,
      "position": "RB",
-     "team": "IND",
+     "team": "FA",
      "years_exp": 3
     },
     "10225": {
@@ -3378269,7 +3378270,7 @@
     "6149": {
      "adp": 950.0,
      "position": "WR",
-     "team": "FA",
+     "team": "MIN",
      "years_exp": 7
     },
     "6154": {
@@ -3378630,6 +3378631,7 @@
     "7571": {
      "adp": 284.0,
      "depth_chart_order": 2,
+     "injury_status": "NA",
      "position": "WR",
      "team": "BAL",
      "years_exp": 5
@@ -3379179,7 +3379181,7 @@
     "8500": {
      "adp": 950.0,
      "position": "TE",
-     "team": "KC",
+     "team": "FA",
      "years_exp": 4
     },
     "8527": {

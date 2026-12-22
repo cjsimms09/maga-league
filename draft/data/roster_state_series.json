@@ -1044801,7 +1044801,7 @@
      "position": "TE"
     },
     "8500": {
-     "team": "KC",
+     "team": "FA",
      "years_exp": 4,
      "adp": 950.0,
      "position": "TE"
@@ -1045979,6 +1045979,7 @@
      "position": "WR"
     },
     "7571": {
+     "injury_status": "NA",
      "depth_chart_order": 2,
      "team": "BAL",
      "years_exp": 5,
@@ -1047069,7 +1047070,7 @@
      "position": "WR"
     },
     "6149": {
-     "team": "FA",
+     "team": "MIN",
      "years_exp": 7,
      "adp": 950.0,
      "position": "WR"
@@ -1047673,7 +1047674,7 @@
      "position": "RB"
     },
     "10223": {
-     "team": "IND",
+     "team": "FA",
      "years_exp": 3,
      "adp": 950.0,
      "position": "RB"
