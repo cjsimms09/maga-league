@@ -58,3 +58,15 @@
   background: var(--panel); color: var(--ink); font: inherit; max-width: 11rem;
 }
 .contact-nag .dismiss { margin-left: auto; background: none; border: none; color: var(--muted); cursor: pointer; }
+
+/* PHONE READABILITY FLOOR — same measured rule as style.css's block:
+   on phones only, lift each small tier by 0.08rem, never below 0.70rem
+   (11.2px, Apple's 11pt floor). The history pages are styled HERE, which is
+   why style.css's pass left /history at 9.3px and /history/money at 8.0px —
+   the first sweep only read one stylesheet. Generated, not hand-listed. */
+@media (max-width: 480px) {
+  /* -> 0.7rem (11.2px), 1 selector(s) */
+  .cc-label {
+    font-size: 0.7rem;
+  }
+}

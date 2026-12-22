@@ -20,6 +20,14 @@
 <script>
   // Bring the viewed week into view on load. Progressive: without JS the strip
   // still scrolls by hand.
+  //
+  // GUARDED 2026-12-22: on phones the strip now WRAPS instead of scrolling
+  // (warroom.css, max-width 480px), so there is nothing to bring into view and
+  // scrollIntoView on a non-scrolling container is a free chance to nudge the
+  // page. Only run it when the pill rail actually overflows its box.
   (function () { var el = document.querySelector('.wk-pill.active');
-    if (el && el.scrollIntoView) el.scrollIntoView({ inline: 'center', block: 'nearest' }); })();
+    if (!el || !el.scrollIntoView) return;
+    var rail = el.parentElement;
+    if (!rail || rail.scrollWidth <= rail.clientWidth + 1) return;
+    el.scrollIntoView({ inline: 'center', block: 'nearest' }); })();
 </script>

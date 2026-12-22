@@ -493,6 +493,28 @@ body.inseason-tools .wrap { max-width: 1280px; }
 .wk-pill.now { border-color: var(--wr-structure); color: var(--wr-structure); }
 .wk-pill.active { background: var(--wr-structure); color: #fff; border-color: var(--wr-structure); }
 
+/* PHONE — the week strip stops being a half-metre of hidden sideways scroll.
+   MEASURED 2026-12-22 at 390x844, logged in as commissioner: .wk-pills ran
+   322 -> 825px on BOTH /scoreboard and /matchup, so eight of the fourteen
+   weeks sat off-screen behind a scrollbar this very file deliberately hides
+   (`scrollbar-width: none` + the ::-webkit-scrollbar rule above). Hidden
+   content with no affordance is the worst of both: the taps exist and
+   nothing says so. Wrapping shows all fourteen at once; the ‹ › arrows are
+   then redundant and removing them is what frees the width to do it.
+   SCOPE: phones only. The same strip at >=481px fits on one line with room
+   to spare, and this stylesheet is also the war room's — nothing here may
+   reach the desktop board Cory drafts on. */
+@media (max-width: 480px) {
+  .wk-strip { flex-wrap: wrap; }
+  .wk-strip .wk-arrow { display: none; }
+  .wk-pills {
+    flex-wrap: wrap; justify-content: center; width: 100%;
+    overflow-x: visible;            /* so scrollWidth == clientWidth: no scroller */
+    row-gap: .3rem;
+  }
+  .wk-pill { padding: .32rem .52rem; }
+}
+
 /* ── THE TUESDAY PREVIEW LINE — one pairing's history in one strip ───────── */
 .mu-prev {
   display: flex; flex-wrap: wrap; gap: .15rem .7rem; margin: .55rem 0 0;

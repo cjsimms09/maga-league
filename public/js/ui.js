@@ -125,15 +125,21 @@
    * there is no visual cue that they do, so a table that is cut off reads as a
    * table that is broken. Mark the ones that actually overflow.
    * ------------------------------------------------------------------ */
+  //
+  // 2026-12-22: the chronicle's wide tables (.chron-scroll — the Money Board,
+  // the record book, every season page) scroll sideways too and were never on
+  // this list, so on a phone they were exactly the "cut off reads as broken"
+  // case this was written for. One selector, not a second mechanism.
+  var SCROLLERS = '.scroll-x, .chron-scroll';
   function markScrollers() {
-    document.querySelectorAll('.scroll-x').forEach(function (el) {
+    document.querySelectorAll(SCROLLERS).forEach(function (el) {
       el.classList.toggle('can-scroll', el.scrollWidth - el.clientWidth > 4);
       el.classList.toggle('scrolled-end', el.scrollWidth - el.clientWidth - el.scrollLeft < 4);
     });
   }
   markScrollers();
   window.addEventListener('resize', markScrollers, { passive: true });
-  document.querySelectorAll('.scroll-x').forEach(function (el) {
+  document.querySelectorAll(SCROLLERS).forEach(function (el) {
     el.addEventListener('scroll', markScrollers, { passive: true });
   });
 

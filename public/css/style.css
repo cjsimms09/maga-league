@@ -1031,11 +1031,13 @@ button.is-busy, .btn.is-busy {
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- horizontal scroll affordance ---------- */
-.scroll-x.can-scroll {
+.scroll-x.can-scroll,
+.chron-scroll.can-scroll {
   -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent);
   mask-image: linear-gradient(90deg, #000 90%, transparent);
 }
-.scroll-x.can-scroll.scrolled-end {
+.scroll-x.can-scroll.scrolled-end,
+.chron-scroll.can-scroll.scrolled-end {
   -webkit-mask-image: none; mask-image: none;
 }
 
@@ -3487,7 +3489,11 @@ body.warroom-page #doctrine-banner .db-confidence { white-space: normal; overflo
    Derived from the champions roll; transfers on its own in January. A small gold
    crown next to the name, and a dynasty count for anyone with more than one. */
 .champ-crown {
-  display: inline-block; margin-left: .28em; font-size: .82em; line-height: 1;
+  display: inline-block; margin-left: .28em; line-height: 1;
+  /* MEASURED 2026-12-22 at 390px: .82em of an 11.2px cell is 10.76px, under
+     Apple's 11pt floor. The em keeps the crown proportional to whatever it
+     sits beside; max() stops it going under a readable size on a phone. */
+  font-size: max(.82em, 0.72rem);
   filter: drop-shadow(0 0 5px rgba(245, 196, 69, .55));
   animation: champ-shimmer 3.2s ease-in-out infinite;
   vertical-align: baseline;
@@ -3499,7 +3505,10 @@ body.warroom-page #doctrine-banner .db-confidence { white-space: normal; overflo
 @media (prefers-reduced-motion: reduce) { .champ-crown { animation: none; } }
 .champ-rings {
   display: inline-block; margin-left: .3em; padding: 0 .34em;
-  font-family: var(--font-display); font-size: .62em; font-weight: 800;
+  font-family: var(--font-display); font-weight: 800;
+  /* .62em of an 11.2px cell measured 8.13px on the Money Board — the
+     smallest rendered type on the whole site after the phone floor. */
+  font-size: max(.62em, 0.7rem);
   letter-spacing: .02em; vertical-align: middle;
   color: var(--gold-bright); border: 1px solid rgba(245, 196, 69, .4); border-radius: 999px;
   background: rgba(245, 196, 69, .1);
@@ -4617,4 +4626,174 @@ body.warroom-page #tier-cliff-wrap { display: none !important; }
   /* 9.3px is below any legible floor on a phone. .66rem = 10.6px, with the
      tracking pulled in so six labels still fit 390px without ellipsis. */
   .tb-label { font-size: .66rem; letter-spacing: .04em; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PHONE READABILITY FLOOR — generated 2026-12-22, from a measurement.
+
+   Cory: "improve iphone design (too much overflow currently)" and, earlier,
+   "edges are very crowded on my phone" / "So crowded and busy!!".
+
+   ⚠️ WHAT THE MEASUREMENT ACTUALLY FOUND, because two obvious culprits were
+   RULED OUT before anything here was written:
+
+     * DOCUMENT OVERFLOW IS CLEAN. A real Chromium at 390x844 AND at 320x844,
+       logged in, across 29 pages: zero pages scroll horizontally. That result
+       is trustworthy because the detector was controlled — a planted 2000px
+       div reads +1610px and 0 once removed (rule 3e: a null from a probe is a
+       bug report until the probe has returned a positive).
+     * THE SIDE GUTTER IS FINE. `.wrap` already has `padding: 1.6rem 1rem`, so
+       body text sits 16px off each edge. The audit's "gutter 0" came from the
+       full-bleed bottom tab bar, not from content. Nearly "fixed" a
+       non-problem.
+
+   WHAT IS REAL: the type is too small. 117 rules declare text under 0.70rem,
+   from 0.52rem (8.3px) up, and a page renders 36-58 elements below 11px.
+   Apple's HIG floor for secondary text is 11pt. 8px type is the single
+   biggest reason this reads as cramped and busy on a phone.
+
+   THE RULE: on phones only, lift each small tier by 0.08rem and never below
+   0.70rem (11.2px at a 16px root). Ordering above the floor is preserved, so
+   the design's hierarchy survives; the tiers that were already illegible
+   collapse together, because hierarchy below legibility is not hierarchy.
+
+   SCOPED TO max-width: 480px ON PURPOSE. Cory drafts on DESKTOP and the war
+   room is tuned for it — nothing here may touch that surface.
+
+   Generated from style.css itself, not hand-listed, so it cannot drift out of
+   step with the selectors it overrides.
+   ───────────────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  /* lifted to 0.7rem (11.2px) — 53 selector(s) */
+  .acc-bar span,
+  .alert-more > summary,
+  .az-cutline,
+  .az-raw,
+  .badge,
+  .bal-history-label,
+  .btn.small,
+  .dash-dec-badge,
+  .dash-now,
+  .db-eyebrow,
+  .db-governs,
+  .derive-head,
+  .dp-auto,
+  .draft-banner .draft-banner-count small,
+  .dv-klass,
+  .dv-tier,
+  .hero-item .hero-label,
+  .kd-banner .kd-banner-count small,
+  .keeper-badge,
+  .lo-chase-badge,
+  .lo-proof-split,
+  .ls-tag,
+  .masthead .stars,
+  .masthead .tagline,
+  .more-head,
+  .mu-flag,
+  .nav-badge,
+  .owner-card .stat span,
+  .pk-me-lbl,
+  .pk-opt-tag,
+  .pk-you,
+  .po-badge,
+  .rec-pos,
+  .riv-marquee,
+  .shame-item .shame-year,
+  .slot .n,
+  .slot-hint span,
+  .slot-label,
+  .sp-b2b,
+  .sp-rec-tag,
+  .ss-mode,
+  .ss-rmode,
+  .tb-badge,
+  .tb-label,
+  .threat-names::before,
+  .threat-pos::before,
+  .threat-tell::before,
+  .todo-label,
+  .trophy-base,
+  .wh-score,
+  .wh-wk,
+  .wr-title-sub,
+  table.roll.mu-starters td.mu-slot, table.roll.mu-starters th.mu-slot-h {
+    font-size: 0.7rem;
+  }
+  /* lifted to 0.72rem (11.5px) — 15 selector(s) */
+  .champ-ribbon,
+  .cmp-gone,
+  .db-meta,
+  .ledger-history summary,
+  .lo-proof-sub,
+  .mu-bench-head,
+  .path-doctrine,
+  .pd-adv-src,
+  .pick-chip .was,
+  .riv-banner-eyebrow,
+  .rv-when,
+  .sb-mock,
+  .tally-bar,
+  label.field,
+  table.roll th {
+    font-size: 0.72rem;
+  }
+  /* lifted to 0.73rem (11.7px) — 1 selector(s) */
+  .pb-strike-head .pb-strike-cost {
+    font-size: 0.73rem;
+  }
+  /* lifted to 0.74rem (11.8px) — 12 selector(s) */
+  .acc-metric-lbl,
+  .alert-banner .tag,
+  .chat-meta,
+  .db-board thead th,
+  .egg-medal,
+  .h2h-stat-lbl,
+  .navbar button,
+  .q-gone,
+  .section-tabs a span,
+  .tabs a,
+  .wr-arm,
+  .wtw-word {
+    font-size: 0.74rem;
+  }
+  /* lifted to 0.76rem (12.2px) — 36 selector(s) */
+  #source-top-board .stb-col-head,
+  #source-top-board .stb-rank,
+  #source-top-board .stb-team,
+  .acc-lbl,
+  .acc-ov-lbl,
+  .ba-gone,
+  .bk-career-lbl,
+  .card > h2 .sub,
+  .chat-react-n,
+  .db-board,
+  .derive-foot,
+  .h2h-stat-sub,
+  .lo-split,
+  .mb-chip,
+  .mgr-name .muted,
+  .more-logout,
+  .navbar .who,
+  .path-price,
+  .po-arrow,
+  .preset-custom,
+  .rail-strip span,
+  .rec-actions [data-compare]::after,
+  .reference-block > summary,
+  .rv-note,
+  .sc-k,
+  .stars,
+  .tab-balance,
+  .threat-pick,
+  .threat-sub,
+  .tt-when,
+  .wh-chip,
+  .wh-leg-note,
+  .wh-race-scale,
+  .wr-step,
+  .wtw-sec,
+  table.ledger .ldate {
+    font-size: 0.76rem;
+  }
 }

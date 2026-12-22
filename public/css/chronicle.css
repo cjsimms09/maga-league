@@ -189,6 +189,17 @@ a.tl-row:hover { background: rgba(245, 196, 69, .06); }
 .ledger .neg { color: var(--red-bright); }
 .ledger .money { color: var(--gold-bright); font-weight: 700; }
 
+/* The live-season column's "in progress" note. Was an inline
+   `font-size:.5rem` on the <th> in views/history/money.ejs — 8px, the
+   smallest type on the site, and INLINE, so no stylesheet floor could reach
+   it however many media queries were added. Moved to a class so it is
+   styleable, and given an honest size. */
+.mb-live-note {
+  display: block; font-size: .62rem; color: var(--muted); font-weight: 500;
+  letter-spacing: 0; text-transform: none;
+}
+@media (max-width: 480px) { .mb-live-note { font-size: .7rem; } }
+
 /* generic stat cards */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .7rem; }
 .stat-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: .9rem 1rem; }
@@ -239,3 +250,95 @@ a.tl-row:hover { background: rgba(245, 196, 69, .06); }
   .chapter { font-size: 1rem; }
   .reign { grid-template-columns: 3.4rem 1fr auto; }
 }
+
+/* PHONE READABILITY FLOOR — same measured rule as style.css's block:
+   on phones only, lift each small tier by 0.08rem, never below 0.70rem
+   (11.2px, Apple's 11pt floor). The history pages are styled HERE, which is
+   why style.css's pass left /history at 9.3px and /history/money at 8.0px —
+   the first sweep only read one stylesheet. Generated, not hand-listed. */
+@media (max-width: 480px) {
+  /* -> 0.7rem (11.2px), 4 selector(s) */
+  .place-badge,
+  .season-card .tag,
+  .stat-card .label,
+  .tag.ghost {
+    font-size: 0.7rem;
+  }
+  /* -> 0.72rem (11.5px), 1 selector(s) */
+  .ledger th {
+    font-size: 0.72rem;
+  }
+  /* -> 0.74rem (11.8px), 1 selector(s) */
+  .bracket .round h4 {
+    font-size: 0.74rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PHONE — THE SIDEWAYS TABLES (2026-12-22)
+
+   MEASURED at 390x844, logged in as commissioner: /history/money's
+   `.body.chron-scroll` ran 356 -> 1162px — 3.3 screens of width. That is not
+   a bug to remove: the Money Board is #, Owner, Career $, Trend, W-L-T and
+   then ONE COLUMN PER SEASON (2016 -> live), sixteen columns, and no phone
+   fits sixteen columns. A table like that is supposed to scroll sideways.
+
+   What it was missing is the two things that make a sideways table readable,
+   and both were absent:
+     1. WHOSE ROW AM I ON. Scroll to the '23 column and the owner name is
+        gone, so every number on screen belongs to nobody. The owner cell now
+        sticks to the left edge — the same pattern the war room board already
+        uses (style.css #board td:nth-child(2), db-board th.db-rnd).
+     2. IS THERE MORE TO THE RIGHT. `overflow-x: auto` with an iOS overlay
+        scrollbar shows nothing at rest. A fade on the right edge says so.
+   Plus tighter cell padding, which is pure width: sixteen columns were each
+   paying .6rem a side, ~150px of the 1162.
+
+   Opaque backgrounds are not optional on a sticky cell — see the note at
+   warroom.css:211, where exactly this was got wrong once. `tr.champ`'s gold
+   tint is composited OVER var(--panel) rather than hardcoded so it survives
+   a token change.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  /* `left: 0` on a sticky cell means zero from the SCROLLPORT's content edge,
+     and .card .body carries 1rem of padding — so the seasons scrolled through
+     a 16px gap to the left of the frozen owner column and their digits showed
+     beside the names. Caught in a screenshot, not in the numbers: every
+     measurement above was green while this was on screen. The scroll box goes
+     edge to edge and the cells carry their own padding instead. */
+  .card .body.chron-scroll { padding-left: 0; padding-right: 0; }
+  .chron-scroll .ledger th:first-child,
+  .chron-scroll .ledger td:first-child { padding-left: .6rem; }
+  .chron-scroll .ledger th:last-child,
+  .chron-scroll .ledger td:last-child { padding-right: .6rem; }
+
+  .chron-scroll .ledger th,
+  .chron-scroll .ledger td { padding: .42rem .34rem; }
+
+  /* the owner column holds its place while the seasons scroll under it */
+  .chron-scroll .ledger th.name:nth-child(2),
+  .chron-scroll .ledger td.name:nth-child(2) {
+    position: sticky; left: 0; z-index: 3;
+    background: var(--panel);
+    box-shadow: 1px 0 0 var(--line);
+    /* a common floor so the frozen edge is a straight line down the table.
+       A sticky cell is only as wide as its own row, so without this the
+       seasons appear from a different x on every row — visible in the
+       screenshot as a ragged left margin. min- and not a fixed width: a name
+       longer than the floor must push the column, never overflow it. */
+    min-width: 9.5rem;
+  }
+  .chron-scroll .ledger tr.champ td.name:nth-child(2) {
+    background: linear-gradient(0deg, rgba(245, 196, 69, .07), rgba(245, 196, 69, .07)), var(--panel);
+  }
+  /* the rank digit is one character and slides under the name on purpose */
+  .chron-scroll .ledger .rk { padding-left: .2rem; padding-right: .2rem; }
+}
+
+  /* <small> is 0.8em of its parent, so the phone floor lifting .stat-card
+     .label to 11.66px still leaves its parenthetical at 9.33px — measured on
+     /history/records, "(the Bad Beat record)". Floor the nested element too:
+     a floor applied only to the parent is not a floor. */
+  .stat-card .label small,
+  .stat-card .sub small,
+  .chron small { font-size: max(.8em, 0.7rem); }

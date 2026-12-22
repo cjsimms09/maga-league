@@ -33,7 +33,7 @@
           <th class="name">#</th><th class="name">Owner</th><th>Career $</th><th class="mb-trend-h">Trend</th><th>W-L-T</th>
           <% for (const y of MB.years) { %><th><%= String(y).slice(2) %></th><% } %>
           <% const LIVE_YEAR = 2026; const showLive = !MB.years.includes(LIVE_YEAR); %>
-          <% if (showLive) { %><th title="2026 — in progress" style="color:var(--green)">'26<span style="display:block;font-size:.5rem;color:var(--muted);font-weight:500">in progress</span></th><% } %>
+          <% if (showLive) { %><th title="2026 — in progress" style="color:var(--green)">'26<span class="mb-live-note">in progress</span></th><% } %>
         </tr></thead>
         <tbody>
           <% MB.rows.forEach((r, i) => { %>
