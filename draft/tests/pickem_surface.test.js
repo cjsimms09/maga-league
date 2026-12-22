@@ -38,9 +38,19 @@ const cookieFrom = r => r.headers.getSetCookie().map(s => s.split(';')[0]).join(
   const cfg = await store.get('config');
   cfg.sleeper_league_id = LID; cfg.sleeper_map = {};
   active.forEach((o, i) => { cfg.sleeper_map[String(i + 1)] = o.id; });
-  // Week 9 of a season whose calendar kickoff is months ahead → the clock, not
+  // Week 9 of a season whose calendar kickoff is still AHEAD → the clock, not
   // the scoreboard, says OPEN.
-  cfg.season_start = '2026-09-10';
+  //
+  // ⚠️ THIS WAS A HARDCODED '2026-09-10' AND IT ROTTED (A, 2026-12-22). Week 9
+  // kicks off at season_start + 56 days, so that date put the lock on
+  // 2026-11-05 — ahead of the calendar when the fixture was written in August,
+  // behind it from November onward. Every OPEN arm then failed, the pick POST
+  // was refused as late, and because no pick was ever saved the LOCKED split
+  // had nothing to render either: SIX of the seven failures were downstream of
+  // one stale constant, and all seven read exactly like a broken /pickem page.
+  // A fixture that asserts "the future" must COMPUTE the future.
+  const _wk9Ahead = new Date(Date.now() - 28 * 86400000);  // week 9 lands 4 weeks out
+  cfg.season_start = _wk9Ahead.toISOString().slice(0, 10);
   await store.set('config', cfg);
   const SEASON = String(H.currentSeason(await store.get('seasons')).year);
 

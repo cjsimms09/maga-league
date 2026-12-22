@@ -73,7 +73,26 @@ ck(true, 'keepers.json has a row for Cory\'s slot (' + MY_SLOT + ')', !!myTeam,
   myTeam ? null : 'no team row with draft_slot ' + MY_SLOT,
   'without this the whole keeper comparison is vacuous');
 
-const norm = s => String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+/* A KEEPER'S SUFFIX IS NOT A DIFFERENT MAN (A, 2026-12-22).
+ *
+ * This was `s => s.toLowerCase().replace(/[^a-z]/g, '')`, a third private copy
+ * of "what counts as the same name" — Python has one in
+ * draft/backtest/sleeper_name_index.py and keepers_of.js now has the port of
+ * it. All three disagreed, and this one was the strictest: it folds spaces and
+ * punctuation but KEEPS the generational suffix, so when the 2026-12-05 board
+ * rebuild picked up Sleeper's `Kenneth Walker III` against keepers.json's
+ * `Kenneth Walker`, this gate declared a FATAL — "an id that resolves to a
+ * different man" — on player 8151 matching player 8151 at the same position.
+ *
+ * The check it is making is still worth making and is NOT weakened here: the
+ * ids are compared first and separately (above), so this is a CROSS-CHECK that
+ * the id leads to the same person. Two different men do not share an id, and a
+ * swap that keeps the id but changes the man changes far more than a suffix —
+ * which is exactly what draft_ready.test.js's "an id resolves to a DIFFERENT
+ * MAN" mutation does, and it still fails the gate.
+ *
+ * Shared, not copied, so the next spelling drift moves one function. */
+const norm = require(path.join(__dirname, 'keepers_of.js')).normalizeName;
 if (myTeam) {
   ck(true, 'Cory\'s draft slot is NOT provisional — a moving seat moves every pick',
     myTeam.slot_provisional === false, { slot_provisional: myTeam.slot_provisional });

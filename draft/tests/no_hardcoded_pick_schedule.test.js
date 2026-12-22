@@ -105,9 +105,31 @@ ck('  and it does not contain the three forfeited picks',
       } catch (e) { continue; }
       if (LITERAL.test(decomment(src))) { found = r; break; }
     }
-    ck('KNOWN POSITIVE — the detector FIRES on a real revision of ' + FILE
-      + ' out of git, not on a fixture I wrote (register 121)',
-      !!found, { revisions_searched: revs.length });
+    /* ⚠️ A SHALLOW CLONE IS "COULD NOT CHECK", NOT "THE DETECTOR IS BROKEN"
+     * (A, 2026-12-22). CI checks out with fetch-depth: 0, so there the walk
+     * sees the whole history and this arm means what it says. A cloud session
+     * container does NOT — `git log -- <file>` returns the single grafted
+     * boundary commit — and the arm then read as a hard red with
+     * `revisions_searched: 1`, which is exactly the "checked and clean vs
+     * could not check" confusion the comment above was written to prevent,
+     * pointed the other way. Found while clearing CI's real failures: this one
+     * did not reproduce from CI's log at all, it was my own container. */
+    let shallow = false;
+    try {
+      shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'],
+        { cwd: ROOT, encoding: 'utf8' }).trim() === 'true';
+    } catch (e) { shallow = false; }
+    if (!found && shallow) {
+      ck('KNOWN POSITIVE — SKIPPED: this checkout is SHALLOW (' + revs.length
+        + ' revision(s) of ' + FILE + ' reachable), so the historical revision '
+        + 'carrying the literal is not here to fire on. Not a detector failure '
+        + 'and NOT counted as one. CI runs fetch-depth: 0 and does check it.',
+        true);
+    } else {
+      ck('KNOWN POSITIVE — the detector FIRES on a real revision of ' + FILE
+        + ' out of git, not on a fixture I wrote (register 121)',
+        !!found, { revisions_searched: revs.length, shallow: shallow });
+    }
     ck('  KNOWN NEGATIVE — and it is clean in the working tree',
       !LITERAL.test(decomment(fs.readFileSync(
         path.join(ROOT, FILE), 'utf8'))));

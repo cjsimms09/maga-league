@@ -73,8 +73,14 @@ function runGate(mutate, afterLock) {
   ['draft_day_consistency.js', 'board_input_staleness.js'].forEach(f => {
     fs.writeFileSync(path.join(tools, f), 'process.exit(0);\n');
   });
-  fs.copyFileSync(path.join(ROOT, 'draft', 'tools', 'draft_ready.js'),
-    path.join(tools, 'draft_ready.js'));
+  // The gate and the modules it REQUIRES. keepers_of.js joined this list on
+  // 2026-12-22, when draft_ready.js stopped keeping a private copy of "what
+  // counts as the same name" and started sharing the one in keepers_of.js. A
+  // require the sandbox does not carry makes the gate crash, and a crash here
+  // reads exactly like a refusal — see the doc assertion below, which is why
+  // that now exists.
+  ['draft_ready.js', 'keepers_of.js'].forEach(f =>
+    fs.copyFileSync(path.join(ROOT, 'draft', 'tools', f), path.join(tools, f)));
 
   const args = [path.join(tools, 'draft_ready.js')];
   if (afterLock) args.push('--after-lock');
@@ -83,10 +89,20 @@ function runGate(mutate, afterLock) {
   try { doc = JSON.parse(fs.readFileSync(path.join(dat, 'draft_ready.json'), 'utf8')); }
   catch (e) { /* the gate may exit before writing */ }
   fs.rmSync(dir, { recursive: true, force: true });
-  return { code: r.status, out: (r.stdout || '') + (r.stderr || ''), doc };
+  /* ⚠️ A GATE THAT CRASHED USED TO READ AS A GATE THAT REFUSED (A, 2026-12-22).
+   * Every arm in this file asks "did the gate name this failure", and with no
+   * document the answer is no for all of them — so a missing require turned
+   * ELEVEN "the gate caught the break" arms green-to-red with an empty list as
+   * the only evidence, and the control arm red alongside them, which is the
+   * only reason it was noticed at all. `crashed` is reported separately so the
+   * next one says what it is instead of being read as eleven findings. */
+  const crashed = !doc && r.status !== 0 && /Cannot find module|SyntaxError|ReferenceError|TypeError/.test(r.stderr || '');
+  return { code: r.status, out: (r.stdout || '') + (r.stderr || ''), doc, crashed,
+           stderr: (r.stderr || '').trim().split('\n').slice(0, 3).join(' | ') };
 }
 
-const failedNames = res => (res.doc ? res.doc.checks.filter(c => !c.ok && c.fatal).map(c => c.name) : []);
+const failedNames = res => (res.doc ? res.doc.checks.filter(c => !c.ok && c.fatal).map(c => c.name)
+  : (res.crashed ? ['⛔ THE GATE CRASHED, it did not refuse: ' + res.stderr] : []));
 const caught = (res, needle) => failedNames(res).some(n => n.toLowerCase().includes(needle.toLowerCase()));
 
 /* ── 0. THE CONTROL — an otherwise-good repo must pass pre-lock ────────────
