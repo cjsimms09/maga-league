@@ -1,17 +1,17 @@
 {
  "_territory": "TERRITORY: A \u2014 draft/backtest/waiver_vs_random.py",
  "_what": "Decision-null grading of waiver/FA claims: rest-of-season value vs a random AVAILABLE player at the same position that week.",
- "n_claims": 1004,
- "mean_percentile": 0.7199,
+ "n_claims": 1014,
+ "mean_percentile": 0.7175,
  "null_95": [
-  0.4821,
-  0.5179
+  0.4822,
+  0.5178
  ],
  "controls": {
-  "random_available": 0.5033,
-  "best_available": 0.9532,
-  "known_negative_band_half_width": 0.0052,
-  "band_derived_from_n": 1004
+  "random_available": 0.4972,
+  "best_available": 0.954,
+  "known_negative_band_half_width": 0.005,
+  "band_derived_from_n": 1014
  },
  "median_pool_size": 17.0,
  "n_draws": 300,
@@ -20,53 +20,53 @@
  "by_owner": {
   "MarianSaar": {
    "n": 113,
-   "mean_pct": 0.7393,
-   "ros_pts_left": 48.83
+   "mean_pct": 0.729,
+   "ros_pts_left": 51.39
   },
   "Schmelley": {
-   "n": 117,
-   "mean_pct": 0.7631,
-   "ros_pts_left": 36.77
+   "n": 118,
+   "mean_pct": 0.7557,
+   "ros_pts_left": 37.34
   },
   "coryjsimms": {
    "n": 112,
-   "mean_pct": 0.7058,
-   "ros_pts_left": 43.96
+   "mean_pct": 0.7066,
+   "ros_pts_left": 44.49
   },
   "cashworth": {
-   "n": 97,
-   "mean_pct": 0.7155,
-   "ros_pts_left": 40.57
+   "n": 100,
+   "mean_pct": 0.72,
+   "ros_pts_left": 41.05
   },
   "B8T3S": {
-   "n": 78,
-   "mean_pct": 0.7463,
-   "ros_pts_left": 42.79
+   "n": 81,
+   "mean_pct": 0.7445,
+   "ros_pts_left": 42.51
   },
   "Jreis": {
-   "n": 65,
-   "mean_pct": 0.7208,
-   "ros_pts_left": 43.63
+   "n": 66,
+   "mean_pct": 0.7196,
+   "ros_pts_left": 44.29
   },
   "ds7mmet": {
    "n": 162,
-   "mean_pct": 0.6773,
-   "ros_pts_left": 57.69
+   "mean_pct": 0.6746,
+   "ros_pts_left": 60.06
   },
   "Richard2121": {
-   "n": 127,
-   "mean_pct": 0.6676,
-   "ros_pts_left": 50.11
+   "n": 128,
+   "mean_pct": 0.667,
+   "ros_pts_left": 50.29
   },
   "Sadbru": {
    "n": 46,
-   "mean_pct": 0.74,
-   "ros_pts_left": 39.77
+   "mean_pct": 0.7441,
+   "ros_pts_left": 40.08
   },
   "mhagen": {
-   "n": 87,
-   "mean_pct": 0.7801,
-   "ros_pts_left": 31.12
+   "n": 88,
+   "mean_pct": 0.7749,
+   "ros_pts_left": 31.17
   }
  }
 }
