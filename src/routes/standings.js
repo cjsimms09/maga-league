@@ -199,6 +199,11 @@ function teamStrength(season, throughWeek) {
 }
 
 // --- project final standings by simulating the remaining schedule --------------
+/* See the note inside projectStandings. Insertion-ordered, so deleting the
+ * first key evicts the oldest. */
+const PROJ_CACHE = new Map();
+const PROJ_CACHE_MAX = 24;
+
 function projectStandings(season, opts) {
   opts = opts || {};
   const throughWeek = opts.throughWeek == null ? 0 : opts.throughWeek;
@@ -272,6 +277,39 @@ function projectStandings(season, opts) {
     }
   }
 
+  /* ── THE SIMULATION IS PURE, SO RUN IT ONCE PER ANSWER ───────────────────
+   * Cory, 2026-12-22: "make site run more smoothly."
+   *
+   * MEASURED, because "slow" is not a finding. Every page on this site
+   * answers in 3-12ms except /analyzer, which took ~400. A CPU profile over
+   * five loads put 2.1 of 2.8 seconds inside THIS FUNCTION — the loop below,
+   * gauss() and seedOrder() — and nowhere else. (The first probe I wrote
+   * looked for `simOdds`, counted ZERO calls, and was a broken probe rather
+   * than a finding: /analyzer does not use it at all. The profile is what
+   * found the real one.)
+   *
+   * THE CACHE IS EXACT, NOT AN APPROXIMATION. `seed` is a FIXED constant
+   * (12345 unless a caller overrides it), and `rng` is a seeded LCG, so
+   * identical inputs already produce byte-identical output today — that is
+   * the design, so that "the arrow reflects a real change, not noise". A
+   * memo returns the same object the loop would have built.
+   *
+   * THE KEY FINGERPRINTS THE DATA, NOT JUST THE SEASON AND WEEK. Keying on
+   * (season, throughWeek) alone would serve a stale projection the moment a
+   * week is scored or a roster changes, which is the classic way a cache
+   * turns a slow page into a WRONG one. `strength` and the locked results
+   * are both derived from the harvest, so hashing them means new data is a
+   * new key, automatically, with nothing to remember to invalidate.
+   *
+   * Bounded at 24 entries, oldest out — a handful of (season, week) pairs is
+   * all anyone looks at, and an unbounded Map on a long-lived server is a
+   * leak rather than a cache. */
+  const _key = JSON.stringify([season, throughWeek, sims, seed, spots,
+    rids, lockedWeeks, futureWeeks, baseRec,
+    rids.map(r => [strength[r].mean, strength[r].mean_shrunk, strength[r].sd])]);
+  const _hit = PROJ_CACHE.get(_key);
+  if (_hit) return _hit;
+
   const rand = rng(seed);
   const madeCount = {}, seedCount = {}, winSum = {};
   rids.forEach(r => { madeCount[r] = 0; seedCount[r] = {}; winSum[r] = 0; });
@@ -321,7 +359,10 @@ function projectStandings(season, opts) {
     else if (p.playoff_prob <= 0.30) p.posture = 'desperate';    // long shot; will overpay to swing it
     else p.posture = 'contender';                                // fighting for a spot
   });
-  return { season, throughWeek, spots, projections: proj };
+  const _out = { season, throughWeek, spots, projections: proj };
+  PROJ_CACHE.set(_key, _out);
+  if (PROJ_CACHE.size > PROJ_CACHE_MAX) PROJ_CACHE.delete(PROJ_CACHE.keys().next().value);
+  return _out;
 }
 
 // Naive baseline: predict the playoff teams as whoever leads in wins RIGHT NOW
