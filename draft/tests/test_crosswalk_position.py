@@ -24,13 +24,15 @@ would also make the bad bind go away.
 """
 from __future__ import annotations
 
-GATE_SCOPE = "advisory"
-GATE_SCOPE_REASON = (
-    "Guards the source-to-Sleeper crosswalk in draft/adp.py. It reads no board "
-    "file and publishes nothing, so it cannot gate the nightly board build; it "
-    "is a regression pin on a matcher whose defect only reaches a human through "
-    "the draft-week war room."
-)
+# ⚠️ I FIRST DECLARED THIS "advisory" AND THE GATE REFUSED IT, CORRECTLY.
+# The reason I wrote said it "reads no board file", and the last test in this
+# module reads public/draft_data.json — which is exactly what gate_triage's
+# BOARD_MARKERS check looks for. A test that reads the board can refuse a
+# publish for a board reason, so it does not get to call itself advisory, and
+# the guard would not take my word for it. It is right on the substance too:
+# a projection row bound to a player at a different position is a WRONG NUMBER
+# ON THE BOARD, which is the one thing the publish gate exists to stop.
+GATE_SCOPE = "board"
 
 import json
 import sys
