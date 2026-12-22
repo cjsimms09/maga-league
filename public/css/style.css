@@ -1060,18 +1060,32 @@ button.is-busy, .btn.is-busy {
     box-shadow: 0 -8px 24px rgba(0, 0, 0, .45);
   }
   .tabbar > a, .tabbar > .more-sheet > summary {
-    flex: 1 1 0; min-width: 0; min-height: 52px;
+    /* `flex: 1 1 0` made every tab exactly one sixth of the bar, so the
+       longest word decided whether ALL of them fit — "Matchup" still ran 10px
+       over at 320px after the tracking came off, while "Team" sat in a box
+       with room to spare. `auto` lets each tab take the width its own label
+       needs and share the slack, which is what a label row actually wants.
+       They are still even enough to read as a bar; a truncated word is not. */
+    flex: 1 1 auto; min-width: 0; min-height: 52px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: .1rem; padding: .35rem .2rem .4rem;
+    gap: .1rem; padding: .35rem .1rem .4rem;   /* the side padding was 4px a tab of width the labels needed */
     color: var(--muted); text-decoration: none; cursor: pointer;
     list-style: none; position: relative;
   }
-  .tabbar > .more-sheet { flex: 1 1 0; min-width: 0; display: flex; }
+  .tabbar > .more-sheet { flex: 1 1 auto; min-width: 0; display: flex; }
   .tabbar > .more-sheet > summary::-webkit-details-marker { display: none; }
   .tb-icon { font-size: 1.15rem; line-height: 1.15; }
   .tb-label {
     font-family: var(--font-display); font-size: .58rem; font-weight: 800;
-    letter-spacing: .08em; text-transform: uppercase;
+    /* ⚠️ WAS `letter-spacing: .08em` AND THE LABELS WERE BEING CUT OFF
+       (2026-12-22). `text-overflow: ellipsis` hides that kind of failure
+       perfectly, so it had to be measured: at 390px "Matchup" ran 1px over
+       its box and "Finances" 2px; at 320px, 13px and 14px, which is how the
+       bottom bar came to read MATCH… and FINANC… on a real phone.
+       Tracking on an 8-character word at 11.2px is ~7px of pure width, and
+       it buys nothing at this size — it is a display-face flourish on a
+       label two lines of pixels tall. */
+    letter-spacing: 0; text-transform: uppercase;
     max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .tabbar > a.active, .more-sheet.active > summary { color: var(--gold-bright); }
