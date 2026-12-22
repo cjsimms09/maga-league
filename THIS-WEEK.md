@@ -1,81 +1,57 @@
-# THIS WEEK — coryjsimms, week 15 (2026)
+# THIS WEEK — coryjsimms, week 16 (2026)
 
-**Generated 2026-12-20T16:17:44+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
+**Generated 2026-12-22T19:58:04+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
 Cory's roster or matchup cites this file (fresh within 3 days) or live
 Sleeper — a frozen seat plan or tournament artifact is never a source for
 who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
 
 **What stuck so far: `WHAT-STUCK.md`** — every closed loop in plain English, and what is still running.
 
-## Opponent: Jreis
+## Opponent: mhagen
 
 ## My roster
 
 | st | player | pos | team | game | implied | injury |
 |---|---|---|---|---|---|---|
-|   | Rashee Rice | WR | KC | vs NE (Mon) | — |  |
-| S | Caleb Williams | QB | CHI | at BUF (Sat) | — |  |
-| S | Cam Little | K | JAX | at HOU (Sun) | — |  |
-| S | Matthew Golden | WR | GB | vs MIA (Sun) | — |  |
-| S | Harold Fannin Jr. | TE | CLE | at NYG (Sun) | 18.5 (+2.5) |  |
-|   | Quinshon Judkins | RB | CLE | at NYG (Sun) | 18.5 (+2.5) | Out |
-|   | Davante Adams | WR | LAR | vs DAL (Sun) | 27.8 (-4.5) | IR |
-|   | Jared Goff | QB | DET | at MIN (Sun) | 21.2 (+3.5) |  |
-| S | Derrick Henry | RB | BAL | at PIT (Sun) | — |  |
-|   | Juwan Johnson | TE | NO | at TB (Sun) | 19.0 (+6.5) |  |
-| S | Ja'Marr Chase | WR | CIN | at CAR (Sun) | 28.2 (-3.5) |  |
-| S | Kenneth Walker III | RB | KC | vs NE (Mon) | — |  |
-|   | Parker Washington | WR | JAX | at HOU (Sun) | — |  |
-|   | Josh Downs | WR | KC | vs NE (Mon) | — |  |
-| S | Zach Charbonnet | RB | SEA | at PHI (Sat) | 24.8 (-10) | Out |
-| S | TB D/ST | DEF | TB | vs NO (Sun) | 25.5 (-6.5) |  |
+|   | Rashee Rice | WR | KC | vs SF (Sun) | — |  |
+| S | Caleb Williams | QB | CHI | vs GB (Fri) | — |  |
+| S | Cam Little | K | JAX | at DAL (Sun) | — |  |
+| S | Matthew Golden | WR | GB | at CHI (Fri) | — |  |
+| S | Harold Fannin Jr. | TE | CLE | at BAL (Sun) | — |  |
+|   | Quinshon Judkins | RB | CLE | at BAL (Sun) | — | Out |
+|   | Davante Adams | WR | LAR | at SEA (Fri) | — | IR |
+|   | Jared Goff | QB | DET | vs NYG (Mon) | — |  |
+| S | Derrick Henry | RB | BAL | vs CLE (Sun) | — |  |
+|   | Juwan Johnson | TE | NO | vs ARI (Sun) | — |  |
+| S | Ja'Marr Chase | WR | CIN | at IND (Sun) | — |  |
+| S | Kenneth Walker III | RB | KC | vs SF (Sun) | — |  |
+|   | Parker Washington | WR | JAX | at DAL (Sun) | — |  |
+|   | Josh Downs | WR | KC | vs SF (Sun) | — |  |
+| S | Zach Charbonnet | RB | SEA | vs LAR (Fri) | — | Out |
+| S | TB D/ST | DEF | TB | at ATL (Sun) | — |  |
 
 ## Opponent's roster
 
 | st | player | pos | team | game | implied | injury |
 |---|---|---|---|---|---|---|
-| S | Jake Bates | K | DET | at MIN (Sun) | 21.2 (+3.5) |  |
-|   | Jayden Daniels | QB | WAS | vs ATL (Sun) | 23.2 (-6) |  |
-| S | Kirk Cousins | QB | MIN | vs DET (Sun) | 24.8 (-3.5) |  |
-| S | Bhayshul Tuten | RB | JAX | at HOU (Sun) | — |  |
-|   | Colston Loveland | TE | CHI | at BUF (Sat) | — | Out |
-| S | Kyle Monangai | RB | CHI | at BUF (Sat) | — |  |
-| S | Mike Evans | WR | SF | at LAC (Thu) | 29.8 (-12) | Out |
-|   | Samaje Perine | RB | CIN | at CAR (Sun) | 28.2 (-3.5) | Questionable |
-|   | A.J. Brown | WR | NE | at KC (Mon) | — | IR |
-|   | David Montgomery | RB | HOU | vs JAX (Sun) | — | IR |
-| S | Isaiah Likely | TE | NYG | vs CLE (Sun) | 21.0 (-2.5) |  |
-| S | James Cook III | RB | BUF | vs CHI (Sat) | — |  |
-| S | Chris Olave | WR | NO | at TB (Sun) | 19.0 (+6.5) |  |
-|   | Jordan Addison | WR | MIN | vs DET (Sun) | 24.8 (-3.5) |  |
-|   | NYG D/ST | DEF | NYG | vs CLE (Sun) | 21.0 (-2.5) |  |
-| S | PIT D/ST | DEF | PIT | vs BAL (Sun) | — |  |
+| S | Blake Corum | RB | LAR | at SEA (Fri) | — |  |
+|   | AJ Barner | TE | SEA | vs LAR (Fri) | — |  |
+|   | Ladd McConkey | WR | LAC | at MIA (Sun) | — |  |
+|   | Raheim Sanders | RB | CLE | at BAL (Sun) | — |  |
+|   | Cam Skattebo | RB | NYG | at DET (Mon) | — |  |
+|   | Luther Burden III | WR | CHI | vs GB (Fri) | — |  |
+| S | Travis Kelce | TE | KC | vs SF (Sun) | — |  |
+| S | Ka'imi Fairbairn | K | HOU | at PHI (Thu) | — |  |
+| S | Christian McCaffrey | RB | SF | at KC (Sun) | — |  |
+| S | Josh Allen | QB | BUF | at DEN (Fri) | — |  |
+| S | Amon-Ra St. Brown | WR | DET | vs NYG (Mon) | — | Out |
+| S | Christian Watson | WR | GB | at CHI (Fri) | — |  |
+| S | Jaylen Warren | RB | PIT | vs CAR (Sun) | — |  |
+|   | DEN D/ST | DEF | DEN | vs BUF (Fri) | — |  |
+| S | KC D/ST | DEF | KC | vs SF (Sun) | — |  |
 
 ## Second opinion (props vs champion)
 
-_Read from `draft/data/weekly_own/second_opinion_2026_w15.json` (generated 2026-12-17T18:46:58.410988+00:00; champion arm `v1_pull3`; 13 of 14 rostered skill players carry a line). REPORT ONLY — the props arm is P354's challenger, not the grader's input yet._
-
-| st | player | pos | champion | props | props − champion |
-|---|---|---|---|---|---|
-|   | Rashee Rice | WR | 8.8 | 7.2 | -1.6 |
-| S | Caleb Williams | QB | 21.6 | 19.8 | -1.9 |
-| S | Cam Little | K | — | — | — |
-| S | Matthew Golden | WR | 13.2 | 15.6 | 2.4 |
-| S | Harold Fannin Jr. | TE | 9.5 | 9.3 | -0.2 |
-|   | Quinshon Judkins | RB | 9.8 | 3.0 | -6.8 |
-|   | Davante Adams | WR | 10.2 | — | — |
-|   | Jared Goff | QB | 21.8 | 17.7 | -4.1 |
-| S | Derrick Henry | RB | 13.9 | 11.9 | -2.0 |
-|   | Juwan Johnson | TE | 6.6 | 3.6 | -3.0 |
-| S | Ja'Marr Chase | WR | 16.0 | 18.3 | 2.3 |
-| S | Kenneth Walker III | RB | 18.7 | 16.7 | -2.0 |
-|   | Parker Washington | WR | 10.5 | 2.1 | -8.5 |
-|   | Josh Downs | WR | 6.6 | 7.9 | 1.3 |
-| S | Zach Charbonnet | RB | 10.6 | 14.8 | 4.2 |
-| S | TB D/ST | DEF | — | — | — |
-
-**Lineup swaps:** props starts **Caleb Williams** where the champion starts Jared Goff.
-
-**Matchup vs Jreis:** by the champion 103.6 – 93.0 (gap 10.7); by the props blend 106.2 – 89.0 (gap 17.2). each side's best lineup under that opinion; K/DEF unpriced by both, so the gap is skill slots only
+_not written yet for week 16 — `props_second_opinion.py` runs after the Wed/Thu snapshot (own-weekly-proj.yml)._
 
 **Implied column:** each team's implied total this week from our own Bovada capture, with the spread from that side (`draft/data/team_context_2026.json`; — = not priced yet). **Named gaps:** weather/stadium/roof enrichment joins at game week via game_weather.py (open-meteo forecast is only meaningful days out)
