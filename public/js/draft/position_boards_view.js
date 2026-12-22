@@ -580,9 +580,27 @@
 
   /* Cory: "when do we really ramp up ceilings and look for players who's ADP
    * is a steal if they perform closer to their ceilings." */
-  function stealsStrip(list, caveat, esc) {
+  /* ⚠️ THE DRAFTED-PLAYER FILTER REACHED THE COLUMNS AND NOT THIS TABLE
+   * (A, 2026-12-22). `livePlayers()` above intersects every position column
+   * with the real draft, with a long comment about why. Ceiling steals is a
+   * second list of players rendered in the same panel from the same
+   * pre-simulated artifact, and it took no `takenIds` at all — so the exact
+   * thing Cory reported ("it is also showing players who are already gone")
+   * kept happening a few hundred pixels further down the page, on a table
+   * whose whole job is to say "take this man". On the live artifact the
+   * number one ceiling steal at pick 33 is Josh Jacobs, who is also the
+   * number one name the columns were hiding.
+   *
+   * Same rule as livePlayers: an unknown id is KEPT, never guessed at. */
+  function stealsStrip(list, caveat, esc, takenIds) {
     if (!list || !list.length) return '';
-    var rows = list.slice(0, 10).map(function (s) {
+    var live = takenIds ? list.filter(function (s) {
+      var id = s && (s.player_id != null ? s.player_id : s.id);
+      if (id == null) return true;
+      return !takenIds.has(String(id));
+    }) : list;
+    if (!live.length) return '';
+    var rows = live.slice(0, 10).map(function (s) {
       return '<tr' + (s.player_id != null ? ' data-drill="' + esc(String(s.player_id)) + '" class="pb-steal-row"' : '') + '>'
         + '<td>' + esc(s.name || '') + ' <span class="pb-team">' + esc(s.position || '') + '</span></td>'
         + '<td>' + esc(fmtNum(s.adp)) + '</td>'
@@ -715,7 +733,7 @@
       + '<div class="pb-grid-wrap"><div class="pb-grid">' + cols + '</div></div>'
       + opponentsStrip(data.opponents_compact, esc)
       + dropoffsStrip(data.round_dropoffs, esc)
-      + stealsStrip(data.ceiling_steals, data._steals_caveat, esc)
+      + stealsStrip(data.ceiling_steals, data._steals_caveat, esc, takenIds)
       + '</div>';
   }
 

@@ -73,6 +73,33 @@ check('CONTROL — the artifact really does carry a pre-simulated list at this '
       + 'filter removes the taken, not the column',
       after.indexOf(survivor.name) >= 0, survivor.name);
   }
+
+  /* ── EVERY LIST IN THE PANEL, NOT JUST THE COLUMNS ─────────────────────
+   * The arm above searches the whole rendered string, which is why it caught
+   * this at all — but it reported only a name, so the failure read as "the
+   * column filter is broken" when the column filter was fine and a SECOND
+   * table had no filter. CEILING STEALS is a list of players, rendered in the
+   * same panel, from the same pre-simulated artifact, recommending men to
+   * take. It took no takenIds until 2026-12-22. Named here so the next
+   * regression says which table. */
+  const steals = (D.ceiling_steals || []);
+  const stealVictim = steals.find(x => x && (x.player_id != null || x.id != null));
+  if (stealVictim) {
+    const sid = String(stealVictim.player_id != null ? stealVictim.player_id : stealVictim.id);
+    const stealsBefore = V.renderPositionBoards(D, first.pick, {}, esc, 'ds', {}, null, null);
+    check('KNOWN POSITIVE: the top ceiling steal renders when nobody is drafted',
+      stealsBefore.indexOf('pb-steals-table') >= 0
+      && stealsBefore.indexOf(stealVictim.name) >= 0, stealVictim.name);
+    const stealsAfter = V.renderPositionBoards(D, first.pick, {}, esc, 'ds', {}, null, new Set([sid]));
+    const tbl = stealsAfter.slice(stealsAfter.indexOf('pb-steals-table'));
+    check('CEILING STEALS also hides a drafted player — a second list of names '
+      + 'in the same panel, and the one that says "take this man"',
+      stealsAfter.indexOf('pb-steals-table') < 0 || tbl.indexOf(stealVictim.name) < 0,
+      { player: stealVictim.name, id: sid });
+  } else {
+    check('CONTROL — the artifact carries a ceiling-steals list with ids to test',
+      false, 'no ceiling_steals entry carries a player id');
+  }
 }
 
 /* ── 2. THE DERIVED NUMBERS ADMIT WHERE THEY CAME FROM ───────────────────── */

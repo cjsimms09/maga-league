@@ -33,6 +33,22 @@ const ck = (n, c, d) => { c ? (pass++, console.log('PASS ' + n)) : (fail++, cons
   for (const o of [cory, other]) { o.password_hash = hashPassword('pw'); o.must_change_password = false; }
   await store.set('owners', owners);
 
+  /* ⚠️ THE CALENDAR GATE CLOSED AND TOOK THE POINTS GATE'S TESTS WITH IT
+   * (A, 2026-12-22). The comment below says this file picks "week 3 of the
+   * season, whose real-calendar kickoff is in the future relative to any
+   * August/September test run". It never SET the season, it relied on the
+   * default — so from roughly 2026-09-24 week 3's kickoff was in the past,
+   * the CALENDAR gate refused every accept before the POINTS gate was
+   * reached, and the three arms that exist to prove the points gate works
+   * went red while the behaviour they test was fine.
+   *
+   * A test that depends on "the future" must say which future. Week 3 kicks
+   * off at season_start + 14 days, so this puts it three weeks out from
+   * whenever the suite runs, in September or in December. */
+  const _cfg = await store.get('config');
+  _cfg.season_start = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+  await store.set('config', _cfg);
+
   // A mutable Sleeper stub: each arm sets the scoreboard it needs. Week 3 of
   // the season, whose real-calendar kickoff is in the future relative to any
   // August/September test run — so the CALENDAR gate stays open and the
