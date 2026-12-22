@@ -48,6 +48,36 @@ draft-week instruction without checking its date.** What governs NOW:
   register; the capture rail (waiver/stream/lineup auto-capture, Tuesday wire,
   weekly probe) is live and self-verifying.
 
+## 🏟️ THE LEAGUE'S OWN RULES — STOP RE-DERIVING THESE (Cory, 2026-12-22)
+
+**Cory, verbatim: *"record these things to memory, you should already know this and
+need to be remembering these things."*** He had to state each of these more than
+once because sessions kept re-deriving them from standings or guessing from a
+single data point. **They are facts now, in `draft/config/league_config.json`
+under `house_rules`, with provenance. Read them; do not re-derive them.**
+
+* **Standings tiebreaker = TOTAL POINTS.** Wins first, then points for. A HOUSE
+  RULE — Sleeper does not hold it (`sleeper_settings_registry._hand_held`; only
+  `playoff_seed_type` exists and nothing reads it). Confirmed against the master
+  sheet rules tab, and Cory lost 2024 by **8.2 points** on it. Implemented at
+  `src/sleeper.js:296`.
+* **Playoffs: 4 teams, start week 16, regular season is weeks 1-15.**
+* **Draft spots: the six who MISS the playoffs CHOOSE their spot, worst record
+  choosing first.** Cory's ruling, verbatim: *"Worst record gets first CHOICE of
+  their draft spot, and so on."* It is a SELECTION ORDER, never a fixed mapping
+  from finish to spot. Equal records → fewer points chooses earlier. Spots 1-4
+  are decided by playoff results. 2027's locked order is
+  `draft/data/draft_slot_selection_2027.json`.
+* **⚠️ NOT RECORDED, so ask rather than invent:** how a TIE INSIDE a playoff
+  matchup resolves (the tiebreaker above is for standings only), and whether the
+  six choose only among spots 5-10 or from the whole board.
+
+**The point is not these four facts. It is that a league rule belongs in
+`league_config.house_rules` the first time anyone learns it** — the repo had a
+`_hand_held` list of things Sleeper does not hold and the draft order was not on
+it, so three sessions re-derived it and one of them nearly wrote the order
+backwards from one data point.
+
 ## 🪪 WHO OWNS WHAT — you own an OUTCOME, not a checklist
 
 **Cory, 2026-08-17:** *"no one actually owns anything.. even A just grades and

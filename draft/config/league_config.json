@@ -577,5 +577,33 @@
     "day_of_week": 2,
     "is_faab": false,
     "type_code": 1
+  },
+  "house_rules": {
+    "_what": "League rules Sleeper does NOT hold. Recorded 2026-12-22 because Cory had to state each of them more than once: 'record these things to memory, you should already know this and need to be remembering these things.' Every session reads league_config; nothing here may be re-derived from standings or guessed from a single data point again.",
+    "standings_tiebreaker": {
+      "rule": "total_points",
+      "plain": "Standings ties break on TOTAL POINTS (points for). Wins first, then PF.",
+      "source": "Master sheet rules tab, confirmed. Corroborated by Cory's 2024 8.2-point tiebreak miss.",
+      "not_in_sleeper": "sleeper_settings_registry._hand_held.standings_tiebreaker \u2014 every settings key for tie/seed/rank/sort/standings was searched; only playoff_seed_type exists. Points-for is a house rule, not an unread field.",
+      "implemented_at": "src/sleeper.js:296 \u2014 rows.sort((a,b) => b.wins - a.wins || b.pf - a.pf)",
+      "also_recorded_at": "draft/config/payouts.json .current.regular_season.tiebreak"
+    },
+    "draft_slot_selection": {
+      "rule": "worst_record_chooses_first",
+      "plain": "The six teams that MISS the playoffs CHOOSE their draft spot, in order of worst record first. It is a SELECTION ORDER, not a fixed mapping from finish to spot.",
+      "cory_ruling_verbatim": "Worst record gets first CHOICE of their draft spot, and so on",
+      "ruled_on": "2026-12-22",
+      "ties": "Same record -> the team with FEWER total points chooses earlier, i.e. plain reverse of the standings rank, since PF is the standings tiebreaker above.",
+      "playoff_four": "The four playoff teams' spots are decided by playoff results, not by this order.",
+      "\u26a0\ufe0f open_detail": "Whether the six choose only among spots 5-10 (Cory's first message: 'lock in draft selection spots for spots 10-5, 1-4 is decided by playoffs') or from the whole board with the playoff four taking what remains. Recorded as 5-10 because that is the literal reading and it reconciles both of his messages; one word from him settles it. DO NOT re-derive this from standings.",
+      "corroboration": "Cory finished 7th of 10 in 2025 and drafted from slot 8 in 2026 (league_config.my_draft_slot). Under worst-chooses-first among the six non-playoff teams that is exactly slot 8. ONE data point \u2014 the repo records no owner->slot map for any past draft, which is why this needed his ruling."
+    },
+    "playoff_structure": {
+      "playoff_teams": 4,
+      "playoff_week_start": 16,
+      "regular_season_weeks": "1-15",
+      "note": "playoff_teams is 4, which is why 'picks 1-4 by playoffs' and 'spots 5-10 for the other six' partition all ten teams exactly.",
+      "in_playoff_game_tie": "NOT RECORDED. The tiebreaker above is for STANDINGS ties. If a bracket matchup actually ties, nothing in the repo or in Sleeper says how it resolves. Ask Cory before it matters."
+    }
   }
 }
