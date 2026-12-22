@@ -306,7 +306,22 @@ if (require.main === module) {
   }
 
   console.log('\n  BY SEASON');
-  ['2023', '2024', '2025'].forEach(sn => {
+  /* ⚠️ THIS WAS THE LITERAL `['2023','2024','2025']` (A, 2026-12-22). The
+   * pooled numbers above already included 2026's 150 played team-weeks — a
+   * real season of real start/sit decisions — but the per-season breakdown
+   * named three seasons and so 2026 was in every headline and in none of the
+   * detail. A hardcoded season list is a silent omission the moment a season
+   * is played, and it had been one since roughly week 3.
+   *
+   * It is derived from the rows now, in season order. NOTE this is deliberately
+   * NOT filtered by season_completeness.js: that predicate is for SEASON-LEVEL
+   * grades (where a half-played season has no finish yet, which is why
+   * winners.js does filter on it), and the module says so in its own header.
+   * A start/sit decision made in week 9 of 2026 is complete the moment the
+   * week is scored. Pooling fewer rows from a live season is a sample-size
+   * fact, stated below, not a contamination. */
+  const SEASONS_IN_DATA = [...new Set(M.rows.map(x => String(x.season)))].sort();
+  SEASONS_IN_DATA.forEach(sn => {
     const r = M.rows.filter(x => x.season === sn);
     if (!r.length) return;
     const c = summarise(r);

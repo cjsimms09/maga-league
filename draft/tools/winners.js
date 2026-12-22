@@ -45,13 +45,34 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'draft', 'data', 'league_history.json'), 'utf8'));
 const PM = require(path.join(ROOT, 'draft', 'tools', 'position_map.js'));
+const SC = require(path.join(ROOT, 'draft', 'tools', 'season_completeness.js'));
 const POS = PM.positionMap();
 
 const mean = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN);
 
 /* ONE ROW PER TEAM-SEASON: the draft that team made, and where it finished.
- * Seasons with no completed record are excluded rather than counted as zeros —
- * the 2026 standings exist and are all 0-0. */
+ * Seasons that have not been PLAYED OUT are excluded rather than counted as
+ * zeros.
+ *
+ * ⚠️ THIS FILTER HAD AN EXPIRY DATE ON IT AND NOBODY SET AN ALARM (A,
+ * 2026-12-22). It read `standings.filter(r => wins + losses > 0)`, and the
+ * comment under it said "the 2026 standings exist and are all 0-0" — true
+ * when it was written in August, false from 2026-09-14, the Monday after week
+ * 1. By December 2026 had fourteen weeks of real records, walked straight
+ * through, and the study reported FORTY team-seasons over "three completed
+ * seasons (2026, 2025, 2024, 2023)" — a partial season, whose finishing ranks
+ * are not final until the week-16/17 playoffs resolve, pooled with three
+ * finished ones and counted as evidence about where a draft shape FINISHES.
+ *
+ * This is register 419 exactly, which is why the answer is not a better
+ * hand-rolled predicate: `draft/tools/season_completeness.js` already exists,
+ * is green, already refuses 2026 today, and carries the assertion about this
+ * precise trap ("ONE scored week of 18 is still INCOMPLETE"). It was built
+ * after the same bug hit three other tools. winners.js was a fourth and
+ * nobody noticed because its guard LOOKED season-aware.
+ *
+ * `splitByCompleteness` rather than a filter so the exclusion is ANNOUNCED —
+ * an exclusion nobody can see is what 419 was made of. */
 /* WEEKLY-HIGH COUNTS — the second outcome, and a genuinely different one.
  *
  * Cory: "maybe also test teams that won weekly pot the most". He is right that it
@@ -85,9 +106,11 @@ function weeklyHighs(season) {
 
 const WEEKLY_HIGH_WEEKS = 15;
 
+const SEASON_SPLIT = SC.splitByCompleteness(H.seasons || []);
+
 function rows() {
   const out = [];
-  (H.seasons || []).forEach(s => {
+  SEASON_SPLIT.complete.forEach(s => {
     const standings = (s.standings || []).filter(r => (r.wins || 0) + (r.losses || 0) > 0);
     const draft = (s.drafts || []).find(d => (d.picks || []).length >= 150);
     if (!standings.length || !draft) return;
@@ -244,7 +267,17 @@ if (require.main === module) {
   console.log('  ' + DATA.length + ' team-seasons · ' + seasons.length + ' completed seasons ('
     + seasons.join(', ') + ') · ' + owners.length + ' managers');
   console.log('  RANK IS THE OUTCOME. Lower is better, so a NEGATIVE effect below means');
-  console.log('  the team finished HIGHER.\n');
+  console.log('  the team finished HIGHER.');
+  /* SAY WHAT WAS LEFT OUT. A season silently dropped reads identically to a
+   * season that does not exist, and this study's whole claim is about where
+   * teams FINISHED, which a half-played season cannot tell you. */
+  if (SEASON_SPLIT.incomplete.length) {
+    console.log('  EXCLUDED as not played out: '
+      + SEASON_SPLIT.incomplete.map(x => x.season).join(', ')
+      + ' — finishing rank is not final until the playoff weeks resolve, so'
+      + ' these rows would be an outcome that has not happened yet.');
+  }
+  console.log('');
 
   console.log('  1. THE NAIVE CUT — top 3 vs bottom 3, which is what "look at the winners"');
   console.log('     asks for. Shown because it is the comparison that misleads.\n');

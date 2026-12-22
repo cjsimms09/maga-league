@@ -53,9 +53,28 @@ ck('every team-week is either used or accounted for by a named exclusion',
   L.used + L.starter_unmapped + L.too_thin + L.empty === L.team_weeks,
   { used: L.used, starter: L.starter_unmapped, thin: L.too_thin, empty: L.empty,
     total: L.team_weeks });
-ck('all three completed seasons contribute',
-  L.seasons.filter(s => s.team_weeks > 100).length === 3,
-  L.seasons);
+/* ⚠️ THIS ASSERTED `=== 3` AND 2026 MADE IT FOUR (A, 2026-12-22). The literal
+ * was right in 2026 and wrong from about week 3, and it is the SECOND thing
+ * in this repo to rot on the season turning over the same week (winners.js,
+ * which had the opposite problem — it was counting a half-played 2026 as a
+ * finished one). The difference between the two is the point: a FINISH needs
+ * a played-out season, a START/SIT DECISION is complete the moment its week
+ * is scored, so this tool should take 2026's weeks and winners.js should not.
+ *
+ * Derived from the same history the tool reads, so the number moves with the
+ * calendar instead of being retyped every September. */
+const HIST = JSON.parse(require('fs').readFileSync(
+  path.join(ROOT, 'draft', 'data', 'league_history.json'), 'utf8'));
+const SEASONS_WITH_PLAY = (HIST.seasons || []).filter(x =>
+  Object.values(x.weeks || {}).some(entries =>
+    (entries || []).some(e => Number(e && e.points) > 0))).map(x => String(x.season));
+ck('CONTROL — the history really does carry more than one season of play, so '
+  + 'the count below is not trivially satisfiable',
+  SEASONS_WITH_PLAY.length >= 3, SEASONS_WITH_PLAY);
+ck('every season that has been PLAYED contributes team-weeks — no season is '
+  + 'silently absent (' + SEASONS_WITH_PLAY.join(', ') + ')',
+  L.seasons.filter(s => s.team_weeks > 100).length === SEASONS_WITH_PLAY.length,
+  { contributing: L.seasons, played: SEASONS_WITH_PLAY });
 
 // ── 2. THE FLOOR IS REPORTED AND IS HIGH ─────────────────────────────────
 // The point of the whole file. A capture rate without this beside it is a
