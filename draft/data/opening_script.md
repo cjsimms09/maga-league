@@ -5,7 +5,7 @@ _board `2026-12-05T22:00:06Z` · slot **8** (site-claimed — Sleeper draft orde
 My live picks: **33, 48, 53, 68, 73, 88…**
 
 ## PRIMARY — the effective board (designations are facts, predictions fill the rest)
-_9 teams designated on Sleeper (their real slates supersede intel wholesale), 0 still run on predicted slates. Supersessions: Sadbru: freed Kyren Williams, Zay Flowers (predicted kept — actually in the pool); cashworth: freed Javonte Williams (predicted kept — actually in the pool); Jreis: freed Rashee Rice (predicted kept — actually in the pool); MarianSaar: freed Brock Bowers (predicted kept — actually in the pool) · designated id 6794 (prediction missed)._
+_9 teams designated on Sleeper (their real slates supersede intel wholesale), 0 still run on predicted slates. Supersessions: Sadbru: freed Kyren Williams, Zay Flowers (predicted kept — actually in the pool); cashworth: freed Javonte Williams (predicted kept — actually in the pool); Jreis: freed Rashee Rice (predicted kept — actually in the pool); MarianSaar: freed Brock Bowers (predicted kept — actually in the pool) · designated id 9226 (prediction missed)._
 
 ### Pick 33
 - **TARGET**: Josh Jacobs (RB, VORP 42.8, 86% survives)

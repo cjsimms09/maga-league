@@ -6,7 +6,7 @@
    "board_content_hash": "310bb731033f",
    "my_slot": 8,
    "my_keepers_hash": "a6963871266e",
-   "predicted_slates_hash": "631e6d3d04d9",
+   "predicted_slates_hash": "f245da6335bf",
    "designated_slates_hash": "788763091852"
   },
   "slot_provenance": "site-claimed \u2014 Sleeper draft order pending (regenerates on assignment)",
@@ -46,7 +46,7 @@
       "Brock Bowers"
      ],
      "kept_unpredicted": [
-      "id 6794"
+      "id 9226"
      ]
     }
    ]

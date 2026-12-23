@@ -3,8 +3,8 @@
   "note": "PREDICTED slates for MOCK/REHEARSAL ONLY \u2014 never applied to the live board (Cory, 2026-08-11: a prediction rendered indistinguishably from a fact IS a fact as far as behaviour is concerned). Real designations are read from live Sleeper by the nightly draft-data rebuild; there is no keeper-watch process. Assumes keeper-eligibility (max_years=3 not verifiable for opponents).",
   "round_cost_vorp": [
     39.0,
-    23.5,
-    14.6
+    24.1,
+    15.3
   ],
   "predictions": {
     "coryjsimms": {
@@ -14,27 +14,27 @@
           "player_id": "7564",
           "name": "Ja'Marr Chase",
           "position": "WR",
-          "vorp": 121.8,
+          "vorp": 107.3,
           "cost_round": 1,
-          "surplus": 82.8,
+          "surplus": 68.3,
+          "confidence": "high"
+        },
+        {
+          "player_id": "8151",
+          "name": "Kenneth Walker III",
+          "position": "RB",
+          "vorp": 105.2,
+          "cost_round": 2,
+          "surplus": 81.1,
           "confidence": "high"
         },
         {
           "player_id": "3198",
           "name": "Derrick Henry",
           "position": "RB",
-          "vorp": 109.1,
-          "cost_round": 2,
-          "surplus": 85.6,
-          "confidence": "high"
-        },
-        {
-          "player_id": "8151",
-          "name": "Kenneth Walker",
-          "position": "RB",
-          "vorp": 83.8,
+          "vorp": 104.6,
           "cost_round": 3,
-          "surplus": 69.2,
+          "surplus": 89.3,
           "confidence": "high"
         }
       ],
@@ -54,18 +54,18 @@
           "player_id": "9224",
           "name": "Chase Brown",
           "position": "RB",
-          "vorp": 92.4,
+          "vorp": 106.8,
           "cost_round": 1,
-          "surplus": 53.4,
+          "surplus": 67.8,
           "confidence": "high"
         },
         {
           "player_id": "12527",
           "name": "Ashton Jeanty",
           "position": "RB",
-          "vorp": 89.3,
+          "vorp": 103.9,
           "cost_round": 2,
-          "surplus": 65.8,
+          "surplus": 79.8,
           "confidence": "high"
         },
         {
@@ -74,7 +74,7 @@
           "position": "RB",
           "vorp": 34.3,
           "cost_round": 3,
-          "surplus": 19.7,
+          "surplus": 19.0,
           "confidence": "medium"
         }
       ],
@@ -86,20 +86,20 @@
       "predicted_keepers": [
         {
           "player_id": "8138",
-          "name": "James Cook",
+          "name": "James Cook III",
           "position": "RB",
-          "vorp": 104.5,
+          "vorp": 112.1,
           "cost_round": 1,
-          "surplus": 65.5,
+          "surplus": 73.1,
           "confidence": "high"
         },
         {
           "player_id": "5859",
           "name": "A.J. Brown",
           "position": "WR",
-          "vorp": 60.9,
+          "vorp": 91.5,
           "cost_round": 2,
-          "surplus": 37.4,
+          "surplus": 67.4,
           "confidence": "high"
         },
         {
@@ -108,7 +108,7 @@
           "position": "WR",
           "vorp": 47.1,
           "cost_round": 3,
-          "surplus": 32.5,
+          "surplus": 31.8,
           "confidence": "high"
         }
       ],
@@ -122,27 +122,27 @@
           "player_id": "9221",
           "name": "Jahmyr Gibbs",
           "position": "RB",
-          "vorp": 177.9,
+          "vorp": 119.1,
           "cost_round": 1,
-          "surplus": 138.9,
+          "surplus": 80.1,
           "confidence": "high"
         },
         {
           "player_id": "6813",
           "name": "Jonathan Taylor",
           "position": "RB",
-          "vorp": 131.6,
+          "vorp": 114.6,
           "cost_round": 2,
-          "surplus": 108.1,
+          "surplus": 90.5,
           "confidence": "high"
         },
         {
           "player_id": "8112",
           "name": "Drake London",
           "position": "WR",
-          "vorp": 79.0,
+          "vorp": 91.8,
           "cost_round": 3,
-          "surplus": 64.4,
+          "surplus": 76.5,
           "confidence": "high"
         }
       ],
@@ -166,18 +166,18 @@
           "player_id": "9488",
           "name": "Jaxon Smith-Njigba",
           "position": "WR",
-          "vorp": 111.9,
+          "vorp": 103.3,
           "cost_round": 1,
-          "surplus": 72.9,
+          "surplus": 79.2,
           "confidence": "high"
         },
         {
-          "player_id": "9226",
-          "name": "De'Von Achane",
-          "position": "RB",
-          "vorp": 103.3,
+          "player_id": "6794",
+          "name": "Justin Jefferson",
+          "position": "WR",
+          "vorp": 99.1,
           "cost_round": 2,
-          "surplus": 79.8,
+          "surplus": 83.8,
           "confidence": "high"
         }
       ],
@@ -191,27 +191,27 @@
           "player_id": "4984",
           "name": "Josh Allen",
           "position": "QB",
-          "vorp": 266.3,
+          "vorp": 146.1,
           "cost_round": 1,
-          "surplus": 227.3,
+          "surplus": 107.1,
           "confidence": "high"
         },
         {
           "player_id": "4034",
           "name": "Christian McCaffrey",
           "position": "RB",
-          "vorp": 136.9,
+          "vorp": 115.3,
           "cost_round": 2,
-          "surplus": 113.4,
+          "surplus": 91.2,
           "confidence": "high"
         },
         {
           "player_id": "7547",
           "name": "Amon-Ra St. Brown",
           "position": "WR",
-          "vorp": 102.6,
+          "vorp": 102.7,
           "cost_round": 3,
-          "surplus": 88.0,
+          "surplus": 87.4,
           "confidence": "high"
         }
       ],
@@ -225,9 +225,9 @@
           "player_id": "9509",
           "name": "Bijan Robinson",
           "position": "RB",
-          "vorp": 171.1,
+          "vorp": 118.1,
           "cost_round": 1,
-          "surplus": 132.1,
+          "surplus": 79.1,
           "confidence": "certain",
           "override": "Cory intel (confirms model)"
         },
@@ -235,9 +235,9 @@
           "player_id": "7569",
           "name": "Nico Collins",
           "position": "WR",
-          "vorp": 61.3,
+          "vorp": 89.1,
           "cost_round": 2,
-          "surplus": 37.8,
+          "surplus": 65.0,
           "confidence": "certain",
           "override": "Cory intel (confirms model)"
         },
@@ -245,9 +245,9 @@
           "player_id": "8130",
           "name": "Trey McBride",
           "position": "TE",
-          "vorp": 46.4,
+          "vorp": 22.5,
           "cost_round": 3,
-          "surplus": 31.8,
+          "surplus": 7.2,
           "confidence": "certain",
           "override": "Cory intel (confirms model)"
         }
@@ -259,30 +259,30 @@
       "roster_id": "9",
       "predicted_keepers": [
         {
-          "player_id": "9493",
-          "name": "Puka Nacua",
-          "position": "WR",
-          "vorp": 136.7,
-          "cost_round": 1,
-          "surplus": 97.7,
-          "confidence": "high"
-        },
-        {
           "player_id": "4866",
           "name": "Saquon Barkley",
           "position": "RB",
-          "vorp": 90.9,
-          "cost_round": 2,
-          "surplus": 67.4,
+          "vorp": 109.0,
+          "cost_round": 1,
+          "surplus": 70.0,
           "confidence": "high"
         },
         {
           "player_id": "12507",
           "name": "Omarion Hampton",
           "position": "RB",
-          "vorp": 77.4,
+          "vorp": 105.8,
+          "cost_round": 2,
+          "surplus": 81.7,
+          "confidence": "high"
+        },
+        {
+          "player_id": "9493",
+          "name": "Puka Nacua",
+          "position": "WR",
+          "vorp": 105.8,
           "cost_round": 3,
-          "surplus": 62.8,
+          "surplus": 90.5,
           "confidence": "high"
         }
       ],
@@ -296,9 +296,9 @@
           "player_id": "6786",
           "name": "CeeDee Lamb",
           "position": "WR",
-          "vorp": 74.8,
+          "vorp": 99.1,
           "cost_round": 1,
-          "surplus": 35.8,
+          "surplus": 60.1,
           "confidence": "high"
         },
         {
@@ -307,7 +307,7 @@
           "position": "RB",
           "vorp": 33.0,
           "cost_round": 2,
-          "surplus": 9.5,
+          "surplus": 8.9,
           "confidence": "medium"
         },
         {
@@ -316,7 +316,7 @@
           "position": "WR",
           "vorp": 28.1,
           "cost_round": 3,
-          "surplus": 13.5,
+          "surplus": 12.8,
           "confidence": "medium"
         }
       ],
