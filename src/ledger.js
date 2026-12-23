@@ -66,12 +66,22 @@ async function setSettled(id, settled, note, by) {
   const cleanNote = settled ? String(note || '').trim().slice(0, 120) : '';
   return updateEntry(id, {
     settled: !!settled, settled_at: settled ? now() : null,
+    // One field for "who marked this paid", read by the public receipts.
+    // It was only ever in the audit PROSE before, which meant reading it
+    // back required parsing an English sentence.
+    settled_by: settled ? (by || null) : null,
     settle_note: cleanNote,
   }, `${settled ? 'Settled' : 'Re-opened (undo)'}${cleanNote ? ` — ${cleanNote}` : ''}${by ? ` by ${by}` : ''}`);
 }
 
-// Settle every open entry for one owner in one shot ("we squared up").
-async function settleAll(owner_id) {
+/* Settle every open entry for one owner in one shot ("we squared up").
+ *
+ * ⚠️ `by` ADDED 2026-12-23. setSettled() has always recorded who pressed the
+ * button; this one did not, so the single action that can settle a dozen
+ * entries at once was the one with no name on it. That is backwards, and it
+ * matters now that the receipts are public: a payout record that cannot say
+ * who marked a thing paid is a list, not a receipt. */
+async function settleAll(owner_id, by) {
   const t = now();
   let n = 0;
   await mutateDoc('ledger', [], ledger => {
@@ -79,7 +89,9 @@ async function settleAll(owner_id) {
     for (const e of ledger) {
       if (e.owner_id === Number(owner_id) && !e.settled) {
         e.settled = true; e.settled_at = t;
-        e.audit = [...(e.audit || []), { at: t, what: 'Settled in a square-up' }].slice(-20);
+        e.settled_by = by || e.settled_by || null;
+        e.audit = [...(e.audit || []), { at: t,
+          what: 'Settled in a square-up' + (by ? ` by ${by}` : '') }].slice(-20);
         n++;
       }
     }

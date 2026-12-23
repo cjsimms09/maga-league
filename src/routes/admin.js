@@ -439,7 +439,7 @@ router.post('/ledger/:id/delete', aw(async (req, res) => {
   back(res, req.body.back || 'ledger', req.body.year ? `&year=${req.body.year}` : '');
 }));
 router.post('/ledger/settle-all/:ownerId', aw(async (req, res) => {
-  const n = await L.settleAll(req.params.ownerId);
+  const n = await L.settleAll(req.params.ownerId, req.owner.name);
   const name = (H.ownerById(req.world.owners, req.params.ownerId) || {}).name || '?';
   if (req.body.back === 'bank') return res.redirect('/bank');
   back(res, req.body.back || 'ledger', msg(`Squared up with ${name} — ${n} item${n === 1 ? '' : 's'} settled.`));

@@ -1502,6 +1502,53 @@ router.get('/bank', aw(async (req, res) => {
     .map(e => ({ ...e, owner_name: nameOf(e.owner_id) }))
     .sort((a, b) => (a.created_at < b.created_at ? -1 : 1));
 
+  /* ── THE RECEIPTS — every dollar that has actually MOVED ──────────────────
+   * Cory, 2026-12-23: "needs to be very obvious to everyone that all money
+   * was paid out to right people."
+   *
+   * Before this, the only public answer was a BALANCE: "Cory — even". A
+   * balance tells you the books agree. It does not tell you a payout
+   * happened, who it went to, or when — and a league where the commissioner
+   * holds the money is exactly the league where that distinction is the
+   * whole point. The settled entries were all on disk, read by nobody.
+   *
+   * ONE ROW PER SETTLED ENTRY, newest first:
+   *   OUT  the pot paid an owner      (amount > 0 on their ledger: winnings)
+   *   IN   an owner paid the pot      (amount < 0: a buy-in or a debt)
+   *
+   * Deliberately NOT filtered to the current season. "All money was paid out"
+   * is a question about the whole book — a 2025 payout still owed in 2026 is
+   * precisely the thing somebody would want to see land.
+   *
+   * It is visible to EVERY owner, not the commissioner. A receipt only the
+   * person holding the money can read is not a receipt. */
+  const receipts = world.ledger
+    .filter(e => e.settled && Number(e.amount) !== 0)
+    .map(e => ({
+      id: e.id,
+      who: nameOf(e.owner_id),
+      owner_id: e.owner_id,
+      year: e.year,
+      amount: Math.abs(Number(e.amount) || 0),
+      // The pot paying a person is the direction this page is about.
+      direction: Number(e.amount) > 0 ? 'out' : 'in',
+      what: e.desc || L.TYPE_LABELS[e.type] || e.type || 'ledger item',
+      when: e.settled_at || e.created_at || null,
+      /* `settled_by` is the new field. For rows settled before it existed the
+       * name is still in the audit PROSE ("… by Cory"), so it is read back
+       * out rather than printed as unknown — an old receipt is still a
+       * receipt. Never guessed: no name means no name. */
+      by: e.settled_by || (() => {
+        const a = [...(e.audit || [])].reverse()
+          .find(x => /^Settled/.test(String(x.what || '')));
+        const m = a && String(a.what).match(/ by (.+)$/);
+        return m ? m[1].trim() : null;
+      })(),
+    }))
+    .sort((a, b) => String(b.when || '').localeCompare(String(a.when || '')));
+  const receiptsOut = receipts.filter(r => r.direction === 'out');
+  const receiptsPaidTotal = receiptsOut.reduce((t, r) => t + r.amount, 0);
+
   // Side bets live on this page but in their own section, because they are
   // finance-adjacent and emphatically not league money.
   const section = req.query.section === 'sidebets' ? 'sidebets' : 'money';
@@ -1666,6 +1713,7 @@ router.get('/bank', aw(async (req, res) => {
     // pre-selects that opponent in the bet builder.
     prefillParty: Number(req.query.betvs) || null,
     cards, season, totalOwedToLeague, totalLeagueOwes, viewCard, leagueEntries, settlement,
+    receipts, receiptsOut, receiptsPaidTotal,
     TYPE_LABELS: L.TYPE_LABELS,
     section, bets, tallies, owners, betNames, sbLedger, sbOwed, sbOwedMine, verdicts, liveOrder, h2h,
     sbGrid, sbView, sbDrill,

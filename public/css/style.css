@@ -4940,6 +4940,14 @@ body::before {
    item. Nothing here reaches the draft tool. */
 .card > h2:has(> .ic) { justify-content: flex-start; }
 .card > h2:has(> .ic) > .sub { margin-left: auto; text-align: right; }
+/* ⚠️ ON A PHONE THAT RIGHT-ALIGNMENT IS WRONG. The header wraps (`flex-wrap`
+   above), so the subtitle drops to its own line and then sits ragged-right
+   under a left-aligned title — "every dollar that actually moved — anyone can
+   check / this", with the last word alone against the far edge. On its own
+   line it should read like a line of text. */
+@media (max-width: 560px) {
+  .card > h2:has(> .ic) > .sub { margin-left: 0; text-align: left; flex: 1 0 100%; }
+}
 .card > h2:has(> .ic) > :last-child:not(.ic):not(.sub) { margin-left: auto; }
 
 /* ONE accent per card, not two: `.card > h2::before` already paints the left
@@ -5019,3 +5027,36 @@ body::before {
 .needs-you { margin-bottom: 1.1rem; }
 .dispatch-region { margin-top: 1.1rem; }
 .contact-nag { margin: 1.1rem 0; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE RECEIPTS (Cory, 2026-12-23: "needs to be very obvious to everyone that
+   all money was paid out to right people")
+
+   A list of facts, styled as a list of facts. Money right-aligned and
+   tabular so columns of digits line up and can be scanned; direction carried
+   by an arrow AND by the words "Paid X" / "X paid in", never by colour alone.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.rc-summary {
+  display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline;
+  padding: .7rem 1rem; border-bottom: 1px solid var(--line);
+  background: var(--panel-soft);
+  font-size: .9rem;
+}
+.rc-list { list-style: none; margin: 0; padding: 0; }
+.rc-row {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+  grid-template-areas: "dir main amt" ".  when when";
+  gap: .1rem .6rem; align-items: baseline;
+  padding: .6rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.rc-row:last-child { border-bottom: 0; }
+.rc-dir  { grid-area: dir; display: inline-flex; color: var(--muted); }
+.rc-row.out .rc-dir { color: var(--gold); }
+.rc-row.in  .rc-dir { color: var(--green, #0d7a44); }
+.rc-main { grid-area: main; min-width: 0; display: flex; flex-direction: column; gap: .1rem; }
+.rc-what { color: var(--muted); font-size: .8rem; }
+.rc-amt  { grid-area: amt; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rc-when { grid-area: when; color: var(--muted); font-size: .76rem;
+  display: flex; flex-wrap: wrap; gap: .1rem .5rem; }

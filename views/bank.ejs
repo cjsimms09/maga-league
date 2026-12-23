@@ -71,6 +71,275 @@
 <p class="page-sub">Every dollar in and out, in <b>USD</b>. Balances roll over season to
 season until settled.</p>
 
+<%# ══ SETTLE UP IS THE FIRST THING ON THIS PAGE NOW (Cory, 2026-12-23) ══════
+    "It needs to be incredibly easy for me to make things paid."
+
+    It was not. Measured on a phone: this page ran 3,535px, and the ONLY
+    button that marks anything paid sat at y=1,976 — two thousand pixels and
+    four scrolls down, below the personal ledger, below the payment form,
+    below career winnings, below the standings chart. Every button it needs
+    already existed and worked. They were just last.
+
+    Nothing about the settlement logic changed here. The block moved.
+    ═════════════════════════════════════════════════════════════════════ %>
+<%# ── SETTLEMENT — the invoice: who pays whom to square everyone to zero ─────── %>
+<% const _st = (typeof settlement !== 'undefined' && settlement) ? settlement : null; %>
+<%# ⚠️ `_st.transfers.length` ALONE HID THIS WHOLE CARD when the only open money
+    was the commissioner's own prize — the hub is absorbed out of `transfers`,
+    so his $100 produced no row and the section vanished with it. `hub_self`
+    keeps Square Up on screen for exactly that case (Cory, 2026-12-11). %>
+<% if (_st && (_st.transfers.length || _st.hub_self)) { %>
+<div class="card" id="settlement" style="margin-top:1.3rem">
+  <h2><%- ic('receipt') %> Square Up <span class="sub"><%= _st.hub != null ? 'league money runs through the bank — tap a Venmo' : 'the minimal payments that settle everyone — tap a Venmo' %></span></h2>
+  <div class="body">
+    <% if (_st.hub != null) { %>
+      <p class="muted" style="margin:0 0 .7rem; font-size:.78rem">League finances settle through <b><%= _st.hubName %></b> — the bank. Everyone pays or gets paid by <%= _st.hubName %>, never each other. <span class="muted">(Side bets are separate — those settle person-to-person on the <a href="/bank?section=sidebets">side-bet tab</a>.)</span></p>
+    <% } %>
+    <ul class="settle-list">
+      <%# ── THE POT AND THE BANK ARE THE SAME PERSON ──────────────────────────
+          Cory, 2026-12-11: "It still says I owe myself $100 and no way to click
+          that I paid myself." No transfer can exist here — he is both sides —
+          so this row is deliberately NOT in `transfers`, which means money that
+          must move between two people. It is the one place the pot's debt to the
+          bank can be cleared, and it SETTLES on click rather than raising a
+          claim, matching his 2026-10-20 ruling for his own marks.
+          It posts to /admin/payment, the trusted write he already has:
+          applyPayment settles the prize it pays off and only creates a
+          standalone entry for a remainder, so this cannot double-count. %>
+      <% if (_st.hub_self && isCommish) { %>
+        <li class="settle-row">
+          <span class="settle-who">
+            <% if (_st.hub_self.direction === 'pot_owes_hub') { %>
+              <b>the pot</b> <span class="settle-arrow">→</span> <b>you</b>
+            <% } else { %>
+              <b>you</b> <span class="settle-arrow">→</span> <b>the pot</b>
+            <% } %>
+          </span>
+          <span class="settle-amt"><%= money(_st.hub_self.amount) %></span>
+          <span class="muted" style="font-size:.72rem">you are the bank — nothing to send</span>
+        </li>
+        <li class="settle-row settle-action">
+          <form method="post" action="/admin/payment" style="display:inline"
+                data-confirm="<%= _st.hub_self.direction === 'pot_owes_hub'
+                  ? 'Mark ' + money(_st.hub_self.amount) + ' as taken out of the pot? This means the money is actually yours now.'
+                  : 'Mark ' + money(_st.hub_self.amount) + ' as paid into the pot?' %>"
+                onsubmit="return confirm(this.getAttribute('data-confirm'))">
+            <input type="hidden" name="owner_id" value="<%= _st.hub_self.owner_id %>">
+            <input type="hidden" name="amount" value="<%= _st.hub_self.amount.toFixed(2) %>">
+            <input type="hidden" name="direction" value="<%= _st.hub_self.direction === 'pot_owes_hub' ? 'i_paid' : 'they_paid' %>">
+            <input type="hidden" name="note" value="commissioner's own share, settled from /bank">
+            <button class="btn small navy" type="submit">
+              <%= _st.hub_self.direction === 'pot_owes_hub' ? 'I took this from the pot →' : 'I put this in the pot →' %>
+            </button>
+          </form>
+        </li>
+      <% } %>
+      <% for (const t of _st.transfers) { %>
+        <li class="settle-row">
+          <span class="settle-who"><b><%= t.from %></b> <span class="settle-arrow">→</span> <b><%= t.to %></b></span>
+          <span class="settle-amt"><%= money(t.amount) %></span>
+          <% if (t.venmo) { %><a class="btn gold small" href="<%= t.venmo.url %>" target="_blank" rel="noopener">Venmo <%= t.to %></a>
+          <% } else { %><span class="muted" style="font-size:.72rem">no Venmo on file for <%= t.to %></span><% } %>
+        </li>
+        <%# SITE-REVIEW-2026-09-02 item ③ (catalog 7): "a debt can never be
+            resolved on the site." Owner-facing mark-as-paid, mirroring the
+            already-shipped sidebets rule -- the RECEIVER's mark is the fact,
+            the PAYER's mark is a claim the receiver confirms. Hub-routed
+            settlement means the counterparty is always the commissioner. %>
+        <% if (t.owner_side === owner.id && t.direction === 'owes_hub') { %>
+          <li class="settle-row settle-action">
+            <% if (t.claim) { %>
+              <span class="muted" style="font-size:.78rem">You said you paid on <%= fmtDate(t.claim.claimed_at) %> — waiting on <b><%= t.to %></b> to confirm.</span>
+              <form method="post" action="/bank/settle/withdraw" style="display:inline"><button class="btn small" type="submit">Withdraw</button></form>
+            <% } else { %>
+              <form method="post" action="/bank/settle/claim" style="display:inline">
+                <button class="btn small navy" type="submit">I paid this →</button>
+              </form>
+            <% } %>
+          </li>
+        <% } else if (t.owner_side === owner.id && t.direction === 'hub_owes') { %>
+          <li class="settle-row settle-action">
+            <form method="post" action="/bank/settle/received" style="display:inline">
+              <button class="btn small navy" type="submit">I received it →</button>
+            </form>
+          </li>
+        <%# THE COMMISSIONER'S OWN MARK ON A PAYOUT (Cory, 2026-10-20: "can you
+            make an easy way for me click square to confirm I paid that
+            person"). Square Up had three of its four buttons: a debtor could
+            claim, the commissioner could confirm that claim, and a creditor
+            could self-settle — but on money the HUB owes, the commissioner had
+            no control, so a payout only left his list when the other owner
+            logged in and pressed "I received it".
+
+            It SETTLES on click rather than raising a claim — his ruling the
+            same day, and the same trusted write he already has at
+            /admin/payment, put where he is actually looking. %>
+        <% } else if (isCommish && t.direction === 'hub_owes') { %>
+          <li class="settle-row settle-action">
+            <%# ⚠️ THE MESSAGE GOES IN data-confirm, NOT INTO THE JS STRING.
+                Interpolating an owner's name into an onsubmit confirm() call
+                looks fine and breaks on an apostrophe: EJS escapes it to
+                &#39;, the HTML parser decodes it back before JS sees the
+                attribute, and confirm('Mark $100 to O'Brien as paid?') is a
+                syntax error — so the handler never runs and THE FORM SUBMITS
+                WITH NO CONFIRMATION AT ALL. Verified by rendering it. A guard
+                on a money action that silently disappears for one owner's name
+                is worse than no guard, because it works for everyone you
+                tested. dataset hands JS the decoded string with no parsing.
+                (And this comment may contain no EJS tag of its own: an EJS
+                comment ends at the FIRST closing delimiter, so a tag inside
+                one closes it early and the rest spills onto the page.
+
+                ⚠️ WHICH IS WHAT THIS PARAGRAPH THEN DID, for weeks. It wrote
+                that delimiter out literally as an example, so the comment
+                ended mid-sentence and the remainder — ", so an output tag
+                inside one closes it early …" — rendered as body text under
+                the David row on the live money page. The warning shipped the
+                bug it was warning about. Found 2026-12-23 by looking at a
+                screenshot of the card, not by reading the file.) %>
+            <form method="post" action="/bank/settle/paid" style="display:inline"
+                  data-confirm="Mark <%= money(t.amount) %> to <%= t.to %> as paid? This settles it now."
+                  onsubmit="return confirm(this.dataset.confirm)">
+              <input type="hidden" name="owner_id" value="<%= t.owner_side %>">
+              <button class="btn small gold" type="submit">✓ I paid <%= t.to %> →</button>
+            </form>
+            <span class="muted" style="font-size:.72rem">settles it immediately — <%= t.to %> does not have to confirm</span>
+          </li>
+        <% } else if (isCommish && t.direction === 'owes_hub' && t.claim) { %>
+          <li class="settle-row settle-action">
+            <span class="muted" style="font-size:.78rem"><b><%= t.from %></b> says they paid on <%= fmtDate(t.claim.claimed_at) %>.</span>
+            <form method="post" action="/bank/settle/confirm" style="display:inline">
+              <input type="hidden" name="owner_id" value="<%= t.owner_side %>">
+              <button class="btn small gold" type="submit">Confirm received →</button>
+            </form>
+          </li>
+        <%# ══ THE ROW THAT HAD NO BUTTON (Cory, 2026-12-23) ══════════════════
+            "It needs to be incredibly easy for me to make things paid."
+
+            Square Up had four buttons and this was the missing fifth, and it
+            is the common case by a mile: on the live page right now NINE rows
+            read "<somebody> → Cory $400" and not one of them could be marked
+            paid from here. Money the hub OWES could be settled by the
+            commissioner (the branch above this one). Money the hub is OWED
+            could only be settled by the OTHER OWNER logging in and pressing
+            "I paid this" — so a man who handed over four hundred dollars in
+            cash stayed on the debtors list until he happened to open the site.
+
+            The commissioner is the one who knows the money arrived. He marks
+            it. It posts to /admin/payment, the same trusted write the rest of
+            this page uses: applyPayment settles what the payment pays off and
+            only writes a standalone entry for a remainder, so marking a $400
+            buy-in paid cannot double-count it.
+
+            The confirm() message goes through data-confirm for the apostrophe
+            reason set out at length above. %>
+        <% } else if (isCommish && t.direction === 'owes_hub' && !t.claim) { %>
+          <li class="settle-row settle-action">
+            <form method="post" action="/admin/payment" style="display:inline"
+                  data-confirm="Mark <%= money(t.amount) %> from <%= t.from %> as received? This settles it now."
+                  onsubmit="return confirm(this.dataset.confirm)">
+              <input type="hidden" name="owner_id" value="<%= t.owner_side %>">
+              <input type="hidden" name="amount" value="<%= t.amount.toFixed(2) %>">
+              <input type="hidden" name="direction" value="they_paid">
+              <input type="hidden" name="note" value="marked received in Square Up">
+              <button class="btn small gold" type="submit"><%- ic('check') %> <%= t.from %> paid me →</button>
+            </form>
+            <span class="muted" style="font-size:.72rem">settles it immediately — <%= t.from %> does not have to log in</span>
+          </li>
+        <% } %>
+      <% } %>
+    </ul>
+    <p class="muted" style="margin:.6rem 0 0; font-size:.78rem">
+      <b><%= money(_st.total) %></b> moves in <%= _st.transfers.length %> payment<%= _st.transfers.length === 1 ? '' : 's' %> and everyone's square.
+      <%# A NEGATIVE imbalance in BANK mode is not a bookkeeping error: everyone
+          has been charged the buy-in and the prizes have not gone out yet, so
+          more is owed in than out. Calling it "unaccounted" read as "your books
+          are broken" on a page whose whole job is to say they aren't. Only a
+          POSITIVE imbalance (more owed out than in) is a real discrepancy.
+
+          BUT IT IS NOT THE POT, and it used to say it was. `imbalance` is the
+          sum of the OUTSTANDING positions, so every dollar somebody has already
+          paid leaves it — while that same dollar is sitting in the bank. On the
+          seeded 2026 books, with three owners paid up, the page told the
+          commissioner the pot was $2,425 when $3,625 ends up in his hands: it
+          understated the money by exactly the $1,200 already collected.
+
+          There is no honest pot figure to swap in from here. `paid_in` counts
+          settled charges as well as payments, so summing it is only cash if no
+          ledger ever records a buy-in both ways — an assumption, and this is
+          the one page that must not run on those. So the sentence now says what
+          the number IS, which the reader can check against the two totals in
+          the table directly above it: 2,800 owed in less 375 owed out. %>
+      <% if (!_st.balanced) { %>
+        <% if (_st.hub != null && _st.imbalance < 0) { %>
+          <span> After these, <b><%= money(Math.abs(_st.imbalance)) %></b> more has come in to <b><%= _st.hubName %></b> than has gone out — the <%= money(Math.abs(totalOwedToLeague)) %> owed in, less the <%= money(totalLeagueOwes) %> owed out. Anything already paid in is on top of that, so this is not the size of the pot.</span>
+        <% } else { %>
+          <span class="neg"> Note: the books don't fully close — <%= money(Math.abs(_st.imbalance)) %> <%= _st.imbalance > 0 ? 'more is owed out than is held' : 'unaccounted' %>.</span>
+        <% } %>
+      <% } %>
+    </p>
+  </div>
+</div>
+<% } %>
+
+<%# ══ THE RECEIPTS ══════════════════════════════════════════════════════════
+    Cory, 2026-12-23: "needs to be very obvious to everyone that all money was
+    paid out to right people."
+
+    Before this the only public answer was a BALANCE — "Cory — even". A
+    balance says the books agree. It does not say a payout HAPPENED, who got
+    it, or when, and in a league where the commissioner holds the cash that is
+    the whole question. Every one of these rows was already on disk, settled,
+    and read by nobody.
+
+    Visible to EVERY owner. A receipt only the person holding the money can
+    read is not a receipt. %>
+<% const _rc = (typeof receipts !== 'undefined' && receipts) ? receipts : []; %>
+<% const _rcOut = (typeof receiptsOut !== 'undefined' && receiptsOut) ? receiptsOut : []; %>
+<div class="card" id="receipts" style="margin-top:1.3rem">
+  <h2><%- ic('checkCircle') %> The Receipts
+    <span class="sub">every dollar that actually moved — anyone can check this</span></h2>
+  <div class="body tight">
+    <% if (!_rc.length) { %>
+      <p class="muted" style="padding:1rem; margin:0">Nothing has been settled yet.
+      The moment a payment is marked paid it shows up here, with a date and a name
+      on it, for everyone.</p>
+    <% } else { %>
+      <div class="rc-summary">
+        <span><b><%= money(typeof receiptsPaidTotal !== 'undefined' ? receiptsPaidTotal : 0) %></b>
+          paid out across <b><%= _rcOut.length %></b> payout<%= _rcOut.length === 1 ? '' : 's' %></span>
+        <span class="muted"><%= _rc.length %> settled item<%= _rc.length === 1 ? '' : 's' %> in all</span>
+      </div>
+      <ul class="rc-list">
+        <% for (const r of _rc.slice(0, 40)) { %>
+          <li class="rc-row <%= r.direction %>">
+            <span class="rc-dir" aria-hidden="true"><%- ic(r.direction === 'out' ? 'arrowUp' : 'arrowDown') %></span>
+            <span class="rc-main">
+              <b><%= r.direction === 'out' ? 'Paid ' + r.who : r.who + ' paid in' %></b>
+              <span class="rc-what"><%= r.what %><% if (r.year) { %> · <%= r.year %><% } %></span>
+            </span>
+            <span class="rc-amt <%= r.direction === 'out' ? 'neg' : 'pos' %>"><%= money(r.amount) %></span>
+            <span class="rc-when">
+              <%= r.when ? fmtDate(r.when) : '—' %>
+              <%# NEVER GUESS A NAME. A row settled before `settled_by` existed
+                  and with nothing in its audit prose says so, rather than
+                  quietly crediting the commissioner for it. %>
+              <% if (r.by) { %><span class="muted">marked by <%= r.by %></span>
+              <% } else { %><span class="muted">no name recorded</span><% } %>
+            </span>
+          </li>
+        <% } %>
+      </ul>
+      <% if (_rc.length > 40) { %>
+        <p class="muted" style="padding:.6rem 1rem; margin:0; font-size:.8rem">
+          Showing the 40 most recent of <%= _rc.length %>.
+          <a href="/history?section=money">The full money history →</a></p>
+      <% } %>
+    <% } %>
+  </div>
+</div>
+
+
 <%# ── One team's running ledger. Yours unless you tapped someone else's name. ── %>
 <% if (vc) { %>
 <div class="card owner-ledger" style="margin-bottom:1.3rem">
@@ -233,8 +502,15 @@ season until settled.</p>
     history page uses, so the two can never disagree. %>
 <% const CR = (typeof career !== 'undefined' && career && career.mine) ? career : null; %>
 <% if (CR) { %>
-  <div class="card" style="margin-bottom:1.2rem">
-    <h2><%- ic('bank') %> Your career money <span class="sub">every season, all-time — the long scoreboard</span></h2>
+<%# FOLDED 2026-12-23 (Cory: "simplify site, make better"). This page ran
+    3,954px on a phone — four screens — before you could see all of it. The
+    three sections below answer questions you ask occasionally, not the two
+    this page is for ("what do I still owe / get" and "did the money reach
+    the right people"), so they open on demand instead of on arrival.
+    Nothing is hidden: every one is one tap, and the summary says what is in
+    it. %>
+  <details class="card" style="margin-bottom:1.2rem">
+    <summary><%- ic('bank') %> Your career money <span class="sub">every season, all-time — the long scoreboard</span></summary>
     <div class="body">
       <div class="bk-career">
         <div class="bk-career-cell">
@@ -267,7 +543,7 @@ season until settled.</p>
         <a href="/history?section=money">The full money history →</a>
       </p>
     </div>
-  </div>
+  </details>
 <% } %>
 
 <%# ── The chart: who owes what, at a glance. Tap a name to open their ledger. ── %>
@@ -321,165 +597,6 @@ season until settled.</p>
   </div>
 </div>
 
-<%# ── SETTLEMENT — the invoice: who pays whom to square everyone to zero ─────── %>
-<% const _st = (typeof settlement !== 'undefined' && settlement) ? settlement : null; %>
-<%# ⚠️ `_st.transfers.length` ALONE HID THIS WHOLE CARD when the only open money
-    was the commissioner's own prize — the hub is absorbed out of `transfers`,
-    so his $100 produced no row and the section vanished with it. `hub_self`
-    keeps Square Up on screen for exactly that case (Cory, 2026-12-11). %>
-<% if (_st && (_st.transfers.length || _st.hub_self)) { %>
-<div class="card" id="settlement" style="margin-top:1.3rem">
-  <h2><%- ic('receipt') %> Square Up <span class="sub"><%= _st.hub != null ? 'league money runs through the bank — tap a Venmo' : 'the minimal payments that settle everyone — tap a Venmo' %></span></h2>
-  <div class="body">
-    <% if (_st.hub != null) { %>
-      <p class="muted" style="margin:0 0 .7rem; font-size:.78rem">League finances settle through <b><%= _st.hubName %></b> — the bank. Everyone pays or gets paid by <%= _st.hubName %>, never each other. <span class="muted">(Side bets are separate — those settle person-to-person on the <a href="/bank?section=sidebets">side-bet tab</a>.)</span></p>
-    <% } %>
-    <ul class="settle-list">
-      <%# ── THE POT AND THE BANK ARE THE SAME PERSON ──────────────────────────
-          Cory, 2026-12-11: "It still says I owe myself $100 and no way to click
-          that I paid myself." No transfer can exist here — he is both sides —
-          so this row is deliberately NOT in `transfers`, which means money that
-          must move between two people. It is the one place the pot's debt to the
-          bank can be cleared, and it SETTLES on click rather than raising a
-          claim, matching his 2026-10-20 ruling for his own marks.
-          It posts to /admin/payment, the trusted write he already has:
-          applyPayment settles the prize it pays off and only creates a
-          standalone entry for a remainder, so this cannot double-count. %>
-      <% if (_st.hub_self && isCommish) { %>
-        <li class="settle-row">
-          <span class="settle-who">
-            <% if (_st.hub_self.direction === 'pot_owes_hub') { %>
-              <b>the pot</b> <span class="settle-arrow">→</span> <b>you</b>
-            <% } else { %>
-              <b>you</b> <span class="settle-arrow">→</span> <b>the pot</b>
-            <% } %>
-          </span>
-          <span class="settle-amt"><%= money(_st.hub_self.amount) %></span>
-          <span class="muted" style="font-size:.72rem">you are the bank — nothing to send</span>
-        </li>
-        <li class="settle-row settle-action">
-          <form method="post" action="/admin/payment" style="display:inline"
-                data-confirm="<%= _st.hub_self.direction === 'pot_owes_hub'
-                  ? 'Mark ' + money(_st.hub_self.amount) + ' as taken out of the pot? This means the money is actually yours now.'
-                  : 'Mark ' + money(_st.hub_self.amount) + ' as paid into the pot?' %>"
-                onsubmit="return confirm(this.getAttribute('data-confirm'))">
-            <input type="hidden" name="owner_id" value="<%= _st.hub_self.owner_id %>">
-            <input type="hidden" name="amount" value="<%= _st.hub_self.amount.toFixed(2) %>">
-            <input type="hidden" name="direction" value="<%= _st.hub_self.direction === 'pot_owes_hub' ? 'i_paid' : 'they_paid' %>">
-            <input type="hidden" name="note" value="commissioner's own share, settled from /bank">
-            <button class="btn small navy" type="submit">
-              <%= _st.hub_self.direction === 'pot_owes_hub' ? 'I took this from the pot →' : 'I put this in the pot →' %>
-            </button>
-          </form>
-        </li>
-      <% } %>
-      <% for (const t of _st.transfers) { %>
-        <li class="settle-row">
-          <span class="settle-who"><b><%= t.from %></b> <span class="settle-arrow">→</span> <b><%= t.to %></b></span>
-          <span class="settle-amt"><%= money(t.amount) %></span>
-          <% if (t.venmo) { %><a class="btn gold small" href="<%= t.venmo.url %>" target="_blank" rel="noopener">Venmo <%= t.to %></a>
-          <% } else { %><span class="muted" style="font-size:.72rem">no Venmo on file for <%= t.to %></span><% } %>
-        </li>
-        <%# SITE-REVIEW-2026-09-02 item ③ (catalog 7): "a debt can never be
-            resolved on the site." Owner-facing mark-as-paid, mirroring the
-            already-shipped sidebets rule -- the RECEIVER's mark is the fact,
-            the PAYER's mark is a claim the receiver confirms. Hub-routed
-            settlement means the counterparty is always the commissioner. %>
-        <% if (t.owner_side === owner.id && t.direction === 'owes_hub') { %>
-          <li class="settle-row settle-action">
-            <% if (t.claim) { %>
-              <span class="muted" style="font-size:.78rem">You said you paid on <%= fmtDate(t.claim.claimed_at) %> — waiting on <b><%= t.to %></b> to confirm.</span>
-              <form method="post" action="/bank/settle/withdraw" style="display:inline"><button class="btn small" type="submit">Withdraw</button></form>
-            <% } else { %>
-              <form method="post" action="/bank/settle/claim" style="display:inline">
-                <button class="btn small navy" type="submit">I paid this →</button>
-              </form>
-            <% } %>
-          </li>
-        <% } else if (t.owner_side === owner.id && t.direction === 'hub_owes') { %>
-          <li class="settle-row settle-action">
-            <form method="post" action="/bank/settle/received" style="display:inline">
-              <button class="btn small navy" type="submit">I received it →</button>
-            </form>
-          </li>
-        <%# THE COMMISSIONER'S OWN MARK ON A PAYOUT (Cory, 2026-10-20: "can you
-            make an easy way for me click square to confirm I paid that
-            person"). Square Up had three of its four buttons: a debtor could
-            claim, the commissioner could confirm that claim, and a creditor
-            could self-settle — but on money the HUB owes, the commissioner had
-            no control, so a payout only left his list when the other owner
-            logged in and pressed "I received it".
-
-            It SETTLES on click rather than raising a claim — his ruling the
-            same day, and the same trusted write he already has at
-            /admin/payment, put where he is actually looking. %>
-        <% } else if (isCommish && t.direction === 'hub_owes') { %>
-          <li class="settle-row settle-action">
-            <%# ⚠️ THE MESSAGE GOES IN data-confirm, NOT INTO THE JS STRING.
-                Interpolating an owner's name into an onsubmit confirm() call
-                looks fine and breaks on an apostrophe: EJS escapes it to
-                &#39;, the HTML parser decodes it back before JS sees the
-                attribute, and confirm('Mark $100 to O'Brien as paid?') is a
-                syntax error — so the handler never runs and THE FORM SUBMITS
-                WITH NO CONFIRMATION AT ALL. Verified by rendering it. A guard
-                on a money action that silently disappears for one owner's name
-                is worse than no guard, because it works for everyone you
-                tested. dataset hands JS the decoded string with no parsing.
-                (And this comment itself may contain no EJS tag: an EJS comment
-                ends at the FIRST %> , so an output tag inside one closes it
-                early and the rest spills into the template — which is exactly
-                how I broke this page one commit ago.) %>
-            <form method="post" action="/bank/settle/paid" style="display:inline"
-                  data-confirm="Mark <%= money(t.amount) %> to <%= t.to %> as paid? This settles it now."
-                  onsubmit="return confirm(this.dataset.confirm)">
-              <input type="hidden" name="owner_id" value="<%= t.owner_side %>">
-              <button class="btn small gold" type="submit">✓ I paid <%= t.to %> →</button>
-            </form>
-            <span class="muted" style="font-size:.72rem">settles it immediately — <%= t.to %> does not have to confirm</span>
-          </li>
-        <% } else if (isCommish && t.direction === 'owes_hub' && t.claim) { %>
-          <li class="settle-row settle-action">
-            <span class="muted" style="font-size:.78rem"><b><%= t.from %></b> says they paid on <%= fmtDate(t.claim.claimed_at) %>.</span>
-            <form method="post" action="/bank/settle/confirm" style="display:inline">
-              <input type="hidden" name="owner_id" value="<%= t.owner_side %>">
-              <button class="btn small gold" type="submit">Confirm received →</button>
-            </form>
-          </li>
-        <% } %>
-      <% } %>
-    </ul>
-    <p class="muted" style="margin:.6rem 0 0; font-size:.78rem">
-      <b><%= money(_st.total) %></b> moves in <%= _st.transfers.length %> payment<%= _st.transfers.length === 1 ? '' : 's' %> and everyone's square.
-      <%# A NEGATIVE imbalance in BANK mode is not a bookkeeping error: everyone
-          has been charged the buy-in and the prizes have not gone out yet, so
-          more is owed in than out. Calling it "unaccounted" read as "your books
-          are broken" on a page whose whole job is to say they aren't. Only a
-          POSITIVE imbalance (more owed out than in) is a real discrepancy.
-
-          BUT IT IS NOT THE POT, and it used to say it was. `imbalance` is the
-          sum of the OUTSTANDING positions, so every dollar somebody has already
-          paid leaves it — while that same dollar is sitting in the bank. On the
-          seeded 2026 books, with three owners paid up, the page told the
-          commissioner the pot was $2,425 when $3,625 ends up in his hands: it
-          understated the money by exactly the $1,200 already collected.
-
-          There is no honest pot figure to swap in from here. `paid_in` counts
-          settled charges as well as payments, so summing it is only cash if no
-          ledger ever records a buy-in both ways — an assumption, and this is
-          the one page that must not run on those. So the sentence now says what
-          the number IS, which the reader can check against the two totals in
-          the table directly above it: 2,800 owed in less 375 owed out. %>
-      <% if (!_st.balanced) { %>
-        <% if (_st.hub != null && _st.imbalance < 0) { %>
-          <span> After these, <b><%= money(Math.abs(_st.imbalance)) %></b> more has come in to <b><%= _st.hubName %></b> than has gone out — the <%= money(Math.abs(totalOwedToLeague)) %> owed in, less the <%= money(totalLeagueOwes) %> owed out. Anything already paid in is on top of that, so this is not the size of the pot.</span>
-        <% } else { %>
-          <span class="neg"> Note: the books don't fully close — <%= money(Math.abs(_st.imbalance)) %> <%= _st.imbalance > 0 ? 'more is owed out than is held' : 'unaccounted' %>.</span>
-        <% } %>
-      <% } %>
-    </p>
-  </div>
-</div>
-<% } %>
 
 <%# ── Balances walked forward from previous seasons ─────────────────────────
     Its own section because it answers a question the rest of the page cannot:
@@ -488,8 +605,8 @@ season until settled.</p>
     with a date on it the chart just looks wrong. %>
 <% const carriers = cards.filter(c => c.summary.carried_over !== 0); %>
 <% if (carriers.length) { %>
-<div class="card" id="carryover" style="margin-top:1.3rem">
-  <h2><%- ic('undo') %> Carried Over <span class="sub">brought into <%= season.year %> from previous seasons</span></h2>
+<details class="card" id="carryover" style="margin-top:1.3rem">
+  <summary><%- ic('undo') %> Carried Over <span class="sub">brought into <%= season.year %> from previous seasons</span></summary>
   <div class="body tight">
     <% for (const c of carriers) { const s = c.summary; %>
       <div class="co-row">
@@ -518,14 +635,14 @@ season until settled.</p>
       winnings — it stays out of the Won column and out of the all-time grid for this year.
     </p>
   </div>
-</div>
+</details>
 <% } %>
 
 <%# ── How to actually send someone money ────────────────────────────────────
     Half the reason a debt sits open for a month is that nobody can remember
     whether Bates is on Venmo or PayPal. One list, everyone's, self-maintained. %>
-<div class="card" id="pay-directory" style="margin-top:1.3rem">
-  <h2><%- ic('phone') %> How to Pay People <span class="sub">handles only — tap to copy</span></h2>
+<details class="card" id="pay-directory" style="margin-top:1.3rem">
+  <summary><%- ic('phone') %> How to Pay People <span class="sub">handles only — tap to copy</span></summary>
   <div class="body tight">
     <% const pays = owners.map(o => ({ o, has: [
          o.venmo && ['Venmo', '@' + o.venmo],
@@ -590,7 +707,7 @@ season until settled.</p>
       </form>
     </div>
   </details>
-</div>
+</details>
 
 <p class="muted" style="text-align:center; margin-top:1.1rem">
   Buy-ins, weekly wins and awards land here automatically.
