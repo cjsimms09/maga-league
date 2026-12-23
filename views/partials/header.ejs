@@ -2,7 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<%# ⚠️ `viewport-fit=cover` WAS MISSING AND THAT BROKE EVERY SAFE-AREA RULE
+    ON THE SITE (2026-12-23). Cory's screenshot shows the wordmark rendering
+    UNDERNEATH the iOS status bar — the clock and the battery sitting on top
+    of "MAKE FOOTBALL GREAT AGAIN".
+
+    Two separate facts made that happen, and the second is the one that
+    matters:
+      1. There was no `safe-area-inset-top` anywhere in the stylesheet. Not
+         one rule. The masthead is the first thing in normal flow, so with no
+         top inset the page simply begins at screen y=0.
+      2. WITHOUT viewport-fit=cover, `env(safe-area-inset-*)` resolves to ZERO
+         on iOS. This file already had five bottom-inset rules — on the tab
+         bar, on body padding, on three floating elements — and every one of
+         them had been silently taking its `, 0px` fallback since the day it
+         was written. They read as safe-area handling and were doing nothing.
+         The bottom only looked right because the hardcoded 56px/60px
+         constants beside them happened to cover it. %>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><%= typeof title !== 'undefined' && title ? title + ' — ' : '' %>MFGA League</title>
 <%# System fonts only (see --font-* tokens in style.css). No web-font <link>:
     it was dead weight — the CSS never names Archivo/Inter — and a render-

@@ -11,6 +11,30 @@
    that was hardcoded for the old dark theme. NOTHING is lost — see PARKED.md's
    personality-preservation checklist. */
 :root {
+  /* ── THE SAFE AREA, DECLARED ONCE (2026-12-23) ─────────────────────────────
+     Cory's screenshot: the iOS clock and battery sitting ON TOP of the
+     wordmark. The masthead is the first thing in normal flow, and there was
+     no `safe-area-inset-top` ANYWHERE in this file, so the page began at
+     screen y=0 and the status bar sat on it.
+
+     These are named variables rather than inline `env()` calls for two
+     reasons. One: there is now a single definition, so the next pinned
+     element cannot invent its own. Two — and this is the one that earns it —
+     an `env()` is UNTESTABLE. It is zero in every browser I can drive, so a
+     safe-area rule can be wrong for years and look perfect in every
+     screenshot, which is exactly what happened to the five bottom rules in
+     this file. A variable is a seam: draft/tests/safe_area.test.js sets
+     these to real iPhone values and measures that the chrome actually moves.
+
+     The `, 0px` fallback is load-bearing: on a desktop browser, or on iOS
+     before viewport-fit=cover reached the meta tag, env() resolves to
+     nothing at all and `calc(1rem + )` would throw the whole declaration
+     away. */
+  --sa-top: env(safe-area-inset-top, 0px);
+  --sa-right: env(safe-area-inset-right, 0px);
+  --sa-bottom: env(safe-area-inset-bottom, 0px);
+  --sa-left: env(safe-area-inset-left, 0px);
+
   /* surfaces */
   --bg: #f7f6f2;                 /* paper */
   --panel: #ffffff;             /* card */
@@ -121,7 +145,9 @@ a { color: var(--gold); }
   border-bottom: 1px solid var(--line);
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
   gap: .15rem; padding: .45rem .6rem;
-  position: sticky; top: 0; z-index: 50;
+  /* `top: 0` pinned it under the status bar the moment you scrolled. */
+  position: sticky; top: var(--sa-top); z-index: 50;
+  padding-left: calc(.6rem + var(--sa-left)); padding-right: calc(.6rem + var(--sa-right));
 }
 .navbar a {
   color: #4a5972; text-decoration: none; text-transform: uppercase;
@@ -193,7 +219,11 @@ a { color: var(--gold); }
 .alert-urgent  { background: linear-gradient(90deg, rgba(255, 70, 85, .28), rgba(255, 70, 85, .12)); color: #ffd7db; border-bottom-color: rgba(255, 70, 85, .4); }
 
 /* ---------- layout ---------- */
-.wrap { max-width: 1100px; margin: 0 auto; padding: 1.6rem 1rem 3.5rem; }
+/* The side padding now carries the landscape notch. With viewport-fit=cover
+   the page really is edge to edge, so 1rem of gutter is 1rem of nothing on
+   the side the notch is on. */
+.wrap { max-width: 1100px; margin: 0 auto;
+  padding: 1.6rem calc(1rem + var(--sa-right)) 3.5rem calc(1rem + var(--sa-left)); }
 .grid { display: grid; gap: 1.1rem; }
 @media (min-width: 880px) {
   .grid.cols-2 { grid-template-columns: 1fr 1fr; }
@@ -574,7 +604,7 @@ tr.last-place td { background: rgba(255, 70, 85, .07); }
   .navbar::-webkit-scrollbar { display: none; }
   .navbar a, .navbar button { white-space: nowrap; flex: 0 0 auto; }
   .navbar .who { display: none; }
-  .wrap { padding: 1rem .7rem 2.5rem; }
+  .wrap { padding: 1rem calc(.7rem + var(--sa-right)) 2.5rem calc(.7rem + var(--sa-left)); }
   .hero { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
   .hero-item .hero-value { font-size: 1.35rem; }
   .card .body { padding: .8rem; }
@@ -1056,7 +1086,8 @@ button.is-busy, .btn.is-busy {
     background: rgba(10, 13, 21, .93);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--line);
-    padding-bottom: env(safe-area-inset-bottom, 0);
+    padding-bottom: var(--sa-bottom);
+    padding-left: var(--sa-left); padding-right: var(--sa-right);
     box-shadow: 0 -8px 24px rgba(0, 0, 0, .45);
   }
   .tabbar > a, .tabbar > .more-sheet > summary {
@@ -1105,7 +1136,7 @@ button.is-busy, .btn.is-busy {
   .more-sheet[open] > summary { color: var(--gold-bright); }
   .more-panel {
     position: fixed; left: .5rem; right: .5rem;
-    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(56px + var(--sa-bottom));
     background: var(--panel); border: 1px solid var(--line);
     border-radius: 16px; padding: .7rem;
     box-shadow: 0 18px 50px rgba(0, 0, 0, .7);
@@ -1135,7 +1166,7 @@ button.is-busy, .btn.is-busy {
   }
 
   /* keep the bar from covering the last inch of every page */
-  body { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: calc(60px + var(--sa-bottom)); }
   .footer { margin-bottom: .3rem; }
 }
 
@@ -1248,7 +1279,7 @@ button.is-busy, .btn.is-busy {
    being a construction-zone stripe painted over the decision. */
 .rehearsal-watermark,
 .slot-watermark {
-  position: sticky; top: 0; z-index: 80; text-align: center;
+  position: sticky; top: var(--sa-top); z-index: 80; text-align: center;
   padding: .35rem .6rem; font-size: .74rem; font-weight: 800;
   letter-spacing: .1em; text-transform: uppercase; line-height: 1.2;
 }
@@ -1276,7 +1307,7 @@ body.is-rehearsal .slot-watermark { display: none !important; }
    has no tabbar, so the inline bottom is left alone there. */
 @media (max-width: 700px) {
   #arm-alerts {
-    bottom: calc(52px + env(safe-area-inset-bottom, 0px) + 12px) !important;
+    bottom: calc(52px + var(--sa-bottom) + 12px) !important;
   }
 }
 
@@ -3338,7 +3369,7 @@ body.warroom-page #doctrine-banner .db-confidence { white-space: normal; overflo
     position: static; top: auto;
   }
   .override-reason-toast, .compare-tray {
-    bottom: calc(60px + env(safe-area-inset-bottom, 0px) + 12px);
+    bottom: calc(60px + var(--sa-bottom) + 12px);
   }
   .compare-tray { z-index: 95; }        /* above the tab bar so its close tap lands */
 }
@@ -4058,7 +4089,9 @@ table.roll tbody tr:hover td, table.roll tr:hover td{ background:rgba(12,26,43,.
   border-radius:2px; }
 /* The masthead was 23% of a phone viewport and a fifth of a laptop one before
    a single word of content. Tightened; the wordmark is not the product. */
-.masthead{ padding:1.15rem 1rem .75rem; }
+/* The status bar's own height, on top of the masthead's padding. This is the
+   rule whose absence put the clock on the wordmark. */
+.masthead{ padding:calc(1.15rem + var(--sa-top)) calc(1rem + var(--sa-right)) .75rem calc(1rem + var(--sa-left)); }
 .masthead .tagline{ margin-top:.25rem; font-size:.72rem; letter-spacing:.11em; }
 
 /* top nav (desktop) — light bar */
@@ -4620,7 +4653,7 @@ body.warroom-page #tier-cliff-wrap { display: none !important; }
 @media (max-width: 640px) {
 
   /* 11.2px -> 16px. The common floor, and the one Cory can feel immediately. */
-  .wrap { padding: 1rem 1rem 2.5rem; }
+  .wrap { padding: 1rem calc(1rem + var(--sa-right)) 2.5rem calc(1rem + var(--sa-left)); }
 
   /* THE BIGGEST SINGLE CHANGE: stop every card header being a billboard.
      Sentence case at a normal tracking reads calmer AND takes ~25% less
@@ -4867,6 +4900,23 @@ h1.page-title .ic,
    lift is wrong there. */
 .ic-only > .ic { vertical-align: middle; }
 
+/* ── THE STATUS-BAR BAND ─────────────────────────────────────────────────────
+   Padding the masthead fixes the page at rest. Scrolled, the masthead is gone
+   and the sticky navbar pins to the top — so without this, content would run
+   up behind the clock instead. A fixed strip exactly as tall as the inset,
+   painted in the page's own chrome colour, sits above the navbar (50), the
+   rehearsal watermark (80) and the tab bar (90), and below the modals (200+).
+   Zero-height and invisible wherever there is no inset. */
+body::before {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--sa-top);
+  background: var(--panel);
+  border-bottom: 1px solid transparent;
+  z-index: 100;
+  pointer-events: none;
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    NEEDS YOU — one panel (Cory, 2026-12-22)
 
@@ -4944,7 +4994,7 @@ h1.page-title .ic,
 .alert-region {
   max-width: 1100px;
   margin: 1rem auto 0;
-  padding: 0 1rem;
+  padding: 0 calc(1rem + var(--sa-right)) 0 calc(1rem + var(--sa-left));
   display: flex; flex-direction: column; gap: .5rem;
 }
 .alert-region .alert-banner {
