@@ -238,6 +238,49 @@ def main():
             else:
                 red.append(f"{tool}: exit {p.returncode} — {tail[:120]}")
 
+    # ── WHICH OVERDUE PREDICTIONS ARE ACTUALLY WORKABLE ─────────────────────
+    # ⚠️ THE GATE ABOVE PRINTS A COUNT; A COUNT IS NOT AN AGENDA. On 2026-12-24
+    # `prediction_ledger_check` was red with 96 overdue rows and had been for
+    # weeks, and the sweep's own line said "96 rows need action ... run the tool
+    # directly for the full list" — which is a wall, not a task. The loop then
+    # went 44 days without a new prediction with that red showing every day.
+    # P375 measured what an alarm that cannot be cleared becomes: wallpaper, in
+    # five days. So the sweep now says WHICH of them somebody can finish today.
+    print("\n── OVERDUE PREDICTIONS: WHAT IS WORKABLE TODAY ──────────────")
+    tri = subprocess.run([sys.executable, "draft/tools/ledger_triage.py", "--json"],
+                         capture_output=True, text=True)
+    try:
+        td = json.loads(tri.stdout)
+    except (ValueError, json.JSONDecodeError):
+        td = None
+    if not td or not td.get("controls_passed"):
+        print("   ⚠️  ledger_triage did not report (controls failed or no output) — "
+              "run draft/tools/ledger_triage.py")
+    else:
+        items = td["items"]
+        ready = [i for i in items if i["category"] == "GRADEABLE NOW"]
+        blocked = [i for i in items if i["category"] == "BLOCKED ON A BUILD"]
+        noev = [i for i in items if i["category"] == "NO EVIDENCE NAMED"]
+        bad = [i for i in items if i["category"] == "UNREADABLE DATE"]
+        print(f"   {len(ready)} gradeable now · {len(blocked)} blocked on a build · "
+              f"{len(noev)} name no artifact · {len(bad)} unreadable date")
+        for i in ready[:5]:
+            print(f"   → {i['pid']:<6}{i['days_overdue']:>4}d  "
+                  f"{i['owner'][:20]:<20} {', '.join(i['found'][:2])[:52]}")
+        if ready:
+            red.append(
+                f"prediction ledger: {len(ready)} overdue row(s) are GRADEABLE "
+                f"TODAY (evidence on disk), oldest {ready[0]['days_overdue']}d — "
+                f"start with {', '.join(i['pid'] for i in ready[:3])} "
+                "(draft/tools/ledger_triage.py)")
+        for pid, folds in (td.get("blind_fold_holders") or {}).items():
+            hit = [i for i in items if i["pid"] == pid]
+            if hit:
+                red.append(
+                    f"{pid} is {hit[0]['days_overdue']}d overdue and HOLDS A BLIND "
+                    f"FOLD ({'; '.join(folds)}) — that evidence is refused at "
+                    "every harness door until it grades (register 472)")
+
     # ── WEEKLY CAPTURE COVERAGE ─────────────────────────────────────────────
     # ⚠️ THIS WATCHES ARTIFACTS, AND THE CAPTURE-HEALTH BLOCK ABOVE WATCHES JOBS.
     # They are not the same question and the difference cost four weeks of the

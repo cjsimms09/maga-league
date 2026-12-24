@@ -53,6 +53,22 @@ ADVISORY = {
         "test added without one line of declaration stops the Tuesday wire "
         "seeing new players, which is the exact harm it exists to prevent. It "
         "is red in CI, where the author sees it the same minute.",
+    "draft/tests/test_ledger_triage.py":
+        "the prediction ledger's own bookkeeping, not the artifact: it compares "
+        "draft/tools/ledger_triage.py's view of which ledger rows are overdue "
+        "against draft/tools/prediction_ledger_check.js's, and asserts they "
+        "agree on the SET rather than the count. No player row on the wire can "
+        "be wrong because a work-router and a gate disagree about a grade-by "
+        "date, and holding the Tuesday publish shut over it would spend the "
+        "alarm a real board defect needs.",
+    "draft/tests/test_usage_trend_arm.py":
+        "a research arm's grading artifact, not the board: it reads only "
+        "draft/data/usage_trend_arm.json, the walk-forward grade for "
+        "PREDICTION-LEDGER P378. That arm is explicitly NOT in DEFAULT_ARMS "
+        "and prices nothing Cory sees, so no player row on the wire can be "
+        "wrong because a 2021-2025 backtest's control drifted. Holding the "
+        "Tuesday publish shut over it would spend the alarm a real board "
+        "defect needs.",
     "draft/tests/test_stale_blockers.py":
         "repo hygiene: pairs a refusal artifact with later artifacts to find "
         "stale blockers. Depends on git history (git log per path), so it is "

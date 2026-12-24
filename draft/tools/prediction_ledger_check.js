@@ -243,6 +243,21 @@ function check(text, todayStr, opts) {
         }
       }
     }
+    /* ── AND WHERE THE EVIDENCE LIVES. See EVIDENCE_RE's note: 59 of 96 overdue
+     * rows named no artifact, which is why the backlog was a wall. */
+    if (status === 'OPEN' || status === 'GRADED') {
+      const claim = String(cells[COL.prediction] || '');
+      const changedCell = String(changed || '');
+      if (!EVIDENCE_RE.test(claim) && !EVIDENCE_RE.test(changedCell)) {
+        const msg =
+          `${id}: NAMES NO ARTIFACT. Cite in backticks the store, script, ` +
+          `workflow or prereg that settles this — \`draft/data/x.json\`, ` +
+          `\`draft/backtest/y.py\`. A row whose date arrives without saying ` +
+          `where to look gets graded from memory or not at all ` +
+          `(draft/tools/ledger_triage.py sorts the backlog by exactly this).`;
+        if (idNum >= EVIDENCE_FROM) problems.push(msg); else warnings.push(msg);
+      }
+    }
     /* ── THE CROSS-PROPAGATION RULE (Cory, 08-21: "Make it a rule!") ──────
      * A graded finding propagates as a HYPOTHESIS (a new prereg'd row), never
      * as a direct edit; implementation waits for a SECOND grade on different
@@ -435,6 +450,51 @@ function check(text, todayStr, opts) {
   return { problems, warnings, count: seen.length };
 }
 
+/* ── WHERE THE EVIDENCE LIVES (A, 2026-12-24) ─────────────────────────────
+ * THE FOURTH PART OF THE STANDARD, and it comes from a measurement rather
+ * than a preference. On 2026-12-24 this check was red with 96 overdue rows and
+ * `draft/tools/ledger_triage.py` sorted them: 33 could be graded that day
+ * because every artifact they name is on disk, 4 were blocked on a build that
+ * never happened — and **59 NAMED NO FILE AT ALL**. A row whose grade-by date
+ * arrives and whose text does not say where to look gets graded from memory or
+ * not at all, and this programme has measured what grading from memory costs
+ * (register 5h, five times; the five confident wrong probes of 08-18).
+ *
+ * So a new row must cite at least one repo artifact in backticks — the store,
+ * the script, the workflow or the prereg that settles it. It is one token per
+ * row and it is the difference between a backlog and an agenda.
+ *
+ * FORWARD-ONLY from P384. The 59-row back-catalog warns rather than fails:
+ * redlining every lane's history at once is how the three-part standard nearly
+ * died, and the GO sweep now burns it down by naming the workable rows daily. */
+const EVIDENCE_RE = /`[A-Za-z0-9_./-]+\.(?:py|js|json|jsonl|md|yml|yaml|sh)`/;
+const EVIDENCE_FROM = 384;
+
+const EVIDENCE_SELF_TEST = [
+  ['graded off `draft/data/grades_2026.json`', true],
+  ['the arm is `draft/backtest/usage_trend_arm.py`', true],
+  ['`weekly-props-fetch.yml` fires on Thursday', true],
+  ['see `PROJECTION-PROGRAM-2027.md`', true],
+  ['`draft/tools/go_status.py` and nothing else', true],
+  ['a claim with no artifact named anywhere', false],
+  ['mentions draft/data/grades_2026.json without backticks', false],
+  ['`a backticked phrase that is not a file`', false],
+  ['`engine.js:826`', false],
+];
+
+function evidenceSelfTest() {
+  const bad = [];
+  for (const [text, want] of EVIDENCE_SELF_TEST) {
+    const got = EVIDENCE_RE.test(text);
+    if (got !== want) bad.push(`  "${text}" -> ${got} (expected ${want})`);
+  }
+  if (bad.length) {
+    console.error('\u26d4 evidence PARSER SELF-TEST FAILED \u2014 refusing to audit:');
+    bad.forEach(b => console.error(b));
+    process.exit(1);
+  }
+}
+
 const SUCCESSOR_RE = /(?:->|\u2192)\s*[*_~`]*\s*P\d+/;
 const RETIRES_RE = /\bRETIRES?\b|\bRETIRED\b/i;
 
@@ -468,6 +528,7 @@ function successorSelfTest() {
 
 function main() {
   successorSelfTest();   // rule 3e — before it can report a null
+  evidenceSelfTest();    // same, for the evidence-citation parser
   const argv = process.argv.slice(2);
   const i = argv.indexOf('--today');
   const today = i >= 0 && argv[i + 1]
@@ -482,8 +543,25 @@ function main() {
                                     { minOpen: MIN_OPEN, maxQuietDays: MAX_QUIET_DAYS,
                                       today: today });
   if (warnings && warnings.length) {
-    console.log(`⚠️  ${warnings.length} OPEN pre-P283 row(s) missing three-part-standard parts — ` +
-                `warnings until 2026-09-10, FATAL after. Owners upgrade their own rows; P282 is the form.`);
+    /* ⚠️ ONE BUCKET, TWO FAULTS — and a single hardcoded headline over both is
+     * register 319 ("a notification that cannot distinguish two faults trains
+     * its reader to stop opening it"). When the evidence-citation warning was
+     * added on 2026-12-24 this line immediately read "160 rows missing
+     * three-part-standard parts", which was false for most of them. Count by
+     * kind. */
+    const byKind = {
+      'missing a three-part-standard part (P282 is the form)':
+        warnings.filter(w => /MISSING .*(LEARNING TARGET|SKILL DESIGN|CONSEQUENCE ROUTE)/.test(w)).length,
+      'naming no artifact (where does the grader look?)':
+        warnings.filter(w => /NAMES NO ARTIFACT/.test(w)).length,
+    };
+    const other = warnings.length - Object.values(byKind).reduce((a, b) => a + b, 0);
+    if (other) byKind['other'] = other;
+    console.log(`⚠️  ${warnings.length} warning(s) on OPEN back-catalog rows ` +
+                `(grandfathered — fatal only for new rows):`);
+    for (const [kind, n] of Object.entries(byKind)) {
+      if (n) console.log(`      ${String(n).padStart(4)} ${kind}`);
+    }
   }
   if (problems.length) {
     console.error(`PREDICTION LEDGER — ${problems.length} problem(s) as of ${today}:\n`);

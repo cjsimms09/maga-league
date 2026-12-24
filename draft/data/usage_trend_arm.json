@@ -1,0 +1,383 @@
+{
+ "_territory": "TERRITORY: A \u2014 draft/backtest/usage_trend_arm.py",
+ "_what": "walk-forward: does projecting VOLUME from the TREND in a player's usage share beat his own trailing mean volume? PREDICTION-LEDGER P378.",
+ "_not_live": "this arm is NOT in DEFAULT_ARMS and prices nothing. BLEND-SEARCH-DESIGN \u00a74 requires walk-forward grading and a clean null first.",
+ "_blind_folds_excluded": [
+  2023
+ ],
+ "min_trailing_weeks": 3,
+ "scale_clamp": [
+  0.5,
+  2.0
+ ],
+ "per_fold": {
+  "2021": {
+   "QB": {
+    "n": 450,
+    "null_mae": 7.8768,
+    "arm_mae": 7.8892,
+    "arm_advantage": -0.0125,
+    "ci95": [
+     -0.1702,
+     0.1453
+    ],
+    "arm_better_share": 0.3822
+   },
+   "RB": {
+    "n": 1015,
+    "null_mae": 4.969,
+    "arm_mae": 5.2806,
+    "arm_advantage": -0.3116,
+    "ci95": [
+     -0.4526,
+     -0.1705
+    ],
+    "arm_better_share": 0.4424
+   },
+   "WR": {
+    "n": 1552,
+    "null_mae": 4.6452,
+    "arm_mae": 4.8611,
+    "arm_advantage": -0.2159,
+    "ci95": [
+     -0.3163,
+     -0.1154
+    ],
+    "arm_better_share": 0.4659
+   },
+   "TE": {
+    "n": 718,
+    "null_mae": 3.5811,
+    "arm_mae": 3.8895,
+    "arm_advantage": -0.3084,
+    "ci95": [
+     -0.4197,
+     -0.1971
+    ],
+    "arm_better_share": 0.429
+   },
+   "ALL": {
+    "n": 3735,
+    "null_mae": 4.918,
+    "arm_mae": 5.1531,
+    "arm_advantage": -0.2352,
+    "ci95": [
+     -0.2987,
+     -0.1716
+    ],
+    "arm_better_share": 0.4423
+   }
+  },
+  "2022": {
+   "QB": {
+    "n": 427,
+    "null_mae": 7.4038,
+    "arm_mae": 7.4894,
+    "arm_advantage": -0.0856,
+    "ci95": [
+     -0.2192,
+     0.0479
+    ],
+    "arm_better_share": 0.3279
+   },
+   "RB": {
+    "n": 1036,
+    "null_mae": 4.8116,
+    "arm_mae": 4.9565,
+    "arm_advantage": -0.1449,
+    "ci95": [
+     -0.2745,
+     -0.0152
+    ],
+    "arm_better_share": 0.4788
+   },
+   "WR": {
+    "n": 1507,
+    "null_mae": 4.5252,
+    "arm_mae": 4.908,
+    "arm_advantage": -0.3827,
+    "ci95": [
+     -0.4832,
+     -0.2823
+    ],
+    "arm_better_share": 0.4267
+   },
+   "TE": {
+    "n": 751,
+    "null_mae": 3.5395,
+    "arm_mae": 3.7524,
+    "arm_advantage": -0.213,
+    "ci95": [
+     -0.3082,
+     -0.1177
+    ],
+    "arm_better_share": 0.4581
+   },
+   "ALL": {
+    "n": 3721,
+    "null_mae": 4.7363,
+    "arm_mae": 4.9845,
+    "arm_advantage": -0.2481,
+    "ci95": [
+     -0.3079,
+     -0.1884
+    ],
+    "arm_better_share": 0.4362
+   }
+  },
+  "2024": {
+   "QB": {
+    "n": 451,
+    "null_mae": 8.0861,
+    "arm_mae": 8.0665,
+    "arm_advantage": 0.0196,
+    "ci95": [
+     -0.1521,
+     0.1913
+    ],
+    "arm_better_share": 0.3792
+   },
+   "RB": {
+    "n": 1017,
+    "null_mae": 4.6175,
+    "arm_mae": 4.7904,
+    "arm_advantage": -0.1729,
+    "ci95": [
+     -0.2995,
+     -0.0462
+    ],
+    "arm_better_share": 0.4769
+   },
+   "WR": {
+    "n": 1511,
+    "null_mae": 4.4801,
+    "arm_mae": 4.802,
+    "arm_advantage": -0.322,
+    "ci95": [
+     -0.4175,
+     -0.2264
+    ],
+    "arm_better_share": 0.4375
+   },
+   "TE": {
+    "n": 761,
+    "null_mae": 3.4212,
+    "arm_mae": 3.5626,
+    "arm_advantage": -0.1414,
+    "ci95": [
+     -0.2504,
+     -0.0323
+    ],
+    "arm_better_share": 0.4547
+   },
+   "ALL": {
+    "n": 3740,
+    "null_mae": 4.7368,
+    "arm_mae": 4.9403,
+    "arm_advantage": -0.2035,
+    "ci95": [
+     -0.2635,
+     -0.1434
+    ],
+    "arm_better_share": 0.4447
+   }
+  },
+  "2025": {
+   "QB": {
+    "n": 438,
+    "null_mae": 8.5778,
+    "arm_mae": 8.3996,
+    "arm_advantage": 0.1782,
+    "ci95": [
+     -0.0033,
+     0.3597
+    ],
+    "arm_better_share": 0.3402
+   },
+   "RB": {
+    "n": 1180,
+    "null_mae": 4.307,
+    "arm_mae": 4.6156,
+    "arm_advantage": -0.3086,
+    "ci95": [
+     -0.4153,
+     -0.2018
+    ],
+    "arm_better_share": 0.4475
+   },
+   "WR": {
+    "n": 1579,
+    "null_mae": 4.2917,
+    "arm_mae": 4.4573,
+    "arm_advantage": -0.1656,
+    "ci95": [
+     -0.2537,
+     -0.0775
+    ],
+    "arm_better_share": 0.494
+   },
+   "TE": {
+    "n": 819,
+    "null_mae": 3.5323,
+    "arm_mae": 3.7682,
+    "arm_advantage": -0.236,
+    "ci95": [
+     -0.3342,
+     -0.1377
+    ],
+    "arm_better_share": 0.4481
+   },
+   "ALL": {
+    "n": 4016,
+    "null_mae": 4.6088,
+    "arm_mae": 4.7932,
+    "arm_advantage": -0.1845,
+    "ci95": [
+     -0.2392,
+     -0.1298
+    ],
+    "arm_better_share": 0.4542
+   }
+  }
+ },
+ "pooled": {
+  "QB": {
+   "n": 1766,
+   "null_mae": 7.9897,
+   "arm_mae": 7.9644,
+   "arm_advantage": 0.0253,
+   "ci95": [
+    -0.056,
+    0.1066
+   ],
+   "arm_better_share": 0.3579
+  },
+  "RB": {
+   "n": 4248,
+   "null_mae": 4.6626,
+   "arm_mae": 4.8995,
+   "arm_advantage": -0.2369,
+   "ci95": [
+    -0.2996,
+    -0.1741
+   ],
+   "arm_better_share": 0.4609
+  },
+  "WR": {
+   "n": 6149,
+   "null_mae": 4.4844,
+   "arm_mae": 4.7544,
+   "arm_advantage": -0.2699,
+   "ci95": [
+    -0.3181,
+    -0.2218
+   ],
+   "arm_better_share": 0.4565
+  },
+  "TE": {
+   "n": 3049,
+   "null_mae": 3.5178,
+   "arm_mae": 3.7416,
+   "arm_advantage": -0.2237,
+   "ci95": [
+    -0.2755,
+    -0.172
+   ],
+   "arm_better_share": 0.4477
+  },
+  "ALL": {
+   "n": 15212,
+   "null_mae": 4.7474,
+   "arm_mae": 4.9645,
+   "arm_advantage": -0.2172,
+   "ci95": [
+    -0.2469,
+    -0.1874
+   ],
+   "arm_better_share": 0.4445
+  }
+ },
+ "controls": {
+  "oracle": {
+   "n": 15017,
+   "null_mae": 4.7792,
+   "arm_mae": 4.142,
+   "arm_advantage": 0.6372,
+   "ci95": [
+    0.6045,
+    0.6699
+   ],
+   "arm_better_share": 0.6278
+  },
+  "shuffled": {
+   "n": 15212,
+   "null_mae": 4.7474,
+   "arm_mae": 4.9341,
+   "arm_advantage": -0.1867,
+   "ci95": [
+    -0.2127,
+    -0.1607
+   ],
+   "arm_better_share": 0.4419
+  },
+  "flat": {
+   "n": 15212,
+   "null_mae": 4.7474,
+   "arm_mae": 4.7474,
+   "arm_advantage": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "arm_better_share": 0.0
+  }
+ },
+ "controls_all_passed": true,
+ "sensitivity_min_trail": {
+  "3": {
+   "n": 15212,
+   "null_mae": 4.7474,
+   "arm_mae": 4.9645,
+   "arm_advantage": -0.2172,
+   "ci95": [
+    -0.2469,
+    -0.1874
+   ],
+   "arm_better_share": 0.4445
+  },
+  "4": {
+   "n": 13354,
+   "null_mae": 4.7827,
+   "arm_mae": 4.9811,
+   "arm_advantage": -0.1985,
+   "ci95": [
+    -0.229,
+    -0.168
+   ],
+   "arm_better_share": 0.4489
+  },
+  "5": {
+   "n": 11650,
+   "null_mae": 4.8094,
+   "arm_mae": 4.9934,
+   "arm_advantage": -0.184,
+   "ci95": [
+    -0.2156,
+    -0.1523
+   ],
+   "arm_better_share": 0.4524
+  },
+  "6": {
+   "n": 10093,
+   "null_mae": 4.8512,
+   "arm_mae": 5.0245,
+   "arm_advantage": -0.1734,
+   "ci95": [
+    -0.2065,
+    -0.1403
+   ],
+   "arm_better_share": 0.4536
+  }
+ },
+ "verdict": "FALSE"
+}

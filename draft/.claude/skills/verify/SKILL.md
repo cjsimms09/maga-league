@@ -57,8 +57,17 @@ To check your own test's blast radius before pushing:
 python3.13 -c "
 import sys; sys.path.insert(0,'draft/tools')
 import gate_triage as G
-print(G.classify_one('draft/tests/YOUR_TEST.py'))"
+t='draft/tests/YOUR_TEST.py'
+b,a,w = G.classify('FAILED '+t+'::whatever - x')
+print('BLOCKING' if b else 'ADVISORY' if a else 'WORLD-STATE')"
 ```
+
+`classify()` takes pytest's OUTPUT text, not a path — it is the only entry
+point, and there is no per-file helper. ⚠️ **An earlier revision of this page
+printed `G.classify_one(path)`, which does not exist**; it was written from
+memory and never run. Every command on this page is now one I have executed in
+this repo — if you add one, run it first (Rule 3f: the control is for the probe
+you threw away, not just the tool you shipped).
 
 ---
 

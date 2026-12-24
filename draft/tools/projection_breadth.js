@@ -253,14 +253,86 @@ function survey(src, todayStr) {
  * the file it checks can always satisfy itself, and this repo has already paid
  * for one check that could not fail.
  */
+/* ── THE SUGGESTED ROW MUST BE BORN GRADEABLE ─────────────────────────────
+ * ⛔ IT WAS NOT. Until 2026-12-24 this generator emitted the AXIS's committed
+ * date in the grade-by column — `09-15`, `09-29`, `09-03` — so on 2026-12-24 it
+ * printed seven rows into issue #33, every one of them with a grade-by date
+ * four months in the PAST and written as a bare MM-DD, which the ledger's own
+ * parser reads in the CURRENT year. Pasted as printed they would have been
+ * overdue the instant they were filed, and the audit that exists to restart the
+ * loop would have added seven rows to the 96-row wall that stalled it.
+ *
+ * The axis's committed date is still worth saying — it is the date the
+ * commitment was MISSED — but it belongs in the prose, not in the column a gate
+ * reads. The grade-by is now COMPUTED as a date by which four graded weeks can
+ * actually have happened, and emitted as a FULL ISO date so no year is guessed.
+ *
+ * The NFL regular season opens on the Thursday after the first Monday in
+ * September. `seasonOpener(2026)` therefore returns 2026-09-10, which is the
+ * week-1 date CLAUDE.md states independently — that agreement is the control on
+ * this arithmetic, asserted in dateSelfTest() below. */
+function seasonOpener(year) {
+  const sep1 = new Date(Date.UTC(year, 8, 1));
+  //: 1 = Monday. Days forward from Sep 1 to the first Monday.
+  const toMon = (8 - sep1.getUTCDay()) % 7;
+  const firstMon = new Date(sep1.getTime() + toMon * 864e5);
+  return new Date(firstMon.getTime() + 3 * 864e5);        // the Thursday after
+}
+
+/** The earliest date by which an arm filed TODAY can have four graded weeks. */
+function fourGradedWeeksBy(todayStr) {
+  const today = new Date(todayStr + 'T00:00:00Z');
+  const WINDOW = 35 * 864e5;        // ~4 played weeks plus the Tuesday grade
+  const y = today.getUTCFullYear();
+  const opener = seasonOpener(y);
+  const seasonEnd = new Date(opener.getTime() + 18 * 7 * 864e5);
+  let cand = new Date(Math.max(today.getTime() + WINDOW, opener.getTime() + WINDOW));
+  if (cand > seasonEnd) {
+    cand = new Date(seasonOpener(y + 1).getTime() + WINDOW);
+  }
+  return cand.toISOString().slice(0, 10);
+}
+
+/* Rule 3f: the arithmetic above is checked against a value stated elsewhere in
+ * the repo before it is allowed to produce a date anybody pastes. */
+function dateSelfTest() {
+  const bad = [];
+  //: known positive — CLAUDE.md: "Week 1 is 09-10" for 2026
+  if (seasonOpener(2026).toISOString().slice(0, 10) !== '2026-09-10') {
+    bad.push(`seasonOpener(2026) = ${seasonOpener(2026).toISOString().slice(0, 10)}, `
+             + 'but the repo states week 1 of 2026 is 2026-09-10');
+  }
+  //: 2027: Sep 1 is a Wednesday, first Monday Sep 6, opener Sep 9
+  if (seasonOpener(2027).toISOString().slice(0, 10) !== '2027-09-09') {
+    bad.push(`seasonOpener(2027) = ${seasonOpener(2027).toISOString().slice(0, 10)}, expected 2027-09-09`);
+  }
+  //: known negative — a date emitted today must NOT be in the past
+  const d = fourGradedWeeksBy('2026-12-24');
+  if (d <= '2026-12-24') bad.push(`fourGradedWeeksBy('2026-12-24') = ${d}, which is not in the future`);
+  //: mid-season, the window is this season's, not next year's
+  const mid = fourGradedWeeksBy('2026-09-20');
+  if (mid.slice(0, 4) !== '2026') bad.push(`mid-season date rolled to ${mid}`);
+  if (bad.length) {
+    console.error('\u26d4 projection_breadth DATE SELF-TEST FAILED \u2014 refusing to emit rows:');
+    bad.forEach((b) => console.error('   ' + b));
+    process.exit(1);
+  }
+}
+
 function emit(s, todayStr) {
-  const md = todayStr.slice(5);
+  dateSelfTest();
+  const by = fourGradedWeeksBy(todayStr);
   return s.rows.filter((r) => r.state !== 'LIVE').map((r) => {
-    const by = r.by || '2026-09-19';
+    const missed = r.by ? ` The axis's committed date was \`${r.by}\` and passed uncovered.` : '';
     return `| Pnn | An arm on the **${r.name}** axis, priced weekly on the shared `
       + `population, beats the champion (\`v1\`) on start/sit accuracy over its `
-      + `first four graded weeks. Currently ${r.state}. | ${md} | A | `
-      + `${by.slice(5)} | OPEN |  |  |`;
+      + `first four graded weeks. Currently ${r.state}.${missed} Graded from `
+      + `\`draft/data/weekly_own/grades_2026.json\` and the axis's own arm `
+      + `artifact. LEARNING TARGET: whether this axis carries signal the champion `
+      + `does not already price. SKILL DESIGN: paired on the shared population, `
+      + `walk-forward, against the champion rather than against nothing. `
+      + `CONSEQUENCE ROUTE: beats it \u2192 best-of-K gate; does not \u2192 the axis `
+      + `closes with a number. | ${todayStr} | A | ${by} | OPEN |  |  |`;
   });
 }
 
