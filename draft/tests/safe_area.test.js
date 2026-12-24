@@ -36,7 +36,14 @@ const store = require(path.join(ROOT, 'src', 'store')); store.initFiles();
 const data = require(path.join(ROOT, 'src', 'data'));
 const { hashPassword } = require(path.join(ROOT, 'src', 'auth'));
 const { createApp } = require(path.join(ROOT, 'server-app'));
-const { chromium } = require('playwright');
+// ⚠️ NOT `chromium.launch({ executablePath: '/opt/pw-browsers/chromium' })`.
+// That symlink is THIS CONTAINER's, not a Playwright convention, and it exists
+// nowhere else — so a suite that hardcodes it runs here and throws on a GitHub
+// runner after a green install step. I hardcoded it when I wrote this file
+// during the December design pass, and `rehearsal_browser_portability.test.js`
+// — which exists for exactly this — failed on it in CI while `safe_area`
+// itself failed on the missing path. See rehearsal-browser.js's header.
+const { launchChromium } = require('./rehearsal-browser');
 
 let pass = 0, fail = 0;
 const ck = (n, c, d) => { c ? (pass++, console.log('PASS ' + n))
@@ -57,8 +64,7 @@ const TOP = 59, BOTTOM = 34, SIDE = 0;
   await new Promise(r => server.once('listening', r));
   const base = `http://127.0.0.1:${server.address().port}`;
 
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium',
-    args: ['--headless', '--no-sandbox'] });
+  const b = await launchChromium({ args: ['--headless', '--no-sandbox'] });
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   const p = await ctx.newPage();
   await p.goto(base + '/login', { waitUntil: 'domcontentloaded' });
