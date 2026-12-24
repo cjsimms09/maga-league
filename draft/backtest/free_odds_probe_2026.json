@@ -1,30 +1,30 @@
 {
  "_territory": "relay probe; C consumes; results are the free-odds census",
  "_ask": "Cory 2026-08-21: Explore free Vegas odds we can get",
- "captured_at": "2026-12-17T17:59:19.104278Z",
+ "captured_at": "2026-12-24T19:02:15.240685Z",
  "sources": {
   "espn": {
    "status": 200,
-   "bytes": 288231,
+   "bytes": 288640,
    "events": 16,
    "known_positive": [
     {
-     "game": "SF @ LAC",
-     "provider": "DraftKings",
-     "spread": 10.0,
-     "total": 50.5
+     "game": "HOU @ PHI",
+     "provider": "Draft Kings",
+     "spread": 6.5,
+     "total": 35.5
     },
     {
-     "game": "SEA @ PHI",
-     "provider": "DraftKings",
-     "spread": 11.5,
-     "total": 38.5
+     "game": "GB @ CHI",
+     "provider": "Draft Kings",
+     "spread": -3.5,
+     "total": 48.5
     },
     {
-     "game": "CHI @ BUF",
-     "provider": "DraftKings",
-     "spread": -3.0,
-     "total": 56.5
+     "game": "BUF @ DEN",
+     "provider": "Draft Kings",
+     "spread": 3.0,
+     "total": 52.5
     }
    ],
    "games_with_lines": 16,
@@ -32,31 +32,111 @@
   },
   "bovada": {
    "status": 200,
-   "bytes": 2,
-   "known_positive": [],
-   "markets_seen": 0,
-   "prop_mentions": 0,
-   "verdict": "REACHABLE-NO-POSITIVE (status 200) \u2014 treat as untested, not as no"
+   "bytes": 5090631,
+   "known_positive": [
+    {
+     "game": "Houston Texans @ Philadelphia Eagles",
+     "market": "Moneyline",
+     "handicap": null
+    },
+    {
+     "game": "Houston Texans @ Philadelphia Eagles",
+     "market": "Point Spread",
+     "handicap": "-6.5"
+    },
+    {
+     "game": "Houston Texans @ Philadelphia Eagles",
+     "market": "Total",
+     "handicap": "36.0"
+    }
+   ],
+   "markets_seen": 240,
+   "prop_mentions": 5750,
+   "verdict": "POSITIVE \u2014 real lines on real games"
   },
   "bovada_event_props": {
    "status": 200,
-   "bytes": 2,
-   "note": "no event link found in main payload",
-   "verdict": "REACHABLE-NO-POSITIVE (status 200) \u2014 treat as untested, not as no"
+   "bytes": 5090631,
+   "event_link": "/football/nfl/houston-texans-philadelphia-eagles-202612242015",
+   "event_status": 200,
+   "event_bytes": 446996,
+   "prop_markets": 33,
+   "anytime_td_mentions": 11,
+   "known_positive": [
+    {
+     "prop": "Total Passing Touchdowns - C.J. Stroud (HOU)"
+    },
+    {
+     "prop": "Total Passing Touchdowns - Tanner McKee (PHI)"
+    },
+    {
+     "prop": "Total Passing Yards - C.J. Stroud (HOU)"
+    }
+   ],
+   "verdict": "POSITIVE \u2014 real lines on real games"
   },
   "bovada_census": {
    "status": 200,
-   "bytes": 2,
-   "display_groups": {},
-   "market_types": {},
-   "known_positive": [],
+   "bytes": 5090631,
+   "display_groups": {
+    "Game Lines": 16,
+    "Alternate Lines": 16,
+    "TD Scorer Props": 16,
+    "First Drive Props": 15,
+    "Passing Props": 16,
+    "Passing Yards": 16,
+    "Rushing Props": 16,
+    "Rushing Yards": 16,
+    "Receiving Props": 16,
+    "Receiving Yards": 16,
+    "Kicking Props": 4,
+    "Touchdown Props": 16,
+    "Score Props": 16,
+    "Game Props": 16,
+    "Combined Yards": 16,
+    "Correct Score": 16,
+    "Specials": 16,
+    "Squares": 6
+   },
+   "market_types": {
+    "Moneyline": 81,
+    "Point Spread": 81,
+    "Total": 81,
+    "Anytime Touchdown Scorer": 52,
+    "Spread": 47,
+    "Total Points": 47,
+    "Both teams to score 10 or more points?": 47,
+    "Winning Margin": 47,
+    "Dynamic Winning Margin": 47,
+    "Total Points Range": 47,
+    "To Win and Allow 0 Points": 47,
+    "Odd/Even Total Points": 47,
+    "Correct Score Range": 47,
+    "Total Touchdowns": 32,
+    "Both teams to score 14 or more points?": 32,
+    "Both teams to score 17 or more points?": 32,
+    "Both Teams To Score": 31,
+    "Both teams to score 7 or more points?": 31,
+    "Double Chance": 31,
+    "First Touchdown Scorer": 16,
+    "Player to Score 2 or More Touchdowns": 16,
+    "Player to Score 3 or More Touchdowns": 16,
+    "First Team To Score": 16,
+    "Both teams to score 13 or more points?": 16,
+    "Both teams to score 21 or more points?": 16
+   },
+   "known_positive": [
+    {
+     "census": "main-path"
+    }
+   ],
    "futures_specials_status": 404,
    "futures_specials_bytes": 0,
-   "verdict": "REACHABLE-NO-POSITIVE (status 200) \u2014 treat as untested, not as no"
+   "verdict": "POSITIVE \u2014 real lines on real games"
   },
   "polymarket": {
    "status": 200,
-   "bytes": 1223507,
+   "bytes": 1844906,
    "events": 20,
    "known_positive": [
     {
