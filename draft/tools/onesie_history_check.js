@@ -45,6 +45,30 @@ function positionIndex() {
       if (pid && p.position) idx[pid] = p.position;
     }
   } catch (e) { /* fixture optional */ }
+  /* ⚠️ A DURABLE SOURCE FIRST, 2026-12-24 — A HISTORICAL POSITION IS NOT A FACT
+   * ABOUT TODAY'S BOARD. Until now this index came only from the fixture and
+   * the LIVE board, so a player who falls off the draftable pool takes his
+   * 2023-25 picks' positions with him, and a measurement about three finished
+   * drafts silently moves. Measured on the 2026-12-24 board: the 2nd-TE timing
+   * distribution read 5/6/9/11 of ELEVEN team-seasons against PARKED.md's
+   * 6/7/10/12 of TWELVE — every count down by exactly one, because one
+   * team-season's TE2 stopped resolving. Coverage was 402/450 (89.3%), inside
+   * its own band, so the coverage guard could not see it.
+   *
+   * `sleeper_name_index.json` is the whole Sleeper player universe (3,903 rows
+   * with player_id, name and position), built by
+   * `draft/backtest/sleeper_name_index.py` and not scoped to a draft year, so a
+   * retired or undrafted player still resolves. The board stays as a later
+   * fallback — it carries rows the index may not — so this can only ADD
+   * coverage, never remove it. */
+  try {
+    const sni = JSON.parse(fs.readFileSync(
+      path.join(ROOT, 'draft', 'backtest', 'sleeper_name_index.json'), 'utf8'));
+    for (const row of Object.values(sni.index || {})) {
+      const pid = String(row && row.player_id);
+      if (pid && row.position && !idx[pid]) idx[pid] = row.position;
+    }
+  } catch (e) { /* index optional — the board fallback below still applies */ }
   try {
     const board = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'draft_data.json'), 'utf8'));
     /* ⚠️ KEPT_PLAYERS TOO — REGISTER 277's DEFECT, IN A SECOND CONSUMER.

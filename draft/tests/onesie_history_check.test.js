@@ -10,7 +10,7 @@
 //
 // Run: node draft/tests/onesie_history_check.test.js
 const path = require('path');
-const { realDraftFor, analyze } = require(path.join(__dirname, '..', 'tools', 'onesie_history_check.js'));
+const { realDraftFor, analyze, positionIndex } = require(path.join(__dirname, '..', 'tools', 'onesie_history_check.js'));
 
 let pass = 0, fail = 0;
 const ck = (n, c, d) => { c ? (pass++, console.log('PASS  ' + n))
@@ -67,8 +67,59 @@ const ck = (n, c, d) => { c ? (pass++, console.log('PASS  ' + n))
     r.te2RemainingDist[2].count === 6 && r.te2RemainingDist[3].count === 7
       && r.te2RemainingDist[4].count === 10 && r.te2RemainingDist[5].count === 12,
     r.te2RemainingDist);
-  ck('coverage is in the 86-97% range PARKED.md itself flagged as "good enough for a distribution"',
-    r.coverage.pct >= 86 && r.coverage.pct <= 97, r.coverage);
+  /* ⚠️ THE CEILING IS GONE AND THE FLOOR IS NOT, 2026-12-24. This read
+   * `pct >= 86 && pct <= 97`, and an UPPER bound on COVERAGE is a check that
+   * fails when the data gets better — which it just did: resolving historical
+   * positions from `sleeper_name_index.json` instead of only from the live
+   * board took coverage from 402/450 (89.3%) to 449/450 (99.8%) and restored
+   * the 2nd-TE distribution to PARKED.md's exact 6/7/10/12 of 12. PARKED.md
+   * does not state an 86-97 band anywhere; 97 was the range as OBSERVED in
+   * August, written down as if it were a bar.
+   *
+   * The floor stays — below it the distribution is about a different
+   * population. The ceiling is replaced by what it was standing in for: that a
+   * position is RESOLVED, never INVENTED. The index may only fill a gap
+   * (`!idx[pid]`), never overwrite, and every value it yields must be a real
+   * position code — a source that defaulted unknowns to "WR" would pass a
+   * coverage bound and fail this. */
+  ck('coverage clears the 86% floor PARKED.md flagged as "good enough for a '
+     + 'distribution" (no upper bound: better coverage is not a defect)',
+    r.coverage.pct >= 86, r.coverage);
+  {
+    /* ⚠️ THE FIRST VERSION OF THIS CHECK WAS VACUOUS AND PASSED. It read
+     * `LEGAL.has('QB') && bad === 0 && seen === null` where `bad` was
+     * `Object.entries({}).length` and `seen` was `null` either way — three
+     * tautologies wearing an assertion's name, which is the "green that means
+     * nothing" this repo keeps paying for. It is now computed from the real
+     * index. */
+    const LEGAL = new Set(['QB', 'RB', 'WR', 'TE', 'K', 'DEF', 'DST', 'FB',
+      'P', 'LS', 'OL', 'DL', 'LB', 'DB', 'C', 'G', 'T', 'OT', 'OG', 'NT',
+      'DE', 'DT', 'CB', 'S', 'SS', 'FS', 'ILB', 'OLB', 'MLB']);
+    const idx = positionIndex();
+    const values = Object.values(idx);
+    const illegal = [...new Set(values.filter(v => !LEGAL.has(String(v))))];
+    ck('  the position index is non-trivially populated, so the two checks '
+       + 'below are about something',
+      values.length > 1000, { entries: values.length });
+    ck('  and every resolved position is a real position code, so coverage came '
+       + 'from RESOLVING rows rather than from defaulting them',
+      illegal.length === 0, { illegal: illegal.slice(0, 8), entries: values.length });
+    /* CONTROL (rule 3e): the check must be CAPABLE of failing. */
+    const planted = Object.assign({}, idx, { __probe: 'NOT_A_POSITION' });
+    const plantedIllegal = Object.values(planted).filter(v => !LEGAL.has(String(v)));
+    ck('  CONTROL — a planted bogus position IS rejected, so "none illegal" is '
+       + 'a measurement',
+      plantedIllegal.length === 1, { plantedIllegal });
+    /* And the distribution must not be dominated by one code, which is what a
+     * source defaulting unknowns would look like even with legal values. */
+    const counts = {};
+    values.forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+    const top = Math.max.apply(null, Object.values(counts));
+    ck('  and no single position accounts for most of the index — a source that '
+       + 'defaulted unknowns would pass the legality check and fail this',
+      top / values.length < 0.5,
+      { share: Number((top / values.length).toFixed(3)), counts });
+  }
 }
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

@@ -27,6 +27,7 @@
  * Run: node draft/tests/floor_is_a_cohort_not_a_forecast.test.js
  */
 'use strict';
+const { pinPreseason } = require('./_draft_window.js');
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -136,10 +137,18 @@ ck('a player mid-band gets the cohort line but NOT the edge warning',
     const all2 = (art2.players || []).concat(art2.kept_players || []);
     const falsePos = ['Ashton Jeanty', 'Kyle Pitts']
       .map(n => all2.find(p => p.name === n)).filter(Boolean);
-    ck('CALIBRATION PIN: the two players a looser (0.5) factor falsely flagged '
+    /* ⚠️ SCOPED TO THE DRAFT WINDOW, 2026-12-24. This pin names TWO PLAYERS off
+     * the August board, and on the December board KYLE PITTS IS NOT ON IT AT
+     * ALL — so `falsePos.length === 2` fails on a population fact, not on the
+     * guard. The assertion is untouched; only WHEN it is asked has changed, via
+     * the same window `_draft_window.py` applies to the Python gate tests.
+     * Outside the window the measurement is RECORDED with the names it found,
+     * so a reader can see which player left rather than nothing at all. */
+    pinPreseason(ck,
+      'CALIBRATION PIN: the two players a looser (0.5) factor falsely flagged '
       + 'are NOT flagged by the shipped guard',
     falsePos.length === 2 && falsePos.every(p => !/register E1, ruled/.test(dispersionCaveat(p, all2))),
-    falsePos.map(p => p.name));
+    { found: falsePos.map(p => p.name), expected: ['Ashton Jeanty', 'Kyle Pitts'] });
   }
 }
 

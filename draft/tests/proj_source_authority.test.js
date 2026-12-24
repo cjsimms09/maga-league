@@ -27,6 +27,7 @@
  * Run: node draft/tests/proj_source_authority.test.js
  */
 'use strict';
+const { pinPreseason } = require('./_draft_window.js');
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -89,7 +90,21 @@ const twoSource = p => p.proj_fantasypros != null;
     .every(p => (p.overall_rank || 0) > 200),
   uni.filter(p => (p.position === 'K' || p.position === 'DEF')
       && (p.overall_rank || 0) <= 200).map(p => p.name).slice(0, 5));
-  ck('in the top 200 the mark fires on a HANDFUL of skill players FantasyPros '
+  /* ⚠️ SCOPED TO THE DRAFT WINDOW, 2026-12-24. This asserts a PRESEASON PROVIDER
+   * PROPERTY — that FantasyPros covers nearly all of the top 200 while Sleeper
+   * covers a few more. In December Sleeper publishes no season projections at
+   * all (`provenance.projections.rows: 0`), so the single-source rows carry
+   * NEITHER number and `proj_sleeper != null` cannot hold. Nothing is loosened;
+   * only WHEN it is asked has changed.
+   *
+   * ⚠️ AND THE FABRICATION THIS SUITE CAUGHT IS *NOT* SCOPED. Its sibling
+   * `proj_sleeper_is_never_fabricated.test.js` asserts, in every month, that a
+   * board built from zero Sleeper rows carries zero proj_sleeper values — which
+   * is the real defect these red lines were pointing at (519 players with an
+   * ADP-decay number wearing Sleeper's name). Scoping a provider-coverage pin
+   * must never scope away a fabricated column, so the two are separate files. */
+  pinPreseason(ck,
+    'in the top 200 the mark fires on a HANDFUL of skill players FantasyPros '
     + 'really does not carry — not on a class, and not on nobody',
   single.length > 0 && single.length <= 10
       && single.every(p => p.proj_fantasypros == null && p.proj_sleeper != null),
@@ -115,14 +130,28 @@ const twoSource = p => p.proj_fantasypros != null;
  * inverted: the field finally answers the question its name asks. */
 {
   const withSleeper = uni.filter(p => p.proj_sleeper != null);
-  ck('proj_sleeper is NO LONGER gated on FantasyPros — single-source rows carry '
+  /* ⚠️ SCOPED 2026-12-24 — AND IT WAS RIGHT, WHICH IS WHY THE SCOPE CARRIES A
+   * REPLACEMENT RATHER THAN JUST A DATE. "If this fails, attach_sleeper_column
+   * has been lost and the 77-row trap is back" was exactly what had happened:
+   * the FantasyPros block stamped proj_sleeper with no baseline check, so on a
+   * board where Sleeper served 0 rows, 519 players got the ADP-decay fallback
+   * under Sleeper's name. build.py is fixed and
+   * `proj_sleeper_is_never_fabricated.test.js` now guards it UNSCOPED.
+   * What remains here is the preseason half — that Sleeper covers players FP
+   * does not — which is only measurable in a month when Sleeper publishes. */
+  pinPreseason(ck,
+    'proj_sleeper is NO LONGER gated on FantasyPros — single-source rows carry '
     + 'it too, which is the build.py fix holding',
   withSleeper.some(p => !twoSource(p)),
   'if this fails, attach_sleeper_column has been lost and the 77-row trap is back');
-  ck('  so proj_sleeper CAN now answer "does Sleeper project this player" — '
+  pinPreseason(ck,
+    '  so proj_sleeper CAN now answer "does Sleeper project this player" — '
     + 'every K and DEF (real Sleeper projections, never FP-covered) carries it',
   uni.filter(p => p.position === 'K' || p.position === 'DEF')
-    .every(p => p.proj_sleeper != null));
+    .every(p => p.proj_sleeper != null),
+  { kdef: uni.filter(p => p.position === 'K' || p.position === 'DEF').length,
+    carrying: uni.filter(p => (p.position === 'K' || p.position === 'DEF')
+      && p.proj_sleeper != null).length });
 }
 
 // ── THE RENDERER ACTUALLY CALLS IT ─────────────────────────────────────────

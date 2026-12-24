@@ -52,6 +52,7 @@ function ck(name, cond, detail) {
   }
 }
 
+const { pinPreseason } = require('./_draft_window.js');
 const blend = JSON.parse(fs.readFileSync(path.join(PUB, 'draft_data.json'), 'utf8'));
 const load = k => {
   const p = path.join(PUB, 'board_' + k + '.json');
@@ -132,7 +133,23 @@ ck('CONTROL: the rank comparison below CAN come out strict — Sleeper ranks man
    + 'a fact about Bowers and not a broken comparison',
   strictlyBetterOnSleeper >= 50, { strictlyBetterOnSleeper });
 
-ck('THE EXAMPLE I GAVE CORY, PINNED — Sleeper rates Brock Bowers above the '
+/* ⚠️ SCOPED TO THE DRAFT WINDOW, 2026-12-24 — and the claim is PRESEASON by its
+ * own words: "I quoted this in conversation". The statement was made in August,
+ * about August's boards, and it held through the draft. On the December board
+ * BOTH halves are inverted — blend rank 1 / vorp 56.0 against Sleeper rank 10 /
+ * vorp 53.43 — because Sleeper now serves in-season numbers while the blend
+ * carries its frozen seasonal capture, so the two are no longer the same
+ * quantity. That is not a board defect and it is not the pin decaying: it is
+ * the pin being asked a question about a board that no longer exists.
+ *
+ * Nothing here is loosened — the assertion is byte-identical. What changed is
+ * WHEN it is asked, via the window the Python gate tests already use
+ * (`_draft_window.py`, register 538's ruling: "SCOPE when the 150 floor
+ * applies; do not lower it"). Outside the window the measurement is RECORDED
+ * and printed, because a scoped pin that goes silent cannot be told from a
+ * deleted one. */
+pinPreseason(ck,
+  'THE EXAMPLE I GAVE CORY, PINNED — Sleeper rates Brock Bowers above the '
    + 'blend. I quoted "TE Bowers #7 on Sleeper, outside the top 8 on blend" in '
    + 'conversation with nothing checking it. Rank never worse, valuation '
    + 'strictly higher (rank alone saturates at 1 post-keeper-lock).',

@@ -38,6 +38,7 @@
  * players board-wide, ONE of them inside the top 200.
  */
 'use strict';
+const { pinPreseason } = require('./_draft_window.js');
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -145,7 +146,16 @@ function cellCv(players) {
   draftableSurvivors.length === 0,
   { draftable_survivors: draftableSurvivors.length, depth: DRAFTABLE_DEPTH,
     sample: draftableSurvivors.slice(0, 5).map(p => p.name + ' @' + adp(p)) });
-  ck('...and it has not walked back toward the 289-player population this file '
+  /* ⚠️ SCOPED TO THE DRAFT WINDOW, 2026-12-24 — and note what this pin's NAME
+   * claims versus what it ASSERTS. The name says "every survivor is in the
+   * undraftable tail", and that is established unconditionally by the check
+   * directly above (`draftableSurvivors.length === 0`), which still passes. The
+   * `< 20` is a separate claim about the SIZE of the preseason population — 289
+   * players when the file was written, 128 today, all of them in the tail at
+   * ADP 287-554. A count over a December board is not the quantity that bound
+   * was measured on, so the count is scoped and the tail claim is not. */
+  pinPreseason(ck,
+    '...and it has not walked back toward the 289-player population this file '
     + 'was written about — every survivor is in the undraftable tail',
   survivors.length < 20,
   { survivors: survivors.length,

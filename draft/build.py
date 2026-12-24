@@ -912,7 +912,35 @@ def load_players(cfg: dict, offline: bool) -> list[dict]:
             for p in board:
                 v = fp_proj.get(str(p.get("player_id")))
                 if v is not None and p.get("proj_baseline") is not None:
-                    p["proj_sleeper"] = round(float(p["proj_baseline"]), 2)  # raw, unmodelled
+                    # ⚠️ THE BASELINE CHECK, ADDED 2026-12-24, AND IT IS THE SAME
+                    # REFUSAL `attach_sleeper_column` MAKES THIRTY LINES UP —
+                    # this block did not make it, and that is a defect that
+                    # reached the live board.
+                    #
+                    # MEASURED on the 2026-12-24 build: Sleeper served
+                    # `rows: 0, nonzero: 0`, so `baseline` was EMPTY,
+                    # `attach_sleeper_column` correctly stamped 0 players — and
+                    # then this line stamped `proj_sleeper` on 519 of them from
+                    # `proj_baseline`, which with no Sleeper projections is
+                    # `projections._rank_fallback`'s ADP decay. **519 players
+                    # carried a fabricated number wearing Sleeper's name**, and
+                    # `memberweek.js` derives the member-facing WIN ODDS from
+                    # `proj_sleeper` (see the comment at the stamp above).
+                    #
+                    # Against the August board as a control: 1901 stamped, 703
+                    # of 703 rows with `proj_sleeper`, 272 of them sleeper-only,
+                    # all 77 K/DEF carrying it. In December: 0 stamped, 519 of
+                    # 829, ZERO sleeper-only, ZERO of 143 K/DEF — the column had
+                    # become exactly co-extensive with FantasyPros, which is the
+                    # 77-row trap this file's own history says was closed.
+                    #
+                    # `proj_source_authority.test.js` has been reporting this as
+                    # red in CI and says so in its own words: "if this fails,
+                    # attach_sleeper_column has been lost and the 77-row trap is
+                    # back." It was right, and it was nearly scoped away as a
+                    # stale preseason pin.
+                    if baseline.get(str(p.get("player_id"))) is not None:
+                        p["proj_sleeper"] = round(float(p["proj_baseline"]), 2)  # raw, unmodelled
                     p["proj_fantasypros"] = v
                     attached += 1
             PROJECTION_PROVENANCE["fantasypros_attached"] = attached
