@@ -202,7 +202,22 @@ def main() -> int:
                                        "sleeper_weekly", proj, week=week,
                                        raw_by_id=raw_by_id)
     doc.setdefault("_note", "")
-    if "in-season weekly" not in doc["_note"]:
+    #: ⚠️ `.lower()`, AND IT IS THE WHOLE BUG (A, 2026-12-24). The guard tested
+    #: for lowercase "in-season weekly" while the text it appends says
+    #: "IN-SEASON WEEKLY", so a case-sensitive `in` could never match this
+    #: writer's own output: every write re-appended the sentence and the note
+    #: grew by 214 characters, unboundedly. Measured by replaying the exact
+    #: expression three times — 271 -> 485 -> 699 chars, the sentence present
+    #: once, twice, three times.
+    #:
+    #: It also made `draft/data/proj_series.json` dirty after a test run, which
+    #: is what the 489 guard reported on every CI run for weeks ("THE TEST SUITE
+    #: REWROTE COMMITTED FILES") while naming only the file. Four local
+    #: reproductions came back clean because by then the committed note already
+    #: carried the sentence once and the re-append was a no-op diff — the write
+    #: still happened, invisibly. It took making that guard print its own diff
+    #: before the cause was readable at all.
+    if "in-season weekly" not in doc["_note"].lower():
         doc["_note"] = (doc["_note"] + " IN-SEASON WEEKLY snapshots (source "
                         "sleeper_weekly, keyed by week) are the ONLY input a "
                         "January shadow-strategy replay cannot recover: providers "

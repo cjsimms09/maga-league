@@ -1221,8 +1221,9 @@
     {
      "old": "ADP_SD_SOURCE_FIX_LANDED = \"2026-08-14T01:18:27Z\"",
      "new": "ADP_SD_SOURCE_FIX_LANDED = \"2026-08-01T00:00:00Z\"",
+     "_must_fail_corrected_2026-12-24": "WAS test_EVERY_PRICED_ROW_DECLARES_WHERE_ITS_SPREAD_CAME_FROM, which reads the LIVE board. That test killed this mutation only while the board's built_at sat near 2026-08-14: moving the pin to 08-01 flipped the ratchet OFF and the board rows went unchecked. The board is now built in December, so the ratchet is engaged under BOTH constants and the board-reading test is indifferent - the mutation went INERT because time passed, not because an assertion was weakened. test_the_adp_sd_source_RATCHET_TIGHTENS_ITSELF pins the boundary explicitly (08-13 must be False, 08-14 must be True) and kills it on any board, forever. Verified by applying the mutation with __pycache__ cleared and a pristine control run first.",
      "must_fail": [
-      "test_EVERY_PRICED_ROW_DECLARES_WHERE_ITS_SPREAD_CAME_FROM"
+      "test_the_adp_sd_source_RATCHET_TIGHTENS_ITSELF"
      ],
      "verdict": "KILLED"
     },
@@ -1237,8 +1238,9 @@
     {
      "old": "RAW_ADP_ORDER_FIX_LANDED = \"2026-08-14T13:02:23Z\"",
      "new": "RAW_ADP_ORDER_FIX_LANDED = \"2026-08-01T00:00:00Z\"",
+     "_must_fail_corrected_2026-12-24": "Same correction as the ADP_SD row directly above, same cause. WAS test_THE_PROJECTED_DEEP_POOL_IS_ORDERED_not_one_constant, a live-board test that went indifferent once built_at moved past both constants. test_the_raw_adp_ORDER_RATCHET_TIGHTENS_ITSELF pins the boundary and kills it on any board.",
      "must_fail": [
-      "test_THE_PROJECTED_DEEP_POOL_IS_ORDERED_not_one_constant"
+      "test_the_raw_adp_ORDER_RATCHET_TIGHTENS_ITSELF"
      ],
      "verdict": "KILLED"
     }
