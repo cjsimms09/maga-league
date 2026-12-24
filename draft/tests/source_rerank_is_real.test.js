@@ -271,15 +271,21 @@ const withRank = k => {
   if (!b) return null;
   return b.players.filter(p => p.overall_rank != null).length;
 };
+/* ⚠️ "EVERY SOURCE THE TOGGLE OFFERS" IS LIVE, NOT DECLARED (A, 2026-12-24) —
+ * and the wording was already right, only the list was not. A source covering
+ * nobody is no longer offered (app.js filters by coverage) and no longer gets
+ * suffixed columns at all, because they would be the blend's numbers under its
+ * name. So the control runs over LIVE, which is what the sentence says. */
 ck('CONTROL — the board carries a per-source overall_rank for every source the '
    + 'toggle offers, which is what makes the re-order possible at all',
-  SOURCES.every(k => {
+  LIVE.every(k => {
     const n = blend.players.filter(p => p['overall_rank_' + (k === 'own' ? 'ownmodel'
       : k === 'fp' ? 'fantasypros' : k)] != null).length;
     return n > 100;
   }),
-  SOURCES.map(k => ({ k, n: blend.players.filter(p => p['overall_rank_'
-    + (k === 'own' ? 'ownmodel' : k === 'fp' ? 'fantasypros' : k)] != null).length })));
+  { live: LIVE, skipped: PART.empty,
+    n: SOURCES.map(k => ({ k, n: blend.players.filter(p => p['overall_rank_'
+      + (k === 'own' ? 'ownmodel' : k === 'fp' ? 'fantasypros' : k)] != null).length })) });
 
 /* ── 4. THE BOARDS ARE NOT STALE RELATIVE TO THE BLEND ─────────────────────*/
 SOURCES.forEach(k => {
