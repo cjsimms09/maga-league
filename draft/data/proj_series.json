@@ -3428988,7 +3428988,6 @@
     "10219": {
      "adp": 145.0,
      "depth_chart_order": 3,
-     "injury_status": "Questionable",
      "position": "RB",
      "team": "JAX",
      "years_exp": 3
@@ -3429681,7 +3429680,6 @@
     "11762": {
      "adp": 950.0,
      "depth_chart_order": 2,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "IND",
      "years_exp": 2
@@ -3430465,7 +3430463,7 @@
     "13287": {
      "adp": 27.67,
      "depth_chart_order": 7,
-     "injury_status": "IR",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "ARI",
      "years_exp": 0
@@ -3430909,7 +3430907,6 @@
     "2449": {
      "adp": 109.33,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "WAS",
      "years_exp": 11
@@ -3431017,7 +3431014,6 @@
     "4033": {
      "adp": 189.33,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "TE",
      "team": "LAC",
      "years_exp": 9
@@ -3431124,7 +3431120,6 @@
     "4199": {
      "adp": 125.67,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "RB",
      "team": "MIN",
      "years_exp": 9
@@ -3432588,7 +3432583,6 @@
     "9501": {
      "adp": 950.0,
      "depth_chart_order": 3,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "NE",
      "years_exp": 3
@@ -3432647,7 +3432641,7 @@
     "9753": {
      "adp": 158.33,
      "depth_chart_order": 2,
-     "injury_status": "Questionable",
+     "injury_status": "Out",
      "position": "RB",
      "team": "SEA",
      "years_exp": 3
@@ -3436053,11 +3436047,11 @@
      "proj_sd_source": "measured-2023-25-error"
     },
     "1945": {
-     "proj_ceiling": 38.91,
+     "proj_ceiling": 37.9,
      "proj_ceiling_source": "gaussian_z",
-     "proj_floor": 22.53,
+     "proj_floor": 23.19,
      "proj_floor_source": "gaussian_z",
-     "proj_sd": 9.58,
+     "proj_sd": 8.6,
      "proj_sd_source": "position_variance"
     },
     "2078": {
@@ -3439030,7 +3439024,6 @@
     "10219": {
      "adp": 145.0,
      "depth_chart_order": 3,
-     "injury_status": "Questionable",
      "position": "RB",
      "team": "JAX",
      "years_exp": 3
@@ -3439723,7 +3439716,6 @@
     "11762": {
      "adp": 950.0,
      "depth_chart_order": 2,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "IND",
      "years_exp": 2
@@ -3440588,7 +3440580,7 @@
     "13287": {
      "adp": 27.67,
      "depth_chart_order": 7,
-     "injury_status": "IR",
+     "injury_status": "Questionable",
      "position": "RB",
      "team": "ARI",
      "years_exp": 0
@@ -3440674,7 +3440666,6 @@
     "13301": {
      "adp": 266.5,
      "depth_chart_order": 2,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "WAS",
      "years_exp": 0
@@ -3441902,7 +3441893,6 @@
     "1945": {
      "adp": 222.0,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "K",
      "team": "PIT",
      "years_exp": 12
@@ -3441946,7 +3441936,6 @@
     "2449": {
      "adp": 109.33,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "WAS",
      "years_exp": 11
@@ -3442082,7 +3442071,6 @@
     "4033": {
      "adp": 189.33,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "TE",
      "team": "LAC",
      "years_exp": 9
@@ -3442196,7 +3442184,6 @@
     "4199": {
      "adp": 125.67,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "RB",
      "team": "MIN",
      "years_exp": 9
@@ -3443671,7 +3443658,6 @@
     "9501": {
      "adp": 950.0,
      "depth_chart_order": 3,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "NE",
      "years_exp": 3
@@ -3443730,7 +3443716,7 @@
     "9753": {
      "adp": 158.33,
      "depth_chart_order": 2,
-     "injury_status": "Questionable",
+     "injury_status": "Out",
      "position": "RB",
      "team": "SEA",
      "years_exp": 3
