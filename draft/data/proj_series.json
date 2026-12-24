@@ -3430435,7 +3430435,6 @@
     "13281": {
      "adp": 121.67,
      "depth_chart_order": 3,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "NO",
      "years_exp": 0
@@ -3431361,7 +3431360,6 @@
     "5850": {
      "adp": 69.0,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "RB",
      "team": "GB",
      "years_exp": 7
@@ -3431527,7 +3431525,6 @@
     "6271": {
      "adp": 950.0,
      "depth_chart_order": 5,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "ATL",
      "years_exp": 7
@@ -3431756,7 +3431753,6 @@
     "7523": {
      "adp": 86.33,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "QB",
      "team": "JAX",
      "years_exp": 5
@@ -3432099,7 +3432095,7 @@
     "8135": {
      "adp": 950.0,
      "depth_chart_order": 5,
-     "injury_status": "Doubtful",
+     "injury_status": "Out",
      "position": "WR",
      "team": "WAS",
      "years_exp": 4
@@ -3432220,7 +3432216,6 @@
     "8167": {
      "adp": 65.0,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "GB",
      "years_exp": 4
@@ -3440564,7 +3440559,6 @@
     "13281": {
      "adp": 121.67,
      "depth_chart_order": 3,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "NO",
      "years_exp": 0
@@ -3442444,7 +3442438,6 @@
     "5850": {
      "adp": 69.0,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "RB",
      "team": "GB",
      "years_exp": 7
@@ -3442595,7 +3442588,6 @@
     "6271": {
      "adp": 950.0,
      "depth_chart_order": 5,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "ATL",
      "years_exp": 7
@@ -3442844,7 +3442836,6 @@
     "7523": {
      "adp": 86.33,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "QB",
      "team": "JAX",
      "years_exp": 5
@@ -3443187,7 +3443178,7 @@
     "8135": {
      "adp": 950.0,
      "depth_chart_order": 5,
-     "injury_status": "Doubtful",
+     "injury_status": "Out",
      "position": "WR",
      "team": "WAS",
      "years_exp": 4
@@ -3443308,7 +3443299,6 @@
     "8167": {
      "adp": 65.0,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "WR",
      "team": "GB",
      "years_exp": 4

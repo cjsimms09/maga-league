@@ -1054944,7 +1054944,6 @@
      "position": "RB"
     },
     "7523": {
-     "injury_status": "Questionable",
      "depth_chart_order": 1,
      "team": "JAX",
      "years_exp": 5,
@@ -1054995,7 +1054994,6 @@
      "position": "RB"
     },
     "8167": {
-     "injury_status": "Questionable",
      "depth_chart_order": 1,
      "team": "GB",
      "years_exp": 4,
@@ -1055010,7 +1055008,6 @@
      "position": "RB"
     },
     "5850": {
-     "injury_status": "Questionable",
      "depth_chart_order": 1,
      "team": "GB",
      "years_exp": 7,
@@ -1055366,7 +1055363,6 @@
      "position": "WR"
     },
     "13281": {
-     "injury_status": "Questionable",
      "depth_chart_order": 3,
      "team": "NO",
      "years_exp": 0,
@@ -1057400,7 +1057396,7 @@
      "position": "WR"
     },
     "8135": {
-     "injury_status": "Doubtful",
+     "injury_status": "Out",
      "depth_chart_order": 5,
      "team": "WAS",
      "years_exp": 4,
@@ -1057559,7 +1057555,6 @@
      "position": "WR"
     },
     "6271": {
-     "injury_status": "Questionable",
      "depth_chart_order": 5,
      "team": "ATL",
      "years_exp": 7,
