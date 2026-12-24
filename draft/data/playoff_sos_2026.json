@@ -4,9 +4,9 @@
  "provenance": {
   "method": "For each 2025 player-week in the component store, fantasy points under the league's own scoring table (public/draft_data.json league.scoring) are credited AGAINST that week's opponent defense, derived from the vegas store's complete 2025 pairings (272 games; the component store carries team but not opponent). Per-game = total / games the defense actually played. A team's playoff softness at a position = mean of its 2026 week-15/16/17 opponents' per-game allowed; rank 1 = softest, ties broken by team code A-Z. Team codes normalized through adp.TEAM_ALIASES (board vocabulary, LA->LAR).",
   "sources": {
-   "board": "public/draft_data.json (built_at 2026-12-05T22:00:06Z)",
+   "board": "public/draft_data.json (built_at 2026-12-24T14:57:16Z)",
    "components": "draft/backtest/component_stats_2025.json (fetched 2026-08-18)",
-   "pairings": "draft/backtest/vegas_lines_2021_2026.json (fetched 2026-12-02)",
+   "pairings": "draft/backtest/vegas_lines_2021_2026.json (fetched 2026-12-22)",
    "schedule": "draft/data/playoff_sched_2026.json (fetched 2026-08-16)"
   },
   "allowed_season": 2025,
@@ -28,8 +28,8 @@
     17
    ]
   },
-  "players_ranked": 563,
-  "players_absent": 100
+  "players_ranked": 573,
+  "players_absent": 90
  },
  "defense_allowed_2025": {
   "ARI": {
@@ -4735,6 +4735,23 @@
    "avg_allowed_per_game": 28.34,
    "softness_rank": 3
   },
+  "6806": {
+   "name": "J.K. Dobbins",
+   "position": "RB",
+   "team": "JAX",
+   "opponents": {
+    "15": "HOU",
+    "16": "DAL",
+    "17": "WAS"
+   },
+   "opp_allowed_per_game": {
+    "15": 17.59,
+    "16": 23.17,
+    "17": 23.89
+   },
+   "avg_allowed_per_game": 21.55,
+   "softness_rank": 4
+  },
   "7021": {
    "name": "Rico Dowdle",
    "position": "RB",
@@ -6350,6 +6367,23 @@
    "avg_allowed_per_game": 24.0,
    "softness_rank": 23
   },
+  "6149": {
+   "name": "Darius Slayton",
+   "position": "WR",
+   "team": "MIN",
+   "opponents": {
+    "15": "DET",
+    "16": "WAS",
+    "17": "NYJ"
+   },
+   "opp_allowed_per_game": {
+    "15": 30.14,
+    "16": 28.85,
+    "17": 25.08
+   },
+   "avg_allowed_per_game": 28.02,
+   "softness_rank": 4
+  },
   "3271": {
    "name": "Tyler Higbee",
    "position": "TE",
@@ -7370,6 +7404,23 @@
    "avg_allowed_per_game": 11.39,
    "softness_rank": 8
   },
+  "13357": {
+   "name": "Lance Mason",
+   "position": "TE",
+   "team": "NE",
+   "opponents": {
+    "15": "KC",
+    "16": "NYJ",
+    "17": "DEN"
+   },
+   "opp_allowed_per_game": {
+    "15": 8.59,
+    "16": 12.55,
+    "17": 10.86
+   },
+   "avg_allowed_per_game": 10.67,
+   "softness_rank": 16
+  },
   "11599": {
    "name": "Cade Stover",
    "position": "TE",
@@ -7675,6 +7726,23 @@
    },
    "avg_allowed_per_game": 12.84,
    "softness_rank": 3
+  },
+  "13430": {
+   "name": "RJ Maryland",
+   "position": "TE",
+   "team": "PIT",
+   "opponents": {
+    "15": "BAL",
+    "16": "CAR",
+    "17": "TEN"
+   },
+   "opp_allowed_per_game": {
+    "15": 8.51,
+    "16": 11.15,
+    "17": 11.45
+   },
+   "avg_allowed_per_game": 10.37,
+   "softness_rank": 19
   },
   "13432": {
    "name": "Khalil Dinkins",
@@ -8036,19 +8104,19 @@
   "12045": {
    "name": "Jack Westover",
    "position": "TE",
-   "team": "WAS",
+   "team": "NE",
    "opponents": {
-    "15": "ATL",
-    "16": "MIN",
-    "17": "JAX"
+    "15": "KC",
+    "16": "NYJ",
+    "17": "DEN"
    },
    "opp_allowed_per_game": {
-    "15": 8.08,
-    "16": 8.45,
-    "17": 11.72
+    "15": 8.59,
+    "16": 12.55,
+    "17": 10.86
    },
-   "avg_allowed_per_game": 9.42,
-   "softness_rank": 25
+   "avg_allowed_per_game": 10.67,
+   "softness_rank": 16
   },
   "13580": {
    "name": "Carsen Ryan",
@@ -8084,39 +8152,22 @@
    "avg_allowed_per_game": 11.08,
    "softness_rank": 12
   },
-  "13806": {
-   "name": "Matt Lauter",
-   "position": "TE",
-   "team": "NO",
-   "opponents": {
-    "15": "TB",
-    "16": "ARI",
-    "17": "ATL"
-   },
-   "opp_allowed_per_game": {
-    "15": 12.86,
-    "16": 13.79,
-    "17": 8.08
-   },
-   "avg_allowed_per_game": 11.58,
-   "softness_rank": 7
-  },
   "13827": {
    "name": "Tanner Arkin",
    "position": "TE",
-   "team": "NE",
+   "team": "GB",
    "opponents": {
-    "15": "KC",
-    "16": "NYJ",
-    "17": "DEN"
+    "15": "MIA",
+    "16": "CHI",
+    "17": "HOU"
    },
    "opp_allowed_per_game": {
-    "15": 8.59,
-    "16": 12.55,
-    "17": 10.86
+    "15": 13.07,
+    "16": 10.18,
+    "17": 9.72
    },
-   "avg_allowed_per_game": 10.67,
-   "softness_rank": 16
+   "avg_allowed_per_game": 10.99,
+   "softness_rank": 14
   },
   "13913": {
    "name": "Patrick Gurd",
@@ -8134,6 +8185,23 @@
    },
    "avg_allowed_per_game": 12.03,
    "softness_rank": 6
+  },
+  "13879": {
+   "name": "Jameson Geers",
+   "position": "TE",
+   "team": "MIA",
+   "opponents": {
+    "15": "GB",
+    "16": "LAC",
+    "17": "BUF"
+   },
+   "opp_allowed_per_game": {
+    "15": 9.35,
+    "16": 8.39,
+    "17": 6.22
+   },
+   "avg_allowed_per_game": 7.99,
+   "softness_rank": 31
   },
   "5409": {
    "name": "Tanner Hudson",
@@ -9209,19 +9277,19 @@
   "13292": {
    "name": "Lake McRee",
    "position": "TE",
-   "team": "PIT",
+   "team": "ARI",
    "opponents": {
-    "15": "BAL",
-    "16": "CAR",
-    "17": "TEN"
+    "15": "NYJ",
+    "16": "NO",
+    "17": "LV"
    },
    "opp_allowed_per_game": {
-    "15": 8.51,
-    "16": 11.15,
-    "17": 11.45
+    "15": 12.55,
+    "16": 9.86,
+    "17": 8.03
    },
-   "avg_allowed_per_game": 10.37,
-   "softness_rank": 19
+   "avg_allowed_per_game": 10.15,
+   "softness_rank": 21
   },
   "13321": {
    "name": "Dan Villari",
@@ -9273,6 +9341,40 @@
    },
    "avg_allowed_per_game": 9.45,
    "softness_rank": 24
+  },
+  "13630": {
+   "name": "Evan Svoboda",
+   "position": "TE",
+   "team": "NO",
+   "opponents": {
+    "15": "TB",
+    "16": "ARI",
+    "17": "ATL"
+   },
+   "opp_allowed_per_game": {
+    "15": 12.86,
+    "16": 13.79,
+    "17": 8.08
+   },
+   "avg_allowed_per_game": 11.58,
+   "softness_rank": 7
+  },
+  "13312": {
+   "name": "Josh Kattus",
+   "position": "TE",
+   "team": "MIN",
+   "opponents": {
+    "15": "DET",
+    "16": "WAS",
+    "17": "NYJ"
+   },
+   "opp_allowed_per_game": {
+    "15": 11.08,
+    "16": 13.36,
+    "17": 12.55
+   },
+   "avg_allowed_per_game": 12.33,
+   "softness_rank": 4
   },
   "12718": {
    "name": "Konata Mumpfield",
@@ -9869,6 +9971,23 @@
    "avg_allowed_per_game": 24.05,
    "softness_rank": 21
   },
+  "6847": {
+   "name": "Devin Duvernay",
+   "position": "WR",
+   "team": "BAL",
+   "opponents": {
+    "15": "PIT",
+    "16": "CLE",
+    "17": "CIN"
+   },
+   "opp_allowed_per_game": {
+    "15": 28.97,
+    "16": 21.74,
+    "17": 21.11
+   },
+   "avg_allowed_per_game": 23.94,
+   "softness_rank": 24
+  },
   "6699": {
    "name": "Gunner Olszewski",
    "position": "WR",
@@ -9987,6 +10106,23 @@
    },
    "avg_allowed_per_game": 25.17,
    "softness_rank": 16
+  },
+  "11210": {
+   "name": "Malik Heath",
+   "position": "WR",
+   "team": "WAS",
+   "opponents": {
+    "15": "ATL",
+    "16": "MIN",
+    "17": "JAX"
+   },
+   "opp_allowed_per_game": {
+    "15": 27.72,
+    "16": 19.34,
+    "17": 25.06
+   },
+   "avg_allowed_per_game": 24.04,
+   "softness_rank": 22
   },
   "13963": {
    "name": "Nick DeGennaro",
@@ -10140,23 +10276,6 @@
    },
    "avg_allowed_per_game": 24.13,
    "softness_rank": 19
-  },
-  "11056": {
-   "name": "Jared Wayne",
-   "position": "WR",
-   "team": "MIA",
-   "opponents": {
-    "15": "GB",
-    "16": "LAC",
-    "17": "BUF"
-   },
-   "opp_allowed_per_game": {
-    "15": 25.75,
-    "16": 21.83,
-    "17": 21.64
-   },
-   "avg_allowed_per_game": 23.07,
-   "softness_rank": 27
   },
   "13011": {
    "name": "Brennan Presley",
@@ -10737,21 +10856,21 @@
    "softness_rank": 23
   },
   "13603": {
-   "name": "Gregory Desrosiers Jr.",
+   "name": "Gregory Desrosiers",
    "position": "RB",
-   "team": "NYG",
+   "team": "LAC",
    "opponents": {
-    "15": "CLE",
-    "16": "DET",
-    "17": "DAL"
+    "15": "SF",
+    "16": "MIA",
+    "17": "KC"
    },
    "opp_allowed_per_game": {
-    "15": 20.44,
-    "16": 17.61,
-    "17": 23.17
+    "15": 20.82,
+    "16": 22.6,
+    "17": 17.39
    },
-   "avg_allowed_per_game": 20.41,
-   "softness_rank": 11
+   "avg_allowed_per_game": 20.27,
+   "softness_rank": 14
   },
   "12171": {
    "name": "British Brooks",
@@ -10786,6 +10905,23 @@
    },
    "avg_allowed_per_game": 20.41,
    "softness_rank": 11
+  },
+  "13923": {
+   "name": "Joshua Pitsenberger",
+   "position": "RB",
+   "team": "HOU",
+   "opponents": {
+    "15": "JAX",
+    "16": "PHI",
+    "17": "GB"
+   },
+   "opp_allowed_per_game": {
+    "15": 16.31,
+    "16": 21.04,
+    "17": 19.62
+   },
+   "avg_allowed_per_game": 18.99,
+   "softness_rank": 26
   },
   "13779": {
    "name": "Al-Jay Henderson",
@@ -10854,23 +10990,6 @@
    },
    "avg_allowed_per_game": 19.74,
    "softness_rank": 20
-  },
-  "10223": {
-   "name": "Eric Gray",
-   "position": "RB",
-   "team": "IND",
-   "opponents": {
-    "15": "TEN",
-    "16": "CIN",
-    "17": "CLE"
-   },
-   "opp_allowed_per_game": {
-    "15": 19.95,
-    "16": 26.42,
-    "17": 20.44
-   },
-   "avg_allowed_per_game": 22.27,
-   "softness_rank": 2
   },
   "12412": {
    "name": "Terrell Jennings",
@@ -11654,6 +11773,23 @@
    "avg_allowed_per_game": 22.93,
    "softness_rank": 28
   },
+  "13962": {
+   "name": "Cameron Dorner",
+   "position": "WR",
+   "team": "TEN",
+   "opponents": {
+    "15": "IND",
+    "16": "LV",
+    "17": "PIT"
+   },
+   "opp_allowed_per_game": {
+    "15": 29.42,
+    "16": 26.62,
+    "17": 28.97
+   },
+   "avg_allowed_per_game": 28.34,
+   "softness_rank": 3
+  },
   "13726": {
    "name": "Camden Brown",
    "position": "WR",
@@ -12096,6 +12232,23 @@
    "avg_allowed_per_game": 21.39,
    "softness_rank": 5
   },
+  "14041": {
+   "name": "Anderson Castle",
+   "position": "RB",
+   "team": "TB",
+   "opponents": {
+    "15": "NO",
+    "16": "ATL",
+    "17": "LAR"
+   },
+   "opp_allowed_per_game": {
+    "15": 19.13,
+    "16": 19.65,
+    "17": 18.18
+   },
+   "avg_allowed_per_game": 18.99,
+   "softness_rank": 27
+  },
   "13436": {
    "name": "Kentrel Bullock",
    "position": "RB",
@@ -12299,6 +12452,23 @@
    },
    "avg_allowed_per_game": 16.86,
    "softness_rank": 30
+  },
+  "4574": {
+   "name": "Cooper Rush",
+   "position": "QB",
+   "team": "PIT",
+   "opponents": {
+    "15": "BAL",
+    "16": "CAR",
+    "17": "TEN"
+   },
+   "opp_allowed_per_game": {
+    "15": 20.38,
+    "16": 16.17,
+    "17": 22.58
+   },
+   "avg_allowed_per_game": 19.71,
+   "softness_rank": 16
   },
   "8160": {
    "name": "Kenny Pickett",
@@ -13033,12 +13203,6 @@
   }
  },
  "players_absent": {
-  "6806": {
-   "name": "J.K. Dobbins",
-   "position": "RB",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
   "7049": {
    "name": "Jauan Jennings",
    "position": "WR",
@@ -13057,18 +13221,6 @@
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
-  "6149": {
-   "name": "Darius Slayton",
-   "position": "WR",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
-  "13357": {
-   "name": "Lance Mason",
-   "position": "TE",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
   "5848": {
    "name": "Marquise Brown",
    "position": "WR",
@@ -13077,12 +13229,6 @@
   },
   "13846": {
    "name": "Jack Velling",
-   "position": "TE",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
-  "13430": {
-   "name": "RJ Maryland",
    "position": "TE",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
@@ -13105,8 +13251,8 @@
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
-  "13879": {
-   "name": "Jameson Geers",
+  "13806": {
+   "name": "Matt Lauter",
    "position": "TE",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
@@ -13171,20 +13317,8 @@
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
-  "13630": {
-   "name": "Evan Svoboda",
-   "position": "TE",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
   "13158": {
    "name": "Sam Pitz",
-   "position": "TE",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
-  "13312": {
-   "name": "Josh Kattus",
    "position": "TE",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
@@ -13249,12 +13383,6 @@
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
-  "6847": {
-   "name": "Devin Duvernay",
-   "position": "WR",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
   "13674": {
    "name": "Chris Hilton",
    "position": "WR",
@@ -13281,12 +13409,6 @@
   },
   "14058": {
    "name": "Malick Meiga",
-   "position": "WR",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
-  "11210": {
-   "name": "Malik Heath",
    "position": "WR",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
@@ -13321,6 +13443,12 @@
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
+  "11056": {
+   "name": "Jared Wayne",
+   "position": "WR",
+   "team": "FA",
+   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
+  },
   "14085": {
    "name": "Matthew Henry",
    "position": "WR",
@@ -13351,14 +13479,14 @@
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
-  "13923": {
-   "name": "Joshua Pitsenberger",
+  "14008": {
+   "name": "Rodney Hammond",
    "position": "RB",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
-  "14008": {
-   "name": "Rodney Hammond",
+  "10223": {
+   "name": "Eric Gray",
    "position": "RB",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
@@ -13465,12 +13593,6 @@
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
-  "13962": {
-   "name": "Cameron Dorner",
-   "position": "WR",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
   "14034": {
    "name": "Brock Rechsteiner",
    "position": "WR",
@@ -13561,12 +13683,6 @@
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
-  "14041": {
-   "name": "Anderson Castle",
-   "position": "RB",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
   "13844": {
    "name": "Coleman Bennett",
    "position": "RB",
@@ -13594,12 +13710,6 @@
   "14064": {
    "name": "Roydell Williams",
    "position": "RB",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
-  "4574": {
-   "name": "Cooper Rush",
-   "position": "QB",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },

@@ -3,9 +3,9 @@
  "_question": "which players can a three-way weekly grade actually compare?",
  "_limit": "SEASON projections used as the pre-season proxy for the WEEKLY universes. Re-test at week 1 from real weekly snapshots.",
  "measured_from": {
-  "fantasypros": "2026-12-05",
-  "sleeper": "2026-12-05",
-  "sleeper_weekly": "2026-12-05"
+  "fantasypros": "2026-12-24",
+  "sleeper": "2026-12-24",
+  "sleeper_weekly": "2026-12-24"
  },
  "universes": {
   "fantasypros": 519,
@@ -156,8 +156,8 @@
    "by_position": {
     "null": 22,
     "WR": 9,
-    "QB": 7,
     "RB": 7,
+    "QB": 7,
     "TE": 5
    }
   },
