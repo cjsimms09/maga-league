@@ -1054629,7 +1054629,6 @@
      "position": "TE"
     },
     "6770": {
-     "injury_status": "Questionable",
      "depth_chart_order": 1,
      "team": "CIN",
      "years_exp": 6,
@@ -1054921,7 +1054920,7 @@
     },
     "5927": {
      "injury_status": "IR",
-     "depth_chart_order": 6,
+     "depth_chart_order": 5,
      "team": "WAS",
      "years_exp": 7,
      "adp": 56.33,
@@ -1055609,6 +1055608,7 @@
      "position": "RB"
     },
     "11646": {
+     "injury_status": "Questionable",
      "depth_chart_order": 2,
      "team": "CAR",
      "years_exp": 2,
@@ -1057013,7 +1057013,7 @@
     },
     "12536": {
      "injury_status": "IR",
-     "depth_chart_order": 8,
+     "depth_chart_order": 7,
      "team": "HOU",
      "years_exp": 1,
      "adp": 280.0,
@@ -1057315,7 +1057315,7 @@
     },
     "7587": {
      "injury_status": "IR",
-     "depth_chart_order": 8,
+     "depth_chart_order": 7,
      "team": "WAS",
      "years_exp": 5,
      "adp": 950.0,
@@ -1057397,7 +1057397,7 @@
     },
     "8135": {
      "injury_status": "Out",
-     "depth_chart_order": 5,
+     "depth_chart_order": 8,
      "team": "WAS",
      "years_exp": 4,
      "adp": 950.0,
@@ -1058259,7 +1058259,6 @@
      "position": "WR"
     },
     "4147": {
-     "injury_status": "Questionable",
      "depth_chart_order": 2,
      "team": "CIN",
      "years_exp": 9,
@@ -1058509,7 +1058508,7 @@
     },
     "12171": {
      "injury_status": "IR",
-     "depth_chart_order": 5,
+     "depth_chart_order": 4,
      "team": "HOU",
      "years_exp": 2,
      "adp": 950.0,
@@ -1058523,7 +1058522,7 @@
      "position": "RB"
     },
     "13423": {
-     "depth_chart_order": 3,
+     "depth_chart_order": 4,
      "team": "PIT",
      "years_exp": 0,
      "adp": 950.0,
@@ -1058602,6 +1058601,7 @@
      "position": "RB"
     },
     "13923": {
+     "depth_chart_order": 6,
      "team": "HOU",
      "years_exp": 0,
      "adp": 950.0,
@@ -1058767,7 +1058767,7 @@
      "position": "RB"
     },
     "13433": {
-     "depth_chart_order": 4,
+     "depth_chart_order": 5,
      "team": "PIT",
      "years_exp": 0,
      "adp": 950.0,
@@ -1058855,7 +1058855,7 @@
     },
     "13437": {
      "injury_status": "Out",
-     "depth_chart_order": 6,
+     "depth_chart_order": 5,
      "team": "HOU",
      "years_exp": 0,
      "adp": 950.0,

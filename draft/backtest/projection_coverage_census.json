@@ -147,8 +147,8 @@
    "by_position": {
     "WR": 10,
     "QB": 4,
-    "TE": 2,
-    "RB": 2
+    "RB": 2,
+    "TE": 2
    }
   },
   "in_fantasypros_not_ours": {
@@ -156,8 +156,8 @@
    "by_position": {
     "null": 22,
     "WR": 9,
-    "QB": 7,
     "RB": 7,
+    "QB": 7,
     "TE": 5
    }
   },

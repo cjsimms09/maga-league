@@ -3429614,6 +3429614,7 @@
     "11646": {
      "adp": 164.0,
      "depth_chart_order": 2,
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "CAR",
      "years_exp": 2
@@ -3429751,7 +3429752,7 @@
     },
     "12171": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 4,
      "injury_status": "IR",
      "position": "RB",
      "team": "HOU",
@@ -3430159,7 +3430160,7 @@
     },
     "12536": {
      "adp": 280.0,
-     "depth_chart_order": 8,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "WR",
      "team": "HOU",
@@ -3430749,7 +3430750,7 @@
     },
     "13423": {
      "adp": 950.0,
-     "depth_chart_order": 3,
+     "depth_chart_order": 4,
      "position": "RB",
      "team": "PIT",
      "years_exp": 0
@@ -3431095,7 +3431096,6 @@
     "4147": {
      "adp": 260.0,
      "depth_chart_order": 2,
-     "injury_status": "Questionable",
      "position": "RB",
      "team": "CIN",
      "years_exp": 9
@@ -3431418,7 +3431418,7 @@
     },
     "5927": {
      "adp": 56.33,
-     "depth_chart_order": 6,
+     "depth_chart_order": 5,
      "injury_status": "IR",
      "position": "WR",
      "team": "WAS",
@@ -3431560,7 +3431560,6 @@
     "6770": {
      "adp": 51.67,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "QB",
      "team": "CIN",
      "years_exp": 6
@@ -3431875,7 +3431874,7 @@
     },
     "7587": {
      "adp": 950.0,
-     "depth_chart_order": 8,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "WR",
      "team": "WAS",
@@ -3432094,7 +3432093,7 @@
     },
     "8135": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 8,
      "injury_status": "Out",
      "position": "WR",
      "team": "WAS",
@@ -3439657,6 +3439656,7 @@
     "11646": {
      "adp": 164.0,
      "depth_chart_order": 2,
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "CAR",
      "years_exp": 2
@@ -3439814,7 +3439814,7 @@
     },
     "12171": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 4,
      "injury_status": "IR",
      "position": "RB",
      "team": "HOU",
@@ -3440200,7 +3440200,7 @@
     },
     "12536": {
      "adp": 280.0,
-     "depth_chart_order": 8,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "WR",
      "team": "HOU",
@@ -3441144,7 +3441144,7 @@
     },
     "13423": {
      "adp": 950.0,
-     "depth_chart_order": 3,
+     "depth_chart_order": 4,
      "position": "RB",
      "team": "PIT",
      "years_exp": 0
@@ -3441191,7 +3441191,7 @@
     },
     "13433": {
      "adp": 950.0,
-     "depth_chart_order": 4,
+     "depth_chart_order": 5,
      "position": "RB",
      "team": "PIT",
      "years_exp": 0
@@ -3441219,7 +3441219,7 @@
     },
     "13437": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 5,
      "injury_status": "Out",
      "position": "RB",
      "team": "HOU",
@@ -3441687,6 +3441687,7 @@
     },
     "13923": {
      "adp": 950.0,
+     "depth_chart_order": 6,
      "position": "RB",
      "team": "HOU",
      "years_exp": 0
@@ -3442160,7 +3442161,6 @@
     "4147": {
      "adp": 260.0,
      "depth_chart_order": 2,
-     "injury_status": "Questionable",
      "position": "RB",
      "team": "CIN",
      "years_exp": 9
@@ -3442496,7 +3442496,7 @@
     },
     "5927": {
      "adp": 56.33,
-     "depth_chart_order": 6,
+     "depth_chart_order": 5,
      "injury_status": "IR",
      "position": "WR",
      "team": "WAS",
@@ -3442636,7 +3442636,6 @@
     "6770": {
      "adp": 51.67,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "QB",
      "team": "CIN",
      "years_exp": 6
@@ -3442951,7 +3442950,7 @@
     },
     "7587": {
      "adp": 950.0,
-     "depth_chart_order": 8,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "WR",
      "team": "WAS",
@@ -3443177,7 +3443176,7 @@
     },
     "8135": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 8,
      "injury_status": "Out",
      "position": "WR",
      "team": "WAS",
