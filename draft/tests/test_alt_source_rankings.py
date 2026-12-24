@@ -102,14 +102,46 @@ class TestApplyAltSources:
             assert a.get("proj_ds") == b.get("proj_ds")
 
     def test_every_source_gets_its_own_suffixed_field_set(self):
+        """⚠️ EVERY source that COVERS SOMEBODY (A, 2026-12-24).
+
+        This asserted the suffixed set for every source unconditionally, and
+        that was right while every source had at least one number. It stopped
+        being right when a source could cover NOBODY: `compute_for_source`
+        prices its shadow board with the BLEND's `proj_mean` wherever the source
+        has none, so a zero-coverage source's columns are the blend's own
+        numbers under that source's name — `vorp_sleeper` equal to `vorp` for
+        every row. `apply_alt_sources` now writes no derived column in that case
+        and records why; see `test_zero_coverage_writes_no_columns.py` and
+        register 566, which is the fabrication one level up that was hiding it.
+
+        The assertion is NOT loosened: a covering source must still carry the
+        whole set, and `covered_<key>` is still required for every source
+        including the ones that cover nobody — silence is not absence.
+        """
         players = _fixture_players()
         artifact = {"players": copy.deepcopy(players)}
-        asr.apply_alt_sources(artifact, CFG)
+        diag = asr.apply_alt_sources(artifact, CFG)
         p1 = next(p for p in artifact["players"] if p["player_id"] == "1")
+        covering, skipped = [], []
         for key in asr.SOURCES:
-            assert "vorp_" + key in p1
-            assert "tier_" + key in p1
-            assert "covered_" + key in p1
+            assert "covered_" + key in p1, (
+                f"{key} has no covered_ flag — a reader cannot tell 'this "
+                f"source has no number for him' from 'this field was dropped'")
+            if diag.get(key, {}).get("covered"):
+                covering.append(key)
+                assert "vorp_" + key in p1
+                assert "tier_" + key in p1
+            else:
+                skipped.append(key)
+                assert "vorp_" + key not in p1, (
+                    f"{key} covers nobody yet carries vorp_{key} — that value "
+                    f"is the blend's, wearing {key}'s name")
+        #: CONTROL (rule 3e): the fixture must exercise BOTH branches, or this
+        #: is a statement about one of them.
+        assert covering, "no source covers anybody in the fixture — the "\
+            "positive branch above never ran"
+        assert skipped, "every source covers somebody in the fixture — the "\
+            "zero-coverage branch never ran, so it is untested here"
 
     def test_CONTROL_running_it_twice_is_idempotent(self):
         # A precompute step that drifts on re-run would silently rot the board

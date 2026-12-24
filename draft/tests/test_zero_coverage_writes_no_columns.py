@@ -109,25 +109,18 @@ def test_KNOWN_POSITIVE_full_coverage_is_untouched():
     assert len(_derived_cols(rows[0], "sleeper")) == len(DERIVED)
 
 
-def test_THE_LIVE_BOARD_OBEYS_IT():
-    """And the committed artifact, because a rule only in a fixture is a rule
-    nobody has checked against the thing Cory reads."""
-    board = ROOT / "public" / "draft_data.json"
-    if not board.exists():
-        pytest.skip("no board")
-    players = json.loads(board.read_text()).get("players") or []
-    if not players:
-        pytest.skip("empty board")
-    offenders = []
-    for key in A.SOURCES:
-        covered = sum(1 for p in players if p.get("covered_" + key))
-        if covered:
-            continue
-        with_cols = sum(1 for p in players if _derived_cols(p, key))
-        if with_cols:
-            offenders.append({"source": key, "covered": covered,
-                              "rows_with_derived_columns": with_cols})
-    assert not offenders, (
-        "the live board carries derived columns for a source that covers "
-        f"nobody: {offenders}. Those values are the blend's."
-    )
+#: ⚠️ NO LIVE-BOARD ARM HERE, ON PURPOSE (A, 2026-12-24). The first version
+#: read `public/draft_data.json` and asserted the rule over it. Two things make
+#: that wrong: (1) `draft-data.yml` applies `alt_source_rankings.py` at line
+#: 1051 and the acceptance gate is at line 467, so the gate can never see a
+#: board this rule has touched and the arm refused every build for a step that
+#: had not run yet; (2) making it ADVISORY to compensate is refused by
+#: `gate_triage.advisory_is_still_honest()` in its own words — "READS THE BOARD
+#: (draft_data.json) — it must not be advisory; a board-reading test has to be
+#: able to refuse" — which is exactly the rule that stops a board defect being
+#: classified as hygiene.
+#:
+#: The board-level symptom already has a BLOCKING guard that caught this within
+#: one build: `test_constant_multiple_sweep.py` flagged the eight `_sleeper`
+#: fields as rescaled copies of the blend. This file guards the rule at its
+#: SOURCE, on fixtures, where it belongs.
