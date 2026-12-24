@@ -81,8 +81,34 @@ const perSrc=[];
   perSrc.push({k:k||'blend',n:rows.length,top:rows[0]&&rows[0].n,
     vona:rows.filter(r=>r.v!=null).length});
 });
-ck('every source scores a full board at pick 33', perSrc.every(x=>x.n>=100), perSrc.map(x=>x.k+':'+x.n));
-ck('every source produces VONA', perSrc.every(x=>x.vona>=100), perSrc.map(x=>x.k+':'+x.vona));
+/* ⚠️ "EVERY SOURCE" MEANS EVERY SOURCE THAT PUBLISHED (A, 2026-12-24). A
+ * provider serving nothing scores nobody, and a war-room check that fails for
+ * that reason tells Cory his draft surface is broken when it is not. The board
+ * records the row count; a view empty while the provider WAS publishing stays
+ * in the set and still fails, so this cannot hide a lost view. Register 566 is
+ * why Sleeper scores 0 today — until that fix its column was being filled from
+ * the ADP-decay fallback, which is also why this check had always passed.
+ *
+ * The panel no longer OFFERS a source with no coverage (app.js), so the empty
+ * view is not reachable from a button either. */
+const _prov = ((d.provenance || {}).projections) || {};
+const _silent = k => k === 'sleeper'
+  && String(_prov.source || '').startsWith('sleeper') && _prov.rows === 0;
+const _skipped = perSrc.filter(x => x.n === 0 && _silent(x.k));
+_skipped.forEach(x => console.log('SKIPPED [' + x.k + '] — the provider served 0 '
+  + 'projection rows for this board, so it scores nobody and the war room does '
+  + 'not offer it as a button.'));
+const _scored = perSrc.filter(x => !_skipped.includes(x));
+
+ck('every source that PUBLISHED scores a full board at pick 33',
+  _scored.length >= 5 && _scored.every(x=>x.n>=100),
+  _scored.map(x=>x.k+':'+x.n));
+ck('every source that PUBLISHED produces VONA',
+  _scored.every(x=>x.vona>=100), _scored.map(x=>x.k+':'+x.vona));
+ck('  and an empty view is only tolerated where the board records the provider '
+   + 'serving zero rows',
+  perSrc.filter(x=>x.n===0).length === _skipped.length,
+  perSrc.filter(x=>x.n===0).map(x=>x.k));
 ck('no kept player appears in any source view',
    [null].concat(SB.SOURCES.map(s=>s.key)).every(k=>SB.forSource(base,k).every(p=>!keptIds.has(String(p.player_id)))));
 

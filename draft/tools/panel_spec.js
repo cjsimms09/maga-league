@@ -166,7 +166,11 @@ const PANELS = [
       + 'button sit behind the disclosure, so the headline stays the only name '
       + 'above the fold.' },
 
-  { fn: 'renderProjSource', weight: 'CONTEXT', lines: 95,
+  //: 95 -> 123 (A, 2026-12-24): the panel now FILTERS its source buttons by
+  //: coverage and names the sources it dropped, so a provider that published
+  //: nothing cannot be offered as a button that opens an empty table.
+  //: Reachable only after register 566 removed the fabricated proj_sleeper.
+  { fn: 'renderProjSource', weight: 'CONTEXT', lines: 123,
     question: 'What does ONE source say, instead of the blend — and does Draft '
       + 'Sharks agree with the board?',
     means: 'the same board priced by a single source\'s projection, with that '

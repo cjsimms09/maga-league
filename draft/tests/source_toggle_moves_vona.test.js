@@ -86,9 +86,24 @@ ck('CONTROL: the blend view scores a full board, so every comparison below has '
   + 'something to compare against',
 blend.vona.size >= 100 && blend.top, { scored: blend.vona.size, top: blend.top });
 
+/* ⚠️ A SOURCE THAT PUBLISHED NOTHING SCORES NOBODY, AND "does the toggle move
+ * VONA" is not a question an empty view can answer (A, 2026-12-24). The board's
+ * own provenance says whether the provider served rows; a view that is empty
+ * while the provider WAS publishing is a lost view and still fails. Register
+ * 566 is why Sleeper's view is empty today. */
+const _prov = ((data.provenance || {}).projections) || {};
+const _providerEmpty = k => k === 'sleeper'
+  && String(_prov.source || '').startsWith('sleeper') && _prov.rows === 0;
+
 const tops = [blend.top];
 SB.SOURCES.forEach(s => {
   const v = viewOf(s.key);
+  if (v.vona.size === 0 && _providerEmpty(s.key)) {
+    console.log('SKIPPED [' + s.label + '] — the provider served 0 projection '
+      + 'rows for this board, so the view scores nobody. Absent is not zero, '
+      + 'and the assertions return the moment it publishes again.');
+    return;
+  }
   tops.push(v.top);
   const shifts = [];
   v.vona.forEach((val, name) => {

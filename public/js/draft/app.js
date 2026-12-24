@@ -5220,7 +5220,26 @@
     const covered = pool.filter(p => val(p) != null);
     const missing = pool.length - covered.length;
 
-    const buttons = PROJ_SOURCES.map(s => {
+    /* ⚠️ A SOURCE WITH NO COVERAGE IS NOT OFFERED AS A BUTTON, AND IS SAID OUT
+     * LOUD (A, 2026-12-24). Pressing a button that renders an empty table is a
+     * dead end Cory has to diagnose mid-draft, and `proj_source_panel.test.js`
+     * says so in its own words: "every source the toggle offers exists on the
+     * board with real coverage, so no button can render an empty table."
+     *
+     * This became reachable when the FABRICATED `proj_sleeper` was removed
+     * (register 566): until then the Sleeper button always "worked" because the
+     * column was being filled from the ADP-decay fallback for any row
+     * FantasyPros covered. With that gone and Sleeper publishing nothing for
+     * the season (`provenance.projections.rows: 0`), the column is honestly
+     * empty and the button would open an empty table.
+     *
+     * NOT SILENTLY DROPPED. A button that vanishes is its own puzzle, so the
+     * absent sources are named under the row with the reason. */
+    const offered = PROJ_SOURCES.filter(s =>
+      s.key === src.key || pool.some(p => typeof p[s.field] === 'number'));
+    const absent = PROJ_SOURCES.filter(s => !offered.includes(s));
+
+    const buttons = offered.map(s => {
       const n = pool.filter(p => typeof p[s.field] === 'number').length;
       const on = s.key === src.key;
       return '<button type="button" onclick="__setProjSource(\'' + s.key + '\')" '
@@ -5229,7 +5248,16 @@
         + ';background:' + (on ? '#b4530922' : 'transparent') + ';color:inherit;'
         + (on ? 'font-weight:700' : '') + '">'
         + escapeHtml(s.label) + ' <span class="muted">' + n + '</span></button>';
-    }).join('');
+    }).join('')
+      + (absent.length
+        ? '<div class="muted" style="font-size:.7rem;margin:.15rem 0 .25rem">'
+          + escapeHtml(absent.map(s => s.label).join(', '))
+          + (absent.length > 1 ? ' carry' : ' carries')
+          + ' no number on this board, so there is no button for '
+          + (absent.length > 1 ? 'them' : 'it')
+          + ' — the source published nothing, which is not the same as zero.'
+          + '</div>'
+        : '');
 
     const rows = covered.slice()
       .sort((a, b) => val(b) - val(a))

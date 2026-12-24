@@ -144,14 +144,44 @@ ck('KNOWN NEGATIVE — engine.js does not read projSource, so switching source '
 const FIELDS = ['proj_mean', 'proj_ds', 'proj_sleeper', 'proj_ownmodel', 'proj_fantasypros'];
 const cov = {};
 FIELDS.forEach(f => { cov[f] = BOARD.players.filter(p => typeof p[f] === 'number').length; });
-ck('every source the toggle offers exists on the board with real coverage, so no '
-   + 'button can render an empty table',
-  FIELDS.every(f => cov[f] > 200), cov);
+/* ⚠️ "OFFERS" IS NOW WHAT THE PANEL COMPUTES, NOT WHAT THE ARRAY DECLARES
+ * (A, 2026-12-24). This used to require every DECLARED source to clear 200
+ * rows, which is the right bar while every provider publishes — and it was
+ * only ever satisfied for Sleeper because the column was being filled from the
+ * ADP-decay fallback for any row FantasyPros covered. That fabrication is gone
+ * (register 566) and Sleeper published nothing for this season
+ * (`provenance.projections.rows: 0`), so `proj_sleeper` is honestly 0.
+ *
+ * The check the panel's own intent asks for is the one that survives either
+ * case: NO BUTTON MAY RENDER AN EMPTY TABLE. So the assertions are (a) the
+ * panel filters its buttons by coverage at render time, (b) it says which
+ * sources it dropped rather than vanishing them, and (c) every source that IS
+ * offered clears the bar. Nothing about a publishing provider is loosened —
+ * a source with 200+ rows that stopped being offered would fail (c). */
+const offeredFields = FIELDS.filter(f => cov[f] > 0);
+ck('the panel FILTERS its buttons by coverage, so a source with no number on '
+   + 'this board cannot be offered as a button at all',
+  /const offered = PROJ_SOURCES\.filter\(s =>[\s\S]{0,180}typeof p\[s\.field\] === 'number'\)\)/.test(SRC),
+  null);
+ck('  and it NAMES the sources it dropped — a button that silently vanishes is '
+   + 'its own puzzle mid-draft',
+  /const absent = PROJ_SOURCES\.filter\(s => !offered\.includes\(s\)\)/.test(SRC)
+    && /no number on this board/.test(SRC), null);
+ck('  every source that IS offered clears 200 rows, so no offered button can '
+   + 'render a near-empty table',
+  offeredFields.length >= 3 && offeredFields.every(f => cov[f] > 200),
+  { offered: offeredFields, cov });
+ck('  CONTROL — at least one source is genuinely absent on this board, so the '
+   + 'filter above is doing work rather than passing vacuously. If every source '
+   + 'publishes again this flips, and THAT is when the filter is untested — '
+   + 'read it, do not delete it.',
+  offeredFields.length < FIELDS.length,
+  { declared: FIELDS.length, offered: offeredFields.length, cov });
 
 ck('CONTROL — coverage genuinely DIFFERS between sources, which is why the '
    + 'warning has to exist at all. If this ever fails, the sources have been '
    + 'homogenised and the warning should be re-examined, not deleted.',
   new Set(Object.values(cov)).size > 1, cov);
 
-console.log('\n%d checks, %d failed', 19, fails.length);
+console.log('\n%d checks, %d failed', 22, fails.length);
 if (fails.length) { console.log('FAILED'); process.exit(1); }

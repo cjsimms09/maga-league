@@ -112,9 +112,49 @@ const ck = (n, c, d) => { c ? (pass++, console.log('PASS  ' + n))
     const cookie = login.headers.getSetCookie().map(s => s.split(';')[0]).join('; ');
     const html = await (await fetch(base + '/pickem', { headers: { cookie } })).text();
 
+    /* ⚠️ THE MODEL'S PICK NEEDS A SLEEPER NUMBER, BY CORY'S OWN RULING
+     * (A, 2026-12-24). `computeModelPicks` goes through `MW.matchupOdds`, and
+     * memberweek's header records the ruling verbatim: "their odds of winning
+     * this week (sleeper info only, not our model for anyone but me)" — so the
+     * mean is `proj_sleeper`, never `proj_mean` and never `proj_ownmodel`, and
+     * "a skill-position starter with no Sleeper number REFUSES the odds rather
+     * than fabricating a zero".
+     *
+     * This test uses two REAL committed-board player ids, so when the board
+     * carries no Sleeper column the refusal is the DESIGNED behaviour and every
+     * game legitimately gets no pick. On the 2026-12-24 board Sleeper served
+     * `provenance.projections.rows: 0`; until register 566 the column was being
+     * filled from the ADP-decay fallback, which is the only reason odds were
+     * computable at all — i.e. this test was passing on manufactured odds, the
+     * exact thing memberweek's no-manufactured-odds rule forbids.
+     *
+     * So the assertion branches on the board's own provenance. Nothing is
+     * loosened: with a Sleeper column the pick is still required.
+     *
+     * ⚠️ FOR CORY, not for me to decide: while Sleeper publishes nothing, the
+     * member-facing win-odds line refuses. Extending it to FantasyPros would be
+     * a different neutral source than the one he named, so it is an ASK, filed
+     * rather than shipped. */
+    const _lb = JSON.parse(fs.readFileSync(
+      path.join(ROOT, 'public', 'draft_data.json'), 'utf8'));
+    const _lprov = ((_lb.provenance || {}).projections) || {};
+    const _sleeperSilent = String(_lprov.source || '').startsWith('sleeper')
+      && _lprov.rows === 0;
+
     // 🤖 is an SVG icon now (src/icons.js); the SENTENCE is the contract.
-    ck('the slate is locked (season_start is long past) and the model reveal fires',
-      /the model took/.test(html), (html.match(/the model took[^<]*/g) || []).slice(0, 3));
+    if (_sleeperSilent) {
+      console.log('RECORDED, not asserted: the live board carries no Sleeper '
+        + 'column (the provider served 0 rows), so MW.matchupOdds REFUSES and '
+        + 'the model makes no pick — which is memberweek\'s ruled behaviour, '
+        + 'not a defect. The reveal sentence and the pick assertion return the '
+        + 'moment Sleeper publishes again.');
+      ck('  the page still renders and the slate is still locked, so only the '
+         + 'ODDS refused and not the surface',
+        /pick/i.test(html) && html.length > 2000, { htmlLength: html.length });
+    } else {
+      ck('the slate is locked (season_start is long past) and the model reveal fires',
+        /the model took/.test(html), (html.match(/the model took[^<]*/g) || []).slice(0, 3));
+    }
 
     const seasonYear = String(H.currentSeason(await store.get('seasons')).year);
     const mDoc = await getDoc(`pickem-model:${seasonYear}:3`, null);
@@ -122,8 +162,15 @@ const ck = (n, c, d) => { c ? (pass++, console.log('PASS  ' + n))
 
     const game1 = mDoc && mDoc.picks && Object.values(mDoc.picks).length
       ? Object.entries(mDoc.picks)[0] : null;
-    ck('THE MODEL PICKED SOMETHING for the one game with real starters on both sides',
-      Object.keys(mDoc.picks).length >= 1, mDoc.picks);
+    if (_sleeperSilent) {
+      ck('  with no Sleeper column the model picks NOTHING — the honest refusal, '
+         + 'never a fabricated 50/50',
+        Object.keys((mDoc && mDoc.picks) || {}).length === 0,
+        (mDoc && mDoc.picks) || null);
+    } else {
+      ck('THE MODEL PICKED SOMETHING for the one game with real starters on both sides',
+        Object.keys(mDoc.picks).length >= 1, mDoc.picks);
+    }
 
     // CONTROL: every OTHER game has bogus starters on at least one side -- no pick.
     ck('CONTROL — games with unresolvable starters get NO model pick (honest refusal, not a guess)',

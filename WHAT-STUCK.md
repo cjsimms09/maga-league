@@ -81,6 +81,40 @@ message. **Do:** nothing. The daily GO now sweeps for this failure by itself,
 so work that reaches nobody shows up as a red line the next morning instead of
 sitting for three days. *(`stranded_work_sweep.py`; site review items 3, 6, 7)*
 
+### 12. A column on your board said "Sleeper" and was not Sleeper
+**Tested:** whether the Sleeper projection shown next to each player is really
+Sleeper's number. **Found:** it was not. Sleeper published NOTHING for this
+season's totals in December, and the board filled the column anyway — 519
+players carried a made-up number worked out from their draft position, wearing
+Sleeper's name. The site's member win-odds are built off that column.
+**Changed for you:** the board now leaves it blank when Sleeper has not
+published, and the blank is checked on every build. Your FantasyPros column was
+never affected and still covers 519 players. **Do:** nothing — but if the
+Sleeper column looks empty on the board right now, that is correct and honest,
+not broken. *(register 566)*
+
+### 13. The weekly projection is well-centred and blind to blow-ups — all 15 weeks
+**Tested:** whether our weekly number is biased high or low, or whether it is
+centred and just misses the big games. **Found:** centred, all season. The
+median miss never left ±0.61 points in any of the 15 weeks, while the average
+was below zero every single week — because the misses are lopsided: the bad
+weeks we miss by 8 to 11 points, the good weeks by 4 to 6. **Changed for you:**
+nothing yet, and that is deliberate — the obvious fix (add a constant) would
+make the typical week WORSE to chase a tail. The work is pointed at the tail
+instead. **Do:** treat our weekly number as a fair middle, not a ceiling. When
+a start matters, the props second opinion is the one that has been catching the
+blow-ups. *(register 563, ledger P373)*
+
+### 14. Our own projection still does not beat last year's per-game average
+**Tested:** a full season of player-weeks — does our draft-board projection beat
+simply using what the player averaged per game last year? **Found:** no, and the
+test was big enough to have seen it (3,419 player-weeks; a real effect of 1
+point would have shown and the measured effect was 0.07). **Changed for you:**
+the 2027 board's first job is now to beat that simple average, instead of
+aiming straight at Sleeper and FantasyPros. That is a lower bar on purpose —
+we have not earned the higher one. **Do:** nothing. It changes what we build
+next, not what you click. *(register 563, ledger P376)*
+
 ## ❌ DID NOT STICK — stop expecting these
 
 ### 6. The Vegas game-total tilt adds almost nothing on top of the prior

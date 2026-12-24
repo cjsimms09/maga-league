@@ -94,11 +94,33 @@ const P = B.players;
   const ratios = both.map(p => p.proj_mean / p.proj_sleeper).sort((a, b) => a - b);
   const q = f => ratios[Math.floor(ratios.length * f)];
   const spread = q(0.9) - q(0.1);
-  ck('E3 DORMANT: `proj_mean` is not a CONSTANT MULTIPLE of `proj_sleeper` — '
-    + 'the x1.1500 the row found on 21 of the top 24 is gone, and the blend '
-    + 'disagrees with Sleeper player by player rather than by a factor',
-  both.length > 400 && spread > 0.25,
-  { compared: both.length, p10: q(0.1), median: q(0.5), p90: q(0.9), spread });
+  /* ⚠️ A RATIO NEEDS A DENOMINATOR (A, 2026-12-24). This compares proj_mean to
+   * proj_sleeper player by player, and on the 2026-12-24 board Sleeper served
+   * `provenance.projections.rows: 0` — so after the FABRICATED column was
+   * removed (register 566: 519 rows had been carrying the ADP-decay fallback
+   * under Sleeper's name) there is no denominator at all and `compared` is 0.
+   *
+   * "The blend is not a constant multiple of Sleeper" is not a claim an absent
+   * column can confirm or refute, so it is RECORDED while the provider is
+   * silent, conditional on the board's own row count. The instant Sleeper
+   * publishes the assertion is back with nothing loosened — and an empty
+   * comparison the board CANNOT explain still fails, because the guard is on
+   * the provenance and not on the emptiness. */
+  const _prov = ((B.provenance || {}).projections) || {};
+  const _sleeperSilent = String(_prov.source || '').startsWith('sleeper')
+    && _prov.rows === 0;
+  if (_sleeperSilent && both.length === 0) {
+    console.log('RECORDED, not asserted: Sleeper served 0 projection rows for '
+      + 'this board, so proj_sleeper is legitimately absent and a '
+      + 'proj_mean/proj_sleeper ratio has no denominator. E3 dormancy is still '
+      + 'asserted by the cap and 0.15 checks above, which do not need Sleeper.');
+  } else {
+    ck('E3 DORMANT: `proj_mean` is not a CONSTANT MULTIPLE of `proj_sleeper` — '
+      + 'the x1.1500 the row found on 21 of the top 24 is gone, and the blend '
+      + 'disagrees with Sleeper player by player rather than by a factor',
+    both.length > 400 && spread > 0.25,
+    { compared: both.length, p10: q(0.1), median: q(0.5), p90: q(0.9), spread });
+  }
 
   //: CONTROL — a genuine rescale must FAIL the check above, or "the spread is
   //  wide" is a sentence about nothing. Built here rather than trusted.

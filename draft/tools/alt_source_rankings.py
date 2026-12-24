@@ -171,6 +171,33 @@ def apply_alt_sources(artifact: dict, cfg: dict) -> dict:
         computed = compute_for_source(players, cfg, field)
         n_covered = sum(1 for v in computed.values() if v["covered"])
         diag[key] = {"field": field, "covered": n_covered, "total": len(players)}
+        # ⚠️ A SOURCE THAT COVERS NOBODY GETS NO COLUMNS AT ALL (A, 2026-12-24).
+        #
+        # `compute_for_source` prices its shadow board with the source's number
+        # where it has one and falls back to the BLEND's `proj_mean` where it
+        # does not (line ~89). Per player that is a deliberate design: it lets
+        # the toggle rank a full board where one source is thin. But when a
+        # source covers ZERO players, every suffixed column it writes is the
+        # BLEND'S OWN NUMBERS WEARING THAT SOURCE'S NAME — `vorp_sleeper` equal
+        # to `vorp`, `tier_sleeper` equal to `tier`, for all 806 rows.
+        #
+        # That is register 566 one level downstream, and it was invisible until
+        # 566 was fixed: `proj_sleeper` had been fabricated from the ADP-decay
+        # fallback, so `covered` was true for 519 players and the shadow board
+        # had real-looking input. With the fabrication gone, Sleeper covers
+        # nobody and `test_constant_multiple_sweep` immediately flagged eight
+        # `_sleeper` fields as rescaled copies — correctly.
+        #
+        # `covered_<key>` was always written false, so the honesty existed one
+        # field over; anything reading `vorp_sleeper` without checking it got
+        # the blend. Absent is not zero and it is not another source's answer.
+        if n_covered == 0:
+            diag[key]["skipped"] = ("source covers 0 players: no suffixed "
+                                    "columns written, because every value would "
+                                    "be the blend's under this source's name")
+            for p in players:
+                p["covered_" + key] = False
+            continue
         for p in players:
             pid = str(p.get("player_id"))
             row = computed.get(pid)

@@ -89,7 +89,23 @@ function view(srcKey, pre) {
   return { pool: pool, top20: scored.slice(0, 20), top25: scored.slice(0, 25) };
 }
 
-const VIEWS = [{ key: null, label: 'Blend' }].concat(SB.SOURCES);
+/* ⚠️ A SOURCE THAT PUBLISHED NOTHING SCORES NOBODY, so its "survival shape" is
+ * an empty list and every shape assertion below is trivially false against it
+ * (A, 2026-12-24). The board's own provenance says whether the provider served
+ * rows; a view empty while the provider WAS publishing stays in VIEWS and still
+ * fails. Register 566 is why Sleeper's view is empty today. */
+const _prov = ((data.provenance || {}).projections) || {};
+const _providerServedNothing = k => k === 'sleeper'
+  && String(_prov.source || '').startsWith('sleeper') && _prov.rows === 0;
+
+const VIEWS = [{ key: null, label: 'Blend' }].concat(
+  SB.SOURCES.filter(s => {
+    if (!_providerServedNothing(s.key)) return true;
+    console.log('SKIPPED [' + s.label + '] — the provider served 0 projection '
+      + 'rows for this board, so there is no survival shape to check. The '
+      + 'assertions return the moment it publishes again.');
+    return false;
+  }));
 const onesie = r => r.pos === 'K' || r.pos === 'DEF';
 
 /* ⚠️ EVERY SOURCE IN THE BLEND MUST BE SELECTABLE, AND THIS IS DERIVED FROM

@@ -53,6 +53,7 @@ function ck(name, cond, detail) {
 }
 
 const { pinPreseason } = require('./_draft_window.js');
+const SV = require('./_source_views.js');
 const blend = JSON.parse(fs.readFileSync(path.join(PUB, 'draft_data.json'), 'utf8'));
 const load = k => {
   const p = path.join(PUB, 'board_' + k + '.json');
@@ -62,10 +63,26 @@ const SOURCES = ['ds', 'sleeper', 'own', 'fp'];
 const boards = {};
 SOURCES.forEach(k => { boards[k] = load(k); });
 
-ck('CONTROL — all four alternate boards exist, so everything below has '
-   + 'something to check (rule 3e)',
-  SOURCES.every(k => boards[k] && Array.isArray(boards[k].players) && boards[k].players.length),
-  SOURCES.map(k => ({ k, n: boards[k] ? (boards[k].players || []).length : null })));
+/* ⚠️ A SOURCE THAT PUBLISHED NOTHING HAS AN EMPTY VIEW, AND THAT IS NOT A
+ * BROKEN TOGGLE (A, 2026-12-24). "Does switching to this source move the board"
+ * is not a question an empty view can answer. `_source_views.js` partitions
+ * them from the BOARD'S OWN record of the provider's row count, and FAILS
+ * CLOSED: a view that is empty while the provider WAS publishing stays in the
+ * live set and still fails. See register 566 for why board_sleeper.json is
+ * empty today. */
+const PART = SV.liveViews(boards, blend);
+SV.reportSkipped(PART);
+const LIVE = SOURCES.filter(k => PART.live.includes(k));
+
+ck('CONTROL — every alternate board whose provider published has rows, so '
+   + 'everything below has something to check (rule 3e)',
+  LIVE.length >= 2 && LIVE.every(k => boards[k] && (boards[k].players || []).length),
+  { live: LIVE, skipped: PART.empty, unexplained: PART.unexplained,
+    n: SOURCES.map(k => ({ k, n: boards[k] ? (boards[k].players || []).length : null })) });
+
+ck('  and an EMPTY view is only tolerated when the board itself records the '
+   + 'provider serving zero rows — otherwise it is a lost view and stays red',
+  PART.unexplained.length === 0, PART.unexplained);
 
 const rankOf = (players, name) => {
   const p = players.find(x => x.name === name);
@@ -73,7 +90,7 @@ const rankOf = (players, name) => {
 };
 
 /* ── 1. THE TOGGLE GENUINELY RE-RANKS — the auditor's required test ─────────*/
-SOURCES.forEach(k => {
+LIVE.forEach(k => {
   const b = boards[k];
   if (!b) return;
   const common = b.players.filter(p => blend.players
@@ -128,7 +145,13 @@ const strictlyBetterOnSleeper = boards.sleeper ? boards.sleeper.players.filter(p
   const q = blendRankById.get(String(p.player_id));
   return q != null && p.overall_rank != null && p.overall_rank < q;
 }).length : 0;
-ck('CONTROL: the rank comparison below CAN come out strict — Sleeper ranks many '
+/* ⚠️ SCOPED WITH THE PIN IT CONTROLS. This is the rule-3e control FOR the Bowers
+ * pin below, and it reads the same `board_sleeper.json` — which is empty while
+ * Sleeper publishes nothing, so it cannot come out strict either. Scoping the
+ * pin and leaving its control asserting would be the worst of both: a red that
+ * says nothing, guarding a check that is not running. */
+pinPreseason(ck,
+  'CONTROL: the rank comparison below CAN come out strict — Sleeper ranks many '
    + 'players strictly better than the blend, so Bowers sitting at the floor is '
    + 'a fact about Bowers and not a broken comparison',
   strictlyBetterOnSleeper >= 50, { strictlyBetterOnSleeper });
