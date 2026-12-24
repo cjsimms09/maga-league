@@ -1054621,7 +1054621,6 @@
      "position": "QB"
     },
     "11604": {
-     "injury_status": "Questionable",
      "depth_chart_order": 1,
      "team": "LV",
      "years_exp": 2,
@@ -1055987,7 +1055986,7 @@
      "position": "TE"
     },
     "12765": {
-     "injury_status": "Questionable",
+     "injury_status": "Out",
      "depth_chart_order": 3,
      "team": "BUF",
      "years_exp": 1,
@@ -1056017,6 +1056016,7 @@
      "position": "TE"
     },
     "3048": {
+     "injury_status": "Questionable",
      "depth_chart_order": 4,
      "team": "NYG",
      "years_exp": 11,

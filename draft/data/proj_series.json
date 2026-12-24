@@ -3429466,7 +3429466,6 @@
     "11604": {
      "adp": 22.33,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "TE",
      "team": "LV",
      "years_exp": 2
@@ -3430278,7 +3430277,7 @@
     "12765": {
      "adp": 950.0,
      "depth_chart_order": 3,
-     "injury_status": "Questionable",
+     "injury_status": "Out",
      "position": "TE",
      "team": "BUF",
      "years_exp": 1
@@ -3430922,6 +3430921,7 @@
     "3048": {
      "adp": 950.0,
      "depth_chart_order": 4,
+     "injury_status": "Questionable",
      "position": "TE",
      "team": "NYG",
      "years_exp": 11
@@ -3439502,7 +3439502,6 @@
     "11604": {
      "adp": 22.33,
      "depth_chart_order": 1,
-     "injury_status": "Questionable",
      "position": "TE",
      "team": "LV",
      "years_exp": 2
@@ -3440319,7 +3440318,7 @@
     "12765": {
      "adp": 950.0,
      "depth_chart_order": 3,
-     "injury_status": "Questionable",
+     "injury_status": "Out",
      "position": "TE",
      "team": "BUF",
      "years_exp": 1
@@ -3441958,6 +3441957,7 @@
     "3048": {
      "adp": 950.0,
      "depth_chart_order": 4,
+     "injury_status": "Questionable",
      "position": "TE",
      "team": "NYG",
      "years_exp": 11
