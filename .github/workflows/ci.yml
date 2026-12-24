@@ -355,6 +355,23 @@ jobs:
             echo "🔴 THE TEST SUITE REWROTE COMMITTED FILES. Register 489."
             echo "$dirty"
             echo
+            # ⚠️ SAY WHAT CHANGED, NOT JUST THAT SOMETHING DID (A, 2026-12-24).
+            # This step named `draft/data/proj_series.json` on every run for
+            # weeks and never once said HOW it differed, so three separate
+            # attempts to reproduce it locally came back clean — every JS suite,
+            # every Python test file individually, the whole suite, both
+            # markers, the robot and the ratchet, all untouched — and the defect
+            # survived because the alarm could not be acted on. That is register
+            # 319's shape ("a notification that cannot distinguish two faults
+            # trains its reader to stop opening it") in the guard itself.
+            # A stat plus a bounded diff is two lines of YAML and turns a
+            # recurring mystery into a one-run diagnosis.
+            echo "── WHAT CHANGED ────────────────────────────────────────────"
+            git diff --stat -- draft/data draft/*.txt public/ || true
+            echo
+            git diff --unified=1 -- draft/data draft/*.txt public/ | head -120 || true
+            echo "── (diff truncated at 120 lines) ───────────────────────────"
+            echo
             echo "A builder's main() is writing during a test. Give it a"
             echo "write=False / --no-write path and point the test at it —"
             echo "do NOT gitignore the file, and do NOT commit the result."

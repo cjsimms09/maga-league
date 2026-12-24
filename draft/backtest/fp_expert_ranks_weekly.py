@@ -42,6 +42,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+#: ⚠️ AND THE PARENT, because `main()` imports `weekly_proj_snapshot` for
+#: `nfl_state()` and that module lives in `draft/`, one directory UP from this
+#: one. Only HERE was on the path, so every scheduled run of
+#: `fp-expert-ranks-weekly-capture.yml` died with
+#: `ModuleNotFoundError: No module named 'weekly_proj_snapshot'` the instant it
+#: reached main() — six consecutive failures to 2026-12-23, and the store those
+#: runs were meant to build is the artifact PREDICTION-LEDGER P145 has been
+#: BLOCKED ON for 99 days. The import is inside main() (egress, CI only), so no
+#: test that imports this module ever touched the broken line.
+sys.path.insert(0, str(HERE.parent))
 
 from fp_expert_ranks import parse  # noqa: E402  -- rule 11, not re-derived
 

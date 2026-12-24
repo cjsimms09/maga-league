@@ -53,6 +53,13 @@ ADVISORY = {
         "test added without one line of declaration stops the Tuesday wire "
         "seeing new players, which is the exact harm it exists to prevent. It "
         "is red in CI, where the author sees it the same minute.",
+    "draft/tests/test_no_test_reasons_about_now_from_a_literal.py":
+        "a property of the test suite's own authoring, not of the artifact: it "
+        "scans draft/tests for assertions whose verdict depends on the day they "
+        "run. No player row on the wire can be wrong because a new test mixed a "
+        "pinned date with the clock, and holding the Tuesday publish shut over "
+        "it would spend the alarm a real board defect needs - which is exactly "
+        "the harm the calendar assertions it hunts actually caused.",
     "draft/tests/test_ledger_triage.py":
         "the prediction ledger's own bookkeeping, not the artifact: it compares "
         "draft/tools/ledger_triage.py's view of which ledger rows are overdue "
