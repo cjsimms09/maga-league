@@ -24,10 +24,20 @@ about which was which.
 
   GRADEABLE   every repo path the row names resolves. Somebody can sit down and
               grade it today; the evidence is not the obstacle.
-  BLOCKED     the row names an artifact that does not exist. The row is honest
-              and the BUILD is missing — a different job, with a different
-              owner, and it should not sit in the same bucket as work that is
-              ready.
+  UNRESOLVED  a path the row names does not resolve. ⚠️ THIS IS NOT THE SAME
+              CLAIM AS "the artifact does not exist", and conflating the two
+              cost a correction on this tool's first day. P145 was reported
+              BLOCKED ON A BUILD because it writes its sources as the shorthand
+              `fp_expert_ranks_2023/24/25.json` — one string with slashes in it,
+              which the path pattern matched and nothing could resolve. All
+              three files exist, 1.2MB each, in draft/backtest/, and the row is
+              gradeable today. Meanwhile P298/P314/P316 cite
+              `draft/tools/lineup_vs_random.js`, which is genuinely absent and
+              appears to have been superseded by
+              `draft/backtest/start_sit_vs_random.py`. Same bucket, opposite
+              jobs: one needs its citation fixed, the others need a build or a
+              re-point. The tool says which pattern it saw and leaves the
+              judgement to a person.
   NO EVIDENCE the row names no file at all. ⚠️ This is the biggest category and
               it is a finding about the LEDGER, not about the rows: a prediction
               whose grade-by date arrives and whose text does not say where to
@@ -73,6 +83,11 @@ PATH_RE = re.compile(r"`([A-Za-z0-9_./-]+\.(?:py|js|json|jsonl|md|yml|yaml|sh))`
 #: `prediction_ledger_check.js` documents in its own header (`recheck **08-19**`
 #: — bold breaks the pattern), re-committed in a new file three months later.
 #: Anything that cannot be parsed is REPORTED, never skipped — see UNREADABLE.
+#: `name_2023/24/25.json` — a human shorthand for three files, not a path. It is
+#: the single commonest reason a citation fails to resolve, so it is named
+#: rather than silently lumped in with a missing build.
+SHORTHAND = re.compile(r"^[A-Za-z0-9_.-]+_\d{4}(?:/\d{2,4})+\.[a-z]+$")
+
 DATE_FULL = re.compile(r"^(\d{4})-(\d{2})-(\d{2})\b")
 DATE_MD = re.compile(r"^(\d{2})-(\d{2})\b")
 
@@ -151,12 +166,13 @@ def classify(row: dict, today: dt.date) -> dict | None:
     if not paths:
         cat = "NO EVIDENCE NAMED"
     elif missing:
-        cat = "BLOCKED ON A BUILD"
+        cat = "CITATION DOES NOT RESOLVE"
     else:
         cat = "GRADEABLE NOW"
     return {"pid": row["pid"], "owner": row["owner"], "grade_by": str(g),
             "days_overdue": (today - g).days, "category": cat,
-            "found": found, "missing": missing}
+            "found": found, "missing": missing,
+            "shorthand": [m for m in missing if SHORTHAND.match(m)]}
 
 
 def blind_fold_holders() -> dict:
@@ -184,8 +200,12 @@ def controls() -> list[str]:
     cases = [
         ("known-positive: a real path classifies GRADEABLE NOW",
          f"a claim about `{real}`", "GRADEABLE NOW"),
-        ("known-negative: a dead path classifies BLOCKED ON A BUILD",
-         "a claim about `draft/data/no_such_artifact_xyz.json`", "BLOCKED ON A BUILD"),
+        ("known-negative: a dead path classifies CITATION DOES NOT RESOLVE",
+         "a claim about `draft/data/no_such_artifact_xyz.json`",
+         "CITATION DOES NOT RESOLVE"),
+        ("known-negative: a shorthand citation is NOT called a missing build",
+         "a claim about `fp_expert_ranks_2023/24/25.json`",
+         "CITATION DOES NOT RESOLVE"),
         ("known-negative: no path at all is NOT gradeable",
          "a claim with no artifact named anywhere in it", "NO EVIDENCE NAMED"),
     ]
@@ -196,6 +216,14 @@ def controls() -> list[str]:
                         "status": "OPEN"}, today)
         if got is None or got["category"] != want:
             fails.append(f"{label} -> {got and got['category']!r}, wanted {want!r}")
+    #: and the shorthand must be LABELLED, not merely categorised
+    sh = classify({"pid": "Pshort", "body": "`fp_expert_ranks_2023/24/25.json`",
+                   "made": "2026-01-01", "owner": "control",
+                   "gradeby": "2026-01-02", "status": "OPEN"}, today)
+    if not (sh and sh.get("shorthand")):
+        fails.append("a `name_2023/24/25.json` shorthand was not flagged as one, "
+                     "so it would be reported as a missing build (it was, on "
+                     "this tool's first day, for P145)")
     # ⚠️ THE REGRESSION CONTROL: a date with prose after it must still parse.
     # This is the bug the first version of this file shipped with.
     for cell in ("**09-15** (first grade, then rolling)",
@@ -245,7 +273,7 @@ def main(argv=None) -> int:
                           "items": items, "blind_fold_holders": holders}, indent=1))
         return 0
 
-    CATS = ("GRADEABLE NOW", "BLOCKED ON A BUILD", "NO EVIDENCE NAMED",
+    CATS = ("GRADEABLE NOW", "CITATION DOES NOT RESOLVE", "NO EVIDENCE NAMED",
             "UNREADABLE DATE")
     buckets = {k: [r for r in items if r["category"] == k] for k in CATS}
     print("=" * 74)
@@ -261,8 +289,10 @@ def main(argv=None) -> int:
     for cat, note in (
         ("GRADEABLE NOW",
          "every artifact the row names is on disk. Pick from the top."),
-        ("BLOCKED ON A BUILD",
-         "the row is honest; the ARTIFACT is missing. A different job."),
+        ("CITATION DOES NOT RESOLVE",
+         "a cited path points nowhere. That is EITHER a missing build OR a "
+         "citation written as a shorthand / a name since superseded — check "
+         "which before treating it as work."),
         ("NO EVIDENCE NAMED",
          "the row names no file. Grading it means reading it by hand first — "
          "and a row that reaches its date without naming where to look is a "
@@ -282,8 +312,13 @@ def main(argv=None) -> int:
                       f"grade-by cell: {r['grade_by']!r}")
         else:
             for r in rs:
-                tail = (", ".join(r["found"][:3]) if cat == "GRADEABLE NOW"
-                        else "MISSING: " + ", ".join(r["missing"][:3]))
+                if cat == "GRADEABLE NOW":
+                    tail = ", ".join(r["found"][:3])
+                else:
+                    tail = "UNRESOLVED: " + ", ".join(r["missing"][:3])
+                    if r.get("shorthand"):
+                        tail += "  ← SHORTHAND, not a path: look for the "\
+                                "individual files before calling this blocked"
                 flag = ""
                 if r["pid"] in holders:
                     flag = f"   ⛔ HOLDS A BLIND FOLD: {'; '.join(holders[r['pid']])}"

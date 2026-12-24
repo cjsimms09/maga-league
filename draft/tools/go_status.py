@@ -259,11 +259,11 @@ def main():
     else:
         items = td["items"]
         ready = [i for i in items if i["category"] == "GRADEABLE NOW"]
-        blocked = [i for i in items if i["category"] == "BLOCKED ON A BUILD"]
+        blocked = [i for i in items if i["category"] == "CITATION DOES NOT RESOLVE"]
         noev = [i for i in items if i["category"] == "NO EVIDENCE NAMED"]
         bad = [i for i in items if i["category"] == "UNREADABLE DATE"]
-        print(f"   {len(ready)} gradeable now · {len(blocked)} blocked on a build · "
-              f"{len(noev)} name no artifact · {len(bad)} unreadable date")
+        print(f"   {len(ready)} gradeable now · {len(blocked)} citation does not "
+              f"resolve · {len(noev)} name no artifact · {len(bad)} unreadable date")
         for i in ready[:5]:
             print(f"   → {i['pid']:<6}{i['days_overdue']:>4}d  "
                   f"{i['owner'][:20]:<20} {', '.join(i['found'][:2])[:52]}")

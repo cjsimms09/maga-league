@@ -22,9 +22,28 @@ on:
         required: false
         default: false
         type: boolean
-  schedule:
-    # Thursday mornings UTC — pre-kickoff for the week's slate.
-    - cron: '0 11 * * 4'
+  # ⛔ SCHEDULE REMOVED 2026-12-24 — CORY'S STANDING RULING OF 2026-09-01,
+  # verbatim: "We don't need odds api remember!! ... We get free props from
+  # bovada, ball don't lie, etc!! Why can this never get fixed." The paid key
+  # is never renewed and nothing may spend on a timer again.
+  #
+  # THIS WORKFLOW WAS MISSED BY THAT CLEANUP. `weekly-props-fetch.yml` had its
+  # schedule stripped the same day the ruling landed; this one — the OTHER Odds
+  # API consumer, same dead credential — kept its Thursday cron and has failed
+  # with `HTTP Error 401: Unauthorized` on every firing since. Measured
+  # 2026-12-24: six consecutive failures, the most recent that morning. So for
+  # nearly four months a red run has appeared every Thursday for a key that was
+  # ruled dead on purpose, which is register 319's defect ("a notification that
+  # cannot distinguish two faults trains its reader to stop opening it") paid
+  # for weekly.
+  #
+  # Dispatch-only, matching weekly-props-fetch.yml's ruled treatment rather
+  # than deleting the file: the per-event route's mechanics are the record of
+  # how player props were reached, and the free writer (Underdog + Bovada,
+  # `free-props-writer.yml`) is what actually feeds the live arm. A dispatch
+  # will still 401 — that is the ruling working, not a defect to fix.
+  #
+  # The cron this replaced was: '0 11 * * 4' (Thursday 11:00 UTC).
 
 permissions:
   contents: write

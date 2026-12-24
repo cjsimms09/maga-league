@@ -160,15 +160,39 @@ console.log('     ADP 90-250 : ' + CENSUS.band_90_250.draftsharks_pct + '% Draft
 console.log('     ADP <= 200 : ' + CENSUS.top_200.draftsharks_pct + '% Draft Sharks per-player');
 console.log('     Register 119 described a board where this was ZERO.');
 
+/* ⚠️ A NULL RATIO IS A MEASUREMENT, NOT A MISSING VALUE — and until 2026-12-24
+ * printing one CRASHED this tool. `ratio` is `median_sigma / wire_sigma` and is
+ * deliberately null when `wire_sigma <= 0`; `difference` is 0 in that case,
+ * which is NON-null, so the `difference != null` filter keeps the row and the
+ * printer then called `.toFixed` on null. The tool died after its first line of
+ * output on every run, which is why `artifact-freshness.yml` has reported
+ * `ERROR ceiling_source_recheck` rather than a reading.
+ *
+ * AND THE STATE IT DIED ON IS THE WHOLE POINT OF THE TOOL. In the PRE-DS
+ * column, QB, K and DEF all carry median_sigma 0 AND wire_sigma 0: before Draft
+ * Sharks there was NO per-player ceiling dispersion at those positions at all.
+ * Register 119 "described a board where this was ZERO" — three of six positions
+ * are still exactly that in the pre-DS column, and the crash was hiding it.
+ * So a null prints as `n/a` with the reason stated under the table, never as a
+ * zero (which would read as "measured, and it is nothing"). */
+const fx = (v, d, w) => (v == null ? 'n/a'.padStart(w) : v.toFixed(d).padStart(w));
+
 [['PRE-DS cross-source column (119\'s own quantity, today\'s board)', PRE],
  ['SHIPPED column', NOW]].forEach(([label, rows]) => {
   console.log('\n  ' + label + '   ADP ' + BAND[0] + '-' + BAND[1]);
   console.log('     pos    n   med sigma     wire   DIFFERENCE      ratio       cv');
   rows.slice().sort((a, b) => b.difference - a.difference).forEach(r =>
     console.log('     ' + r.pos.padEnd(5) + String(r.n).padStart(3)
-      + r.median_sigma.toFixed(2).padStart(11) + r.wire_sigma.toFixed(2).padStart(9)
-      + ((r.difference >= 0 ? '+' : '') + r.difference.toFixed(1)).padStart(13)
-      + r.ratio.toFixed(3).padStart(11) + r.cv.toFixed(3).padStart(9)));
+      + fx(r.median_sigma, 2, 11) + fx(r.wire_sigma, 2, 9)
+      + (r.difference == null ? 'n/a'.padStart(13)
+         : ((r.difference >= 0 ? '+' : '') + r.difference.toFixed(1)).padStart(13))
+      + fx(r.ratio, 3, 11) + fx(r.cv, 3, 9)));
+  const flat = rows.filter(r => !(r.wire_sigma > 0)).map(r => r.pos);
+  if (flat.length) {
+    console.log('     n/a ratio at ' + flat.join(', ') + ': wire_sigma is 0, so '
+      + 'sigma/wire is undefined. That is this column carrying NO dispersion at '
+      + 'those positions, not a gap in the measurement.');
+  }
 });
 
 const rankBy = (rows, key) => rows.slice().sort((a, b) => b[key] - a[key]).map(r => r.pos);

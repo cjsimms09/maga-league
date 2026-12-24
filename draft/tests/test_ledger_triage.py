@@ -85,8 +85,9 @@ def test_THE_TWO_TOOLS_AGREE_ON_THE_SET_not_just_the_count(triage, gate_ids):
 def test_nothing_is_dropped_for_being_unparseable(triage):
     """An unreadable date must land in its own bucket, never vanish."""
     cats = {i["category"] for i in triage["items"]}
-    assert cats <= {"GRADEABLE NOW", "BLOCKED ON A BUILD", "NO EVIDENCE NAMED",
-                    "UNREADABLE DATE"}, f"unexpected category: {cats}"
+    assert cats <= {"GRADEABLE NOW", "CITATION DOES NOT RESOLVE",
+                    "NO EVIDENCE NAMED", "UNREADABLE DATE"}, \
+        f"unexpected category: {cats}"
 
 
 def test_a_gradeable_row_really_has_its_files(triage):
@@ -99,10 +100,27 @@ def test_a_gradeable_row_really_has_its_files(triage):
         assert not i["missing"], f"{i['pid']} is GRADEABLE NOW with missing: {i['missing']}"
 
 
-def test_a_blocked_row_really_is_missing_something(triage):
+def test_an_unresolved_row_really_has_an_unresolved_path(triage):
     for i in triage["items"]:
-        if i["category"] == "BLOCKED ON A BUILD":
-            assert i["missing"], f"{i['pid']} is BLOCKED with nothing missing"
+        if i["category"] == "CITATION DOES NOT RESOLVE":
+            assert i["missing"], f"{i['pid']} is UNRESOLVED with nothing missing"
+
+
+def test_A_SHORTHAND_IS_NOT_REPORTED_AS_A_MISSING_BUILD(triage):
+    """The correction this tool needed on its first day.
+
+    P145 cites `fp_expert_ranks_2023/24/25.json` — one string with slashes,
+    which the path pattern matches and nothing resolves. All three real files
+    exist (1.2MB each, draft/backtest/), so calling it "blocked on a build" sent
+    the reader looking for work that was already done. A shorthand must be
+    LABELLED as one so a person checks before treating it as a build.
+    """
+    for i in triage["items"]:
+        for m in i.get("shorthand", []):
+            assert i["category"] == "CITATION DOES NOT RESOLVE", (
+                f"{i['pid']} carries shorthand {m} but is categorised "
+                f"{i['category']} — the label must not imply a missing build"
+            )
 
 
 def test_KNOWN_NEGATIVE_the_date_with_prose_bug_would_be_caught(triage, gate_ids):
