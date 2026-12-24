@@ -94,6 +94,26 @@ jobs:
       - name: Survey breadth, cadence and the open backlog
         id: audit
         run: |
+          # ⚠️ `set +e` IS THE WHOLE FIX (2026-12-23). The comment forty lines
+          # down has said "`set -e` is NOT on, on purpose" since this file was
+          # written — and it was WRONG, because GitHub Actions runs every
+          # `run:` step under `bash -e` by default. Omitting -e from your own
+          # `set` line does not turn off the one the runner already set.
+          #
+          # So this step died at the FIRST reporting tool that exited non-zero
+          # — which is every week, because exiting non-zero IS how
+          # projection_breadth and prediction_ledger_check report — and never
+          # reached `echo "red=$RED" >> "$GITHUB_OUTPUT"`. The notify step is
+          # gated on that output, so THE ALARM COULD NEVER RING. It has been
+          # scheduled weekly, failed every week for at least a month, and has
+          # never once opened an issue. Meanwhile the learning loop went 44
+          # days without a new prediction, which is precisely what this job
+          # exists to shout about.
+          #
+          # Reproduced before fixing: running the step's own first tool under
+          # `bash -e` exits 1 and never reaches the next line; with `set +e` it
+          # reaches it and reports BREADTH=1.
+          set +e
           set -uo pipefail
           TODAY="$(date -u +%F)"
           OUT="$RUNNER_TEMP/loop-audit.md"
@@ -109,10 +129,11 @@ jobs:
             echo '```'
           } > "$OUT"
 
-          # ⚠️ `set -e` is NOT on, on purpose: both tools exit non-zero to REPORT
-          # a problem, and this job's job is to collect the report rather than to
-          # die on it. That distinction cost draft-night-sync.yml a whole dry run
-          # before anyone noticed (`bash -e` killed the retry loop mid-assignment).
+          # Both tools exit non-zero to REPORT a problem, and this job's job is
+          # to collect the report rather than die on it — which is what the
+          # `set +e` at the top of this step is for. (The same distinction cost
+          # draft-night-sync.yml a whole dry run: `bash -e` killed its retry
+          # loop mid-assignment.)
           node draft/tools/projection_breadth.js --today "$TODAY" >> "$OUT" 2>&1
           BREADTH=$?
           echo '```' >> "$OUT"

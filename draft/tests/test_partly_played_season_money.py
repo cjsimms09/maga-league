@@ -57,6 +57,52 @@ def _season(key):
     return MG.season_of(HIST, key)
 
 
+# ── A PART-PLAYED SEASON, BUILT RATHER THAN WAITED FOR ──────────────────────
+#
+# ⚠️ TWO TESTS BELOW USED TO PIN THE LITERAL "2026" AS "the in-progress
+# season", and on 2026-12-21 the 2026 regular season ENDED. One of them then
+# failed its own premise assertion — which it had the good sense to write out
+# in words ("update this test's premise") — and the other failed because the
+# Lab correctly started paying regular-season placement money. The product was
+# right; the fixture had an expiry date on it.
+#
+# That is the third calendar-pinned fixture in this repo in two days, and the
+# two blocked the NIGHTLY BOARD for four days running, because gate_triage
+# counts them BLOCKING. So this does not pick a different year to hardcode:
+# it TRUNCATES a real season's weeks, which makes a part-played season exist
+# on any date, in any year, forever.
+def _part_played(key="2026", through=8):
+    """A deep copy of the history with `key` cut off mid-regular-season.
+
+    Real schedule, real rosters, real scores — the later weeks simply have no
+    football in them yet.
+
+    ⚠️ THE WEEKS ARE ZEROED, NOT DELETED, and the difference is the whole
+    fixture. My first version removed the keys, and `money_grade` derives its
+    paying-week count from the weeks it can SEE —
+    `regular_season_is_over(s, len(rs_weeks) or 15)` — so an 8-week season
+    read as "all 8 paying weeks are played", the grader paid the full $375
+    placement prize, and I had a confident false finding that the Lab and the
+    site disagree.
+
+    Production never deletes a week. The season is scaffolded with all
+    eighteen from the day it opens and they fill in with scores (that
+    scaffolding is register 419's whole story). So the fixture scaffolds too:
+    same keys, same rosters, zero points after `through`."""
+    import copy
+    hist = copy.deepcopy(HIST)
+    for season in hist.get("seasons") or []:
+        if str(season.get("season")) != str(key):
+            continue
+        for w, entries in (season.get("weeks") or {}).items():
+            if int(w) <= through:
+                continue
+            for e in entries or []:
+                e["points"] = 0
+    return hist
+
+
+
 # ── the concept that was missing ────────────────────────────────────────────
 
 def test_the_three_states_are_distinguishable():
@@ -155,14 +201,34 @@ def test_THE_LAB_AND_THE_SITE_AGREE_ABOUT_WHEN_A_PRIZE_IS_DECIDED():
     """The live site's rule, restated here against the same store. `season_awards.js`
     pays reg_1/reg_2 only once every paying week is played; if the Lab ever pays
     earlier again, these two surfaces are describing different leagues."""
-    s26 = _season("2026")
+    hist = _part_played(through=8)
+    s = MG.season_of(hist, "2026")
     weeks_with_football = sum(
-        1 for w, e in (s26.get("weeks") or {}).items()
+        1 for w, e in (s.get("weeks") or {}).items()
         if int(w) <= 15 and [t for t in e if isinstance(t.get("points"), (int, float)) and t["points"] > 0])
-    assert weeks_with_football < 15, "2026 finished its regular season — update this test's premise"
-    assert not SP.regular_season_is_over(s26)
-    g = MG.grade_actual(HIST, PAY, "2026")
+    # CONTROL: the truncation really did leave football in it and really did
+    # stop short of the end. Without this, an empty season would satisfy every
+    # assertion below for the wrong reason.
+    assert 0 < weeks_with_football < 15, \
+        f"the part-played fixture is not part-played: {weeks_with_football} scored weeks"
+    assert not SP.regular_season_is_over(s)
+    g = MG.grade_actual(hist, PAY, "2026")
     assert sum(v["regular_season"] for v in g["per_roster"].values()) == 0.0
+
+
+def test_AND_ONCE_THE_REGULAR_SEASON_IS_OVER_THAT_MONEY_IS_PAID():
+    """The other side of the same gate, which nothing asserted before.
+
+    A rule that only ever refuses is indistinguishable from a rule that always
+    refuses — and the test above would still pass if `regular_season` were
+    hardcoded to zero. 2026's regular season really did end this month, so the
+    REAL store is now the positive case."""
+    s = _season("2026")
+    assert SP.regular_season_is_over(s), \
+        "2026's regular season is over — if this flips, the two arms swap"
+    g = MG.grade_actual(HIST, PAY, "2026")
+    paid = sum(v["regular_season"] for v in g["per_roster"].values())
+    assert paid > 0, "the regular season is over and no placement money was paid"
 
 
 # ── the settled seasons must not move ───────────────────────────────────────
@@ -178,7 +244,8 @@ def test_a_FINISHED_season_still_distributes_exactly_its_pot(key):
 
 
 def test_an_IN_PROGRESS_season_distributes_only_what_is_decided():
-    g = MG.grade_actual(HIST, PAY, "2026")
+    hist = _part_played(through=8)
+    g = MG.grade_actual(hist, PAY, "2026")
     pot = MG.season_pay(PAY, "2026")["total_pot"]
     weekly = sum(v["weekly_high"] for v in g["per_roster"].values())
     assert 0 <= g["distributed"] < pot

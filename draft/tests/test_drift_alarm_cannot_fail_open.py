@@ -106,5 +106,46 @@ def test_the_LIVE_drift_today_is_RED_when_history_is_available():
     assert (v["level"] == "red") == bool(served), (
         f"verdict {v['level']} disagrees with {len(served)} stranded "
         f"served/draft file(s): {served[:5]}")
+    # ⚠️ THIS USED TO ASSERT `"behind" in v["message"]` AND THAT WAS WRONG FROM
+    # THE DAY REGISTER 348 LANDED (fixed 2026-12-23). 348 deliberately split
+    # the red verdict into three messages so each says WHICH staleness
+    # happened — war-room CODE, board DATA, or other served files — and only
+    # the third one contains the word "behind". So this arm could only pass
+    # while no war-room or board file was ever stranded, and the moment one
+    # was (a change to public/js/draft/position_boards_view.js on 2026-12-22)
+    # it failed. gate_triage counts this file BLOCKING, so a test asserting
+    # the wrong word REFUSED THE NIGHTLY BOARD for four days running.
+    #
+    # The real contract is that the message NAMES the situation. Asserted per
+    # branch, which is strictly stronger than the single word was.
     if served:
-        assert "behind" in v["message"]
+        if v.get("code"):
+            assert "WAR ROOM" in v["message"] and "CODE" in v["message"], v["message"]
+        elif v.get("data"):
+            assert "OLDER BOARD" in v["message"], v["message"]
+        else:
+            assert "behind" in v["message"], v["message"]
+
+
+def test_EVERY_RED_MESSAGE_NAMES_WHICH_STALENESS_IT_IS():
+    """The arm above only exercises whichever branch today's drift happens to
+    hit — and on a shallow clone it skips entirely, which is how the wrong
+    assertion survived. All three branches, driven directly, no history
+    needed, with the OK case as the known negative."""
+    import deploy_drift as DD
+
+    cases = [
+        (["public/js/draft/position_boards_view.js"], "red", ["WAR ROOM", "CODE"]),
+        (["public/draft_data.json"], "red", ["OLDER BOARD"]),
+        (["public/css/style.css"], "red", ["behind"]),
+    ]
+    for changed, level, words in cases:
+        v = DD.assess(changed, "dep1234", "head5678", len(changed))
+        assert v["level"] == level, (changed, v["level"], v["message"])
+        for w in words:
+            assert w in v["message"], (changed, w, v["message"])
+
+    # KNOWN NEGATIVE: a docs-only drift is exactly what the deploy gate is for,
+    # and must NOT be red — otherwise every arm above passes for free.
+    ok = DD.assess(["README.md", "draft/backtest/notes.md"], "dep1234", "head5678", 2)
+    assert ok["level"] == "ok", ok["message"]
