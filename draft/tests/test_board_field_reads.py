@@ -22,6 +22,7 @@ Run: python3 -m pytest draft/tests/test_board_field_reads.py -q
 import sys
 from pathlib import Path
 
+import json
 import pytest
 
 HERE = Path(__file__).resolve().parent
@@ -125,4 +126,30 @@ def test_THE_PYTHON_MODULES_HAVE_NO_NEW_ORPHAN_FIELD():
                                  "has stopped seeing them" % got["checked"])
     found = {(str(Path(o["file"]).relative_to(ROOT)), o["field"])
              for o in got["orphans"]}
-    assert found <= KNOWN, "NEW orphan field read from a board row: %s" % (found - KNOWN)
+
+    #: ⚠️ A FIELD IS NOT AN ORPHAN WHEN ITS SOURCE SERVED NOTHING (A, 2026-12-24).
+    #: This is a rule about measurable board state, not a name added to KNOWN.
+    #:
+    #: `proj_sleeper` must only ever be stamped on a row Sleeper actually
+    #: projected — `attach_sleeper_column`'s docstring: "absent is not zero and
+    #: it is not a guess either". On the 2026-12-24 board Sleeper served
+    #: `provenance.projections.rows: 0`, and until that day a second stamp in the
+    #: FantasyPros block was filling the column from the ADP-decay fallback
+    #: anyway, so 519 rows carried a fabricated number under a source's name
+    #: (register 566). With that fixed the column is correctly EMPTY, and the
+    #: readers of it — build.py's own stamp and the correctness probe — became
+    #: "orphans" by this sweep's definition, refusing the board.
+    #:
+    #: Reading a field the provider did not serve this month is not the defect
+    #: this ratchet exists to catch (a consumer reading a name its author
+    #: believed in). The exemption is conditional on the board's OWN record of
+    #: the provider's row count, so the instant Sleeper publishes again the
+    #: field is populated and no exemption applies.
+    prov = json.loads(board.read_text()).get("provenance", {}).get("projections", {})
+    source_empty = (str(prov.get("source") or "").startswith("sleeper")
+                    and prov.get("rows") == 0)
+    if source_empty:
+        found = {f for f in found if f[1] != "proj_sleeper"}
+
+    assert found <= KNOWN, ("NEW orphan field read from a board row: %s"
+                            % (found - KNOWN))
