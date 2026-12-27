@@ -2179,6 +2179,18 @@
     "departures_tie_truncated": [],
     "departures_real_still_priced": [],
     "entrants": []
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-27",
+    "n_before": 519,
+    "n_after": 519,
+    "n_entrants": 0,
+    "n_departures": 0,
+    "departures_real": [],
+    "departures_tie_truncated": [],
+    "departures_real_still_priced": [],
+    "entrants": []
    }
   ],
   "sleeper": [
@@ -5974,6 +5986,18 @@
    {
     "from": "2026-12-25",
     "to": "2026-12-26",
+    "n_before": 700,
+    "n_after": 700,
+    "n_entrants": 0,
+    "n_departures": 0,
+    "departures_real": [],
+    "departures_tie_truncated": [],
+    "departures_real_still_priced": [],
+    "entrants": []
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-27",
     "n_before": 700,
     "n_after": 700,
     "n_entrants": 0,
@@ -12802,6 +12826,18 @@
    {
     "from": "2026-12-25",
     "to": "2026-12-26",
+    "n_before": 444,
+    "n_after": 444,
+    "n_entrants": 0,
+    "n_departures": 0,
+    "departures_real": [],
+    "departures_tie_truncated": [],
+    "departures_real_still_priced": [],
+    "entrants": []
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-27",
     "n_before": 444,
     "n_after": 444,
     "n_entrants": 0,
