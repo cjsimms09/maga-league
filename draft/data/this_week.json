@@ -1,6 +1,6 @@
 {
  "_rule": "THE ROSTER RULE: any statement about Cory's roster or matchup cites THIS file (fresh within 3 days) or live Sleeper \u2014 never an older artifact.",
- "generated_at": "2026-12-25T19:24:01+00:00",
+ "generated_at": "2026-12-27T17:29:16+00:00",
  "season": "2026",
  "week": 16,
  "cory": {
@@ -73,7 +73,7 @@
    "pos": "RB",
    "team": "CLE",
    "starter": false,
-   "injury": "Questionable",
+   "injury": null,
    "game": "at BAL (Sun)",
    "home": false,
    "kickoff_utc": "2026-12-27T18:00:00.000Z"
@@ -239,22 +239,22 @@
    "name": "Aaron Jones Sr.",
    "pos": "RB",
    "team": "MIN",
-   "starter": false,
+   "starter": true,
    "injury": null,
    "game": "vs WSH (Sun)",
    "home": true,
    "kickoff_utc": "2026-12-27T05:00:00.000Z"
   },
   {
-   "id": "5189",
-   "name": "Eddy Pineiro",
+   "id": "6083",
+   "name": "Matt Gay",
    "pos": "K",
-   "team": "SF",
+   "team": "LV",
    "starter": true,
    "injury": null,
-   "game": "at KC (Sun)",
-   "home": false,
-   "kickoff_utc": "2026-12-27T21:25:00.000Z"
+   "game": "vs TEN (Sun)",
+   "home": true,
+   "kickoff_utc": "2026-12-27T21:05:00.000Z"
   },
   {
    "id": "6790",
@@ -295,7 +295,7 @@
    "pos": "RB",
    "team": "NE",
    "starter": false,
-   "injury": "Questionable",
+   "injury": null,
    "game": "at NYJ (Sun)",
    "home": false,
    "kickoff_utc": "2026-12-27T18:00:00.000Z"
@@ -327,8 +327,8 @@
    "name": "Bijan Robinson",
    "pos": "RB",
    "team": "ATL",
-   "starter": true,
-   "injury": "Questionable",
+   "starter": false,
+   "injury": "Out",
    "game": "vs TB (Sun)",
    "home": true,
    "kickoff_utc": "2026-12-27T05:00:00.000Z"

@@ -1,6 +1,6 @@
 # THIS WEEK — coryjsimms, week 16 (2026)
 
-**Generated 2026-12-25T19:24:01+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
+**Generated 2026-12-27T17:29:16+00:00 from LIVE Sleeper. THE ROSTER RULE: any statement about
 Cory's roster or matchup cites this file (fresh within 3 days) or live
 Sleeper — a frozen seat plan or tournament artifact is never a source for
 who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
@@ -18,7 +18,7 @@ who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
 | S | Cam Little | K | JAX | at DAL (Sun) | 29.2 (-3.5) |  |
 | S | Matthew Golden | WR | GB | at CHI (Fri) | 22.5 (+3) |  |
 | S | Harold Fannin Jr. | TE | CLE | at BAL (Sun) | 19.2 (+3) |  |
-|   | Quinshon Judkins | RB | CLE | at BAL (Sun) | 19.2 (+3) | Questionable |
+|   | Quinshon Judkins | RB | CLE | at BAL (Sun) | 19.2 (+3) |  |
 |   | Davante Adams | WR | LAR | at SEA (Fri) | 17.8 (+3.5) | IR |
 |   | Jared Goff | QB | DET | vs NYG (Mon) | 28.0 (-6) |  |
 | S | Derrick Henry | RB | BAL | vs CLE (Sun) | 22.2 (-3) |  |
@@ -38,15 +38,15 @@ who he rosters TODAY.** (Cory, 08-31: sessions kept misstating his players.)
 |   | Shedeur Sanders | QB | CLE | at BAL (Sun) | 19.2 (+3) |  |
 | S | Dak Prescott | QB | DAL | vs JAX (Sun) | 25.8 (+3.5) |  |
 |   | Chris Godwin Jr. | WR | TB | at ATL (Sun) | 23.0 (-3) |  |
-|   | Aaron Jones Sr. | RB | MIN | vs WSH (Sun) | 25.0 (-7) |  |
-| S | Eddy Pineiro | K | SF | at KC (Sun) | 25.0 (-3) |  |
+| S | Aaron Jones Sr. | RB | MIN | vs WSH (Sun) | 25.0 (-7) |  |
+| S | Matt Gay | K | LV | vs TEN (Sun) | 27.2 (-3) |  |
 | S | D'Andre Swift | RB | CHI | vs GB (Fri) | 25.5 (-3) |  |
 |   | Nico Collins | WR | HOU | at PHI (Thu) | 21.2 (-6.5) |  |
 | S | Chuba Hubbard | RB | CAR | at PIT (Sun) | 23.0 (-3) |  |
-|   | Rhamondre Stevenson | RB | NE | at NYJ (Sun) | 19.5 (+2.5) | Questionable |
+|   | Rhamondre Stevenson | RB | NE | at NYJ (Sun) | 19.5 (+2.5) |  |
 | S | Trey McBride | TE | ARI | at NO (Sun) | 19.2 (+6.5) |  |
 | S | George Pickens | WR | DAL | vs JAX (Sun) | 25.8 (+3.5) |  |
-| S | Bijan Robinson | RB | ATL | vs TB (Sun) | 20.0 (+3) | Questionable |
+|   | Bijan Robinson | RB | ATL | vs TB (Sun) | 20.0 (+3) | Out |
 |   | CHI D/ST | DEF | CHI | vs GB (Fri) | 25.5 (-3) |  |
 | S | HOU D/ST | DEF | HOU | at PHI (Thu) | 21.2 (-6.5) |  |
 
