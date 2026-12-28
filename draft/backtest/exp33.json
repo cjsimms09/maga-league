@@ -42,7 +42,7 @@
               },
               "WR": {
                 "n": 172,
-                "mae": 46.64,
+                "mae": 46.65,
                 "rank_corr": 0.667,
                 "top_decile": {
                   "n": 172,
@@ -52,8 +52,8 @@
               },
               "TE": {
                 "n": 97,
-                "mae": 33.45,
-                "rank_corr": 0.611,
+                "mae": 33.44,
+                "rank_corr": 0.612,
                 "top_decile": {
                   "n": 97,
                   "k": 10,
@@ -126,7 +126,7 @@
               "TE": {
                 "n": 97,
                 "mae": 27.36,
-                "rank_corr": 0.684,
+                "rank_corr": 0.685,
                 "top_decile": {
                   "n": 97,
                   "k": 10,
@@ -271,7 +271,7 @@
           "our_blend": {
             "n": 455,
             "mae": 56.74,
-            "rank_corr": 0.603,
+            "rank_corr": 0.604,
             "top_decile": {
               "n": 455,
               "k": 46,
@@ -291,7 +291,7 @@
               "RB": {
                 "n": 112,
                 "mae": 59.98,
-                "rank_corr": 0.527,
+                "rank_corr": 0.526,
                 "top_decile": {
                   "n": 112,
                   "k": 11,
@@ -300,7 +300,7 @@
               },
               "WR": {
                 "n": 164,
-                "mae": 47.0,
+                "mae": 47.02,
                 "rank_corr": 0.753,
                 "top_decile": {
                   "n": 164,
@@ -310,8 +310,8 @@
               },
               "TE": {
                 "n": 91,
-                "mae": 33.6,
-                "rank_corr": 0.643,
+                "mae": 33.59,
+                "rank_corr": 0.645,
                 "top_decile": {
                   "n": 91,
                   "k": 9,
@@ -374,7 +374,7 @@
               "WR": {
                 "n": 164,
                 "mae": 37.47,
-                "rank_corr": 0.773,
+                "rank_corr": 0.774,
                 "top_decile": {
                   "n": 164,
                   "k": 16,
