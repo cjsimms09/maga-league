@@ -959,10 +959,10 @@
     }
   },
   "correlation_arm": {
-    "diff_mean": 0.091,
+    "diff_mean": 0.086,
     "diff_ci": [
-      0.014,
-      0.166
+      0.009,
+      0.161
     ],
     "verdict": "beat",
     "n_picks": 34

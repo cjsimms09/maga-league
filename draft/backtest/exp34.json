@@ -20,42 +20,42 @@
     "n_picks": 34,
     "rho_our_mean": 0.31,
     "rho_our_ci": [
-      0.197,
+      0.198,
       0.404
     ],
-    "rho_market_mean": 0.219,
+    "rho_market_mean": 0.225,
     "rho_market_ci": [
-      0.145,
-      0.284
+      0.152,
+      0.289
     ],
-    "diff_mean": 0.091,
+    "diff_mean": 0.086,
     "diff_ci": [
-      0.014,
-      0.166
+      0.009,
+      0.161
     ],
     "verdict": "beat"
   },
   "top5_set_value": {
     "n": 5,
     "picks": 33,
-    "our_mean": 265.725,
-    "market_mean": 169.696,
-    "delta_mean": 96.029,
+    "our_mean": 268.044,
+    "market_mean": 171.411,
+    "delta_mean": 96.633,
     "delta_ci": [
-      73.048,
-      118.076
+      73.936,
+      118.541
     ],
     "verdict": "beat"
   },
   "top10_set_value": {
     "n": 10,
     "picks": 30,
-    "our_mean": 230.629,
-    "market_mean": 165.66,
-    "delta_mean": 64.97,
+    "our_mean": 232.966,
+    "market_mean": 167.499,
+    "delta_mean": 65.467,
     "delta_ci": [
-      50.864,
-      78.852
+      51.486,
+      79.161
     ],
     "verdict": "beat"
   },
@@ -64,10 +64,10 @@
       "band": "value(<=0)",
       "n": 18,
       "hit_rate": 0.333,
-      "mean_delta": 24.096,
+      "mean_delta": 24.214,
       "ci": [
-        -2.789,
-        53.794
+        -2.168,
+        54.17
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -114,10 +114,10 @@
       "band": "<5",
       "n": 26,
       "hit_rate": 0.308,
-      "mean_delta": -17.026,
+      "mean_delta": -16.913,
       "ci": [
-        -53.325,
-        15.737
+        -53.326,
+        15.715
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -176,10 +176,10 @@
       "band": "r4-7",
       "n": 13,
       "hit_rate": 0.538,
-      "mean_delta": 10.908,
+      "mean_delta": 9.915,
       "ci": [
-        -1.071,
-        22.963
+        -1.929,
+        22.338
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -188,10 +188,10 @@
       "band": "r8-11",
       "n": 11,
       "hit_rate": 0.364,
-      "mean_delta": 10.635,
+      "mean_delta": 12.002,
       "ci": [
-        -30.264,
-        55.573
+        -29.771,
+        57.018
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -200,10 +200,10 @@
       "band": "r12+",
       "n": 7,
       "hit_rate": 0.0,
-      "mean_delta": -97.563,
+      "mean_delta": -97.449,
       "ci": [
-        -192.154,
-        -16.0
+        -191.926,
+        -15.886
       ],
       "verdict": "lost",
       "thin": true
@@ -226,10 +226,10 @@
       "band": "mid",
       "n": 16,
       "hit_rate": 0.312,
-      "mean_delta": -12.344,
+      "mean_delta": -13.15,
       "ci": [
-        -52.817,
-        23.456
+        -53.351,
+        22.655
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -238,10 +238,10 @@
       "band": "contested",
       "n": 14,
       "hit_rate": 0.429,
-      "mean_delta": -8.254,
+      "mean_delta": -7.123,
       "ci": [
-        -65.863,
-        41.589
+        -64.674,
+        42.419
       ],
       "verdict": "inconclusive",
       "thin": false
@@ -271,7 +271,7 @@
   },
   "caveats": [
     "pbp unavailable for [2025, 2026] (NameError); those seasons stay skipped",
-    "2026: nflverse realized unavailable (pbp rebuild refused by cross-validation on 2024 \u2014 the gate working); RECOVERED from the harvest (league_history players_points, season totals, 252 players; roster-gated so a mid-season drop is truncated).",
+    "2026: nflverse realized unavailable (pbp rebuild refused by cross-validation on 2024 \u2014 the gate working); RECOVERED from the harvest (league_history players_points, season totals, 257 players; roster-gated so a mid-season drop is truncated).",
     "2025: nflverse realized unavailable (pbp rebuild refused by cross-validation on 2024 \u2014 the gate working); RECOVERED from the harvest (league_history players_points, season totals, 254 players; roster-gated so a mid-season drop is truncated)."
   ],
   "decisions": [
@@ -281,10 +281,10 @@
       "pick_no": 33,
       "took": "10229",
       "took_proj": 140.96,
-      "took_realized": 86.8,
+      "took_realized": 88.5,
       "adp_best": "10229",
       "adp_best_proj": 140.96,
-      "adp_best_realized": 86.8,
+      "adp_best_realized": 88.5,
       "forgone_value": 0.0,
       "adp_distance": -10.8,
       "dispersion": 2.9,
@@ -297,12 +297,12 @@
       "round": 5,
       "pick_no": 48,
       "took": "2133",
-      "took_proj": 146.41,
+      "took_proj": 141.98,
       "took_realized": 87.0,
       "adp_best": "7543",
       "adp_best_proj": 100.74,
-      "adp_best_realized": 73.6,
-      "forgone_value": -45.67,
+      "adp_best_realized": 86.5,
+      "forgone_value": -41.24,
       "adp_distance": -14.1,
       "dispersion": 4.1,
       "crosses_cliff": null,
@@ -315,10 +315,10 @@
       "pick_no": 68,
       "took": "11620",
       "took_proj": 104.28,
-      "took_realized": 111.5,
+      "took_realized": 124.2,
       "adp_best": "11620",
       "adp_best_proj": 104.28,
-      "adp_best_realized": 111.5,
+      "adp_best_realized": 124.2,
       "forgone_value": 0.0,
       "adp_distance": -19.9,
       "dispersion": 5.1,
@@ -332,10 +332,10 @@
       "pick_no": 73,
       "took": "9487",
       "took_proj": 92.53,
-      "took_realized": 134.1,
+      "took_realized": 139.9,
       "adp_best": "9487",
       "adp_best_proj": 92.53,
-      "adp_best_realized": 134.1,
+      "adp_best_realized": 139.9,
       "forgone_value": 0.0,
       "adp_distance": -15.9,
       "dispersion": 7.6,
@@ -366,10 +366,10 @@
       "pick_no": 93,
       "took": "11560",
       "took_proj": 249.54,
-      "took_realized": 222.02,
+      "took_realized": 256.06,
       "adp_best": "421",
       "adp_best_proj": 215.82,
-      "adp_best_realized": 221.5,
+      "adp_best_realized": 240.5,
       "forgone_value": -33.72,
       "adp_distance": -3.7,
       "dispersion": 12.7,
@@ -383,10 +383,10 @@
       "pick_no": 128,
       "took": "9753",
       "took_proj": 135.26,
-      "took_realized": 72.8,
+      "took_realized": 80.0,
       "adp_best": "12501",
       "adp_best_proj": null,
-      "adp_best_realized": 184.8,
+      "adp_best_realized": 191.2,
       "forgone_value": null,
       "adp_distance": 4.4,
       "dispersion": 15.2,
@@ -572,9 +572,9 @@
       "took_proj": 116.62,
       "took_realized": 230.8,
       "adp_best": "2133",
-      "adp_best_proj": 139.52,
+      "adp_best_proj": 135.29,
       "adp_best_realized": 198.8,
-      "forgone_value": 22.9,
+      "forgone_value": 18.67,
       "adp_distance": -9.9,
       "dispersion": 3.0,
       "crosses_cliff": null,
@@ -705,7 +705,7 @@
       "round": 3,
       "pick_no": 26,
       "took": "2133",
-      "took_proj": 165.82,
+      "took_proj": 160.79,
       "took_realized": 213.9,
       "adp_best": "9509",
       "adp_best_proj": null,
