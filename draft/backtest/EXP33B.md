@@ -6,10 +6,10 @@ grader). Pre-registered: if naive wins, REPLACE the input; ships nothing (gate f
 
 ## RANKING (mean per-pick rho with realized)
 
-- blend 0.315 · naive 0.286 · market/ADP 0.198 (n=50 picks)
-- **naive − blend: -0.029 CI [-0.077, 0.012] → inconclusive**
-- naive − market: 0.088 CI [-0.007, 0.178] → inconclusive
-- blend − market: 0.117 CI [0.045, 0.19] → positive
+- blend 0.324 · naive 0.29 · market/ADP 0.203 (n=50 picks)
+- **naive − blend: -0.034 CI [-0.081, 0.007] → inconclusive**
+- naive − market: 0.087 CI [-0.009, 0.176] → inconclusive
+- blend − market: 0.121 CI [0.048, 0.194] → positive
 
 ## DOLLARS (value-greedy roster per source)
 
