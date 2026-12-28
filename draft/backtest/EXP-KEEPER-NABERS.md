@@ -38,9 +38,9 @@ _surplus = Σ keeper VORP − Σ cost of the first k picks (103.91+62.08+36.2)_
 | slate | E[$] | vs current (95% CI) | RB kept | RB drafted (mean, VORP) |
 |---|---|---|---|---|
 | Chase+Henry+Walker | 836 | — (control) | 2 | 2.33 @ -65.5 |
-| Chase+Nabers+Walker | 745 | -90.1 [-115.75, -66.12] | 1 | 3.36 @ -63.1 |
-| Chase+Henry+Nabers | 744 | -91.1 [-116.62, -67.5] | 1 | 3.36 @ -63.1 |
-| Chase+Henry | 674 | -161.6 [-195.25, -130.25] | 1 | 3.1 @ -61.9 |
+| Chase+Nabers+Walker | 744 | -92.2 [-118.38, -68.25] | 1 | 3.36 @ -63.1 |
+| Chase+Henry+Nabers | 743 | -93.2 [-119.25, -69.25] | 1 | 3.36 @ -63.1 |
+| Chase+Henry | 674 | -162.1 [-195.75, -130.75] | 1 | 3.1 @ -61.9 |
 
 ## The bias flag (Cory's hypothesis, applied to THIS decision)
 

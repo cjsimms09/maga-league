@@ -251,7 +251,7 @@
           "Henry",
           "Walker"
         ],
-        "mean_dollars": 835.5,
+        "mean_dollars": 836.0,
         "vs_current": {
           "mean": 0.0,
           "ci95": [
@@ -278,12 +278,12 @@
           "Nabers",
           "Walker"
         ],
-        "mean_dollars": 745.38,
+        "mean_dollars": 743.75,
         "vs_current": {
-          "mean": -90.12,
+          "mean": -92.25,
           "ci95": [
-            -115.75,
-            -66.12
+            -118.38,
+            -68.25
           ],
           "beats": false
         },
@@ -305,12 +305,12 @@
           "Henry",
           "Nabers"
         ],
-        "mean_dollars": 744.38,
+        "mean_dollars": 742.75,
         "vs_current": {
-          "mean": -91.12,
+          "mean": -93.25,
           "ci95": [
-            -116.62,
-            -67.5
+            -119.25,
+            -69.25
           ],
           "beats": false
         },
@@ -333,10 +333,10 @@
         ],
         "mean_dollars": 673.88,
         "vs_current": {
-          "mean": -161.62,
+          "mean": -162.12,
           "ci95": [
-            -195.25,
-            -130.25
+            -195.75,
+            -130.75
           ],
           "beats": false
         },
