@@ -19,11 +19,11 @@
         "thin": false,
         "mean_residual": -3.32,
         "ci95": [
-          -54.12,
-          49.21
+          -54.88,
+          52.36
         ],
         "beats_market": false,
-        "p": 0.898,
+        "p": 0.911,
         "fdr_survive": false
       },
       "WR": {
@@ -31,11 +31,11 @@
         "thin": false,
         "mean_residual": 2.91,
         "ci95": [
-          -23.42,
-          30.58
+          -23.05,
+          29.4
         ],
         "beats_market": false,
-        "p": 0.813,
+        "p": 0.852,
         "fdr_survive": false
       },
       "TE": {
@@ -60,11 +60,11 @@
         "thin": false,
         "mean_residual": 7.25,
         "ci95": [
-          -43.28,
-          60.2
+          -41.51,
+          60.26
         ],
         "beats_market": false,
-        "p": 0.833,
+        "p": 0.825,
         "fdr_survive": false
       },
       "RB": {
@@ -72,11 +72,11 @@
         "thin": false,
         "mean_residual": 10.87,
         "ci95": [
-          -11.28,
-          32.81
+          -11.25,
+          32.66
         ],
         "beats_market": false,
-        "p": 0.328,
+        "p": 0.347,
         "fdr_survive": false
       },
       "WR": {
@@ -84,11 +84,11 @@
         "thin": false,
         "mean_residual": 1.2,
         "ci95": [
-          -18.44,
-          20.15
+          -19.81,
+          20.39
         ],
         "beats_market": false,
-        "p": 0.871,
+        "p": 0.906,
         "fdr_survive": false
       },
       "TE": {
@@ -96,11 +96,11 @@
         "thin": false,
         "mean_residual": -4.64,
         "ci95": [
-          -24.12,
-          14.36
+          -24.25,
+          14.8
         ],
         "beats_market": false,
-        "p": 0.668,
+        "p": 0.648,
         "fdr_survive": false
       },
       "K": {
@@ -125,11 +125,11 @@
         "thin": false,
         "mean_residual": 1.61,
         "ci95": [
-          -23.27,
-          25.59
+          -24.04,
+          25.09
         ],
         "beats_market": false,
-        "p": 0.894,
+        "p": 0.879,
         "fdr_survive": false
       },
       "WR": {
@@ -166,11 +166,11 @@
         "thin": false,
         "mean_residual": -10.9,
         "ci95": [
-          -97.12,
-          68.53
+          -90.7,
+          64.62
         ],
         "beats_market": false,
-        "p": 0.796,
+        "p": 0.808,
         "fdr_survive": false
       },
       "RB": {
@@ -178,11 +178,11 @@
         "thin": false,
         "mean_residual": -22.8,
         "ci95": [
-          -50.77,
-          7.42
+          -50.44,
+          7.84
         ],
         "beats_market": false,
-        "p": 0.148,
+        "p": 0.15,
         "fdr_survive": false
       },
       "WR": {
@@ -190,11 +190,11 @@
         "thin": false,
         "mean_residual": -2.75,
         "ci95": [
-          -23.58,
-          21.63
+          -24.33,
+          20.28
         ],
         "beats_market": false,
-        "p": 0.808,
+        "p": 0.773,
         "fdr_survive": false
       },
       "TE": {
@@ -220,11 +220,11 @@
       "thin": false,
       "mean_residual": 6.55,
       "ci95": [
-        -16.38,
-        31.03
+        -16.66,
+        32.28
       ],
       "beats_market": false,
-      "p": 0.634,
+      "p": 0.651,
       "fdr_survive": false
     },
     "fell": {
@@ -232,11 +232,11 @@
       "thin": false,
       "mean_residual": -3.13,
       "ci95": [
-        -28.7,
-        21.73
+        -29.69,
+        22.24
       ],
       "beats_market": false,
-      "p": 0.813,
+      "p": 0.779,
       "fdr_survive": false
     },
     "at_market": {
@@ -244,11 +244,11 @@
       "thin": false,
       "mean_residual": 4.47,
       "ci95": [
-        -9.71,
-        19.74
+        -9.87,
+        20.3
       ],
       "beats_market": false,
-      "p": 0.556,
+      "p": 0.593,
       "fdr_survive": false
     },
     "reached": {
@@ -256,11 +256,11 @@
       "thin": false,
       "mean_residual": -6.88,
       "ci95": [
-        -25.42,
-        11.56
+        -25.05,
+        11.46
       ],
       "beats_market": false,
-      "p": 0.444,
+      "p": 0.463,
       "fdr_survive": false
     },
     "big_reach": {
@@ -268,11 +268,11 @@
       "thin": false,
       "mean_residual": 4.01,
       "ci95": [
-        -17.86,
-        26.32
+        -17.64,
+        26.52
       ],
       "beats_market": false,
-      "p": 0.706,
+      "p": 0.741,
       "fdr_survive": false
     }
   },
@@ -288,11 +288,11 @@
         "thin": false,
         "mean_residual": 16.2,
         "ci95": [
-          -16.59,
-          50.51
+          -16.43,
+          49.58
         ],
         "beats_market": false,
-        "p": 0.323,
+        "p": 0.335,
         "fdr_survive": false
       },
       "at_market": {
@@ -300,11 +300,11 @@
         "thin": false,
         "mean_residual": 3.46,
         "ci95": [
-          -20.84,
-          30.12
+          -22.02,
+          30.29
         ],
         "beats_market": false,
-        "p": 0.77,
+        "p": 0.803,
         "fdr_survive": false
       },
       "reached": {
@@ -312,11 +312,11 @@
         "thin": false,
         "mean_residual": -3.57,
         "ci95": [
-          -36.15,
-          27.0
+          -35.39,
+          25.49
         ],
         "beats_market": false,
-        "p": 0.836,
+        "p": 0.846,
         "fdr_survive": false
       },
       "big_reach": {
@@ -324,11 +324,11 @@
         "thin": false,
         "mean_residual": -33.03,
         "ci95": [
-          -65.86,
-          1.87
+          -66.26,
+          1.88
         ],
         "beats_market": false,
-        "p": 0.063,
+        "p": 0.064,
         "fdr_survive": false
       }
     },
@@ -343,11 +343,11 @@
         "thin": false,
         "mean_residual": -3.08,
         "ci95": [
-          -42.36,
-          35.92
+          -42.59,
+          34.9
         ],
         "beats_market": false,
-        "p": 0.871,
+        "p": 0.866,
         "fdr_survive": false
       },
       "at_market": {
@@ -355,11 +355,11 @@
         "thin": false,
         "mean_residual": 2.47,
         "ci95": [
-          -18.32,
-          23.34
+          -18.55,
+          23.93
         ],
         "beats_market": false,
-        "p": 0.834,
+        "p": 0.802,
         "fdr_survive": false
       },
       "reached": {
@@ -367,11 +367,11 @@
         "thin": false,
         "mean_residual": -8.35,
         "ci95": [
-          -26.47,
-          10.52
+          -26.43,
+          11.26
         ],
         "beats_market": false,
-        "p": 0.409,
+        "p": 0.389,
         "fdr_survive": false
       },
       "big_reach": {
@@ -420,11 +420,11 @@
         "thin": false,
         "mean_residual": 39.81,
         "ci95": [
-          -21.48,
-          96.31
+          -16.88,
+          97.16
         ],
         "beats_market": false,
-        "p": 0.198,
+        "p": 0.172,
         "fdr_survive": false
       }
     },
@@ -434,11 +434,11 @@
         "thin": false,
         "mean_residual": 0.16,
         "ci95": [
-          -23.06,
-          25.01
+          -25.12,
+          22.89
         ],
         "beats_market": false,
-        "p": 1.0,
+        "p": 0.971,
         "fdr_survive": false
       },
       "fell": {
@@ -476,11 +476,11 @@
       "thin": false,
       "mean_residual": -1.08,
       "ci95": [
-        -34.23,
-        27.8
+        -34.85,
+        28.74
       ],
       "beats_market": false,
-      "p": 0.984,
+      "p": 0.99,
       "owner": "B8T3S",
       "fdr_survive": false
     },
@@ -489,11 +489,11 @@
       "thin": false,
       "mean_residual": -12.92,
       "ci95": [
-        -45.07,
-        14.83
+        -42.94,
+        17.62
       ],
       "beats_market": false,
-      "p": 0.383,
+      "p": 0.399,
       "owner": "Jreis",
       "fdr_survive": false
     },
@@ -502,11 +502,11 @@
       "thin": false,
       "mean_residual": 18.84,
       "ci95": [
-        -8.49,
-        47.03
+        -6.95,
+        50.49
       ],
       "beats_market": false,
-      "p": 0.18,
+      "p": 0.192,
       "owner": "MarianSaar",
       "fdr_survive": false
     },
@@ -515,11 +515,11 @@
       "thin": false,
       "mean_residual": -23.92,
       "ci95": [
-        -40.92,
-        -7.57
+        -41.41,
+        -8.32
       ],
       "beats_market": false,
-      "p": 0.003,
+      "p": 0.001,
       "owner": "Richard2121",
       "fdr_survive": true
     },
@@ -528,11 +528,11 @@
       "thin": false,
       "mean_residual": 2.81,
       "ci95": [
-        -28.7,
-        35.47
+        -29.09,
+        34.11
       ],
       "beats_market": false,
-      "p": 0.867,
+      "p": 0.884,
       "owner": "Sadbru",
       "fdr_survive": false
     },
@@ -541,11 +541,11 @@
       "thin": false,
       "mean_residual": -2.27,
       "ci95": [
-        -33.74,
-        27.66
+        -34.72,
+        27.04
       ],
       "beats_market": false,
-      "p": 0.957,
+      "p": 0.94,
       "owner": "Schmelley",
       "fdr_survive": false
     },
@@ -554,11 +554,11 @@
       "thin": false,
       "mean_residual": -24.29,
       "ci95": [
-        -51.43,
-        2.79
+        -52.8,
+        1.59
       ],
       "beats_market": false,
-      "p": 0.071,
+      "p": 0.065,
       "owner": "cashworth",
       "fdr_survive": false
     },
@@ -567,11 +567,11 @@
       "thin": false,
       "mean_residual": 18.88,
       "ci95": [
-        -7.71,
-        44.29
+        -6.06,
+        45.4
       ],
       "beats_market": false,
-      "p": 0.152,
+      "p": 0.159,
       "owner": "coryjsimms",
       "fdr_survive": false
     },
@@ -580,11 +580,11 @@
       "thin": false,
       "mean_residual": 7.54,
       "ci95": [
-        -18.34,
-        33.84
+        -19.11,
+        34.62
       ],
       "beats_market": false,
-      "p": 0.558,
+      "p": 0.551,
       "owner": "ds7mmet",
       "fdr_survive": false
     },
@@ -593,11 +593,11 @@
       "thin": false,
       "mean_residual": 16.12,
       "ci95": [
-        -15.35,
-        49.12
+        -16.97,
+        46.92
       ],
       "beats_market": false,
-      "p": 0.281,
+      "p": 0.318,
       "owner": "mhagen",
       "fdr_survive": false
     }
@@ -608,22 +608,22 @@
       "thin": false,
       "mean_residual": 0.3,
       "ci95": [
-        -25.87,
-        24.06
+        -26.29,
+        24.07
       ],
       "beats_market": false,
-      "p": 0.979
+      "p": 0.995
     },
     "WR": {
       "n": 36,
       "thin": false,
       "mean_residual": -6.6,
       "ci95": [
-        -23.32,
-        10.63
+        -22.33,
+        10.83
       ],
       "beats_market": false,
-      "p": 0.436
+      "p": 0.438
     },
     "window": [
       51,
