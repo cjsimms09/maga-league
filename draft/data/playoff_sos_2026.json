@@ -4,7 +4,7 @@
  "provenance": {
   "method": "For each 2025 player-week in the component store, fantasy points under the league's own scoring table (public/draft_data.json league.scoring) are credited AGAINST that week's opponent defense, derived from the vegas store's complete 2025 pairings (272 games; the component store carries team but not opponent). Per-game = total / games the defense actually played. A team's playoff softness at a position = mean of its 2026 week-15/16/17 opponents' per-game allowed; rank 1 = softest, ties broken by team code A-Z. Team codes normalized through adp.TEAM_ALIASES (board vocabulary, LA->LAR).",
   "sources": {
-   "board": "public/draft_data.json (built_at 2026-12-27T18:35:49Z)",
+   "board": "public/draft_data.json (built_at 2026-12-28T19:03:51Z)",
    "components": "draft/backtest/component_stats_2025.json (fetched 2026-08-18)",
    "pairings": "draft/backtest/vegas_lines_2021_2026.json (fetched 2026-12-22)",
    "schedule": "draft/data/playoff_sched_2026.json (fetched 2026-08-16)"
@@ -28,8 +28,8 @@
     17
    ]
   },
-  "players_ranked": 573,
-  "players_absent": 90
+  "players_ranked": 574,
+  "players_absent": 89
  },
  "defense_allowed_2025": {
   "ARI": {
@@ -5907,6 +5907,23 @@
    },
    "avg_allowed_per_game": 11.39,
    "softness_rank": 8
+  },
+  "7049": {
+   "name": "Jauan Jennings",
+   "position": "WR",
+   "team": "WAS",
+   "opponents": {
+    "15": "ATL",
+    "16": "MIN",
+    "17": "JAX"
+   },
+   "opp_allowed_per_game": {
+    "15": 27.72,
+    "16": 19.34,
+    "17": 25.06
+   },
+   "avg_allowed_per_game": 24.04,
+   "softness_rank": 22
   },
   "9482": {
    "name": "Michael Mayer",
@@ -13203,12 +13220,6 @@
   }
  },
  "players_absent": {
-  "7049": {
-   "name": "Jauan Jennings",
-   "position": "WR",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
   "96": {
    "name": "Aaron Rodgers",
    "position": "QB",
