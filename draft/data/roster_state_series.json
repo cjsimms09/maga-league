@@ -1083081,6 +1083081,7 @@
      "position": "WR"
     },
     "11624": {
+     "injury_status": "Questionable",
      "depth_chart_order": 3,
      "team": "KC",
      "years_exp": 2,
@@ -1083383,7 +1083384,7 @@
      "position": "TE"
     },
     "13400": {
-     "team": "MIA",
+     "team": "FA",
      "years_exp": 0,
      "adp": 950.0,
      "position": "TE"
@@ -1085283,7 +1085284,7 @@
      "position": "WR"
     },
     "13904": {
-     "team": "SEA",
+     "team": "FA",
      "years_exp": 0,
      "adp": 950.0,
      "position": "WR"

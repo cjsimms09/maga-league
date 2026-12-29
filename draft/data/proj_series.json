@@ -3603628,6 +3603628,7 @@
     "11624": {
      "adp": 149.0,
      "depth_chart_order": 3,
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "KC",
      "years_exp": 2
@@ -3604785,7 +3604786,7 @@
     "13400": {
      "adp": 950.0,
      "position": "TE",
-     "team": "MIA",
+     "team": "FA",
      "years_exp": 0
     },
     "13402": {
@@ -3613684,6 +3613685,7 @@
     "11624": {
      "adp": 149.0,
      "depth_chart_order": 3,
+     "injury_status": "Questionable",
      "position": "WR",
      "team": "KC",
      "years_exp": 2
@@ -3615115,7 +3615117,7 @@
     "13400": {
      "adp": 950.0,
      "position": "TE",
-     "team": "MIA",
+     "team": "FA",
      "years_exp": 0
     },
     "13401": {
@@ -3615780,7 +3615782,7 @@
     "13904": {
      "adp": 950.0,
      "position": "WR",
-     "team": "SEA",
+     "team": "FA",
      "years_exp": 0
     },
     "13905": {
