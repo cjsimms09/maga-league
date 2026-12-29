@@ -3,15 +3,15 @@
  "_what": "Decision-null grading of the draft pick: season points delivered vs a random AVAILABLE player at that pick.",
  "_supersedes": "the engine-minus-owner comparison in engine_seat_replay.json / replay_league_table.json, whose estimand carries no null (GRADING-POLICY).",
  "n_picks": 452,
- "mean_percentile": 0.8583,
+ "mean_percentile": 0.8575,
  "null_95": [
   0.4734,
   0.5266
  ],
  "controls": {
-  "random_available": 0.5044,
+  "random_available": 0.4999,
   "best_available": 0.999,
-  "known_negative_band_half_width": 0.009,
+  "known_negative_band_half_width": 0.008,
   "band_derived_from_n": 452
  },
  "seasons_without_points_store": [],
@@ -21,105 +21,105 @@
  "by_owner": {
   "ds7mmet": {
    "n": 46,
-   "mean_pct": 0.8315
+   "mean_pct": 0.8255
   },
   "Sadbru": {
    "n": 48,
-   "mean_pct": 0.8548
+   "mean_pct": 0.8536
   },
   "cashworth": {
    "n": 46,
-   "mean_pct": 0.8083
+   "mean_pct": 0.8103
   },
   "Jreis": {
    "n": 49,
-   "mean_pct": 0.8558
+   "mean_pct": 0.857
   },
   "Richard2121": {
    "n": 43,
-   "mean_pct": 0.8713
+   "mean_pct": 0.871
   },
   "coryjsimms": {
    "n": 45,
-   "mean_pct": 0.8685
+   "mean_pct": 0.8731
   },
   "MarianSaar": {
    "n": 44,
-   "mean_pct": 0.8859
+   "mean_pct": 0.8823
   },
   "Schmelley": {
    "n": 44,
-   "mean_pct": 0.8894
+   "mean_pct": 0.8882
   },
   "B8T3S": {
    "n": 44,
-   "mean_pct": 0.8557
+   "mean_pct": 0.8509
   },
   "mhagen": {
    "n": 43,
-   "mean_pct": 0.8662
+   "mean_pct": 0.8678
   }
  },
  "by_round": {
   "1": {
    "n": 13,
-   "mean_pct": 0.9043
+   "mean_pct": 0.9069
   },
   "2": {
    "n": 17,
-   "mean_pct": 0.9014
+   "mean_pct": 0.9073
   },
   "3": {
    "n": 24,
-   "mean_pct": 0.8611
+   "mean_pct": 0.8606
   },
   "4": {
    "n": 40,
-   "mean_pct": 0.8773
+   "mean_pct": 0.8803
   },
   "5": {
    "n": 40,
-   "mean_pct": 0.8759
+   "mean_pct": 0.8777
   },
   "6": {
    "n": 40,
-   "mean_pct": 0.8871
+   "mean_pct": 0.8876
   },
   "7": {
    "n": 38,
-   "mean_pct": 0.8537
+   "mean_pct": 0.858
   },
   "8": {
    "n": 40,
-   "mean_pct": 0.8526
+   "mean_pct": 0.8518
   },
   "9": {
    "n": 39,
-   "mean_pct": 0.8552
+   "mean_pct": 0.8577
   },
   "10": {
    "n": 37,
-   "mean_pct": 0.8522
+   "mean_pct": 0.8439
   },
   "11": {
    "n": 30,
-   "mean_pct": 0.8302
+   "mean_pct": 0.8297
   },
   "12": {
    "n": 31,
-   "mean_pct": 0.8465
+   "mean_pct": 0.8439
   },
   "13": {
    "n": 16,
-   "mean_pct": 0.7569
+   "mean_pct": 0.7469
   },
   "14": {
    "n": 23,
-   "mean_pct": 0.8698
+   "mean_pct": 0.8639
   },
   "15": {
    "n": 24,
-   "mean_pct": 0.8297
+   "mean_pct": 0.8207
   }
  }
 }

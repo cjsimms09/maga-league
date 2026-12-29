@@ -1,24 +1,24 @@
 {
  "_territory": "TERRITORY: A \u2014 draft/backtest/start_sit_vs_random.py",
  "_what": "Getty et al. SIAM 2018 Test 3 (effect of player action) on our own league: actual start/sit vs a Monte-Carlo null of random LEGAL lineups from the same roster.",
- "n_owner_weeks": 682,
- "mean_percentile": 0.8558,
+ "n_owner_weeks": 692,
+ "mean_percentile": 0.8565,
  "null_95": [
-  0.4783,
-  0.5217
+  0.4785,
+  0.5215
  ],
  "controls": {
-  "random_lineup": 0.4998,
-  "oracle_lineup": 0.9989,
+  "random_lineup": 0.5011,
+  "oracle_lineup": 0.999,
   "known_negative_band_half_width": 0.0065,
-  "band_derived_from_n": 682
+  "band_derived_from_n": 692
  },
  "n_draws_per_week": 400,
  "seed": 20260821,
  "skipped": 8,
  "skipped_because_unmapped_player_was_started": 6,
  "unmapped_bench_players_dropped": 20,
- "skipped_unplayed_owner_weeks": 30,
+ "skipped_unplayed_owner_weeks": 20,
  "id_type_audit": {
   "distinct_ids_in_history": 418,
   "id_types_in_history": [
@@ -38,53 +38,53 @@
  },
  "by_owner": {
   "coryjsimms": {
-   "n": 67,
-   "mean_pct": 0.8729,
-   "pts_left_per_week": 15.64
+   "n": 68,
+   "mean_pct": 0.8731,
+   "pts_left_per_week": 15.8
   },
   "ds7mmet": {
-   "n": 69,
-   "mean_pct": 0.8236,
-   "pts_left_per_week": 18.75
+   "n": 70,
+   "mean_pct": 0.8243,
+   "pts_left_per_week": 18.86
   },
   "cashworth": {
-   "n": 69,
-   "mean_pct": 0.8886,
-   "pts_left_per_week": 14.6
+   "n": 70,
+   "mean_pct": 0.8907,
+   "pts_left_per_week": 14.39
   },
   "Jreis": {
-   "n": 68,
-   "mean_pct": 0.8884,
-   "pts_left_per_week": 13.25
+   "n": 69,
+   "mean_pct": 0.8874,
+   "pts_left_per_week": 13.49
   },
   "B8T3S": {
-   "n": 68,
-   "mean_pct": 0.8448,
-   "pts_left_per_week": 14.19
+   "n": 69,
+   "mean_pct": 0.8454,
+   "pts_left_per_week": 14.25
   },
   "MarianSaar": {
-   "n": 66,
-   "mean_pct": 0.8049,
-   "pts_left_per_week": 18.33
+   "n": 67,
+   "mean_pct": 0.8116,
+   "pts_left_per_week": 18.17
   },
   "mhagen": {
-   "n": 69,
-   "mean_pct": 0.8829,
-   "pts_left_per_week": 14.37
+   "n": 70,
+   "mean_pct": 0.8806,
+   "pts_left_per_week": 14.46
   },
   "Richard2121": {
-   "n": 69,
-   "mean_pct": 0.8417,
-   "pts_left_per_week": 14.57
+   "n": 70,
+   "mean_pct": 0.8459,
+   "pts_left_per_week": 14.36
   },
   "Schmelley": {
-   "n": 69,
-   "mean_pct": 0.8501,
-   "pts_left_per_week": 17.08
+   "n": 70,
+   "mean_pct": 0.8474,
+   "pts_left_per_week": 17.15
   },
   "Sadbru": {
-   "n": 68,
-   "mean_pct": 0.8589,
+   "n": 69,
+   "mean_pct": 0.8571,
    "pts_left_per_week": 15.03
   }
  }
