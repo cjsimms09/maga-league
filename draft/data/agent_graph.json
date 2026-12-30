@@ -298,7 +298,8 @@
     }
    ],
    "outcome": "found",
-   "produced": "register 575"
+   "produced": "register 575",
+   "reviewed": true
   },
   {
    "id": "D9",
@@ -616,7 +617,7 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:D8",
-   "status": "ready",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -625,7 +626,16 @@
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "outcome": "found",
+     "produced": "register 578",
+     "note": "D8 confirmed by a second route. Also: go_status never reads the fallback status, and CBS/FleaFlicker weekly returned 0 rows in weeks 15-16"
+    }
+   ],
+   "outcome": "found",
+   "produced": "register 578"
   },
   {
    "id": "R21",
