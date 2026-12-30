@@ -1042,7 +1042,7 @@ def test_not_too_busy_constrains_the_other_four():
     assert "say what you REMOVED" in c["prompt"]
 
 
-def test_THE_PERIODIC_OVERHAUL_FIRES_AND_IS_PRICED_TO_JUDGE_A_PAGE():
+def test_THE_PERIODIC_OVERHAUL_FIRES_AND_IS_PRICED_TO_JUDGE_A_PAGE(monkeypatch):
     """"At all times" is a cadence. Overflow and console errors are the
     MEASURABLE part of his charter and they are not the charter -- nothing here
     measures whether the site is fun or too busy.
@@ -1050,6 +1050,9 @@ def test_THE_PERIODIC_OVERHAUL_FIRES_AND_IS_PRICED_TO_JUDGE_A_PAGE():
     ⚠️ Priced at the top of the ladder on purpose: a cheap model asked "is this
     page too busy" will say yes and add a card.
     """
+    # The generator reads the live draft/audit/ folder, so the first real review
+    # would silence it here. This case is "none has ever been done"; say so.
+    monkeypatch.setattr(generators, "_last_design_review", lambda: None)
     got = generators.site_candidates(dt.date(2026, 12, 30))
     rev = [c for c in got if c["dedupe_key"].startswith("design-review:")]
     assert rev, "no periodic design review while none has ever been done"
@@ -1060,9 +1063,12 @@ def test_THE_PERIODIC_OVERHAUL_FIRES_AND_IS_PRICED_TO_JUDGE_A_PAGE():
         "a review that changes nothing is not given an honest way to say so")
 
 
-def test_the_design_review_does_not_fire_again_the_same_month():
+def test_the_design_review_does_not_fire_again_the_same_month(monkeypatch):
     """It is a cadence, not a daily charge."""
     gd = graph._blank()
+    # The generator reads the live draft/audit/ folder, so the first real review
+    # would silence it here. This case is "none has ever been done"; say so.
+    monkeypatch.setattr(generators, "_last_design_review", lambda: None)
     got = generators.site_candidates(dt.date(2026, 12, 30))
     rev = [c for c in got if c["dedupe_key"].startswith("design-review:")][0]
     graph.add(gd, stream="site", task_class="study", title=rev["title"],
