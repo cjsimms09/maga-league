@@ -91,7 +91,40 @@ async function sendMail({ to, subject, html, kind }) {
       headers: { authorization: `Bearer ${apiKey()}`, 'content-type': 'application/json' },
       body: JSON.stringify({ from: FROM, to, subject, html }),
     });
-    if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (!res.ok) {
+      const body = (await res.text()).slice(0, 400);
+      // ⛔ ONE 403 MEANS SOMETHING COMPLETELY DIFFERENT FROM THE OTHERS, and
+      // telling them apart is the whole point of this branch. Resend's sandbox
+      // sender (onboarding@resend.dev, the fallback when NOTIFY_FROM is unset)
+      // may only deliver to the account owner's own address; any send to the
+      // league comes back 403 "You can only send testing emails to your own
+      // email address".
+      //
+      // THAT IS A CONFIGURATION BLOCK WAITING ON A PERSON — verify a domain at
+      // resend.com/domains and set NOTIFY_FROM to an address on it — and it is
+      // NOT the same event as a revoked key, a rate limit, or Resend being
+      // down. weekly-recap.yml failed on it for TWELVE CONSECUTIVE RUNS
+      // (weeks 5-16, found by review node R19, register 580) and every one
+      // reported the same undifferentiated "send-failed", so the league went a
+      // third of a season with no recap and the only signal was a red run
+      // nobody could act on. Register 319: a notification that cannot
+      // distinguish two faults trains its reader to stop opening it.
+      const sandboxOnly = res.status === 403
+        && /only send testing emails|verify a domain/i.test(body);
+      if (sandboxOnly) {
+        console.error('email blocked: sender domain not verified —', body);
+        return {
+          error: `Resend ${res.status}: ${body}`,
+          reason: 'sender-domain-unverified',
+          blockedOn: 'person',
+          remedy: 'Verify a domain at resend.com/domains, then set NOTIFY_FROM '
+                + `to an address on it (currently sending as "${FROM}", which `
+                + 'Resend restricts to the account owner). Until then only the '
+                + 'commissioner can receive mail.',
+        };
+      }
+      throw new Error(`Resend ${res.status}: ${body.slice(0, 200)}`);
+    }
     return { sent: true };
   } catch (e) {
     console.error('email send failed:', e.message);

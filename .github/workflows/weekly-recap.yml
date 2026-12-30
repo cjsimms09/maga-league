@@ -49,6 +49,21 @@ jobs:
             echo "::notice title=Nothing to send::off-season, or this week's recap already went out"
             exit 0
           fi
+          # ⛔ THE ONE FAULT THAT IS WAITING ON A PERSON, NAMED SEPARATELY.
+          # Resend's sandbox sender (onboarding@resend.dev, the fallback when
+          # NOTIFY_FROM is unset) may only deliver to the account owner. Every
+          # send to the league comes back 403 and THIS WORKFLOW FAILED ON IT FOR
+          # TWELVE CONSECUTIVE RUNS — weeks 5 to 16, found by review node R19
+          # (register 580), a third of a season with no recap, every run
+          # reporting the same undifferentiated "the week was not recapped".
+          #
+          # Still red: the league is not getting its recap and that is a real
+          # failure. But red WITH THE REMEDY IN THE TITLE, because a run that
+          # cannot tell you what to do is a run you stop opening (register 319).
+          if grep -q '"reason":"sender-domain-unverified"' /tmp/recap.json; then
+            echo "::error title=Weekly recap BLOCKED — verify a sending domain::Resend will only deliver to the commissioner's own address while NOTIFY_FROM is unset. Fix: verify a domain at resend.com/domains, then set the NOTIFY_FROM secret to an address on it. Nothing in the code needs changing."
+            exit 1
+          fi
           # EVERYTHING ELSE IS A MISSED WEEK. A recap that silently stops is the
           # failure this project keeps hitting, so an unwritten or undelivered
           # week is red — not a warning somebody scrolls past.
