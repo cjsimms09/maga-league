@@ -4,6 +4,7 @@ process.env.DATA_DIR=fs.mkdtempSync(path.join(os.tmpdir(),'pdui-'));
 const store=require(path.join(ROOT,'src','store'));store.initFiles();
 const data=require(path.join(ROOT,'src','data'));const {hashPassword}=require(path.join(ROOT,'src','auth'));
 const {createApp}=require(path.join(ROOT,'server-app'));const SB=require(path.join(ROOT,'src','sidebets'));
+const BL=require(path.join(ROOT,'src','betlogic.js'));
 const cookieFrom=r=>r.headers.getSetCookie().map(s=>s.split(';')[0]).join('; ');
 let pass=0,fail=0;const ck=(n,c,d)=>{c?(pass++,console.log('PASS '+n)):(fail++,console.log('FAIL '+n+(d?' -> '+d:'')))};
 (async function(){
@@ -24,8 +25,32 @@ let pass=0,fail=0;const ck=(n,c,d)=>{c?(pass++,console.log('PASS '+n)):(fail++,c
   const cView0=await get('/bank?section=sidebets',cc);
   ck('proposed pool shows the draft-pending message',/draft opens the moment/.test(cView0.body));
   // Richard accepts -> draft opens, order by prior-season finish
+  // ⛔ EVERYTHING BELOW NEEDS AN ACCEPT TO SUCCEED, AND A POOL BET CANNOT BE
+  // ACCEPTED AFTER WEEK 16. The deadline is "the playoffs start (week 16)"
+  // whatever the bet's conditions, and src/sidebets.js refuses accept past it,
+  // so from 2026-12-25 this suite did not merely fail -- it CRASHED, reading
+  // `.why` off a null draft, which is why its log ended mid-run with a
+  // TypeError and no summary line. The product was right; the test asserted a
+  // transition the calendar had closed. Measured both sides:
+  //     pool, as of 2026-10-01 -> open: true
+  //     pool, as of 2026-12-30 -> open: false, "Too late -- the playoffs start"
+  const window=BL.acceptDeadline(bet);
   await post(`/sidebets/${bet.id}/accept`,rc,'');
   bet=await SB.get(bet.id);
+  if(!window.open){
+    // Outside the window the contract is the REFUSAL, and that is worth
+    // asserting in its own right. Said out loud rather than skipped silently:
+    // a suite that quietly drops nine assertions for three months of the year
+    // is indistinguishable from one that is passing.
+    ck(`accept is REFUSED past the deadline (${window.why}) — no draft opened`,
+      bet.status==='proposed'&&!bet.draft,{status:bet.status,draft:!!bet.draft});
+    console.log(`\nNOT EXERCISED outside the accept window (${window.why}): the`
+      + ` snake draft, its order, the per-bettor split, and the out-of-turn`
+      + ` no-op. They run from week 1 to week 15.`);
+    server.close();
+    console.log(`\n${pass} passed, ${fail} failed`);
+    process.exit(fail?1:0);
+  }
   ck('accept opens the draft',!!bet.draft&&bet.status==='locked',bet.draft?'draft':'none');
   ck('draft order computed with a why',/picks first/.test(bet.draft.why),bet.draft&&bet.draft.why);
   // whoever is on the clock drafts; run the whole snake via the route

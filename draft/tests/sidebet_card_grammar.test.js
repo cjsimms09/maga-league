@@ -114,6 +114,24 @@ const cookieFrom = r => r.headers.getSetCookie().map(s => s.split(';')[0]).join(
   const hBet = await SB.propose({ proposer_id: cory.id, party_ids: [sixth.id], stake: 15,
     terms: 'Kicker over 100 yards' });
 
+  // (i) ⛔ AN OPEN BET WITH NO CLOCK, SO THE "OPEN — TAKE IT" CHIP STOPS ROTTING.
+  // This suite went red on 2026-12-25 and the product was never wrong. The only
+  // open bet the viewer was not a party to was (d), whose `when: 'season'`
+  // condition sets its accept deadline to "the playoffs start (week 16)" =
+  // 2026-12-25T01:15Z. Measured both sides of that boundary:
+  //     as of 2026-10-01 -> open: true
+  //     as of 2026-12-30 -> open: false, "Too late — the playoffs start"
+  // So after week 16 the card correctly renders EXPIRED and the chip this
+  // assertion looks for cannot exist. The test asserted a state the calendar
+  // had removed, which is why it passed for months and then did not.
+  //
+  // A bet with `open_slots` and NO conditions carries no clock at all
+  // (acceptDeadline returns open: true with no `why`), so this one is open in
+  // any week of any year. (d) stays exactly as it was — nothing asserts its
+  // state, and it is still what renders the 📐 PROPOSITION chip.
+  const iBet = await SB.propose({ proposer_id: rich.id, open_slots: 1, stake: 10,
+    terms: 'Open to anyone: most bench points in a single week' });
+
   const server = createApp().listen(0);
   await new Promise(r => server.once('listening', r));
   const base = `http://127.0.0.1:${server.address().port}`;
