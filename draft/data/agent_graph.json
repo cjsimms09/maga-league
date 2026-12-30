@@ -906,7 +906,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "cory-asks-triage",
-   "status": "ready",
+   "status": "running",
    "model": "haiku",
    "effort": "medium",
    "policy": {
@@ -915,7 +915,17 @@
     "escalations_applied": [],
     "why": "classification against a stated rule. Cheap, but a misfiled row is invisible rather than wrong \u2014 medium effort, not low."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "at": "2026-12-30T20:04:33+00:00",
+     "event": "dispatched",
+     "session_id": "actions-52829533585",
+     "attempt": 1
+    }
+   ],
+   "session_id": "actions-52829533585",
+   "attempts": 1
   },
   {
    "id": "R28",
