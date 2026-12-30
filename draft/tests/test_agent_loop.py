@@ -632,3 +632,48 @@ def test_A_DISPATCHED_NODE_IS_TOLD_TO_CLOSE_ITSELF():
     assert "needs a store:" in p, (
         "the agent is not told the phrasing that triggers capability-building, "
         "so a node blocked on a missing store asks for nothing")
+
+
+# ── the objective function ──────────────────────────────────────────────────
+
+def test_THE_LOOP_HAS_AN_OBJECTIVE_FUNCTION_AT_ALL():
+    """Measured 2026-12-30: ZERO of the six streams referenced the draft
+    outcome. The loop was busy and not accountable — every stream answering to
+    its own signal and none to whether Cory drafts better."""
+    from agents import scoreboard
+    s = scoreboard.read(dt.date(2026, 12, 30))
+    assert s["available"], s.get("why")
+    assert s["shipped_mean_rank"] is not None, (
+        "no shipped mean rank — the loop cannot say whether the thing it exists "
+        "to move has moved")
+    ok, why = scoreboard.verdict(s)
+    assert ok, why
+
+
+def test_the_scoreboard_is_printed_on_every_turn():
+    """A scoreboard nobody reads is a scoreboard nobody is accountable to."""
+    src = (ROOT / "draft" / "agents" / "loop.py").read_text()
+    assert "scoreboard.report" in src
+    assert src.index("scoreboard.report") < src.index("GENERATED"), (
+        "the objective function is printed below the work; it goes above it")
+
+
+def test_REWEIGHTING_IS_REFUSED_BECAUSE_IT_IS_A_CLOSED_QUESTION():
+    """Six configurations measured, every paired CI spanning zero. A node that
+    queues another weight arm spends opus on a settled question."""
+    assert "reweight" in generators.MEASURED_DEAD
+    assert "register 317" in generators.MEASURED_DEAD["reweight"]
+    #: and the scoreboard must say so rather than presenting the best arm as an
+    #: improvement waiting to be taken
+    from agents import scoreboard
+    s = scoreboard.read(dt.date(2026, 12, 30))
+    assert s["best_vs_shipped_is_distinguishable"] is False
+    assert "spans zero" in s["best_vs_shipped_note"]
+
+
+def test_the_scoreboard_reads_git_not_mtime():
+    """A fresh checkout resets every mtime to today and would report every
+    artifact as just-moved — this container is rebuilt constantly."""
+    src = (ROOT / "draft" / "agents" / "scoreboard.py").read_text()
+    assert "git log" in src
+    assert "st_mtime" not in src and "getmtime" not in src

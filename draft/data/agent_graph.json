@@ -19,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 15,
+ "next_id": 19,
  "nodes": [
   {
    "id": "S1",
@@ -530,6 +530,131 @@
      "touches_a_number"
     ],
     "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
+   },
+   "history": []
+  },
+  {
+   "id": "S15",
+   "stream": "site",
+   "task_class": "triage",
+   "title": "11 ask(s) wait on Cory \u2014 find the ones that only need a measurement",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\n11 row(s) in CORY-ASKS.md carry status CORY \u2014 nobody but Cory can move them. That is correct for a preference and WRONG for a fact.\n\nFOR EACH ONE, decide which it is: does answering require a RULING (his taste, his money, his risk) or a MEASUREMENT (a number nobody has taken)? Say which, per row, with the sentence from the row that decides it.\n\nWhere it is a measurement, write the measurement down as a task someone could run tomorrow \u2014 the evidence it needs and the bar that would settle it \u2014 and note it in the row. Do NOT answer the ruling ones; do not guess his preference.\n\nThis is a triage node. Read, classify, write the rows. Do not start any of the measurements.",
+   "evidence": [
+    "CORY-ASKS.md"
+   ],
+   "consequence": "For each ask whose answer depends on a number nobody has measured, emit the measurement as its own node and say so in the row. An ask waiting on Cory for a fact is not waiting on Cory.",
+   "needs": [],
+   "writes": [
+    "CORY-ASKS.md"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "asks:waiting-sweep",
+   "status": "ready",
+   "model": "haiku",
+   "effort": "medium",
+   "policy": {
+    "tier": 1,
+    "base_tier": 1,
+    "escalations_applied": [],
+    "why": "classification against a stated rule. Cheap, but a misfiled row is invisible rather than wrong \u2014 medium effort, not low."
+   },
+   "history": []
+  },
+  {
+   "id": "D16",
+   "stream": "data",
+   "task_class": "probe",
+   "title": "season_projections: its fallback is recorded DEAD \u2014 RED upstream \u2014 CBS/ESPN 0 rows",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDATA CLASS 'season_projections' HAS A GAP: its fallback is recorded DEAD \u2014 RED upstream \u2014 CBS/ESPN 0 rows (register 442) \u2014 so the class is single-sourced without saying so.\nIt feeds: the player board (proj_mean, VORP), keeper valuation, the weekly arm's prior\nPrimary: Sleeper season projections + FantasyPros (in build.py) (workflow draft-data.yml, cadence daily)\nFallback: ffanalytics multi-source (CBS/ESPN/FFToday) \u2014 status RED upstream \u2014 CBS/ESPN 0 rows (register 442)\n\nThe registry RECORDS this honestly and nothing acts on it. That is the defect: a dead fallback is indistinguishable from a live one to every consumer of this class.\n\nDATA-LIFECYCLE.md asks eight questions of every data gap. Answer each in one line for this class: why not \u00b7 can we get it \u00b7 should we capture it consistently \u00b7 does it predict \u00b7 should it \u00b7 is it graded \u00b7 should it be \u00b7 does the grade move the weights.\n\n\u26d4 STANDING RULING, DO NOT RE-ASK: no paid props, no odds API, ever (Cory 2026-09-01). If 'can we get it' resolves to a purchase, the answer is no \u2014 find a free source instead. His words: 'we will find more sources'.\n\nSHIP ONE OF THREE, not a report:\n  (a) a FREE second source, with the overlap against the primary MEASURED on real rows \u2014 not assumed, and not a coverage count that hides a scale difference;\n  (b) a control that FAILS when this class goes wrong, with a known-positive proving it can fail;\n  (c) a written decision in source_registry.json saying why neither is worth it \u2014 a real answer, and the one this repo keeps not writing down.\n\nRule 3e applies to whatever you build: a probe that has never returned a positive has not been tested, only run.",
+   "evidence": [
+    "draft/data/source_registry.json",
+    "DATA-LIFECYCLE.md",
+    "draft/tools/weekly_capture_audit.py"
+   ],
+   "consequence": "A named FREE second source with its overlap against the primary MEASURED, or a written decision in source_registry.json saying why none is worth it. Either is an answer; leaving the field reading 'RED' or 'unwired' is not.",
+   "needs": [],
+   "writes": [
+    "draft/data/source_registry.json",
+    "draft/tools/",
+    "draft/tests/"
+   ],
+   "created_by": "data_candidates",
+   "dedupe_key": "source:season_projections:deadfb",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
+   },
+   "history": []
+  },
+  {
+   "id": "D17",
+   "stream": "data",
+   "task_class": "probe",
+   "title": "schedule_kickoffs: the source works and NOTHING RUNS IT \u2014 source is \"committed nf",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDATA CLASS 'schedule_kickoffs' HAS A GAP: the source works and NOTHING RUNS IT \u2014 source is \"committed nfl_schedule_2026.json (Ball Don't Lie games, no key needed at capture)\" but workflow is \"manual (captured 08-29; C's opener-date verify open)\".\nIt feeds: game days on THIS-WEEK.md, the lateness cutoff (register 475), TNF timing\nPrimary: committed nfl_schedule_2026.json (Ball Don't Lie games, no key needed at capture) (workflow manual (captured 08-29; C's opener-date verify open), cadence static)\nFallback: nflverse schedules games.csv (keyless release asset) \u2014 status measured 2026-12-30: 272/272 REG games join (LA=LAR, WAS=WSH); 239 kickoffs identical to the minute, 33 differ (25 in weeks 16-18, 8 earlier flexes in weeks 5-14). SGO odds snapshots witness 17 of the 33: nflverse 17, committed 0. Sleeper state gives no kickoffs; ESPN is 403 from CI.\n\nThe registry RECORDS this honestly and nothing acts on it. That is the defect: a dead fallback is indistinguishable from a live one to every consumer of this class.\n\nDATA-LIFECYCLE.md asks eight questions of every data gap. Answer each in one line for this class: why not \u00b7 can we get it \u00b7 should we capture it consistently \u00b7 does it predict \u00b7 should it \u00b7 is it graded \u00b7 should it be \u00b7 does the grade move the weights.\n\n\u26d4 STANDING RULING, DO NOT RE-ASK: no paid props, no odds API, ever (Cory 2026-09-01). If 'can we get it' resolves to a purchase, the answer is no \u2014 find a free source instead. His words: 'we will find more sources'.\n\nSHIP ONE OF THREE, not a report:\n  (a) a FREE second source, with the overlap against the primary MEASURED on real rows \u2014 not assumed, and not a coverage count that hides a scale difference;\n  (b) a control that FAILS when this class goes wrong, with a known-positive proving it can fail;\n  (c) a written decision in source_registry.json saying why neither is worth it \u2014 a real answer, and the one this repo keeps not writing down.\n\nRule 3e applies to whatever you build: a probe that has never returned a positive has not been tested, only run.",
+   "evidence": [
+    "draft/data/source_registry.json",
+    "DATA-LIFECYCLE.md",
+    "draft/tools/weekly_capture_audit.py"
+   ],
+   "consequence": "A named FREE second source with its overlap against the primary MEASURED, or a written decision in source_registry.json saying why none is worth it. Either is an answer; leaving the field reading 'RED' or 'unwired' is not.",
+   "needs": [],
+   "writes": [
+    "draft/data/source_registry.json",
+    "draft/tools/",
+    "draft/tests/"
+   ],
+   "created_by": "data_candidates",
+   "dedupe_key": "source:schedule_kickoffs:unwired",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
+   },
+   "history": []
+  },
+  {
+   "id": "F18",
+   "stream": "football",
+   "task_class": "study",
+   "title": "K2: Coaching/OC change resets a team's target distribution \u2014 prior",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nFOOTBALL CLAIM K2, from FUTURE-PROOF-2027.md \u00a72 \u2014 the queue Cory asked for on 2026-12-30 when he said the model should be 'looking at everything, teams, coaches, pace of play, plays ran, target share, bye weeks. To help me draft a winning team next year.'\n\nTHE CLAIM: Coaching/OC change resets a team's target distribution \u2014 prior-year usage should be discounted for those teams\nTHE DATA IT NAMES: team_context store \u00d7 2021-25 usage\nPRIOR / STATUS: medium\n\n\n\u26a0\ufe0f READ WHAT-STUCK.md's 'DID NOT STICK' SECTION BEFORE YOU DESIGN ANYTHING. Six things have been tested here and lost \u2014 pace of play (as a draft signal AND a weekly tilt), the Vegas game-total tilt, ceiling-on-everyone, weather on top of the player lines, the one-knob season ceiling, and how much more a team passes than expected (on top of the player lines at WR and TE). If your design reduces to one of those, the answer is already measured and you are about to re-buy it.\n\nGRADE IT TO GRADING-POLICY'S STANDARD: a DECISION against a CONSTRUCTED NULL, not outcome persistence. Paired on identical cells. State the CI; if it spans zero, say so in the same sentence as the point estimate. A known-positive AND a known-negative, or the null is a bug report (Rule 3e).\n\n2023 is a BLIND FOLD held by P347 \u2014 draft/data/blind_folds.json refuses it at the harness door. Do not route around that.\n\nPREREGISTER the claim in PREDICTION-LEDGER.md BEFORE you read the fold, with its LEARNING TARGET, SKILL DESIGN, CONSEQUENCE ROUTE and the artifact it is graded from. Then write the verdict back into K2's row.",
+   "evidence": [
+    "FUTURE-PROOF-2027.md",
+    "WHAT-STUCK.md",
+    "GRADING-POLICY.md",
+    "LEARNING-COVERAGE.md"
+   ],
+   "consequence": "A graded verdict on K2 written into PREDICTION-LEDGER.md AND back into K2's row in FUTURE-PROOF-2027.md \u2014 the queue did not know K4 and K9 were graded for six days because nothing wrote back. Zero effects are KEPT as knowledge on WHAT-STUCK; a dead claim that nobody records gets re-bought.",
+   "needs": [],
+   "writes": [
+    "PREDICTION-LEDGER.md",
+    "FUTURE-PROOF-2027.md",
+    "WHAT-STUCK.md",
+    "draft/backtest/",
+    "draft/data/"
+   ],
+   "created_by": "football_candidates",
+   "dedupe_key": "claim:K2",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
    "history": []
   }

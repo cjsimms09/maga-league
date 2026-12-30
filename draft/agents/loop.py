@@ -55,7 +55,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "draft"))
 
-from agents import generators, graph, policy  # noqa: E402
+from agents import generators, graph, policy, scoreboard  # noqa: E402
 
 #: A turn's ceiling. Deliberately small: the loop runs daily, so the throughput
 #: that matters is per-week, and a small cap means a bad generator wastes one
@@ -248,6 +248,14 @@ def main(argv=None) -> int:
     print("=" * 74)
     print(f"AGENT LOOP — {today}   (policy controls green)")
     print("=" * 74)
+    #: ⚠️ THE OBJECTIVE FUNCTION, PRINTED FIRST, EVERY TURN. Measured on
+    #: 2026-12-30: zero of the six streams referenced the draft outcome at all.
+    #: The loop was busy and not accountable — every stream answering to its own
+    #: signal and none to whether Cory drafts better. A scoreboard nobody reads
+    #: is a scoreboard nobody is accountable to, so it goes above the work.
+    print("\n── THE NUMBER THIS LOOP EXISTS TO MOVE ──")
+    for line in scoreboard.report(today):
+        print("  " + line)
     print("\n── GENERATED (prompts written from the repo's own state) ──")
     for stream, t in tally.items():
         print(f"  {stream:<6} offered {t['offered']:>2} · new {t['added']:>2} · "

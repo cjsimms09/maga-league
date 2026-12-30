@@ -525,6 +525,13 @@ MEASURED_DEAD = {
     "weather on top of player lines": "WHAT-STUCK #9 — weather and the game total "
                                       "on top of the player lines was Cory's own "
                                       "question and it lost.",
+    "reweight": "CLOSED by register 317 — six weight configurations were "
+                "measured across 30 seat-years (shipped 7.80, need1 7.13, "
+                "slot_s1 7.00, auto 7.73, bye1 and slot_s0 inert) and EVERY "
+                "paired CI spans zero. CLAUDE.md's own conclusion: top-3 has to "
+                "come from better projections or a different selection rule, "
+                "not from reweighting the same score.",
+    "weight arm": "CLOSED by register 317 — see 'reweight'.",
     "one-knob season ceiling": "WHAT-STUCK #10 — turning weekly swings into a "
                                "season ceiling with one knob.",
     "pass rate over expect": _PROE_DEAD,
