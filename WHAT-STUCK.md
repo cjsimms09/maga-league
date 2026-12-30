@@ -115,6 +115,21 @@ aiming straight at Sleeper and FantasyPros. That is a lower bar on purpose —
 we have not earned the higher one. **Do:** nothing. It changes what we build
 next, not what you click. *(register 563, ledger P376)*
 
+### 15. You stopped having to write prompts
+**Tested:** whether the repo can generate its own work. **Found:** it already
+half could — one tool has been writing ready-to-run prompts for projection work
+since September and nobody wired it to anything. **Changed for you:** three
+streams now read the repo every morning and write the work themselves —
+experiments for edge, site interface, and finding useful data — and a dispatcher
+hands each one to an agent at a model chosen by how hard the task actually is
+(a count gets the cheap model, a graded study gets the expensive one, and only
+one expensive job runs per day). **The first morning it picked, on its own, the
+single most valuable stuck item in the project: a prediction 115 days overdue
+that has been freezing a whole season of evidence nobody is allowed to touch
+until it's graded.** **Do:** nothing. If you want to see what it's working on,
+the daily run posts a summary in Actions, and it opens an issue if a stream goes
+quiet. *(register 571, AGENT-LOOP.md)*
+
 ## ❌ DID NOT STICK — stop expecting these
 
 ### 6. The Vegas game-total tilt adds almost nothing on top of the prior
