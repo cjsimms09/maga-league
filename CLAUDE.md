@@ -65,6 +65,8 @@ big one every time, because the big one is never wrong, only expensive.* Caps:
 4 nodes a turn, 1 opus, **and the opus slot is RESERVED** or cheap work starves
 the experiments to zero (it did, on the first run).
 
+**⭐ AND SINCE 2026-12-30 IT RUNS WITH NO SESSION AND NO HUMAN — `agent-execute.yml`, 07:17Z daily (register 587).** Three production runs, not an assertion: it generated a node, assembled its prompt, ran headless Claude in Actions, closed the node and pushed. ⛔ **The obvious route was measured and FAILED: a scheduled task firing a FRESH session does not get the repository** — an environment's `repositories` list makes it *discoverable for* a repo, it does not check the code out, and the control session **stalled at "Waiting on permission: Add Repo"** rather than failing, which is the worst mode there is for unattended work. ⚠️ **`annual.yml` claims its own harness is "proven" and has NEVER RUN — zero runs;** only the KEY path was proven, once, on 08-09 (re-checked 12-30, still green). ⛔ **Agents do not close their own nodes — four of the first seven didn't** — so `close_from_runner.py` reads the outcome off the diff when the agent skipped it, and **its first six controls all passed while it was broken** because they never called `graph.close`. Unattended work is capped at **tier 2**: a study or a weight question stays with a watched session that can give it opus.
+
 **Before you build anything that spawns an agent, read `AGENT-LOOP.md`.** Most
 of what this needed was already here and unwired — `projection_breadth.js
 --emit` has been writing ledger-ready prompts for one stream since September.

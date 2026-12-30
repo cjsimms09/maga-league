@@ -287,6 +287,64 @@ Worse than a miscount, and only one of the three is about the loop:
    whole row and read genuinely-open A26 as closed off a body that merely
    *discusses* a ruling. **7 of 24 rows genuinely wait on Cory.**
 
+## IT RUNS WITH NO SESSION AND NO HUMAN (register 587)
+
+`agent-loop.yml` wrote the prompts for free every morning and **nothing could
+RUN one without a live Claude session holding MCP tools.** The moment that
+session ended, prompts piled up unspawned.
+
+**The obvious fix was measured and it failed.** A scheduled task firing a FRESH
+session does not get the repository — an environment's `repositories` list makes
+the environment *discoverable for* a repo, it does not check the code out. The
+control session (sonnet, $0.20) **stalled at "Waiting on permission: Add Repo"**:
+it did not fail, it sat waiting for a human, which is the worst mode there is for
+unattended work. Child sessions created BY a running session do inherit the
+checkout — that is why the four live dispatches worked — but that path needs a
+parent alive.
+
+So execution runs in **GitHub Actions**, where the repo is always present and
+nothing can prompt: `agent-execute.yml`, headless `claude-code -p` reading
+`ANTHROPIC_API_KEY` from a GitHub environment.
+
+⚠️ **That harness was not as proven as its own comment claimed.** `annual.yml`
+says *"the harness … is proven now"* and **has never run — zero runs.** What was
+proven is the KEY PATH, once, on 2026-08-09; re-dispatched 2026-12-30, still
+green. The headless RUN had never executed. Rule 3e.
+
+| run | what it proved |
+|---|---|
+| dry | picked a node, assembled **6,136 bytes** in CI, both guards passed |
+| live 2 | executed **S27** and pushed — first unattended turn; caught that A25's own 09-05 default is 16 weeks past |
+| live 3 | generated a NEW node **D29**, 7,374 bytes, ran it, **and the agent closed its own node** — the closer correctly left it alone |
+
+D29's finding is register 586: the weather capture asks open-meteo for
+**precipitation only** and takes wind from nflverse `games.csv`, which carries it
+only *after* a game is played — so every upcoming game gets no wind.
+
+**Token-conscious by construction:** one node per run · `--max-tier 2` keeps this
+path on cheap work, so a study stays with a watched session that can give it opus
+· the model comes from `policy.py` via the node, never from the workflow and
+never from whoever triggered it · 07:17Z daily, ~42 of 400 weekly units. The real
+limit is API tokens, not units, so the cadence rises only on measured yield.
+
+## AGENTS DO NOT CLOSE THEIR OWN NODES — FOUR OF THE FIRST SEVEN DIDN'T
+
+An open node holds its dedupe key so the work cannot be re-offered, counts as
+neither useful nor wasted, and is then requeued by `retry_stale` — **paying twice
+for finished work.**
+
+`close_from_runner.py` reads the outcome word the agent was asked to write and,
+when it did not, **infers from the diff — observation, not a guess**: changed →
+`found` (conservative), clean → `nothing` (an honest null). Both err toward
+underselling, review can overturn either, and a node the agent DID close is left
+exactly as it left it.
+
+⚠️ **Its first six controls all passed while it was broken.** They exercised two
+pure functions and never called `graph.close`, whose fourth POSITIONAL argument
+is `produced` — so it raised `TypeError` on the first real node with six green
+controls saying nothing. Rule 3f: the controls tested the parts, not the path.
+Eight now, two running the whole close against a real graph.
+
 ## A RENAMED DEDUPE KEY VOIDS THE VERDICT ATTACHED TO IT
 
 Found in the first full CI run. A `wasted` or `refused` verdict is supposed to

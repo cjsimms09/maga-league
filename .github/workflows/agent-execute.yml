@@ -35,6 +35,17 @@ name: Agent loop — execute one node
 #   · The model comes from draft/agents/policy.py via the node, never from this
 #     file and never from whoever triggered it.
 on:
+  # 07:17Z daily, 36 minutes after agent-loop.yml writes the morning's prompts
+  # at 06:41Z — so there is always fresh work by the time this picks one. Not on
+  # the hour and not between 14:00-17:00Z, the two windows where scheduled runs
+  # queue behind everyone else's.
+  #
+  # ONE NODE A DAY, deliberately. The weekly budget ceiling is 400 units and a
+  # tier-2 node costs 6, so this spends ~42 a week: the limit here is API tokens
+  # for the headless agent, not the unit count. Raise the cadence once the yield
+  # per node has been measured over more than three runs, not before.
+  schedule:
+    - cron: '17 7 * * *'
   workflow_dispatch:
     inputs:
       max_tier:
@@ -67,7 +78,17 @@ jobs:
         id: pick
         run: |
           set -o pipefail
+          # ⚠️ ON A SCHEDULE THE `inputs` CONTEXT IS EMPTY. max_tier arrives as
+          # "" and the ${MT:-2} fallback below is what makes the nightly run
+          # work at all; the `inputs.dry_run != 'true'` guards on the later
+          # steps rely on the same thing ("" is not "true", so they run). Said
+          # out loud because an input default that only exists in the
+          # workflow_dispatch block is invisible to a cron fire, and the failure
+          # is a silent no-op rather than an error.
           MT="${{ inputs.max_tier }}"
+          case "${MT:-2}" in
+            ''|*[!0-9]*) echo "::error title=Bad max_tier::'${MT}' is not a number"; exit 1;;
+          esac
           NODE=$(python3 draft/agents/loop.py --emit-top --max-tier "${MT:-2}" || true)
           if [ -z "$NODE" ]; then
             echo "::notice title=Nothing to run::no ready node at or below tier ${MT:-2}"
