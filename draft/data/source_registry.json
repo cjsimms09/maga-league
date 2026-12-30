@@ -165,14 +165,36 @@
    "feeds": "K7 (P-queue), K/DEF and deep-passing start/sit hints",
    "primary": {
     "source": "open-meteo via game_weather.py + nflverse stadiums",
-    "workflow": "none \u2014 unwired",
+    "workflow": "NONE SCHEDULED \u2014 game-weather-capture.yml exists, dispatch-only; no game_weather.json has been committed",
     "cadence": "n/a",
-    "control": "n/a"
+    "control": "the script's two known-positives (CLE 2022-12-24, JAX at Wembley) test schedule and venue only; nothing tests that an upcoming game has a forecast"
    },
    "fallback": {
     "source": "NWS api.weather.gov points/forecastHourly (answers from Actions, census 09-02)",
-    "workflow": "none \u2014 unwired (same status as the primary)",
-    "status": "second free door measured; neither wired yet \u2014 wire at game week (C)"
+    "workflow": "NONE \u2014 no fetcher written",
+    "status": "NOT WORTH BUILDING YET (decision 2026-12-30, register 586): the primary does not run and, as coded, would not forecast wind"
+   },
+   "decision": {
+    "date": "2026-12-30",
+    "node": "D29",
+    "register": 586,
+    "call": "No second source and no schedule until game_weather.py is repaired. NWS answered a census probe only; its overlap with open-meteo is UNMEASURED. NWS covers US locations, so it cannot back up the international games.",
+    "repair_first": [
+     "HOURLY_VARS asks open-meteo for precipitation only; temp and wind come from nflverse games.csv, which has them after a game is played, so an upcoming game gets no wind (read from code)",
+     "the kickoff hour is nflverse gametime (US Eastern per nflverse's data dictionary, not re-checked here) matched against an open-meteo series requested in UTC (from code)",
+     "the timeout and circuit-breaker fix (dd85e315) is only on origin/claude/external-ingest-program-1xfinj, not main"
+    ],
+    "retest": "before 2027 week 1; then measure NWS against open-meteo on the same upcoming US outdoor games",
+    "eight_questions": {
+     "why_not": "the workflow was left dispatch-only pending a first good run; that run hung and was cancelled (ROUTES 08-21)",
+     "can_we_get_it": "yes, free: open-meteo and NWS both returned 200 in the committed source census",
+     "capture_consistently": "yes once repaired; a pre-kickoff forecast cannot be reconstructed from box-score wind",
+     "does_it_predict": "not measured here (K7)",
+     "should_it": "only if K7 shows wind changes a start/sit",
+     "is_it_graded": "no",
+     "should_it_be": "yes, K7 against realized K, DEF and deep-passing points",
+     "does_grade_move_weights": "no; no weather weight exists to move as far as this node looked"
+    }
    },
    "cost": "free"
   },

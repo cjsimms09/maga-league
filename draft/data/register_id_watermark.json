@@ -1,5 +1,5 @@
 {
- "next_numeric_id": 586,
+ "next_numeric_id": 587,
  "history": [
   {
    "id": 47,
@@ -1890,6 +1890,11 @@
   {
    "id": 585,
    "claimed_at": "2026-12-30"
+  },
+  {
+   "id": 586,
+   "claimed_at": "2026-12-30",
+   "note": "D29: weather capture cannot forecast wind; claimed by hand"
   }
  ]
 }

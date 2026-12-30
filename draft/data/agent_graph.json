@@ -987,7 +987,7 @@
    ],
    "created_by": "data_candidates",
    "dedupe_key": "source:weather:unwired",
-   "status": "ready",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -996,7 +996,25 @@
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "at": "2026-12-30T20:10:45+00:00",
+     "event": "dispatched",
+     "session_id": "actions-52830536146",
+     "attempt": 1
+    },
+    {
+     "date": "2026-12-30",
+     "outcome": "found",
+     "produced": "register 586; weather decision in draft/data/source_registry.json",
+     "note": "As coded, game_weather.py cannot forecast wind for an upcoming game. No control shipped: execution needed approval. Closed by hand-editing the graph; not committed or pushed from the session."
+    }
+   ],
+   "outcome": "found",
+   "produced": "register 586; weather decision in draft/data/source_registry.json",
+   "session_id": "actions-52830536146",
+   "attempts": 1
   },
   {
    "id": "R30",
