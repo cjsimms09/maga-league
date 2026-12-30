@@ -177,6 +177,20 @@ jobs:
         # then out of CI entirely. Install first; then every suite can run in the
         # one collected loop below.
         run: npm install --no-audit --no-fund
+      - name: A browser for the suites that launch one (safe_area)
+        # ⛔ `safe_area` LAUNCHES A REAL CHROMIUM AND CI HAD NEVER INSTALLED ONE,
+        # so it failed here while passing on every developer machine -- this
+        # sandbox ships a browser at /opt/pw-browsers/chromium and
+        # rehearsal-browser.js finds it, so the suite is green locally and red in
+        # the one place that gates `main`. That is the worst shape a gate can
+        # take: the person who could fix it never sees the failure.
+        #
+        # It is installed rather than skipped. A suite that quietly drops its
+        # assertions when the browser is missing is indistinguishable from one
+        # that is passing, and safe_area is the ONLY check that the phone
+        # layout's margins are still inside the safe area -- the exact defect
+        # Cory reported twice with a screenshot.
+        run: npx playwright install chromium
       - name: JS suites
         id: js
         # RUN ALL of them, then fail if any failed — do NOT `set -e` abort on the
