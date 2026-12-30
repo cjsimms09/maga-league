@@ -176,7 +176,18 @@ function kickoffOf(week, seasonStart) {
  * @returns { at: Date|null, why: string, open: boolean, reason: string }
  */
 function acceptDeadline(bet, ctx = {}, at = new Date()) {
-  const start = ctx.seasonStart || defaultSeasonStart();
+  // ⚠️ `at` MUST REACH defaultSeasonStart, OR PASSING IT ONLY HALF-SIMULATES
+  // THE DATE. This read `defaultSeasonStart()` with no argument, so the season
+  // came from the REAL today while `open` was compared against the PASSED `at`.
+  // Ask it about 2027-06-01 and it answered with the 2026 season's deadline and
+  // said CLOSED — a bet that is in fact open, because by June 2027 the season
+  // start has rolled to 2027 and the playoffs are six months ahead.
+  //
+  // In production the two agree (callers take the default `at`, which IS now),
+  // so no live number moves. It only misleads a caller that passes `at` — a
+  // test, a tool, or a probe. It misled mine: five rows of confident CLOSED
+  // that were all wrong, printed cleanly, headed for a register row. Rule 3f.
+  const start = ctx.seasonStart || defaultSeasonStart(at);
   const playoffWeek = Number(ctx.playoffWeek) || CFG.PLAYOFF_WEEK_DEFAULT;
   const weeks = (bet.conditions || [])
     .filter(c => c.when === 'week' && c.week).map(c => Number(c.week));

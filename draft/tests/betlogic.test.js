@@ -673,5 +673,30 @@ console.log('\n--- money riding on a team, for the standings marker ---');
   ok('nobody picked Justin twice, so he is not double counted', !m[10] || m[10].total === 100);
 }
 
+/* ⚠️ `at` MUST REACH defaultSeasonStart, OR PASSING IT ONLY HALF-SIMULATES THE
+ * DATE. acceptDeadline read `defaultSeasonStart()` with no argument, so the
+ * season came from the REAL today while `open` was compared against the PASSED
+ * `at`. Asked about 2027-06-01 it answered with the 2026 season's deadline and
+ * said CLOSED, for a bet that is in fact open six months before those playoffs.
+ *
+ * Production never saw it -- callers take the default `at`, which IS now, so
+ * both agree. It only misleads a caller that passes `at`: a test, a tool, or a
+ * probe. It misled mine, five rows of confident CLOSED that were all wrong,
+ * printed cleanly and headed for a register row. Rule 3f. */
+{
+  const pool = { id: 'p', status: 'proposed', format: 'pool', conditions: [] };
+  const on = d => B.acceptDeadline(pool, {}, new Date(d + 'T12:00:00Z'));
+  ok('a pool bet is acceptable well before the playoffs', on('2026-12-20').open);
+  ok('and is refused once they start', !on('2026-12-26').open);
+  ok('AND IS ACCEPTABLE AGAIN NEXT JUNE — the season start follows the date',
+    on('2027-06-01').open, JSON.stringify(on('2027-06-01')));
+  /* the two controls that keep the fix honest */
+  ok('CONTROL — an explicit ctx.seasonStart still overrides the date',
+    !B.acceptDeadline(pool, { seasonStart: '2026-09-10' },
+      new Date('2027-06-01T12:00:00Z')).open);
+  ok('CONTROL — the no-argument call still answers for right now',
+    typeof B.acceptDeadline(pool).open === 'boolean');
+}
+
 console.log(`\n${pass}/${pass + fail} side-bet logic checks passed`);
 if (fail) process.exit(1);
