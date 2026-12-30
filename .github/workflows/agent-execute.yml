@@ -119,6 +119,26 @@ jobs:
             --permission-mode acceptEdits \
             || echo "::warning title=Agent exited non-zero::see the log; anything it committed is still below"
 
+      - name: Close the node, from what is observable
+        if: steps.pick.outputs.node != '' && inputs.dry_run != 'true'
+        run: |
+          set -o pipefail
+          # ⛔ AGENTS DO NOT CLOSE THEIR OWN NODES. Four of the first seven did
+          # their work, filed a register row and skipped the closing command --
+          # S27, this workflow's own first live run, among them. An open node
+          # holds its dedupe key so the work cannot be re-offered, counts as
+          # neither useful nor wasted, and is then REQUEUED by
+          # reconcile.retry_stale, paying twice for finished work.
+          #
+          # The logic lives in draft/agents/close_from_runner.py (6 controls,
+          # run in the step below) and NOT in this file, because a heredoc
+          # inside `run: |` has already broken a workflow in this repo once.
+          python3 draft/agents/close_from_runner.py "${{ steps.pick.outputs.node }}"
+
+      - name: Prove the closer still behaves
+        if: steps.pick.outputs.node != '' && inputs.dry_run != 'true'
+        run: python3 draft/agents/close_from_runner.py --controls
+
       - name: Push whatever it produced
         if: steps.pick.outputs.node != '' && inputs.dry_run != 'true'
         run: |
