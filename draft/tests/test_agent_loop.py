@@ -471,11 +471,36 @@ def test_FOOTBALL_REFUSES_WHAT_IS_ALREADY_MEASURED_DEAD():
     """
     assert "pace" in generators.MEASURED_DEAD
     titles = " ".join(c["title"].lower() for c in generators.football_candidates())
-    #: K1 is pass-rate-over-expectation PLUS pace as team context — a different
-    #: claim from pace alone — and it is the only way 'pace' may appear.
-    if "pace" in titles:
-        assert "over-expectation" in titles, (
-            "a bare pace claim was queued; WHAT-STUCK #8 already measured it dead")
+    assert "pace" not in titles, (
+        "a pace claim was queued; WHAT-STUCK #8 already measured it dead")
+
+
+def _queue_of(tmp_path, monkeypatch, claim):
+    (tmp_path / "FUTURE-PROOF-2027.md").write_text(
+        f"| K99 | {claim} | nflverse pbp | medium |\n")
+    monkeypatch.setattr(generators, "ROOT", tmp_path)
+    return [c["dedupe_key"] for c in generators.football_candidates()]
+
+
+@pytest.mark.parametrize("claim", [
+    #: K1's own words, ungraded: the old exception let exactly this through
+    "Pass-rate-over-expectation + pace (team context) improve weekly WR/TE start/sit",
+    "Pass rate over expected lifts weekly receiver projections",
+    "Team PROE breaks ties between two startable tight ends",
+])
+def test_a_REWORDED_pass_rate_claim_is_refused(tmp_path, monkeypatch, claim):
+    """P384 graded it FALSE. K1 is skipped because its row says GRADED, which
+    does nothing for a new row asking the same question in other words."""
+    assert _queue_of(tmp_path, monkeypatch, claim) == []
+
+
+@pytest.mark.parametrize("claim", [
+    "Coaching/OC change resets a team's target distribution",
+    "Handcuff value in THIS league: the wire supplies RB2s free",
+])
+def test_the_dead_list_does_not_refuse_a_LIVE_claim(tmp_path, monkeypatch, claim):
+    """KNOWN NEGATIVE: a list that refuses everything passes the test above."""
+    assert _queue_of(tmp_path, monkeypatch, claim) == ["claim:K99"]
 
 
 def test_football_skips_a_claim_the_queue_records_as_graded():
