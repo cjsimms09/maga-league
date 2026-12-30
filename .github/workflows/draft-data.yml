@@ -464,6 +464,33 @@ jobs:
           # projection field is absent from the board rather than emitting a
           # degenerate ranking for it. Do not simply re-add the line.
 
+          # ⛔ THE NIGHTLY RUN WAS INVALIDATING THE ARTIFACT IT THEN GATED ON.
+          # `learning_loop.build_recommendations()` reads `proj_series.json`,
+          # and THIS JOB APPENDS TODAY'S ROW TO THAT SERIES during the build.
+          # `model_update_recommendations.json` was regenerated only WEEKLY, by
+          # weekly-grade.yml — which does its job perfectly (run 2026-12-29:
+          # refreshed, committed, "pushed on try 1"). But the gate below runs
+          # `test_the_COMMITTED_artifact_matches_regeneration_and_honours_the_
+          # _ruling` DAILY, so on every night that is not the weekly refresh the
+          # committed artifact describes yesterday's series and the gate
+          # correctly refuses the board.
+          #
+          # That is register 343's ratchet on a second artifact: the job refuses
+          # over its own exhaust. It is a large part of why the board published
+          # on ~no day in 103 (register 553) — the gate was passable only on the
+          # day the weekly job happened to have run.
+          #
+          # MEASURED 2026-12-30: regenerating by hand moved 46 values, 0 added,
+          # 0 removed -- `n` 61->64 as the season resolves, MAE 73.67->70.85,
+          # bias 36.65->28.54. Honest drift of a derived artifact, no structural
+          # change and no status change: REC-2 stays `ready-for-ruling`, so NO
+          # applied weight moves and this carries no tier.
+          #
+          # `|| echo` because a derived-artifact refresh must never be the thing
+          # that stops a market refresh the Tuesday wire depends on.
+          python draft/backtest/learning_loop.py \
+            || echo "recommendation artifact refresh skipped — gate will judge it"
+
       - name: Acceptance gate on the FRESH board — nothing untested is published
         env:
           # ⚠️ THE FRIDAY FLIP. "" = OFF = today's behaviour, byte-identical.
@@ -1174,7 +1201,18 @@ jobs:
           # workflow (so the gate stopped failing on a stale census) but not into
           # this list — so CI graded a fresh census and committed the old one, and
           # the repo's copy stayed one rebuild behind for every consumer but the gate.
-          PATHS="public/draft_data.json public/board_ds.json public/board_sleeper.json public/board_own.json public/board_fp.json public/source_boards.json public/conditional_value_2026.json draft/data/conditional_value_2026.json public/opponent_need_2026.json draft/data/blended_projection.json draft/config/keepers.json draft/config/league_config.json draft/data/league_history.json draft/backtest/cory-conditional.json draft/backtest/CORY-CONDITIONAL.md draft/data/adp_series.json draft/data/proj_series.json draft/data/player_positions.json draft/backtest/projection_coverage_census.json draft/data/roster_state_series.json public/world_state_override.json draft/data/draft_day_consistency.json draft/data/playoff_sos_2026.json draft/data/variance_inputs_2026.json draft/data/source_universe_drift.json"
+          PATHS="public/draft_data.json public/board_ds.json public/board_sleeper.json public/board_own.json public/board_fp.json public/source_boards.json public/conditional_value_2026.json draft/data/conditional_value_2026.json public/opponent_need_2026.json draft/data/blended_projection.json draft/config/keepers.json draft/config/league_config.json draft/data/league_history.json draft/backtest/cory-conditional.json draft/backtest/CORY-CONDITIONAL.md draft/data/adp_series.json draft/data/proj_series.json draft/data/player_positions.json draft/backtest/projection_coverage_census.json draft/data/roster_state_series.json public/world_state_override.json draft/data/draft_day_consistency.json draft/data/playoff_sos_2026.json draft/data/variance_inputs_2026.json draft/data/source_universe_drift.json draft/data/model_update_recommendations.json"
+          # ⚠️ model_update_recommendations.json ADDED 2026-12-30 — WITHOUT IT
+          # the regeneration added above the gate would be a HALF fix: the gate
+          # would pass every night on a freshly derived artifact in the working
+          # tree, and the COMMITTED copy would stay frozen at whatever Tuesday's
+          # weekly-grade run left, so every reader of the file — and the next
+          # session to open it — gets numbers from the last weekly refresh while
+          # CI reports the artifact fresh. That is the same shape as the census
+          # and roster_state_series entries above: derived here, and therefore
+          # committed here. weekly-grade.yml also commits it; both writing it is
+          # correct and harmless, because the builder is deterministic on a
+          # given series and the two jobs simply refresh it at different hours.
           # ⬆️ The last two ADDED 2026-08-31 with the step that regenerates them
           # (register 86). Added IN THE SAME EDIT deliberately: the note above
           # records that wiring a regeneration in here without adding its output
@@ -1288,14 +1326,70 @@ jobs:
           git add $EXISTING
           git commit -m "Rescue the daily capture from a refused board [skip deploy]" \
                      -m "The board did not publish. These series are append-only daily captures that cannot be backfilled (exp33), and discarding them is what makes the NEXT run fail on an interior gap. Register 343."
-          for attempt in 1 2 3; do
+          # ⛔ A REBASE CANNOT RESOLVE TWO INDEPENDENT APPENDS TO ONE JSON ARRAY,
+          # AND THAT IS WHY THIS GUARD DID NOT STOP THE RATCHET IT WAS BUILT FOR.
+          # Run 49210613238 (2026-12-14) is the whole mechanism in one log:
+          #
+          #     ! [rejected]  main -> main (non-fast-forward)
+          #     Auto-merging draft/data/proj_series.json
+          #     CONFLICT (content): Merge conflict in proj_series.json
+          #     error: could not apply d27bb518... Rescue the daily capture
+          #     ::error::SERIES RESCUE FAILED TO PUSH
+          #
+          # `git pull --rebase || break` then LEFT THE LOOP on the first
+          # conflict, so the three attempts were really one. Measured cost:
+          # 2026-09-21 and 2026-12-14 are both "rescue ran, rescue could not
+          # push", and each became a permanent interior gap that refuses the
+          # next board -- the register 343 ratchet still turning with its own
+          # fix in place.
+          #
+          # The resolution is a UNION and it is not a judgement call: these are
+          # append-only captures keyed by (date, source, week), not an edited
+          # document, so two sides that each appended are both right and the
+          # only correct merge loses neither. draft/tools/union_series.py runs
+          # its own six controls before it will touch a file, and reports
+          # rather than silently picks when one key's payload disagrees.
+          for attempt in 1 2 3 4; do
             git push && { echo "series rescued"; exit 0; }
-            [ "$attempt" = 3 ] && break
-            git pull --rebase --autostash origin main || break
+            [ "$attempt" = 4 ] && break
+            git fetch origin main || break
+            # keep OUR capture, take THEIR history, union the two
+            for p in $EXISTING; do
+              git show "FETCH_HEAD:$p" > /tmp/theirs.json 2>/dev/null || continue
+              cp "$p" /tmp/ours.json
+              python3 draft/tools/union_series.py \
+                --ours /tmp/ours.json --theirs /tmp/theirs.json --out "$p"
+              rc=$?
+              # 3 = merged, but a key's payload disagreed. Still a valid union;
+              # surfaced here because a changed payload under a fixed key is
+              # exp33's retroactive-fetch defect and wants a human.
+              if [ "$rc" != 0 ] && [ "$rc" != 3 ]; then
+                echo "::error::union_series refused $p (exit $rc)"; break 2
+              fi
+              [ "$rc" = 3 ] && echo "::warning::$p — a captured key changed payload; ours kept."
+            done
+            git reset --soft "$(git rev-parse FETCH_HEAD)" \
+              && git add $EXISTING \
+              && git commit -m "Rescue the daily capture from a refused board [skip deploy]" \
+                            -m "Unioned onto origin/main: a rebase cannot merge two appends to one JSON array. Register 343." \
+              || break
           done
           # Never mask the real verdict: the job is already failing on the gate,
           # and a lost rescue must be visible rather than swallowed.
           echo "::error::SERIES RESCUE FAILED TO PUSH — today's capture is lost and tomorrow's run will see a new interior gap. Register 343."
+          # ⚠️ `exit 0` MEANS THIS STEP SHOWS A GREEN TICK WHILE THE CAPTURE IS
+          # LOST, and that tick cost me twenty minutes: looking into why
+          # 2026-09-21 and 2026-12-14 are missing, I read "success — RESCUE the
+          # unbackfillable daily series" on BOTH days and concluded the rescue
+          # was fine and something downstream ate the row. The ::error:: above
+          # was in the log the whole time. Register 319's lesson with the
+          # polarity reversed: a failure nobody can tell from a success.
+          #
+          # Kept at 0 deliberately, and the reason is NOT the one the old
+          # comment gave. `publish` can be skipped on a healthy run, and this
+          # step fires on `outcome != 'success'`, so exiting 1 could turn a good
+          # night red over a push race. The union above removes the cause
+          # instead; if this line is ever reached again, that is new news.
           exit 0
 
       - name: Verify the deploy actually shipped this board

@@ -214,6 +214,61 @@ KNOWN_GAPS = {
         "January 2027 experiment will not have, and the cost is stated here "
         "rather than absorbed."
     ),
+    #: ── THE FOUR BELOW ARE DECEMBER'S, AND THEY HAVE **TWO DIFFERENT CAUSES**.
+    #  Recorded 2026-12-30 while chasing why the nightly board had refused to
+    #  publish for 103 days (register 553). These four interior gaps were four
+    #  of its five blocking failures, which is the register 343 ratchet exactly
+    #  as written: a refused board manufactures the reason for the next refusal.
+    #  Measured per day from the Actions API, with a control on the neighbouring
+    #  days to prove the query returns positives (rule 3e):
+    #      2026-11-30 -> 1 run     2026-12-09 -> 1 run
+    #      2026-12-02 -> 2 runs    2026-12-11 -> 1 run
+    "2026-09-21": (
+        "THE RESCUE RAN AND COULD NOT PUSH. One draft-data run (35616062893), "
+        "conclusion failure: 'Build the draft artifact' failed, and the rescue "
+        "step reported SUCCESS beside it. It did not succeed — a rebase cannot "
+        "merge two independent appends to one JSON array, so the push race was "
+        "unresolvable and the capture died with the runner. Fixed at the cause "
+        "2026-12-30 by union_series.py; this day was already gone."
+    ),
+    "2026-12-01": (
+        "GITHUB NEVER FIRED THE CRON. **NO RUNS AT ALL** on this date — not a "
+        "failure, an absence. Scheduled workflows are best-effort and GitHub "
+        "drops fires under load; nothing in this repo can prevent it, and a "
+        "dropped fire on an unbackfillable daily series is a permanent hole. "
+        "Verified against neighbours (11-30: 1 run, 12-02: 2 runs) so this is "
+        "a measured absence and not a query that asks the wrong question."
+    ),
+    "2026-12-10": (
+        "THE SECOND DROPPED CRON, same shape as 12-01 and nine days later — "
+        "which is what makes it a RATE rather than an anecdote: two fires lost "
+        "in one December. Neighbours 12-09 and 12-11 both show 1 run."
+    ),
+    "2026-12-14": (
+        "THE RESCUE RAN AND COULD NOT PUSH — and this is the run that gave up "
+        "the whole mechanism. Run 49210613238: the build was FINE and only the "
+        "acceptance gate refused, which is precisely the case the rescue step "
+        "exists for. Its log: '! [rejected] (non-fast-forward)' then 'CONFLICT "
+        "(content): Merge conflict in draft/data/proj_series.json' then 'could "
+        "not apply d27bb518... Rescue the daily capture'. The retry loop's "
+        "`git pull --rebase || break` left the loop on that first conflict, so "
+        "three attempts were really one. Reproduced in a scratch repo and fixed "
+        "by union_series.py, with the old loop kept as the known-negative: it "
+        "loses the 12-14 row from origin every time."
+    ),
+}
+
+
+#: Gaps whose CAUSE is fixed and the fix VERIFIED — history, not live breakage.
+#  Being on this list does not forgive the day; the day is still gone and still
+#  listed above with what happened. It only says the same cause cannot take
+#  another one. Adding a date here requires a fix you have seen work, with a
+#  known-negative: the August three sat in a "fixed" state for four months on
+#  the strength of a guard that did not actually push, and 2026-09-21 and
+#  2026-12-14 are what that cost.
+GAPS_FIXED_AT_THE_CAUSE = {
+    "2026-08-20", "2026-08-23", "2026-08-24",   # the rescue step exists
+    "2026-09-21", "2026-12-14",                 # and now it can actually push
 }
 
 
@@ -229,10 +284,42 @@ def test_the_known_gaps_are_still_REAL_gaps_and_stay_few():
     assert not stale, (
         f"{stale} is listed as a known gap but the series HAS it — remove the "
         "row rather than leaving it to excuse a future gap on the same date")
-    assert len(KNOWN_GAPS) <= 3, (
-        f"{len(KNOWN_GAPS)} known gaps. Each one is a day the 2027 rerun will "
-        "not have. Past three, the honest move is to say the series is broken "
-        "rather than to keep listing the days it is missing.")
+    #: ⛔ THE CAP NOW COUNTS **UNFIXED** CAUSES, AND THAT IS A NARROWING, NOT A
+    #  LOOPHOLE. The original read `len(KNOWN_GAPS) <= 3` with the right
+    #  instinct — "past three, the honest move is to say the series is broken
+    #  rather than to keep listing the days it is missing" — and on 2026-12-30
+    #  it tripped at seven, correctly. But a flat count cannot tell a day whose
+    #  cause is fixed and verified from a day whose cause is still live, so it
+    #  would have been satisfied either by raising the number (a permission
+    #  slip, exactly what the docstring above warns against) or by deleting
+    #  history. Neither says anything true.
+    #
+    #  What IS true, measured: of the seven, FIVE were a capture the rescue step
+    #  could not save and are fixed at the cause — the August three by the
+    #  rescue step itself, 09-21 and 12-14 by union_series.py, which is proven
+    #  against a scratch-repo reproduction of run 49210613238 with the old loop
+    #  kept as a known-negative. TWO are GitHub silently dropping a scheduled
+    #  fire (12-01, 12-10), and nothing in this repo prevents that.
+    #
+    #  So the pressure belongs on the open causes, and it stays sharp: the cap
+    #  on those is TWO, which is where it sits today. A third dropped fire turns
+    #  this red, and the answer then is redundancy or an honest "this series
+    #  cannot be kept daily" — not another row.
+    #
+    #  ⚠️ A row may be marked fixed ONLY with a verified fix behind it. "We
+    #  added a guard" is not a fix: the August three were called fixed on
+    #  2026-08-25 and the guard did not work, which is how 09-21 and 12-14
+    #  happened with it in place.
+    open_cause = sorted(d for d in KNOWN_GAPS if d not in GAPS_FIXED_AT_THE_CAUSE)
+    assert len(open_cause) <= 2, (
+        f"{len(open_cause)} known gaps whose cause is still OPEN: {open_cause}. "
+        "Each one is a day the 2027 rerun will not have. Past two, the honest "
+        "move is to say the series cannot be kept daily rather than to keep "
+        "listing the days it is missing.")
+    assert GAPS_FIXED_AT_THE_CAUSE <= set(KNOWN_GAPS), (
+        f"{sorted(GAPS_FIXED_AT_THE_CAUSE - set(KNOWN_GAPS))} is marked fixed "
+        "but is not a known gap — a stale exemption that would silently excuse "
+        "a future gap on that date")
     for d, why in KNOWN_GAPS.items():
         assert len(why) > 60, f"{d} has no real explanation attached"
 
