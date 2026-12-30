@@ -94,6 +94,7 @@ def generate(d: dict, today: dt.date) -> dict:
         ("review", lambda: generators.review_candidates(d)),
         ("meta", lambda: generators.meta_candidates(d, today)),
     ]
+    offered_keys: set[str] = set()
     for stream, make in batches:
         cands = make()
         added = dup = 0
@@ -112,6 +113,12 @@ def generate(d: dict, today: dt.date) -> dict:
             dup += how == "duplicate"
         tally[stream] = {"added": added, "already_open": dup,
                          "offered": len(cands)}
+        offered_keys.update(c.get("dedupe_key") or c["title"] for c in cands)
+    #: ⚠️ carried out so the turn can spot a RENAMED key: a `wasted` or
+    #: `refused` verdict sticks only to a key, so a generator rewrite silently
+    #: resurrects declined work under a new name (S7 -> S27, found in the first
+    #: full CI run). Reported, not blocked — retiring a signal is a real thing.
+    tally["_offered_keys"] = offered_keys
     return tally
 
 
@@ -304,8 +311,17 @@ def main(argv=None) -> int:
         return 2
     print("\n── GENERATED (prompts written from the repo's own state) ──")
     for stream, t in tally.items():
+        if stream.startswith("_"):
+            continue
         print(f"  {stream:<6} offered {t['offered']:>2} · new {t['added']:>2} · "
               f"already open {t['already_open']:>2}")
+    orphans = graph.orphaned_keys(d, tally.get("_offered_keys") or set())
+    if orphans:
+        print("\n⚠️ CLOSED NODES WHOSE SIGNAL NO GENERATOR OFFERS ANY MORE")
+        print("   (a renamed key voids its verdict — declined work can return)")
+        for o in orphans:
+            print(f"   {o['id']} [{o['outcome']}] key={o['key']} — {o['title']}")
+
     print(f"\n── THE GRAPH ── {len(d['nodes'])} node(s), "
           f"{len(graph.ready(d))} ready")
 

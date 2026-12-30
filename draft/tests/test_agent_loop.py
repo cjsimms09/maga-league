@@ -1208,3 +1208,68 @@ def test_the_ask_marker_is_read_from_the_cell_head_not_the_whole_row():
     src = (ROOT / "draft" / "agents" / "generators.py").read_text()
     assert "cells[1] if len(cells) > 1 else" in src
     assert "_ASK_TERMINAL.search(head)" in src
+
+
+# ── a renamed dedupe key voids the verdict attached to it ────────────────────
+
+def test_A_RENAMED_KEY_RESURRECTS_DECLINED_WORK_AND_IS_REPORTED():
+    """⛔ FOUND IN THE FIRST FULL CI RUN. A `wasted` or `refused` verdict is
+    supposed to stick forever -- that is what stops a declined question coming
+    back every morning. But it sticks to a KEY, and a generator rewrite changes
+    keys.
+
+    S7 was overturned by review (register 580) and closed `wasted` under
+    `asks:waiting-sweep`. Rewriting site_candidates renamed the signal to
+    `cory-asks-triage`, so the identical work came straight back as S27 and
+    dedupe could not see it. That re-emission happened to be legitimate -- the
+    signal was broken and had just been fixed -- but it was legitimate BY
+    ACCIDENT, and the next rename will not be.
+    """
+    gd = graph._blank()
+    n, _ = _node(gd, dedupe_key="old:key")
+    graph.close(gd, n["id"], "wasted", "p", note="premise false",
+                today="2026-12-30")
+    #: the generator now offers a DIFFERENT key for the same work
+    orphans = graph.orphaned_keys(gd, {"new:key"})
+    assert len(orphans) == 1 and orphans[0]["key"] == "old:key"
+    #: and it is silent when the key is still offered
+    assert graph.orphaned_keys(gd, {"old:key"}) == []
+
+
+def test_the_orphan_report_does_not_cry_about_finished_work():
+    """⚠️ The first version reported EVERY closed node whose key had vanished
+    and two of three hits were correct retirements: `claim:K1` went because K1
+    graded FALSE and its subject joined MEASURED_DEAD, and
+    `design-review:2026-12` rolls over by month by design. Reporting those
+    teaches the reader to skip the list -- register 319, committed by the very
+    tool meant to prevent it."""
+    gd = graph._blank()
+    for outcome in ("shipped", "found", "nothing"):
+        n, _ = _node(gd, dedupe_key=f"k:{outcome}")
+        graph.close(gd, n["id"], outcome, "p", note="n", today="2026-12-30")
+    assert graph.orphaned_keys(gd, set()) == [], (
+        "a finished question's key disappearing is the normal end of it")
+
+
+def test_a_periodic_key_rolls_over_without_complaint():
+    gd = graph._blank()
+    n, _ = _node(gd, dedupe_key="design-review:2026-12")
+    graph.close(gd, n["id"], "refused", "p", note="out of scope",
+                today="2026-12-30")
+    assert graph.orphaned_keys(gd, set()) == []
+    #: but a non-periodic refusal still reports
+    m, _ = _node(gd, dedupe_key="probe:some-subject")
+    graph.close(gd, m["id"], "refused", "p", note="standing ruling",
+                today="2026-12-30")
+    assert len(graph.orphaned_keys(gd, set())) == 1
+
+
+def test_the_turn_reports_orphans_without_blocking_them():
+    """Retiring a signal is a real thing to do. Make the rename VISIBLE so the
+    choice is deliberate, do not refuse it."""
+    src = (ROOT / "draft" / "agents" / "loop.py").read_text()
+    assert "orphaned_keys" in src
+    assert "NO GENERATOR OFFERS" in src
+    i = src.index("orphaned_keys")
+    assert "return" not in src[i:i + 300].split("print")[0], (
+        "the turn aborts on an orphaned key instead of reporting it")

@@ -287,6 +287,60 @@ Worse than a miscount, and only one of the three is about the loop:
    whole row and read genuinely-open A26 as closed off a body that merely
    *discusses* a ruling. **7 of 24 rows genuinely wait on Cory.**
 
+## A RENAMED DEDUPE KEY VOIDS THE VERDICT ATTACHED TO IT
+
+Found in the first full CI run. A `wasted` or `refused` verdict is supposed to
+stick **forever** — that is the mechanism stopping a declined question coming
+back every morning, and it is why Cory's rulings are written closed rather than
+dated.
+
+**But the verdict sticks to a KEY, and a generator rewrite silently changes
+keys.** S7 was overturned by review and closed `wasted` under
+`asks:waiting-sweep`; rewriting `site_candidates` renamed that signal to
+`cory-asks-triage`, so the identical work came straight back as S27 and dedupe
+could not see it. That re-emission happened to be legitimate — the signal was
+broken and had just been fixed — but **legitimate by accident**, and the next
+rename will not be.
+
+`graph.orphaned_keys` reports, every turn, any closed node whose key no
+generator offers any more. **It does not block**: retiring a signal is a real
+thing to do, so the rename is made visible rather than refused.
+
+⚠️ **Its own first output was noise.** Two of three hits were correct
+retirements — `claim:K1` went because K1 graded FALSE and its subject joined
+`MEASURED_DEAD`, and `design-review:2026-12` rolls over by month by design.
+Reporting those teaches the reader to skip the list, which is register 319
+committed by the tool built to prevent it. Narrowed to `wasted`/`refused`, with
+periodic keys excluded.
+
+## THE FIRST DESIGN REVIEW — what the charter produced
+
+`draft/audit/DESIGN-REVIEW-2026-12-30.md`, measured before and after on phone
+390 and desktop 1440:
+
+| | before | after |
+|---|---|---|
+| effectively invisible text (under 2:1) | **604** pieces on 14 pages | **0** |
+| below the 4.5:1 accessibility bar | **1,904** of 11,025 | **0** of 10,945 |
+| text within 6px of its card's edge | **329** on 10 pages | **0** |
+| home page height (phone / desktop) | 5,297 / 3,477px | **−26% both** |
+| type sizes on home (phone / desktop) | 21 / 25 | **7 / 7** |
+
+That third row is *"you didn't really fix the cut off margins"*, measured for
+the first time. And it **root-caused the class, not the instance**: the site
+went dark→light in August and ~60 CSS rules kept their pale text — register 531
+generalised. The context block handed it that row as the closest prior instance
+of its own job.
+
+It also honoured the charter's hardest clause and named what it **removed**: a
+duplicate vote notice, two large nav buttons, and the buy-in/pot/weekly-high
+tiles (all three numbers still live below).
+
+**Verified rather than relayed:** on `main` (25 files, 634 insertions),
+`every_route_renders` green after a 25-view edit, and `access_guard` /
+`member_access_rule` / `commissioner_self_prize_route` green — no commissioner
+tool leaked to members in a redesign that touched the member header.
+
 ## THE OBJECTIVE FUNCTION — `draft/agents/scoreboard.py`
 
 Printed above the work on every turn, because measured on 2026-12-30 **zero of

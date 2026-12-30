@@ -382,6 +382,52 @@ def correct(d: dict, node_id: str, new_outcome: str, by: str, why: str,
     return node
 
 
+def orphaned_keys(d: dict, offered: set[str]) -> list[dict]:
+    """Closed nodes whose dedupe key NO GENERATOR OFFERS ANY MORE.
+
+    ⛔ THE HOLE THIS CLOSES, FOUND IN THE FIRST FULL CI RUN. A `wasted` or
+    `refused` verdict is supposed to stick forever — that is the whole mechanism
+    stopping a declined question from returning every morning. **But it sticks
+    only to a KEY, and a generator rewrite silently changes keys.**
+
+    S7 was overturned by review (register 580) and closed `wasted` under
+    `asks:waiting-sweep`. Rewriting `site_candidates` renamed that signal's key
+    to `cory-asks-triage`, so the identical work came straight back as S27 and
+    dedupe could not see it. In this instance the re-emission was LEGITIMATE —
+    the signal itself was broken and had just been fixed, so the work was
+    genuinely different — but it was legitimate BY ACCIDENT, and the next rename
+    will not be.
+
+    This does not block anything: retiring a signal is a real thing to do. It
+    makes the rename VISIBLE, so the choice is deliberate rather than silent.
+    """
+    #: ⚠️ ONLY DECLINED WORK. The first version reported every closed node whose
+    #: key had vanished and two of its three hits were CORRECT retirements:
+    #: `claim:K1` went because K1 was graded FALSE and its subject added to
+    #: MEASURED_DEAD, and `design-review:2026-12` rolls over by month BY DESIGN.
+    #: Reporting those teaches the reader to skip the list, which is register 319
+    #: committed by the very tool meant to prevent it.
+    #:
+    #: The mechanism exists so DECLINED work does not return. A `shipped` or
+    #: `found` key disappearing is the normal end of a finished question; only
+    #: `wasted` and `refused` carry a verdict a rename would void.
+    out = []
+    for n in d.get("nodes", []):
+        key = n.get("dedupe_key")
+        if not key or key in offered:
+            continue
+        if n.get("outcome") not in ("wasted", "refused"):
+            continue
+        #: a key that carries its own period rolls over on purpose
+        if re.search(r":\d{4}-\d{2}(-\d{2})?$", key):
+            continue
+        out.append({
+            "id": n["id"], "stream": n.get("stream"), "key": key,
+            "outcome": n.get("outcome"), "title": (n.get("title") or "")[:60],
+        })
+    return out
+
+
 def unreviewed(d: dict) -> list[dict]:
     """Closed nodes whose central claim nobody has independently re-checked.
 
