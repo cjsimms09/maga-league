@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+# TERRITORY: A
+"""ONE TURN OF THE LOOP: generate work, then hand the ready nodes to agents.
+
+Cory, 2026-12-30: *"Closed loops agents build agents, constantly improving,
+looking for edge, testing edge, looking for data, improving user interface."*
+
+    generate  →  graph  →  dispatch  →  agent runs  →  grade  →  generate
+                   ↑                                            │
+                   └────────────────────────────────────────────┘
+
+The loop closes through the repo's OWN existing instruments, not a new one:
+an agent's work lands as a PREDICTION-LEDGER grade or a DEFECT-REGISTER row,
+`ledger_triage.py` reads those back, and the study generator turns what is
+still overdue into the next node. That is why this file is short — almost
+everything it needs was already here and unwired.
+
+── WHAT THIS FILE WILL AND WILL NOT DO BY ITSELF ────────────────────────────
+
+`--plan` (the default) generates and prints, and writes the graph. It spends
+nothing and is safe on a timer.
+
+`--dispatch` additionally emits, for each ready node, the exact
+`create_session` call to run it at the model and effort the policy resolved.
+⚠️ IT PRINTS THEM; IT DOES NOT CALL. A python file cannot reach the session
+API, and more importantly: the thing that spawns paid agents from
+machine-written prompts should be a step somebody can read the morning it runs,
+not a side effect buried in a cron. The runner that makes those calls is
+`.github/workflows/agent-loop.yml`, which is where the budget and the caps
+live, visibly.
+
+── THE BUDGET, WHICH IS THE WHOLE TOKEN-CONSCIOUSNESS STORY ─────────────────
+
+Cory: *"smart and token conscious. Using highest available model and effort
+when needed and lowest when not."*
+
+  · the policy table decides model and effort from the TASK, never the asker;
+  · `graph.ready()` returns CHEAPEST FIRST, so sweeps run before studies and a
+    cheap node can make a dear one unnecessary;
+  · `MAX_PER_TURN` and `MAX_DEAR_PER_TURN` cap a single turn, and the dear cap
+    is separate because one opus/xhigh node can cost more than twenty haiku
+    ones — a single count is the metric that lets that through;
+  · every generator caps its own emissions per run, so a backlog of 33
+    gradeable rows does not become 33 dispatches in one morning.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "draft"))
+
+from agents import generators, graph, policy  # noqa: E402
+
+#: A turn's ceiling. Deliberately small: the loop runs daily, so the throughput
+#: that matters is per-week, and a small cap means a bad generator wastes one
+#: morning instead of a month.
+MAX_PER_TURN = 4
+#: Separately capped, because a count cannot see that one of these is 50x the
+#: others. tier >= 4 is opus.
+MAX_DEAR_PER_TURN = 1
+DEAR_TIER = 4
+
+
+def generate(d: dict, today: dt.date) -> dict:
+    """Run every generator; add what is new. Returns a per-stream tally."""
+    tally: dict[str, dict[str, int]] = {}
+    #: ⚠️ LAZY, AND IT IS A BUG FIX. This was a list literal, so all four
+    #: generators ran before a single node was added — and `meta_candidates`
+    #: reads the graph to decide which streams are quiet. It therefore saw an
+    #: EMPTY graph on every run and emitted a "this stream produced nothing"
+    #: node for all three streams, on the same turn those streams each produced
+    #: work. Three spurious synthesis nodes at opus/xhigh, which is the single
+    #: most expensive mistake this file could make, and it was in the first run.
+    #: Caught by reading the output instead of the exit code.
+    batches = [
+        ("study", generators.study_candidates),
+        ("site", generators.site_candidates),
+        ("data", generators.data_candidates),
+        ("meta", lambda: generators.meta_candidates(d, today)),
+    ]
+    for stream, make in batches:
+        cands = make()
+        added = dup = 0
+        for c in cands:
+            _node, how = graph.add(
+                d,
+                stream=c["stream"], task_class=c["task_class"],
+                title=c["title"], prompt=c["prompt"],
+                evidence=c["evidence"], consequence=c["consequence"],
+                needs=c.get("needs"), writes=c.get("writes"),
+                escalations=c.get("escalations"),
+                dedupe_key=c.get("dedupe_key"),
+                created_by=f"{stream}_candidates",
+            )
+            added += how == "added"
+            dup += how == "duplicate"
+        tally[stream] = {"added": added, "already_open": dup,
+                         "offered": len(cands)}
+    return tally
+
+
+def pick(d: dict) -> tuple[list[dict], list[str]]:
+    """The nodes this turn would run, and why the rest were held."""
+    #: ⚠️ THE DEAR SLOT IS RESERVED, AND THE FIRST VERSION STARVED IT TO ZERO.
+    #: Taking `graph.ready()` cheapest-first and stopping at the turn cap meant
+    #: four cheap site nodes filled the turn and every study was held — on a
+    #: graph holding three of them. Run daily that is a loop that never
+    #: experiments, which is the one thing Cory asked for first.
+    #:
+    #: Cheapest-first is still right for the ORDER work runs in (a sweep can
+    #: make a study unnecessary) but it must not decide WHO GETS IN. So the
+    #: turn reserves MAX_DEAR_PER_TURN slots for tier >= DEAR_TIER and fills the
+    #: rest with the cheapest ready work.
+    rdy = graph.ready(d)
+    dear_ready = [n for n in rdy if n["policy"]["tier"] >= DEAR_TIER]
+    cheap_ready = [n for n in rdy if n["policy"]["tier"] < DEAR_TIER]
+
+    take_dear = dear_ready[:MAX_DEAR_PER_TURN]
+    cheap_slots = MAX_PER_TURN - len(take_dear)
+    take_cheap = cheap_ready[:cheap_slots]
+
+    chosen = sorted(take_cheap + take_dear, key=lambda n: n["policy"]["tier"])
+    picked = {n["id"] for n in chosen}
+    held = []
+    for n in rdy:
+        if n["id"] in picked:
+            continue
+        if n["policy"]["tier"] >= DEAR_TIER:
+            held.append(f"{n['id']}: dear slot taken "
+                        f"({MAX_DEAR_PER_TURN}/turn at {n['model']}/{n['effort']})")
+        else:
+            held.append(f"{n['id']}: turn cap ({MAX_PER_TURN}), "
+                        f"{cheap_slots} cheap slot(s) this turn")
+    return chosen, held
+
+
+def session_call(n: dict, standing: list[str]) -> dict:
+    """The create_session arguments for one node. The prompt is assembled here
+    so the standing rulings and the write-scope reach EVERY agent, whatever
+    generator wrote the body."""
+    scope = ("\n\nYOU MAY WRITE: " + ", ".join(n["writes"])
+             if n["writes"] else
+             "\n\nTHIS NODE IS READ-ONLY. Report; change nothing.")
+    return {
+        "title": f"[{n['id']}] {n['title'][:70]}",
+        "model": n["model"],
+        "effort": n["effort"],
+        "tags": ["agent-loop", n["stream"], n["task_class"]],
+        "prompt": (
+            n["prompt"]
+            + scope
+            + "\n\nEVIDENCE (read these, do not go looking elsewhere first):\n"
+            + "".join(f"  - {p}\n" for p in n["evidence"])
+            + "\nWHERE THIS ROUTES WHEN YOU ARE DONE:\n  " + n["consequence"]
+            + "\n\nSTANDING RULINGS — these are settled; do not re-open them:\n"
+            + "".join(f"  ⛔ {s}\n" for s in standing)
+            + "\nBRANCH: work on claude/agent-" + n["id"].lower()
+            + " and push there. Do not push to main except the mailbox files "
+              "(DEFECT-REGISTER.md, PREDICTION-LEDGER.md, CORY-ASKS.md).\n"
+            + "\nWHEN YOU FINISH, the last thing you write is a DEFECT-REGISTER "
+              "row (via `node draft/tools/file_register_row.js`) naming what "
+              "you found and what you changed. A node that ends without one is "
+              "indistinguishable from a node that never ran."),
+    }
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dispatch", action="store_true",
+                    help="also print the create_session calls for ready nodes")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--today")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="generate and report, write nothing")
+    a = ap.parse_args(argv)
+    today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
+
+    #: Rule 3f, before anything is dispatched on the table.
+    pf = policy.controls()
+    if pf:
+        print("⛔ POLICY CONTROLS FAILED — refusing to generate or dispatch:")
+        for f in pf:
+            print("   ·", f)
+        return 1
+
+    d = graph.load()
+    tally = generate(d, today)
+
+    bad = graph.validate(d)
+    if bad:
+        #: A generator that emitted an invalid node must not have its work
+        #: written: the store is what the dispatcher trusts.
+        print(f"⛔ {len(bad)} invalid node(s) — NOT writing the graph:")
+        for b in bad[:12]:
+            print("   ·", b)
+        return 1
+
+    if not a.dry_run:
+        graph.save(d)
+
+    chosen, held = pick(d)
+
+    if a.json:
+        print(json.dumps({
+            "today": today.isoformat(), "controls_passed": True,
+            "generated": tally, "ready": len(graph.ready(d)),
+            "dispatch": [session_call(n, d["_standing"]) for n in chosen],
+            "held": held,
+        }, indent=1))
+        return 0
+
+    print("=" * 74)
+    print(f"AGENT LOOP — {today}   (policy controls green)")
+    print("=" * 74)
+    print("\n── GENERATED (prompts written from the repo's own state) ──")
+    for stream, t in tally.items():
+        print(f"  {stream:<6} offered {t['offered']:>2} · new {t['added']:>2} · "
+              f"already open {t['already_open']:>2}")
+    print(f"\n── THE GRAPH ── {len(d['nodes'])} node(s), "
+          f"{len(graph.ready(d))} ready")
+
+    print(f"\n── THIS TURN WOULD RUN {len(chosen)} "
+          f"(cap {MAX_PER_TURN}, dear cap {MAX_DEAR_PER_TURN}) ──")
+    for n in chosen:
+        esc = n["policy"]["escalations_applied"]
+        print(f"  → {n['id']:<5} {n['model']:>6}/{n['effort']:<6} "
+              f"{n['stream']:<6} {n['title'][:52]}")
+        print(f"      tier {n['policy']['base_tier']}→{n['policy']['tier']}"
+              + (f" via {', '.join(esc)}" if esc else " (no escalation)"))
+    for h in held:
+        print(f"  · HELD {h}")
+
+    if a.dispatch:
+        print("\n── create_session CALLS (printed, not made — see "
+              "agent-loop.yml) ──")
+        for n in chosen:
+            c = session_call(n, d["_standing"])
+            print(f"\n  {n['id']}  model={c['model']} effort={c['effort']} "
+                  f"tags={c['tags']}")
+            print(f"      prompt: {len(c['prompt'])} chars, "
+                  f"{len(n['evidence'])} evidence path(s)")
+    print()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

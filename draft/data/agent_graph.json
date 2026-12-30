@@ -1,0 +1,331 @@
+{
+ "_territory": "TERRITORY: A \u2014 draft/agents/graph.py",
+ "_what": "The work graph. Generators write nodes; the dispatcher runs the ready ones at the model and effort draft/agents/policy.py resolves from the node's task_class.",
+ "_streams": {
+  "study": "experimenting new ways for advantages, graded vs a null",
+  "site": "improving league site interface",
+  "data": "looking for more data that's useful",
+  "meta": "write a NEW generator when a stream stops producing \u2014 the rarest node on purpose"
+ },
+ "_standing": [
+  "NO PAID PROPS, NO ODDS API, EVER. Cory 2026-09-01. Free sources only (Underdog, Bovada). Never propose a purchase.",
+  "EVERY TOOL IS COMMISSIONER-ONLY. Cory 2026-09-02: owners get results, never tools. Do not re-ask.",
+  "A NULL FROM A PROBE IS A BUG REPORT until the probe has returned a known positive (Rule 3e). Ship a known-positive AND a known-negative.",
+  "A NUMBER IS NOT A FINDING until you have seen the distribution behind it (Rule 3i). Grep before asserting an absence.",
+  "READ THE CONSTANT, NEVER THE PROSE. engine.js:826 is the only authority on a weight (register 5h, five instances).",
+  "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
+  "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
+ ],
+ "next_id": 11,
+ "nodes": [
+  {
+   "id": "S1",
+   "stream": "study",
+   "task_class": "study",
+   "title": "Grade P347 \u2014 115d overdue, evidence on disk",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nGRADE PREDICTION P347. It is 115 days past its grade-by date and every artifact it names is on disk, so the evidence is not the obstacle:\n  - draft/PROPS-WEEKLY-BACKTEST-PREREG-2026-08-27.md\n  - draft/data/blind_folds.json\n\nRead P347's row in PREDICTION-LEDGER.md in full. It states its own SKILL DESIGN and CONSEQUENCE ROUTE \u2014 honour both; do not invent a different test.\n\nGRADE IT AGAINST ITS OWN STATED BAR, and before you write any number down, run your probe once against a case whose answer you already know (Rule 3f). State the CI. If it spans zero, say so in the same sentence as the point estimate.\n\nTHEN: fill the outcome cell and the what-changed cell, and add either 'SUCCESSOR: P<n>' with a new preregistered row or 'LINE RETIRED: <why no further version is worth buying>'. `node draft/tools/prediction_ledger_check.js` must pass before you push.\n\nIf the evidence turns out not to settle it, say so and move the date WITH A REASON rather than grading on vibes.",
+   "evidence": [
+    "draft/PROPS-WEEKLY-BACKTEST-PREREG-2026-08-27.md",
+    "draft/data/blind_folds.json",
+    "PREDICTION-LEDGER.md",
+    "GRADING-POLICY.md"
+   ],
+   "consequence": "Write the grade into P347's row in PREDICTION-LEDGER.md: the outcome cell AND the what-changed cell, plus a successor row or a tombstone. CI fails on a grade that moved nothing.",
+   "needs": [],
+   "writes": [
+    "PREDICTION-LEDGER.md",
+    "DEFECT-REGISTER.md"
+   ],
+   "created_by": "study_candidates",
+   "dedupe_key": "grade:P347",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "reopened"
+    ],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
+   },
+   "history": []
+  },
+  {
+   "id": "S2",
+   "stream": "study",
+   "task_class": "study",
+   "title": "Build and grade the efficiency arm \u2014 committed 2026-09-29, no live arm",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nTHE 'Air yards / EPA / CPOE' AXIS (efficiency) HAS NO LIVE ARM AND ITS COMMITTED DATE 2026-09-29 HAS PASSED. `draft/tools/projection_breadth.js` reports it every run and nobody has acted.\n\nREAD FIRST: BLEND-SEARCH-DESIGN.md. It describes the exact trap this axis would otherwise die of \u2014 P3 and P4 both did. Tier 1 is ONE arm per signal; BEST-OF-K is the null still owed.\n\nBUILD the arm, then GRADE it walk-forward against the live champion on the SHARED population, paired per player-week. 2023 is a BLIND FOLD held by P347 \u2014 draft/data/blind_folds.json refuses it at the door; do not route around that.\n\nCONTROLS ARE NOT OPTIONAL: a known-positive (a planted effect it must detect) and a known-negative (a case it must call null). Without both, a null here is evidence of nothing.\n\nPreregister the claim in PREDICTION-LEDGER.md BEFORE you read the fold, with its LEARNING TARGET, SKILL DESIGN, CONSEQUENCE ROUTE and the artifact it will be graded from.",
+   "evidence": [
+    "draft/tools/projection_breadth.js",
+    "BLEND-SEARCH-DESIGN.md",
+    "draft/data/weekly_own/grades_2026.json"
+   ],
+   "consequence": "Beats the champion on start/sit over four graded weeks \u2192 file for the best-of-K gate. Does not \u2192 the axis closes WITH A NUMBER on WHAT-STUCK.md, and projection_breadth's date moves with the reason.",
+   "needs": [],
+   "writes": [
+    "draft/backtest/",
+    "draft/data/",
+    "PREDICTION-LEDGER.md"
+   ],
+   "created_by": "study_candidates",
+   "dedupe_key": "axis:efficiency",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
+   },
+   "history": []
+  },
+  {
+   "id": "S3",
+   "stream": "study",
+   "task_class": "study",
+   "title": "Build and grade the opponent arm \u2014 committed 2026-09-19, no live arm",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nTHE 'Opponent defence strength' AXIS (opponent) HAS NO LIVE ARM AND ITS COMMITTED DATE 2026-09-19 HAS PASSED. `draft/tools/projection_breadth.js` reports it every run and nobody has acted.\n\nREAD FIRST: BLEND-SEARCH-DESIGN.md. It describes the exact trap this axis would otherwise die of \u2014 P3 and P4 both did. Tier 1 is ONE arm per signal; BEST-OF-K is the null still owed.\n\nBUILD the arm, then GRADE it walk-forward against the live champion on the SHARED population, paired per player-week. 2023 is a BLIND FOLD held by P347 \u2014 draft/data/blind_folds.json refuses it at the door; do not route around that.\n\nCONTROLS ARE NOT OPTIONAL: a known-positive (a planted effect it must detect) and a known-negative (a case it must call null). Without both, a null here is evidence of nothing.\n\nPreregister the claim in PREDICTION-LEDGER.md BEFORE you read the fold, with its LEARNING TARGET, SKILL DESIGN, CONSEQUENCE ROUTE and the artifact it will be graded from.",
+   "evidence": [
+    "draft/tools/projection_breadth.js",
+    "BLEND-SEARCH-DESIGN.md",
+    "draft/data/weekly_own/grades_2026.json"
+   ],
+   "consequence": "Beats the champion on start/sit over four graded weeks \u2192 file for the best-of-K gate. Does not \u2192 the axis closes WITH A NUMBER on WHAT-STUCK.md, and projection_breadth's date moves with the reason.",
+   "needs": [],
+   "writes": [
+    "draft/backtest/",
+    "draft/data/",
+    "PREDICTION-LEDGER.md"
+   ],
+   "created_by": "study_candidates",
+   "dedupe_key": "axis:opponent",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
+   },
+   "history": []
+  },
+  {
+   "id": "S4",
+   "stream": "site",
+   "task_class": "surface",
+   "title": "/draftboard has no suite naming it \u2014 characterise it, then guard it",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nTHE ROUTE `src/routes/draftboard.js` HAS NO TEST SUITE NAMING IT. Measured by scanning all 496 suites in draft/tests for the string 'routes/draftboard'.\n\nWHY THIS MATTERS HERE SPECIFICALLY: on 2026-12-24 the member win-odds line in src/routes/memberweek.js was found to be computing odds from a FABRICATED projection column for 519 players, and it had been for months. A route with no suite is where that kind of thing lives.\n\nDO, in this order:\n1. READ the route and list every NUMBER it puts on screen and where each comes from. A number whose source you cannot name is the finding.\n2. RENDER it \u2014 boot the app and hit the page. Check it at 390px and 320px wide; this repo has an iPhone-overflow standard (0 pages overflow at 320px) and a 11px minimum text size. Launch chromium through `require('./rehearsal-browser').launchChromium` \u2014 NEVER a hardcoded executablePath; rehearsal_browser_portability.test.js exists to catch that and caught me doing it.\n3. WRITE a suite that fails if the page stops rendering, and ASSERT each on-screen number against its source.\n\n\u26a0\ufe0f ESCALATE YOURSELF IF YOU FIND A NUMBER: if this route puts a value from the board, the weekly projection or the money ledger on screen, it is no longer a `surface` task \u2014 stop, file a DEFECT-REGISTER row naming what you found, and say in your report that it needs a `fix`-class node. Do not fix a Cory-facing number at this model tier.",
+   "evidence": [
+    "src/routes/draftboard.js",
+    "draft/tests"
+   ],
+   "consequence": "A committed suite that names src/routes/draftboard.js and fails if the page stops rendering or a number it shows changes silently. If the route is dead, DELETE it and say so \u2014 an untested route that nothing reaches is not a gap, it is litter.",
+   "needs": [],
+   "writes": [
+    "draft/tests/",
+    "src/routes/draftboard.js",
+    "views/"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "route:draftboard",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
+   },
+   "history": []
+  },
+  {
+   "id": "S5",
+   "stream": "site",
+   "task_class": "surface",
+   "title": "/draftorder has no suite naming it \u2014 characterise it, then guard it",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nTHE ROUTE `src/routes/draftorder.js` HAS NO TEST SUITE NAMING IT. Measured by scanning all 496 suites in draft/tests for the string 'routes/draftorder'.\n\nWHY THIS MATTERS HERE SPECIFICALLY: on 2026-12-24 the member win-odds line in src/routes/memberweek.js was found to be computing odds from a FABRICATED projection column for 519 players, and it had been for months. A route with no suite is where that kind of thing lives.\n\nDO, in this order:\n1. READ the route and list every NUMBER it puts on screen and where each comes from. A number whose source you cannot name is the finding.\n2. RENDER it \u2014 boot the app and hit the page. Check it at 390px and 320px wide; this repo has an iPhone-overflow standard (0 pages overflow at 320px) and a 11px minimum text size. Launch chromium through `require('./rehearsal-browser').launchChromium` \u2014 NEVER a hardcoded executablePath; rehearsal_browser_portability.test.js exists to catch that and caught me doing it.\n3. WRITE a suite that fails if the page stops rendering, and ASSERT each on-screen number against its source.\n\n\u26a0\ufe0f ESCALATE YOURSELF IF YOU FIND A NUMBER: if this route puts a value from the board, the weekly projection or the money ledger on screen, it is no longer a `surface` task \u2014 stop, file a DEFECT-REGISTER row naming what you found, and say in your report that it needs a `fix`-class node. Do not fix a Cory-facing number at this model tier.",
+   "evidence": [
+    "src/routes/draftorder.js",
+    "draft/tests"
+   ],
+   "consequence": "A committed suite that names src/routes/draftorder.js and fails if the page stops rendering or a number it shows changes silently. If the route is dead, DELETE it and say so \u2014 an untested route that nothing reaches is not a gap, it is litter.",
+   "needs": [],
+   "writes": [
+    "draft/tests/",
+    "src/routes/draftorder.js",
+    "views/"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "route:draftorder",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
+   },
+   "history": []
+  },
+  {
+   "id": "S6",
+   "stream": "site",
+   "task_class": "surface",
+   "title": "/memberweek has no suite naming it \u2014 characterise it, then guard it",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nTHE ROUTE `src/routes/memberweek.js` HAS NO TEST SUITE NAMING IT. Measured by scanning all 496 suites in draft/tests for the string 'routes/memberweek'.\n\nWHY THIS MATTERS HERE SPECIFICALLY: on 2026-12-24 the member win-odds line in src/routes/memberweek.js was found to be computing odds from a FABRICATED projection column for 519 players, and it had been for months. A route with no suite is where that kind of thing lives.\n\nDO, in this order:\n1. READ the route and list every NUMBER it puts on screen and where each comes from. A number whose source you cannot name is the finding.\n2. RENDER it \u2014 boot the app and hit the page. Check it at 390px and 320px wide; this repo has an iPhone-overflow standard (0 pages overflow at 320px) and a 11px minimum text size. Launch chromium through `require('./rehearsal-browser').launchChromium` \u2014 NEVER a hardcoded executablePath; rehearsal_browser_portability.test.js exists to catch that and caught me doing it.\n3. WRITE a suite that fails if the page stops rendering, and ASSERT each on-screen number against its source.\n\n\u26a0\ufe0f ESCALATE YOURSELF IF YOU FIND A NUMBER: if this route puts a value from the board, the weekly projection or the money ledger on screen, it is no longer a `surface` task \u2014 stop, file a DEFECT-REGISTER row naming what you found, and say in your report that it needs a `fix`-class node. Do not fix a Cory-facing number at this model tier.",
+   "evidence": [
+    "src/routes/memberweek.js",
+    "draft/tests"
+   ],
+   "consequence": "A committed suite that names src/routes/memberweek.js and fails if the page stops rendering or a number it shows changes silently. If the route is dead, DELETE it and say so \u2014 an untested route that nothing reaches is not a gap, it is litter.",
+   "needs": [],
+   "writes": [
+    "draft/tests/",
+    "src/routes/memberweek.js",
+    "views/"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "route:memberweek",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
+   },
+   "history": []
+  },
+  {
+   "id": "S7",
+   "stream": "site",
+   "task_class": "triage",
+   "title": "11 ask(s) wait on Cory \u2014 find the ones that only need a measurement",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\n11 row(s) in CORY-ASKS.md carry status CORY \u2014 nobody but Cory can move them. That is correct for a preference and WRONG for a fact.\n\nFOR EACH ONE, decide which it is: does answering require a RULING (his taste, his money, his risk) or a MEASUREMENT (a number nobody has taken)? Say which, per row, with the sentence from the row that decides it.\n\nWhere it is a measurement, write the measurement down as a task someone could run tomorrow \u2014 the evidence it needs and the bar that would settle it \u2014 and note it in the row. Do NOT answer the ruling ones; do not guess his preference.\n\nThis is a triage node. Read, classify, write the rows. Do not start any of the measurements.",
+   "evidence": [
+    "CORY-ASKS.md"
+   ],
+   "consequence": "For each ask whose answer depends on a number nobody has measured, emit the measurement as its own node and say so in the row. An ask waiting on Cory for a fact is not waiting on Cory.",
+   "needs": [],
+   "writes": [
+    "CORY-ASKS.md"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "asks:waiting-sweep",
+   "status": "ready",
+   "model": "haiku",
+   "effort": "medium",
+   "policy": {
+    "tier": 1,
+    "base_tier": 1,
+    "escalations_applied": [],
+    "why": "classification against a stated rule. Cheap, but a misfiled row is invisible rather than wrong \u2014 medium effort, not low."
+   },
+   "history": []
+  },
+  {
+   "id": "D8",
+   "stream": "data",
+   "task_class": "probe",
+   "title": "season_projections: its fallback is recorded DEAD \u2014 RED upstream \u2014 CBS/ESPN 0 rows",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDATA CLASS 'season_projections' HAS A GAP: its fallback is recorded DEAD \u2014 RED upstream \u2014 CBS/ESPN 0 rows (register 442) \u2014 so the class is single-sourced without saying so.\nIt feeds: the player board (proj_mean, VORP), keeper valuation, the weekly arm's prior\nPrimary: Sleeper season projections + FantasyPros (in build.py) (workflow draft-data.yml, cadence daily)\nFallback: ffanalytics multi-source (CBS/ESPN/FFToday) \u2014 status RED upstream \u2014 CBS/ESPN 0 rows (register 442)\n\nThe registry RECORDS this honestly and nothing acts on it. That is the defect: a dead fallback is indistinguishable from a live one to every consumer of this class.\n\nDATA-LIFECYCLE.md asks eight questions of every data gap. Answer each in one line for this class: why not \u00b7 can we get it \u00b7 should we capture it consistently \u00b7 does it predict \u00b7 should it \u00b7 is it graded \u00b7 should it be \u00b7 does the grade move the weights.\n\n\u26d4 STANDING RULING, DO NOT RE-ASK: no paid props, no odds API, ever (Cory 2026-09-01). If 'can we get it' resolves to a purchase, the answer is no \u2014 find a free source instead. His words: 'we will find more sources'.\n\nSHIP ONE OF THREE, not a report:\n  (a) a FREE second source, with the overlap against the primary MEASURED on real rows \u2014 not assumed, and not a coverage count that hides a scale difference;\n  (b) a control that FAILS when this class goes wrong, with a known-positive proving it can fail;\n  (c) a written decision in source_registry.json saying why neither is worth it \u2014 a real answer, and the one this repo keeps not writing down.\n\nRule 3e applies to whatever you build: a probe that has never returned a positive has not been tested, only run.",
+   "evidence": [
+    "draft/data/source_registry.json",
+    "DATA-LIFECYCLE.md",
+    "draft/tools/weekly_capture_audit.py"
+   ],
+   "consequence": "A named FREE second source with its overlap against the primary MEASURED, or a written decision in source_registry.json saying why none is worth it. Either is an answer; leaving the field reading 'RED' or 'unwired' is not.",
+   "needs": [],
+   "writes": [
+    "draft/data/source_registry.json",
+    "draft/tools/",
+    "draft/tests/"
+   ],
+   "created_by": "data_candidates",
+   "dedupe_key": "source:season_projections:deadfb",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
+   },
+   "history": []
+  },
+  {
+   "id": "D9",
+   "stream": "data",
+   "task_class": "probe",
+   "title": "snaps_usage: its fallback is recorded DEAD \u2014 NO INDEPENDENT FALLBACK \u2014 nflv",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDATA CLASS 'snaps_usage' HAS A GAP: its fallback is recorded DEAD \u2014 NO INDEPENDENT FALLBACK \u2014 nflverse pbp_participation answers (census 09-02) but is the same source family; ESPN box scores are 403 from Actions runners, so that candidate is dead from CI \u2014 so the class is single-sourced without saying so.\nIt feeds: the usage arm (K-queue \u2464, D), opportunity checks on waivers\nPrimary: nflverse snap counts (workflow weekly-snap-counts.yml, cadence wed 11:00 UTC)\nFallback: NONE \u2014 status NO INDEPENDENT FALLBACK \u2014 nflverse pbp_participation answers (census 09-02) but is the same source family; ESPN box scores are 403 from Actions runners, so that candidate is dead from CI\n\nThe registry RECORDS this honestly and nothing acts on it. That is the defect: a dead fallback is indistinguishable from a live one to every consumer of this class.\n\nDATA-LIFECYCLE.md asks eight questions of every data gap. Answer each in one line for this class: why not \u00b7 can we get it \u00b7 should we capture it consistently \u00b7 does it predict \u00b7 should it \u00b7 is it graded \u00b7 should it be \u00b7 does the grade move the weights.\n\n\u26d4 STANDING RULING, DO NOT RE-ASK: no paid props, no odds API, ever (Cory 2026-09-01). If 'can we get it' resolves to a purchase, the answer is no \u2014 find a free source instead. His words: 'we will find more sources'.\n\nSHIP ONE OF THREE, not a report:\n  (a) a FREE second source, with the overlap against the primary MEASURED on real rows \u2014 not assumed, and not a coverage count that hides a scale difference;\n  (b) a control that FAILS when this class goes wrong, with a known-positive proving it can fail;\n  (c) a written decision in source_registry.json saying why neither is worth it \u2014 a real answer, and the one this repo keeps not writing down.\n\nRule 3e applies to whatever you build: a probe that has never returned a positive has not been tested, only run.",
+   "evidence": [
+    "draft/data/source_registry.json",
+    "DATA-LIFECYCLE.md",
+    "draft/tools/weekly_capture_audit.py"
+   ],
+   "consequence": "A named FREE second source with its overlap against the primary MEASURED, or a written decision in source_registry.json saying why none is worth it. Either is an answer; leaving the field reading 'RED' or 'unwired' is not.",
+   "needs": [],
+   "writes": [
+    "draft/data/source_registry.json",
+    "draft/tools/",
+    "draft/tests/"
+   ],
+   "created_by": "data_candidates",
+   "dedupe_key": "source:snaps_usage:deadfb",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
+   },
+   "history": []
+  },
+  {
+   "id": "D10",
+   "stream": "data",
+   "task_class": "probe",
+   "title": "schedule_kickoffs: the source works and NOTHING RUNS IT \u2014 source is \"committed nf",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDATA CLASS 'schedule_kickoffs' HAS A GAP: the source works and NOTHING RUNS IT \u2014 source is \"committed nfl_schedule_2026.json (Ball Don't Lie games, no key needed at capture)\" but workflow is \"manual (captured 08-29; C's opener-date verify open)\".\nIt feeds: game days on THIS-WEEK.md, the lateness cutoff (register 475), TNF timing\nPrimary: committed nfl_schedule_2026.json (Ball Don't Lie games, no key needed at capture) (workflow manual (captured 08-29; C's opener-date verify open), cadence static)\nFallback: nflverse schedules games.csv (answers from Actions, census 09-02) \u00b7 Sleeper state week/season_start \u2014 status ESPN scoreboard is 403 from GitHub Actions runners (census 09-02) \u2014 not a fallback from CI\n\nThe registry RECORDS this honestly and nothing acts on it. That is the defect: a dead fallback is indistinguishable from a live one to every consumer of this class.\n\nDATA-LIFECYCLE.md asks eight questions of every data gap. Answer each in one line for this class: why not \u00b7 can we get it \u00b7 should we capture it consistently \u00b7 does it predict \u00b7 should it \u00b7 is it graded \u00b7 should it be \u00b7 does the grade move the weights.\n\n\u26d4 STANDING RULING, DO NOT RE-ASK: no paid props, no odds API, ever (Cory 2026-09-01). If 'can we get it' resolves to a purchase, the answer is no \u2014 find a free source instead. His words: 'we will find more sources'.\n\nSHIP ONE OF THREE, not a report:\n  (a) a FREE second source, with the overlap against the primary MEASURED on real rows \u2014 not assumed, and not a coverage count that hides a scale difference;\n  (b) a control that FAILS when this class goes wrong, with a known-positive proving it can fail;\n  (c) a written decision in source_registry.json saying why neither is worth it \u2014 a real answer, and the one this repo keeps not writing down.\n\nRule 3e applies to whatever you build: a probe that has never returned a positive has not been tested, only run.",
+   "evidence": [
+    "draft/data/source_registry.json",
+    "DATA-LIFECYCLE.md",
+    "draft/tools/weekly_capture_audit.py"
+   ],
+   "consequence": "A named FREE second source with its overlap against the primary MEASURED, or a written decision in source_registry.json saying why none is worth it. Either is an answer; leaving the field reading 'RED' or 'unwired' is not.",
+   "needs": [],
+   "writes": [
+    "draft/data/source_registry.json",
+    "draft/tools/",
+    "draft/tests/"
+   ],
+   "created_by": "data_candidates",
+   "dedupe_key": "source:schedule_kickoffs:unwired",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
+   },
+   "history": []
+  }
+ ]
+}
