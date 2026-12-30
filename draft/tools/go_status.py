@@ -329,6 +329,19 @@ def main():
                       "run draft/tools/frozen_series_check.py"
                       if frozen else "frozen-series check exited nonzero"))
 
+    # ── SCHEDULE ────────────────────────────────────────────────────────────
+    # The committed schedule is captured once; flexed and TBD games go stale.
+    print("\n── SCHEDULE (committed kickoffs vs nflverse) ─────────────────")
+    sc = subprocess.run([sys.executable, "draft/tools/schedule_crosscheck.py"],
+                        capture_output=True, text=True)
+    for ln in (sc.stdout + sc.stderr).strip().splitlines():
+        print("   " + ln[:112])
+    if sc.returncode == 1:
+        red.append("schedule: committed kickoffs are wrong for upcoming games "
+                   "(python3 draft/tools/schedule_crosscheck.py)")
+    elif sc.returncode != 0:
+        red.append("schedule: could not cross-check kickoffs — not a clean result")
+
     print("\n── BOARD FRESHNESS ─────────────────────────────────────────")
     # ⚠️ TWO SUBJECTS, BOTH REQUIRED (A, 2026-08-31, register 447 — touching the
     # relay's file because it is the same edit as the rename, and leaving it
