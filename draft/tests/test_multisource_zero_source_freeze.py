@@ -130,6 +130,8 @@ def test_POST_DRAFT_A_FULL_CAPTURE_IS_FROZEN_TOO_unless_allowed(monkeypatch, tmp
     out.write_text(json.dumps({"sources_used": ["CBS", "ESPN", "FFToday"], "players": {}}))
     monkeypatch.setattr(M, "RAW", raw)
     monkeypatch.setattr(M, "OUT", out)
+    # one-player fixture: the scale gate has its own test (test_multisource_scale_gate)
+    monkeypatch.setattr(M, "scale_problems", lambda *a: [])
     monkeypatch.setattr(sys, "argv", ["multisource_projections.py", "--today=2026-09-02"])
     assert M.main() == 0
     assert json.loads(out.read_text())["players"] == {}

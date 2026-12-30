@@ -14,9 +14,21 @@
     "control": "acceptance gate (pytest not repo_parity) refuses a bad board"
    },
    "fallback": {
-    "source": "ffanalytics multi-source (CBS/ESPN/FFToday)",
+    "source": "FFToday season totals (via ffanalytics); ESPN and CBS count only when the scale gate passes them",
     "workflow": "ffanalytics-probe.yml",
-    "status": "RED upstream \u2014 CBS/ESPN 0 rows (register 442)"
+    "status": "preseason fallback, verified on committed captures 08-19..09-01; season-only source, absent from 10-14 on. Re-verify 2027-08-01",
+    "control": "multisource_projections.py refuses a source that is missing, or off 0.85-1.25x the primary at QB/RB/WR/TE (test_multisource_scale_gate.py)",
+    "measured": "2026-08-19 vs Sleeper, ADP<=150, QB/RB/WR/TE, n=138: median ratio 1.038, p10-p90 0.91-1.20, mean absolute gap 15.1 season pts, r 0.975 (projection_snapshot_2026.json)",
+    "lifecycle": {
+     "why_not": "CBS/ESPN gave 0 rows 08-20..09-01 (cause not established), then came back as rest-of-season numbers under week=0: ESPN 0.11x by 12-28",
+     "can_we_get_it": "yes, free: FFToday through the preseason window; ESPN also answers in August-September",
+     "capture_consistently": "yes, the nightly probe already does",
+     "predicts": "not the live proj_mean on its own; it feeds the preseason blend and the challenger arm",
+     "should_it": "not decided; wait for the January grade of the frozen snapshot",
+     "graded": "not yet; projection_snapshot_2026.json holds it for that grade",
+     "should_be": "yes",
+     "moves_weights": "no; any change to the blend is a separate ruling"
+    }
    },
    "cost": "free"
   },

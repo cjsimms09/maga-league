@@ -164,6 +164,42 @@ def _today_arg(argv=None) -> str:
     return _dt.datetime.utcnow().strftime("%Y-%m-%d")
 
 
+# ── THE SCALE GATE (register: season_projections gap, 2026-12-30) ────────────
+# A row count cannot tell a season total from a rest-of-season number: ESPN
+# served 416 rows on 08-19 and 417 on 12-30, the second at about a ninth of the
+# size. Measured per position against Sleeper (players Sleeper had at 100+):
+# full-season captures (08-19, 08-31, 09-02) run 0.96-1.16; the 12-15 capture
+# runs 0.21-0.27. The band sits between those two populations.
+SCALE_BAND = (0.85, 1.25)
+SCALE_MIN_N = 10
+SCALE_MIN_REF = 100.0
+SCALE_POSITIONS = ("QB", "RB", "WR", "TE")
+
+
+def scale_problems(players: dict, reference: dict, sources) -> list:
+    """Why each (source, position) is not on the primary's season scale; [] = fine.
+
+    `players` is this tool's scored store, `reference` is player_id -> the
+    primary's season points. Too few overlapping players to judge is a problem
+    too (rule 3e: cannot-say does not pass).
+    """
+    out = []
+    for src in sorted(sources):
+        for pos in SCALE_POSITIONS:
+            ratios = [p["by_source"][src] / reference[pid] for pid, p in players.items()
+                      if p["position"] == pos and src in p["by_source"]
+                      and (reference.get(pid) or 0) >= SCALE_MIN_REF]
+            if len(ratios) < SCALE_MIN_N:
+                out.append(f"{src} {pos}: only {len(ratios)} players overlap the primary "
+                           f"(need {SCALE_MIN_N})")
+                continue
+            med = st.median(ratios)
+            if not SCALE_BAND[0] <= med <= SCALE_BAND[1]:
+                out.append(f"{src} {pos}: median {med:.2f}x the primary over {len(ratios)} "
+                           f"players, outside {SCALE_BAND[0]}-{SCALE_BAND[1]}")
+    return out
+
+
 def zero_source_verdict(missing, today: str, draft_date: str) -> dict:
     """Refuse (pre-draft, or undated) or freeze (post-draft) on a USABLE source
     that contributed zero rows. Pure, so both arms are testable without a
@@ -171,6 +207,10 @@ def zero_source_verdict(missing, today: str, draft_date: str) -> dict:
     strictly after it — an unreadable config must not become a silent
     season-long freeze (rule 3e: cannot-say does not skip)."""
     frozen = bool(draft_date) and bool(today) and str(today) > str(draft_date)
+    # The freeze ends with that draft's season. Without this a config still
+    # carrying last year's date freezes the NEXT preseason, silently.
+    if frozen and str(today) >= "%d-03-01" % (int(str(draft_date)[:4]) + 1):
+        frozen = False
     if frozen:
         note = ("post-draft (draft %s, today %s): %s stopped serving season totals "
                 "— measured 08-19 -> 08-20 on one ffanalytics commit — and the "
@@ -450,6 +490,19 @@ def main() -> int:
               "  what fills the raw CSV, or rule the missing sources out of\n"
               "  USABLE by name with a reason, the way FantasyPros and\n"
               "  Walterfootball already are.", file=sys.stderr)
+        return 1
+
+    primary = {str(p["player_id"]): p.get("proj_mean")
+               for p in list(board["players"]) + list(board.get("kept_players") or [])}
+    wrong = scale_problems(players, primary, srcs)
+    if wrong:
+        print("MULTI-SOURCE PROJECTIONS — REFUSING TO WRITE (not on a season scale)\n",
+              file=sys.stderr)
+        for w in wrong:
+            print(f"  {w}", file=sys.stderr)
+        print("\n  The rows arrived but are not full-season totals comparable to the\n"
+              "  primary (rest-of-season, weekly, or a lost stat column). The\n"
+              "  committed artifact is left alone.", file=sys.stderr)
         return 1
 
     OUT.write_text(json.dumps(doc, indent=1))
