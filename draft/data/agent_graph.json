@@ -226,7 +226,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "asks:waiting-sweep",
-   "status": "ready",
+   "status": "running",
    "model": "haiku",
    "effort": "medium",
    "policy": {
@@ -235,7 +235,15 @@
     "escalations_applied": [],
     "why": "classification against a stated rule. Cheap, but a misfiled row is invisible rather than wrong \u2014 medium effort, not low."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "event": "dispatched",
+     "session_id": "session_0191xKdRMcwMhsqeVuX3v8KS",
+     "model": "haiku",
+     "effort": "medium"
+    }
+   ]
   },
   {
    "id": "D8",
@@ -257,7 +265,7 @@
    ],
    "created_by": "data_candidates",
    "dedupe_key": "source:season_projections:deadfb",
-   "status": "ready",
+   "status": "running",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -266,7 +274,15 @@
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "event": "dispatched",
+     "session_id": "session_0191xKdMRykmGDj3t4ua1q6b",
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   ]
   },
   {
    "id": "D9",
@@ -319,7 +335,7 @@
    ],
    "created_by": "data_candidates",
    "dedupe_key": "source:schedule_kickoffs:unwired",
-   "status": "ready",
+   "status": "running",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -328,7 +344,15 @@
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "event": "dispatched",
+     "session_id": "session_0191xKdNrKWaKMtbjqegiCZa",
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   ]
   },
   {
    "id": "F11",
@@ -353,7 +377,7 @@
    ],
    "created_by": "football_candidates",
    "dedupe_key": "claim:K1",
-   "status": "ready",
+   "status": "running",
    "model": "opus",
    "effort": "xhigh",
    "policy": {
@@ -364,7 +388,15 @@
     ],
     "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "event": "dispatched",
+     "session_id": "session_0191xKdQwFE8z6nuktADyuCV",
+     "model": "opus",
+     "effort": "xhigh"
+    }
+   ]
   },
   {
    "id": "F12",
