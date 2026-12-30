@@ -172,8 +172,27 @@ jobs:
           git commit -q -m "Agent loop: ${{ steps.pick.outputs.node }} (run ${{ github.run_id }})" \
             -m "Executed unattended in Actions by draft/agents/loop.py --emit-prompt." \
             -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+          # ⛔ THE LOOP MUST BE ABLE TO FAIL. This ran out of four attempts and
+          # then fell off the end of the step, which `bash` exits 0 for -- so a
+          # run that pushed NOTHING reported a green tick and the agent's whole
+          # turn was silently lost. `test_push_loops_can_fail.py` caught it
+          # (register 123), on the workflow I added in this same session, and it
+          # is the identical shape as the series-rescue step's green-tick-on-a-
+          # lost-capture: a retry loop whose last attempt is indistinguishable
+          # from a success.
+          #
+          # Unlike the rescue step there is no reason to swallow it here: this
+          # job has nothing else to report, so the failure IS the news, and the
+          # node is left `running` for reconcile.retry_stale to requeue.
+          pushed=""
           for i in 1 2 3 4; do
-            git push origin HEAD:main && break
+            git push origin HEAD:main && { pushed=1; break; }
+            git fetch -q origin main || true
             git pull --rebase -q origin main || true
             sleep $((i * 8))
           done
+          if [ -z "$pushed" ]; then
+            echo "::error title=Agent work NOT pushed::${{ steps.pick.outputs.node }} ran and its commit could not be pushed after 4 attempts. The node stays running; reconcile.retry_stale will requeue it."
+            exit 1
+          fi
+          echo "pushed ${{ steps.pick.outputs.node }}"

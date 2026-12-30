@@ -27,7 +27,21 @@ def test_every_cited_workflow_exists_or_is_declared_manual_or_none():
     for c in REG["classes"]:
         for side in ("primary", "fallback"):
             wf = c[side]["workflow"]
-            if any(w in wf for w in ("none", "manual", "TODO", "Netlify")):
+            #: ⚠️ CASE-INSENSITIVE, AND IT WAS NOT. The exemption matched a
+            #: lowercase "none" while the sibling test two functions down reads
+            #: `.upper().startswith("NONE")` -- so the same file disagreed with
+            #: itself about how a declared absence is spelled. Agent D29 wrote
+            #: the weather class (register 586) with `"workflow": "NONE — no
+            #: fetcher written"`, a perfectly good declaration, and this check
+            #: read it as a citation of a workflow named "NONE — no fetcher
+            #: written" and demanded the file exist.
+            #:
+            #: It was one of the THREE remaining blocking failures on the
+            #: nightly board, so a capitalised word in a registry entry was
+            #: holding up the waiver/wire publish. "manual" and "TODO" are
+            #: folded in too: a convention that only works in one letter case
+            #: is a convention that breaks on whoever types it next.
+            if any(w in wf.lower() for w in ("none", "manual", "todo", "netlify")):
                 continue
             assert _workflows_named(wf), (c["class"], side, wf)
 
