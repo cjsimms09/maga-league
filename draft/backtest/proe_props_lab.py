@@ -488,6 +488,7 @@ def main() -> int:
     call = "TRUE" if verdict["fires"] else ("FALSE" if excluded else "UNRESOLVED")
     doc = {"_territory": "TERRITORY: A — produced by draft/backtest/proe_props_lab.py",
            "claim": "K1 / P384: team pass rate over expectation improves weekly WR/TE start/sit over the props arm",
+           "graded": [] if synthetic is not None else ["P384"],
            "synthetic": synthetic, "folds": list(FOLDS), "weeks": list(WEEKS),
            "not_read": {"2023": "P347's blind fold — neither its props nor its play-by-play", "2026": "reserved as the confirmation fold"},
            "params": {"kappa_plays": KAPPA, "pass_rate": PASS_RATE, "grid": list(GRID), "seed": SEED,
@@ -503,6 +504,7 @@ def main() -> int:
            "unpriced_fraction": {"_read_as": "0 = the line already carries all of PROE, 1 = it carries none",
                                  "props": slope(F, F.P, z), "champion_blend_v1_pull3": slope(F, F.C, z),
                                  "props_by_position": {q: _slope_pos(F, z, i) for i, q in enumerate(POS)},
+                                 "position_cut_check_ADDED_AFTER_THE_READ": {q: _slope_pos_check(F, z, i) for i, q in enumerate(POS)},
                                  "props_shuffle_p_two_sided": _slope_p(F, z)},
            "oracle": oracle, "lineups_all_ten_owners": line}
     if synthetic is None:
@@ -516,6 +518,17 @@ def main() -> int:
 def _slope_pos(F, z, i):
     v = np.where(F.Q == i, F.P, np.nan)
     return slope(F, v, z)
+
+
+def _slope_pos_check(F, z, i):
+    """ADDED AFTER THE READ, because one position's slope excluded zero on its
+    cluster SE: the same slope against re-dealt teams, and per season."""
+    rng = np.random.default_rng([SEED, 8, i])
+    real = _slope_pos(F, z, i)["slope"]
+    sh = np.array([_slope_pos(F, F.z(F.H, redeal(rng)), i)["slope"] for _ in range(1000)])
+    per = {str(y): slope(F, np.where((F.Q == i) & (F.Y == j), F.P, np.nan), z) for j, y in enumerate(FOLDS)}
+    return {"p_shuffle_two_sided": round(float((1 + np.sum(np.abs(sh - sh.mean()) >= abs(real - sh.mean()))) / 1001), 4),
+            "null_sd": round(float(sh.std()), 3), "by_fold": {y: [v["slope"], v["ci95"]] for y, v in per.items()}}
 
 
 def _slope_p(F, z):

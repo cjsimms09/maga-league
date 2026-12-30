@@ -177,6 +177,22 @@ coverage and plausibility. **Changed for you:** nothing ships; the ceiling
 family stays as it was, and the next candidate is a two-parameter form with
 the ceiling capped at the best season ever recorded. *(P20; register 4w)*
 
+### 16. Which teams throw more than they "should" — on top of the player lines
+**Tested (12-30, claim written before the run):** some coaches call more passes
+than the down, distance and score say they should. We nudged every receiver and
+tight end up or down by his team's habit so far that season, on top of the
+props number, for 2024 and 2025. **Found:** nothing worth having. The best
+version changed start/sit accuracy by +0.0002 (range −0.0002 to +0.0005, so it
+could be zero), and on all ten owners' real rosters it was worth a tenth of a
+point a week, also indistinguishable from zero. The habit itself is real and it
+does repeat week to week. It is just too small to reorder players once the
+betting line is in: even knowing in advance how pass-heavy each game would be
+adds only about half a percentage point. **Changed for you:** nothing ships,
+and this idea is retired for weekly lineups. We can't say the books price all
+of it, only that what they might miss is too small to matter. **Do:** when you
+are choosing between two receivers, don't break the tie on "his team throws a
+lot"; go with the props number. *(ledger P384, `proe_props_lab.json`)*
+
 ## ⏳ STILL RUNNING — grade dates
 
 | loop | what it will tell you | first grade |
