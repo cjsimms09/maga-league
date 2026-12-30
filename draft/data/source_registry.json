@@ -143,9 +143,9 @@
     "control": "32 teams in a full week; opener date verified against Sleeper state"
    },
    "fallback": {
-    "source": "nflverse schedules games.csv (answers from Actions, census 09-02) \u00b7 Sleeper state week/season_start",
-    "workflow": "none wired",
-    "status": "ESPN scoreboard is 403 from GitHub Actions runners (census 09-02) \u2014 not a fallback from CI"
+    "source": "nflverse schedules games.csv (keyless release asset)",
+    "workflow": "manual — go_status.py runs draft/tools/schedule_crosscheck.py on every GO sweep",
+    "status": "measured 2026-12-30: 272/272 REG games join (LA=LAR, WAS=WSH); 239 kickoffs identical to the minute, 33 differ (25 in weeks 16-18, 8 earlier flexes in weeks 5-14). SGO odds snapshots witness 17 of the 33: nflverse 17, committed 0. Sleeper state gives no kickoffs; ESPN is 403 from CI."
    },
    "cost": "free"
   },

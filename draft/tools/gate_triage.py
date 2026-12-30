@@ -45,6 +45,9 @@ ROOT = Path(__file__).resolve().parents[2]
 #: Tests that CANNOT indict the board: they audit the repo's own tooling
 #: and artifacts. Each entry states why it cannot be about the board.
 ADVISORY = {
+    "draft/tests/test_schedule_crosscheck.py":
+        "runs the schedule comparison on fixtures it writes itself; it reads no "
+        "board artifact and nothing it can say makes a player row wrong.",
     "draft/tests/test_gate_scope_declared.py":
         "repo structure, not artifact contents: it reads only the filenames "
         "under draft/tests plus one committed list, and asks whether a newly "
