@@ -65,16 +65,14 @@ Before and after, side by side, in `draft/audit/screens/`:
 
 Added: one line under the scoreboard card, one under the standings card.
 
-## Decision filed, not shipped
+## Decision, made the same day
 
-**Should members see the advice on the playoff-odds tile?** When its data file
-exists, the tile tells each member how to play it, for example "On the bubble.
-Play for points, not for safety." That reads as a tool, and the access rule says
-members get results, never tools. It has never shown: `public/season_forward_live.json`
-is not in the repo and nothing scheduled writes it. **Recommendation: show the
-percentage and drop the advice line.** Default: nothing changes while the file is
-absent. I kept the tile in its old place above the scores, because moving it would
-change what a decision surface shows first.
+**Members see the playoff-odds number, not advice on how to play it.** Cory:
+*"Drop the advice line."* The tile was built to print lines such as "Play for
+points, not for safety", which is a tool under the access rule. It had never shown,
+because its data file (`public/season_forward_live.json`) is not in the repo and
+nothing scheduled writes it. The tile keeps the percentage, the dollar band and
+its old place above the scores. The ruling is in `ACCESS-RULE.md`.
 
 ## Limits
 

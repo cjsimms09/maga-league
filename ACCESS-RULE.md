@@ -41,3 +41,5 @@ Regardless of how it was computed:
   before or with any deploy that would otherwise ship the over-stripped history.
 
 **REAFFIRMED 2026-09-02 — Cory, 2026-09-02, verbatim: "Keep everything private form other owners.. trust wire".** Asked as CORY-ASKS A24 after the owner-site review found the lineup optimizer and waiver wire commissioner-only: nothing opens to other owners, not even an alarms-only variant. Do not re-ask.
+
+**APPLIED TO PLAYOFF ODDS 2026-12-30 — Cory, verbatim: "Drop the advice line".** The home page's playoff-odds tile shows members the percentage and the dollar band. It does not show how to play it ("Play for points, not for safety"), which is a recommendation and so a tool. Register 582. Do not re-ask.
