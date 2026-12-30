@@ -11,9 +11,24 @@ name: Weekly recap
 #
 # Off-season is a no-op (no live league). Gated by WEEKLY_RECAP_KEY, falling back
 # to SUNDAY_ALERT_KEY so one secret can run both.
+# ⛔ THE SCHEDULE IS OFF BY CORY'S RULING, 2026-12-30. DO NOT PUT IT BACK.
+#
+# The recap email failed TWELVE CONSECUTIVE RUNS (weeks 5-16, register 580):
+# Resend will only deliver to the account owner's own address until a sending
+# domain is verified, so the league received nothing and Cory received a red run
+# every Tuesday. Offered the three real options -- verify a domain, send it to
+# him alone, or stop -- he chose STOP.
+#
+# This is a CLOSED RULING, not an open decision. The distinction is not
+# pedantry: the Odds API question came back three times because a ruling was
+# filed as an OPEN decision with a date, and the GO sweep re-surfaced it every
+# morning until somebody re-asked him. He has already answered this one.
+#
+# `workflow_dispatch` stays, and so does the admin page's manual send: the
+# capability is intact and nothing about it is broken. Only the weekly
+# unattended attempt is gone, because an email that cannot reach the league is
+# not worth a red run a week.
 on:
-  schedule:
-    - cron: '30 13 * * 2'
   workflow_dispatch: {}
 jobs:
   fire:
