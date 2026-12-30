@@ -320,7 +320,7 @@
    ],
    "created_by": "data_candidates",
    "dedupe_key": "source:snaps_usage:deadfb",
-   "status": "ready",
+   "status": "running",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -329,7 +329,15 @@
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "event": "dispatched",
+     "session_id": "session_0191xKdPvjSzx9kF9FQ18dfo",
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   ]
   },
   {
    "id": "D10",
@@ -586,7 +594,7 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:S7",
-   "status": "ready",
+   "status": "running",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -595,7 +603,15 @@
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "event": "dispatched",
+     "session_id": "session_0191xKdPnU7LVfpEHN4s4tQE",
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   ]
   },
   {
    "id": "R20",
@@ -616,7 +632,7 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:D8",
-   "status": "ready",
+   "status": "running",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -625,7 +641,15 @@
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "event": "dispatched",
+     "session_id": "session_0191xKdMFrZUPTw9gS9LHFgd",
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   ]
   },
   {
    "id": "R21",
@@ -804,7 +828,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "design-review:2026-12",
-   "status": "ready",
+   "status": "running",
    "model": "opus",
    "effort": "high",
    "policy": {
@@ -813,7 +837,15 @@
     "escalations_applied": [],
     "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "event": "dispatched",
+     "session_id": "session_0191xKdRQw7cixNF1wF4JWhU",
+     "model": "opus",
+     "effort": "high"
+    }
+   ]
   }
  ]
 }
