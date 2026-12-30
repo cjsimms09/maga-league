@@ -3,6 +3,9 @@ import json
 import sys
 from pathlib import Path
 
+GATE_SCOPE = "advisory"
+GATE_SCOPE_REASON = "A second-source cross-check for snap counts; no board row reads it."
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "draft" / "tools"))
 import snap_crosscheck as sc  # noqa: E402
