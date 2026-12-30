@@ -930,3 +930,182 @@ def test_the_budget_states_that_it_counts_nodes_not_tokens():
     """A proxy presented as a measurement is how a number gets quoted as fact."""
     src = (ROOT / "draft" / "agents" / "budget.py").read_text()
     assert "not tokens" in src or "NODES AND THEIR TIER, not tokens" in src
+
+
+# ── the site stream, pointed at what he actually complained about ───────────
+
+def test_THE_SITE_STREAM_EMITS_INTERFACE_WORK_NOT_TEST_COVERAGE():
+    """Its first signal was "this route has no suite naming it", which
+    generates a TEST, not a better page. Cory's site asks were never about test
+    coverage: "improve iphone design (too much overflow currently)", then after
+    one attempt "You didn't really fix the cut off margins.." -- raised twice.
+    """
+    got = generators.site_candidates()
+    phone = [c for c in got if c["dedupe_key"].startswith("phone:")]
+    assert phone, "the site stream emits no phone-width work at all"
+    assert "overflow" in phone[0]["prompt"].lower()
+    assert "cut off margins" in phone[0]["prompt"], (
+        "the node is not told he has raised this twice")
+
+
+def test_the_phone_signal_reads_registered_urls_not_route_filenames():
+    """memberweek.js serves /matchup, /scoreboard and /races. A generator that
+    mapped file stems to URLs would emit work for paths that do not exist."""
+    routes = generators._page_routes()
+    assert "/matchup" in routes
+    assert "memberweek" not in " ".join(routes)
+    assert all(r.startswith("/") for r in routes)
+    assert not any("/api/" in r or ":" in r for r in routes), (
+        "data endpoints and parameterised routes are not pages to screenshot")
+
+
+def test_THE_PHONE_COVERAGE_PROBE_HAS_A_KNOWN_POSITIVE():
+    """⚠️ IT RETURNED ZERO THE FIRST TIME IT RAN. The harnesses call
+    `goto(base + url)` with the path in a VARIABLE, so matching a literal inside
+    `goto(` found nothing -- which reads exactly like "the harnesses visit
+    nothing" and would have had the generator emit work for every page on the
+    site, including the eleven already covered. Rule 3e: that null was a bug
+    report, not a finding.
+    """
+    checked = generators._phone_checked()
+    assert "/matchup" in checked, (
+        "/matchup is visibly listed in shots-member.js — a probe that misses it "
+        "is reading the harnesses wrong")
+    assert "/lineup" in checked and "/waivers" in checked
+    #: and it must not claim everything is covered either
+    assert len(checked & set(generators._page_routes())) < len(generators._page_routes())
+
+
+def test_the_site_stream_puts_his_stated_priorities_first():
+    """"/" because it is the first thing he sees; the money pages because of
+    "very obvious to everyone that all money was paid out to right people"."""
+    got = [c for c in generators.site_candidates()
+           if c["dedupe_key"].startswith("phone:")]
+    paths = [c["dedupe_key"].split(":", 1)[1] for c in got]
+    if "/" in generators._page_routes() and "/" not in generators._phone_checked():
+        assert paths[0] == "/", f"home page is not first: {paths}"
+
+
+def test_a_site_node_is_told_not_to_write_a_second_harness():
+    """A second harness that seeds differently would disagree with the first and
+    neither would be trustworthy."""
+    got = [c for c in generators.site_candidates()
+           if c["dedupe_key"].startswith("phone:")]
+    p = got[0]["prompt"]
+    assert "DO NOT WRITE A NEW HARNESS" in p
+    assert "rehearsal-browser" in p, (
+        "not told to launch chromium through the portability wrapper, which "
+        "rehearsal_browser_portability.test.js enforces")
+    assert "leaves it there has moved nothing" in p, (
+        "not told to FIX what it finds — he has already been shown a capture "
+        "that recorded overflow and left it")
+
+
+# ── the design charter ──────────────────────────────────────────────────────
+
+def test_EVERY_SITE_NODE_CARRIES_CORYS_DESIGN_CHARTER():
+    """Cory, 2026-12-30, defining the job: "ensure a fun, clean, professional
+    website for league members at all times. should not be too busy, easy to use
+    and understand and fun for the league. it has ability to change everything
+    from theme, to design overhauls"."""
+    got = generators.site_candidates(dt.date(2026, 12, 30))
+    design = [c for c in got if c["task_class"] in ("surface", "study")]
+    assert design
+    for c in design:
+        p = c["prompt"]
+        for word in ("fun", "clean", "professional", "NOT TOO BUSY",
+                     "easy to use and understand"):
+            assert word in p, f"{c['title'][:40]}: charter missing {word!r}"
+        assert "change the theme" in p or "change everything" in p, (
+            "the agent is not told it has authority to change the theme")
+
+
+def test_THE_CHARTER_CARRIES_ITS_TWO_LIMITS_AND_NEITHER_IS_A_STYLE_OPINION():
+    """His charter says "for league members". The war room is governed by
+    LEARNING-CONSTITUTION, and A24 says members get results, never tools."""
+    c = [x for x in generators.site_candidates(dt.date(2026, 12, 30))
+         if x["dedupe_key"].startswith("phone:")][0]
+    p = c["prompt"]
+    assert "WAR ROOM IS NOT THE MEMBER SITE" in p
+    assert "SALIENCE" in p and "Tier" in p, (
+        "an agent could restyle a decision surface's salience without a Tier "
+        "decision")
+    assert "RESULTS, NEVER TOOLS" in p and "ACCESS-RULE" in p
+    assert "FILE THE TIER DECISION instead of shipping it" in p
+
+
+def test_not_too_busy_constrains_the_other_four():
+    """Adding a badge, a sparkline and a tooltip makes a page look designed and
+    harder to read. The one criterion that cuts against the rest has to bite."""
+    c = [x for x in generators.site_candidates(dt.date(2026, 12, 30))
+         if x["dedupe_key"].startswith("phone:")][0]
+    assert "say what you REMOVED" in c["prompt"]
+
+
+def test_THE_PERIODIC_OVERHAUL_FIRES_AND_IS_PRICED_TO_JUDGE_A_PAGE():
+    """"At all times" is a cadence. Overflow and console errors are the
+    MEASURABLE part of his charter and they are not the charter -- nothing here
+    measures whether the site is fun or too busy.
+
+    ⚠️ Priced at the top of the ladder on purpose: a cheap model asked "is this
+    page too busy" will say yes and add a card.
+    """
+    got = generators.site_candidates(dt.date(2026, 12, 30))
+    rev = [c for c in got if c["dedupe_key"].startswith("design-review:")]
+    assert rev, "no periodic design review while none has ever been done"
+    r = policy.resolve(rev[0]["task_class"], rev[0].get("escalations"))
+    assert r["model"] == "opus", f"design judgment priced at {r['model']}"
+    assert "RE-CAPTURE" in rev[0]["prompt"]
+    assert "found the site perfect" in rev[0]["prompt"].lower(), (
+        "a review that changes nothing is not given an honest way to say so")
+
+
+def test_the_design_review_does_not_fire_again_the_same_month():
+    """It is a cadence, not a daily charge."""
+    gd = graph._blank()
+    got = generators.site_candidates(dt.date(2026, 12, 30))
+    rev = [c for c in got if c["dedupe_key"].startswith("design-review:")][0]
+    graph.add(gd, stream="site", task_class="study", title=rev["title"],
+              prompt=rev["prompt"], evidence=rev["evidence"],
+              consequence=rev["consequence"], created_by="site_candidates",
+              dedupe_key=rev["dedupe_key"])
+    n, how = graph.add(gd, stream="site", task_class="study", title=rev["title"],
+                       prompt=rev["prompt"], evidence=rev["evidence"],
+                       consequence=rev["consequence"],
+                       created_by="site_candidates", dedupe_key=rev["dedupe_key"])
+    assert how == "duplicate"
+
+
+# ── the double-pay bug ──────────────────────────────────────────────────────
+
+def test_A_FINDING_DOES_NOT_COME_BACK_AND_GET_PAID_FOR_TWICE():
+    """⛔ A REAL BUG, CAUGHT IN THE DISPATCH LIST. The first version let `found`
+    and `shipped` return "because the evidence underneath them moves", and it
+    re-emitted D8's season_projections work under the IDENTICAL dedupe key three
+    hours after D8 closed with register 575 answering it.
+
+    A finding whose signal still fires is a CONSEQUENCE-NOT-EXECUTED problem --
+    the promote stream's whole subject -- not a reason to re-run the work.
+    """
+    for outcome in ("found", "shipped", "wasted", "refused"):
+        gd = graph._blank()
+        n = _node(gd, dedupe_key="k")[0]
+        graph.close(gd, n["id"], outcome, "p", note="n", today="2026-12-30")
+        _, how = graph.add(
+            gd, stream="data", task_class="probe", title="same work",
+            prompt="x" * 200, evidence=["CLAUDE.md"], consequence="c",
+            created_by="g", dedupe_key="k")
+        assert how == "duplicate", (
+            f"a node closed `{outcome}` came back and would be paid for twice")
+
+
+def test_an_honest_null_is_the_one_verdict_that_may_return():
+    """A null is the one verdict that genuinely expires when new evidence
+    lands."""
+    gd = graph._blank()
+    n = _node(gd, dedupe_key="k")[0]
+    graph.close(gd, n["id"], "nothing", "p", note="no effect", today="2026-12-30")
+    _, how = graph.add(gd, stream="data", task_class="probe", title="again",
+                       prompt="x" * 200, evidence=["CLAUDE.md"], consequence="c",
+                       created_by="g", dedupe_key="k")
+    assert how == "added"

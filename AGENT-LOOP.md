@@ -68,6 +68,7 @@ questions and they needed two different streams.
 | `fix` | **DEFECT-REGISTER rows past their recheck, evidence on disk** | a repair |
 | `promote` | **a row graded TRUE whose change never shipped** | **A CHANGE** |
 | `review` | **a closed finding nobody independently re-checked** | a confirmation, or an OVERTURN |
+| `site` | **a page never seen on a phone; a site unreviewed for 14d** | a better page |
 | `meta` | a silent stream, a wasteful one, **or a node that stopped for want of a capability** | a new generator or instrument |
 
 **`promote` exists because finding is not improving, and the number says so:
@@ -184,6 +185,56 @@ measured against the file rather than hand-listed. **The third failure was the
 control itself**: a "pure nonsense" known-negative containing the word
 `subject`, which is in 18 register rows — Rule 3f, the control needed
 controlling.
+
+## THE DESIGN AGENT'S CHARTER — Cory, 2026-12-30, verbatim
+
+> *"desgin agents job is to ensure a fun, clean, professional website for league
+> members at all times. should not be too busy, easy to use and understand and
+> fun for the league. it has ability to change everything from theme, to design
+> overhauls when needed to improve fun, clean, professional site"*
+
+Quoted into **every** site node. The agent is judged on the five things he named
+— fun · clean · professional · not too busy · easy to understand — and is told
+it may change the theme and do a real overhaul rather than patch a margin.
+
+**"Not too busy" is the criterion that constrains the other four.** Adding a
+badge, a sparkline and a tooltip makes a page look designed and harder to read,
+so a node that adds elements must say what it **removed**.
+
+⛔ **Two limits, and neither is a style opinion:**
+
+1. **The war room is not the member site.** His charter says *for league
+   members*. Member pages are the agent's. The draft board and in-season
+   decision surfaces are governed by `LEARNING-CONSTITUTION`: changing the
+   **ordering, defaults or salience** of a decision surface carries a Tier and
+   is Cory's call. Making those pages prettier is allowed; moving what the eye
+   lands on first is not — build it and **file the Tier decision instead of
+   shipping it**.
+2. **Members get results, never tools** (A24). A redesign that surfaces a
+   commissioner instrument to members breaks a standing ruling however clean it
+   looks.
+
+**What it measures.** The capability he needs already existed and nothing aimed
+it: `shots-*.js` boot the real app and assert **zero horizontal overflow and
+zero console errors at phone 390** — exactly his complaint — and they covered
+**11 of 52 page routes**. The other 37 had never been looked at on a phone,
+including `/` and `/history/money`. Ordered by what he said matters: the home
+page, then the money pages.
+
+**And a periodic overhaul**, because *"at all times"* is a cadence. Overflow is
+the measurable part of the charter and it is not the charter; nothing measures
+whether a page is fun or cluttered, and that decays silently as pages accrete.
+Fires when no dated review exists within 14 days, **priced at the top of the
+ladder** — a cheap model asked *"is this page too busy"* says yes and adds a
+card.
+
+⚠️ **The phone-coverage probe returned ZERO the first time it ran.** The
+harnesses call `goto(base + url)` with the path in a variable, so matching a
+literal inside `goto(` found nothing — which reads exactly like *the harnesses
+visit nothing* and would have had the generator emit work for all 52 pages
+including the 11 already covered. Rule 3e: that null was a bug report.
+`/matchup` is the known-positive. **And the suite's own evidence guard then
+caught the replacement citing `src/app.js`, which does not exist.**
 
 ## THE OBJECTIVE FUNCTION — `draft/agents/scoreboard.py`
 

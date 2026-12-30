@@ -243,9 +243,23 @@ def add(d: dict, *, stream: str, task_class: str, title: str, prompt: str,
         #: otherwise be re-emitted every single morning forever, which is the
         #: Odds API coming back three times, mechanised. A `wasted` premise
         #: sticks too: the question did not exist yesterday and will not exist
-        #: today. `nothing` and `found` and `shipped` are allowed to return,
-        #: because the evidence underneath them moves.
-        if n["status"] == "refused" or n.get("outcome") in ("refused", "wasted"):
+        #: today.
+        #:
+        #: ⛔ AND SO DOES A FINDING — THIS WAS A REAL DOUBLE-PAY BUG. The first
+        #: version let `found` and `shipped` return "because the evidence
+        #: underneath them moves", and it immediately re-emitted D8's
+        #: season_projections work as D16 under the IDENTICAL dedupe key, three
+        #: hours after D8 closed with register 575 answering it. The signal
+        #: re-fires because the agent's finding did not update the registry it
+        #: read — so the loop was about to buy the same sonnet investigation
+        #: twice and get the same answer.
+        #:
+        #: A finding that keeps its signal alive is a CONSEQUENCE-NOT-EXECUTED
+        #: problem (the `promote` stream's whole subject), not a reason to
+        #: re-run the work. Only an honest `nothing` returns, because a null is
+        #: the one verdict that genuinely expires when new evidence lands.
+        if (n["status"] == "refused"
+                or n.get("outcome") in ("refused", "wasted", "found", "shipped")):
             return n, "duplicate"
 
     res = policy.resolve(task_class, escalations)

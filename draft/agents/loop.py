@@ -81,7 +81,7 @@ def generate(d: dict, today: dt.date) -> dict:
     #: Caught by reading the output instead of the exit code.
     batches = [
         ("study", generators.study_candidates),
-        ("site", generators.site_candidates),
+        ("site", lambda: generators.site_candidates(today)),
         ("data", generators.data_candidates),
         ("football", generators.football_candidates),
         ("fix", lambda: generators.fix_candidates(today)),

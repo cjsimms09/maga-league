@@ -170,77 +170,275 @@ def study_candidates() -> list[dict]:
 
 # ── SITE ─────────────────────────────────────────────────────────────────────
 
-def site_candidates() -> list[dict]:
+#: ── THE DESIGN AGENT'S JOB, IN CORY'S WORDS (2026-12-30) ────────────────────
+#:
+#: "desgin agents job is to ensure a fun, clean, professional website for league
+#:  members at all times. should not be too busy, easy to use and understand and
+#:  fun for the league. it has ability to change everything from theme, to
+#:  design overhauls when needed to improve fun, clean, professional site"
+#:
+#: This is a STANDING CHARTER, not a task. It is quoted into every site node so
+#: the agent is judged on the five things he named — fun · clean · professional ·
+#: not too busy · easy to understand — and knows it may change the theme and do
+#: a real overhaul rather than only patch a margin.
+#:
+#: ⚠️ TWO LIMITS, AND NEITHER IS A STYLE OPINION:
+#:
+#:  ① THE WAR ROOM IS NOT THE MEMBER SITE. His charter says "for league
+#:    members". The member pages — history, standings, money, matchup — are
+#:    where it has free rein. The draft board and the in-season decision
+#:    surfaces are governed by LEARNING-CONSTITUTION: a change to the ORDERING,
+#:    DEFAULTS or SALIENCE of a decision surface carries a Tier and is a
+#:    decision for Cory, not an agent. Making those pages prettier is allowed;
+#:    moving what the eye lands on first is not.
+#:
+#:  ② MEMBERS GET RESULTS, NEVER TOOLS (A24, ACCESS-RULE.md — Cory,
+#:    2026-09-02: "Keep everything private form other owners.. trust wire"). A
+#:    redesign that surfaces a commissioner instrument to members breaks a
+#:    standing ruling, however clean it looks.
+DESIGN_CHARTER = (
+    "THE DESIGN AGENT'S JOB, IN CORY'S OWN WORDS (2026-12-30): \"desgin agents "
+    "job is to ensure a fun, clean, professional website for league members at "
+    "all times. should not be too busy, easy to use and understand and fun for "
+    "the league. it has ability to change everything from theme, to design "
+    "overhauls when needed to improve fun, clean, professional site\"\n\n"
+    "YOU ARE JUDGED ON THE FIVE THINGS HE NAMED: fun · clean · professional · "
+    "NOT TOO BUSY · easy to use and understand. You MAY change the theme and "
+    "you MAY do a real overhaul — he said so explicitly. A timid margin patch "
+    "when the page is genuinely cluttered is not doing the job.\n\n"
+    "⚠️ 'NOT TOO BUSY' IS THE ONE THAT CONSTRAINS THE OTHERS. Adding a badge, a "
+    "sparkline and a tooltip makes a page look designed and harder to read. If "
+    "your change adds elements, say what you REMOVED.\n\n"
+    "⛔ TWO LIMITS, NEITHER A STYLE OPINION:\n"
+    "  ① THE WAR ROOM IS NOT THE MEMBER SITE. His charter says 'for league "
+    "members'. Member pages — history, standings, money, matchup — are yours. "
+    "The draft board and in-season decision surfaces are governed by "
+    "LEARNING-CONSTITUTION: changing the ORDERING, DEFAULTS or SALIENCE of a "
+    "decision surface carries a Tier and is Cory's call, not yours. Making "
+    "those pages prettier is allowed; moving what the eye lands on first is "
+    "not. If your change would, build it and FILE THE TIER DECISION instead of "
+    "shipping it.\n"
+    "  ② MEMBERS GET RESULTS, NEVER TOOLS (A24, ACCESS-RULE.md — Cory, "
+    "2026-09-02: 'Keep everything private form other owners.. trust wire'). A "
+    "redesign that surfaces a commissioner instrument to members breaks a "
+    "standing ruling however clean it looks.\n\n"
+    "⚠️ AND HE HAS BEEN SHOWN A FIX THAT WAS NOT ONE. After the first attempt "
+    "at the phone layout he replied: \"You didn't really fix the cut off "
+    "margins..\" — so a capture that records a problem and leaves it has moved "
+    "nothing. Measure, change, then measure again and quote both numbers.")
+
+
+def _page_routes() -> list[str]:
+    """Page routes the app actually registers — not route FILE names.
+
+    ⚠️ The file stems and the URLs are different sets: `memberweek.js` serves
+    `/matchup`, `/scoreboard`, `/races`. A generator that mapped stems to URLs
+    would emit work for paths that do not exist.
+    """
+    out: set[str] = set()
+    for f in list((ROOT / "src").glob("*.js")) + list((ROOT / "src" / "routes").glob("*.js")):
+        for m in re.finditer(r"""(?:app|router)\.get\(\s*['"`](/[^'"`]*)['"`]""",
+                             f.read_text(errors="replace")):
+            out.add(m.group(1))
+    return sorted(p for p in out
+                  if not p.startswith("/api/") and "/api/" not in p
+                  and ":" not in p and not p.endswith("-data")
+                  and not p.endswith(".csv") and not p.endswith(".json"))
+
+
+def _phone_checked() -> set[str]:
+    """URLs some `shots-*.js` harness actually visits.
+
+    ⚠️ READ FROM THE PATH LISTS, NOT FROM `goto(`. The harnesses call
+    `goto(base + url)` with the path in a variable, so matching a literal inside
+    `goto(` returns ZERO — which reads exactly like 'the harnesses visit
+    nothing' and is how this probe failed the first time it ran. Rule 3e: that
+    null was a bug report, and `/matchup` is the known-positive that proves the
+    fix (it is visibly listed in shots-member.js).
+    """
+    out: set[str] = set()
+    for f in (ROOT / "draft" / "tests").glob("shots-*.js"):
+        out |= set(re.findall(r"""'(/[a-z][a-z0-9/_-]*)'""",
+                              f.read_text(errors="replace")))
+    return out
+
+
+#: How long the site may go unreviewed. Two weeks is short enough that a page
+#: cannot rot through a whole season and long enough that it is not a standing
+#: opus charge.
+DESIGN_REVIEW_DAYS = 14
+
+
+def _last_design_review() -> dt.date | None:
+    """Most recent dated design review on disk, from the filename."""
+    best = None
+    for f in (ROOT / "draft" / "audit").glob("DESIGN-REVIEW-*.md"):
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", f.name)
+        if not m:
+            continue
+        try:
+            d = dt.date.fromisoformat(m.group(1))
+        except ValueError:
+            continue
+        best = d if best is None or d > best else best
+    return best
+
+
+#: Cory's own priorities, in his words. `/` because it is the first thing he
+#: sees; the money pages because of *"needs to be very obvious to everyone that
+#: all money was paid out to right people"*; the rest after.
+_SITE_PRIORITY = ("/", "/history/money", "/bank", "/keepers", "/records",
+                  "/history/records", "/owners", "/projections", "/rules")
+
+
+def site_candidates(today: dt.date | None = None) -> list[dict]:
+    """⛔ THE SITE STREAM WAS PRODUCING TRIAGE, NOT INTERFACE WORK.
+
+    Its first signal was *"this route has no suite naming it"*, which generates
+    a test, not a better page — and Cory's site asks were never about test
+    coverage. In his words: *"improve iphone design (too much overflow
+    currently)"*, *"you didn't really fix the cut off margins"*, *"make this
+    site easier to use and understand"*, *"very obvious to everyone that all
+    money was paid out to right people"*.
+
+    MEASURED 2026-12-30: the capability he needs already exists and nothing
+    aims it. `draft/tests/shots-*.js` boot the real app and assert **zero
+    horizontal overflow and zero console errors at phone 390**, which is
+    precisely his complaint — and they cover **11 of 52 page routes.** The other
+    **37 have never been looked at on a phone at all**, including `/` and
+    `/history/money`.
+
+    So the signal is now: a page route no phone-width harness visits. Ordered by
+    what he said matters, not alphabetically.
+    """
+    today = today or dt.date.today()
     out: list[dict] = []
-    suites = list((ROOT / "draft" / "tests").glob("*.test.js"))
-    blob = "\n".join(p.read_text(errors="replace") for p in suites)
+    checked = _phone_checked()
+    never = [p for p in _page_routes() if p not in checked]
+    rank = {p: i for i, p in enumerate(_SITE_PRIORITY)}
+    never.sort(key=lambda p: (rank.get(p, 99), p))
 
-    untested = []
-    for f in sorted((ROOT / "src" / "routes").glob("*.js")):
-        if f"routes/{f.stem}" not in blob and f.stem not in ("index",):
-            untested.append(f.stem)
-
-    #: one node per untested route, dearest-looking first — a route nobody
-    #: tests is where the memberweek win-odds defect lived for months.
-    for stem in untested[:3]:
-        rel = f"src/routes/{stem}.js"
+    for path in never[:3]:
+        why = ("the first page he sees" if path == "/"
+               else "a money page — he asked for payouts to be obvious to "
+                    "everyone" if "money" in path or path == "/bank"
+               else "never looked at on a phone")
         out.append({
-            "stream": "site", "task_class": "surface",
-            #: a route can carry a Cory-facing number, so the agent is told to
-            #: escalate itself if it finds one — the node cannot know yet
-            "escalations": None,
-            "title": f"/{stem} has no suite naming it — characterise it, then guard it",
-            "dedupe_key": f"route:{stem}",
-            "evidence": [rel, "draft/tests"],
+            "stream": "site", "task_class": "surface", "escalations": None,
+            "title": f"{path} has never been checked on a phone — {why}",
+            "dedupe_key": f"phone:{path}",
+            #: ⚠️ `src/app.js` DOES NOT EXIST and the first version cited it.
+            #: The suite's own evidence guard caught it before dispatch — a
+            #: generator may only emit work it can point at, and a node sent to
+            #: read a file that is not there burns its whole budget on the
+            #: discovery. The entry point is dev-server.js (package.json start).
+            "evidence": ["draft/tests/shots-member.js", "dev-server.js"],
             "consequence": (
-                f"A committed suite that names {rel} and fails if the page "
-                "stops rendering or a number it shows changes silently. If the "
-                "route is dead, DELETE it and say so — an untested route that "
-                "nothing reaches is not a gap, it is litter."),
-            "writes": [f"draft/tests/", rel, "views/"],
+                f"{path} captured at phone 390 and desktop 1440 with zero "
+                "horizontal overflow and zero console errors asserted, and "
+                "whatever that surfaced FIXED — or a written finding that the "
+                "page cannot be seeded without the whole season fixture, which "
+                "is a real answer and tells the next node not to try."),
+            "writes": ["draft/tests/", "views/", "public/", "src/routes/"],
             "prompt": (
                 f"{PREAMBLE}\n"
-                f"THE ROUTE `{rel}` HAS NO TEST SUITE NAMING IT. Measured by "
-                "scanning all 496 suites in draft/tests for the string "
-                f"'routes/{stem}'.\n\n"
-                "WHY THIS MATTERS HERE SPECIFICALLY: on 2026-12-24 the member "
-                "win-odds line in src/routes/memberweek.js was found to be "
-                "computing odds from a FABRICATED projection column for 519 "
-                "players, and it had been for months. A route with no suite is "
-                "where that kind of thing lives.\n\n"
-                "DO, in this order:\n"
-                "1. READ the route and list every NUMBER it puts on screen and "
-                "where each comes from. A number whose source you cannot name "
-                "is the finding.\n"
-                "2. RENDER it — boot the app and hit the page. Check it at "
-                "390px and 320px wide; this repo has an iPhone-overflow "
-                "standard (0 pages overflow at 320px) and a 11px minimum text "
-                "size. Launch chromium through "
-                "`require('./rehearsal-browser').launchChromium` — NEVER a "
-                "hardcoded executablePath; rehearsal_browser_portability.test.js "
-                "exists to catch that and caught me doing it.\n"
-                "3. WRITE a suite that fails if the page stops rendering, and "
-                "ASSERT each on-screen number against its source.\n\n"
-                "⚠️ ESCALATE YOURSELF IF YOU FIND A NUMBER: if this route puts "
-                "a value from the board, the weekly projection or the money "
-                "ledger on screen, it is no longer a `surface` task — stop, "
-                "file a DEFECT-REGISTER row naming what you found, and say in "
-                "your report that it needs a `fix`-class node. Do not fix a "
-                "Cory-facing number at this model tier."),
+                f"{DESIGN_CHARTER}\n\n"
+                f"THIS NODE: **{path} HAS NEVER BEEN LOOKED AT ON A PHONE.** Measured: the "
+                "repo's screenshot harnesses assert zero horizontal overflow and "
+                "zero console errors at phone 390, and they cover 11 of 52 page "
+                f"routes. This is one of the 37 they do not — and it is {why}.\n\n"
+                "CORY'S ASK, IN HIS WORDS: *\"improve iphone design (too much "
+                "overflow currently)\"*, then after one attempt: *\"You didn't "
+                "really fix the cut off margins..\"* — he has raised this twice. "
+                "He also asked that it be *\"very obvious to everyone that all "
+                "money was paid out to right people\"*.\n\n"
+                "⚠️ DO NOT WRITE A NEW HARNESS. `draft/tests/shots-member.js` "
+                "already boots the REAL app on a temp store, seeds a mid-season "
+                "Sunday through the documents the app actually reads with no "
+                "module stubbed, captures phone FIRST, and asserts both "
+                "properties. Copy that pattern and point it at this route. A "
+                "second harness that seeds differently would disagree with the "
+                "first and neither would be trustworthy.\n\n"
+                "⚠️ AND LAUNCH CHROMIUM VIA `require('./rehearsal-browser')"
+                ".launchChromium` — NEVER a hardcoded executablePath. "
+                "`rehearsal_browser_portability.test.js` guards exactly that and "
+                "will fail you.\n\n"
+                "THEN FIX WHAT YOU FIND. A capture that records overflow and "
+                "leaves it there has moved nothing — he has already been shown "
+                "one of those. If the page renders clean at both widths, say so "
+                "WITH the measured scrollWidth against clientWidth, because "
+                "'looks fine' is indistinguishable from not looking.\n\n"
+                "⚠️ IF THE PAGE NEEDS SEASON DATA YOU CANNOT SEED, that is a "
+                "real finding — write it down so the next node does not spend "
+                "its budget discovering the same wall."),
         })
 
-    #: CORY-ASKS rows still sitting on him. An agent cannot answer these — but
-    #: it CAN find the ones where the only thing missing is a measurement.
-    asks = (ROOT / "CORY-ASKS.md")
+    #: ── THE PERIODIC OVERHAUL, because "at all times" is a cadence ──────────
+    #:
+    #: Overflow and console errors are the MEASURABLE part of his charter, and
+    #: they are not the charter. Nothing in this repo measures whether the site
+    #: is fun, clean, or too busy — those need a look, by something capable of
+    #: judging a page, and they decay silently as pages accrete. So a whole-site
+    #: design review fires on a cadence when none has happened recently.
+    #:
+    #: ⚠️ PRICED AT THE TOP OF THE LADDER ON PURPOSE. "Is this page too busy"
+    #: cannot be answered by a cheap model, and a cheap model asked it will say
+    #: yes and add a card. This is the one site node that gets a dear slot.
+    last = _last_design_review()
+    age = (today - last).days if last else 999
+    if age >= DESIGN_REVIEW_DAYS:
+        out.append({
+            "stream": "site", "task_class": "study",
+            "escalations": None,
+            "title": (f"Whole-site design review — none in {age}d"
+                      if last else "Whole-site design review — never done"),
+            "dedupe_key": f"design-review:{today.isoformat()[:7]}",
+            "evidence": ["draft/tests/shots-member.js", "ACCESS-RULE.md",
+                         "LEARNING-CONSTITUTION.md"],
+            "consequence": (
+                "A dated verdict in draft/audit/DESIGN-REVIEW-<date>.md against "
+                "each of his five words, naming what you CHANGED and what you "
+                "REMOVED — plus any Tier decision filed rather than shipped. A "
+                "review that changes nothing is a review that found the site "
+                "perfect, and it has to say so in those words."),
+            "writes": ["draft/audit/", "views/", "public/", "src/routes/"],
+            "prompt": (
+                f"{PREAMBLE}\n"
+                f"{DESIGN_CHARTER}\n\n"
+                "THIS NODE IS THE PERIODIC REVIEW, not a bug fix. "
+                + (f"The last one was {age} days ago."
+                   if last else "There has never been one.")
+                + " Pages accrete; nothing in this repo measures whether the "
+                "site is fun, clean or too busy, so it decays silently.\n\n"
+                "DO THIS:\n"
+                "1. CAPTURE the member site as a member sees it — phone 390 "
+                "FIRST, then desktop 1440 — using the existing harness pattern "
+                "in draft/tests/shots-member.js. Do not write a new harness and "
+                "do not stub a module: what renders must be what production "
+                "renders.\n"
+                "2. LOOK AT THE SCREENSHOTS. Grade each page against his five "
+                "words, one line each, and name the single worst offender.\n"
+                "3. FIX THE WORST ONE PROPERLY. He gave you authority over the "
+                "theme and over overhauls — use it where the page needs it, and "
+                "if your change adds elements, say what you removed.\n"
+                "4. RE-CAPTURE and put the before and after side by side.\n\n"
+                "⚠️ A REVIEW THAT CHANGES NOTHING IS A REVIEW THAT FOUND THE "
+                "SITE PERFECT. If that is your finding, write it in those words "
+                "and it is a real answer. What is not an answer is a list of "
+                "observations with nothing done — he has had those."),
+        })
+
+    #: the Cory-asks triage stays: it is cheap and it clears his queue
+    asks = ROOT / "CORY-ASKS.md"
     if asks.exists():
-        pending = re.findall(r"^\| (A\d+) \|(.{0,160})", asks.read_text(), re.M)
-        waiting = [(a, t) for a, t in pending if "CORY" in t.upper()]
-        if waiting:
+        n = len(re.findall(r"^\|.*\|\s*CORY\s*\|", asks.read_text(errors="replace"),
+                           re.M))
+        if n:
             out.append({
-                "stream": "site", "task_class": "triage",
-                "escalations": None,
-                "title": f"{len(waiting)} ask(s) wait on Cory — find the ones that only need a measurement",
-                "dedupe_key": "asks:waiting-sweep",
+                "stream": "site", "task_class": "triage", "escalations": None,
+                "title": f"{n} ask(s) wait on Cory — find the ones that only "
+                         "need a measurement",
+                "dedupe_key": "cory-asks-triage",
                 "evidence": ["CORY-ASKS.md"],
                 "consequence": (
                     "For each ask whose answer depends on a number nobody has "
@@ -250,25 +448,20 @@ def site_candidates() -> list[dict]:
                 "writes": ["CORY-ASKS.md"],
                 "prompt": (
                     f"{PREAMBLE}\n"
-                    f"{len(waiting)} row(s) in CORY-ASKS.md carry status CORY — "
-                    "nobody but Cory can move them. That is correct for a "
-                    "preference and WRONG for a fact.\n\n"
-                    "FOR EACH ONE, decide which it is: does answering require a "
-                    "RULING (his taste, his money, his risk) or a MEASUREMENT "
-                    "(a number nobody has taken)? Say which, per row, with the "
-                    "sentence from the row that decides it.\n\n"
-                    "Where it is a measurement, write the measurement down as a "
-                    "task someone could run tomorrow — the evidence it needs "
-                    "and the bar that would settle it — and note it in the row. "
-                    "Do NOT answer the ruling ones; do not guess his "
-                    "preference.\n\n"
-                    "This is a triage node. Read, classify, write the rows. Do "
-                    "not start any of the measurements."),
+                    f"{n} row(s) in CORY-ASKS.md carry status CORY — nobody but "
+                    "Cory can move them. That is correct for a preference and "
+                    "WRONG for a fact.\n\nFOR EACH ONE, decide which it is: "
+                    "does answering require a RULING (his taste, his money, his "
+                    "risk) or a MEASUREMENT (a number nobody has taken)? Say "
+                    "which, per row, with the sentence from the row that decides "
+                    "it.\n\nWhere it is a measurement, write the measurement "
+                    "down as a task someone could run tomorrow — the evidence it "
+                    "needs and the bar that would settle it — and note it in the "
+                    "row. Do NOT answer the ruling ones; do not guess his "
+                    "preference.\n\nThis is a triage node. Read, classify, "
+                    "write the rows. Do not start any of the measurements."),
             })
     return out
-
-
-# ── DATA ─────────────────────────────────────────────────────────────────────
 
 def data_candidates() -> list[dict]:
     """⚠️ THE FIRST VERSION OF THIS RETURNED ZERO, AND THE ZERO WAS HONEST —

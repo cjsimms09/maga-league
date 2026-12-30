@@ -19,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 22,
+ "next_id": 27,
  "nodes": [
   {
    "id": "S1",
@@ -534,95 +534,6 @@
    "history": []
   },
   {
-   "id": "S15",
-   "stream": "site",
-   "task_class": "triage",
-   "title": "11 ask(s) wait on Cory \u2014 find the ones that only need a measurement",
-   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\n11 row(s) in CORY-ASKS.md carry status CORY \u2014 nobody but Cory can move them. That is correct for a preference and WRONG for a fact.\n\nFOR EACH ONE, decide which it is: does answering require a RULING (his taste, his money, his risk) or a MEASUREMENT (a number nobody has taken)? Say which, per row, with the sentence from the row that decides it.\n\nWhere it is a measurement, write the measurement down as a task someone could run tomorrow \u2014 the evidence it needs and the bar that would settle it \u2014 and note it in the row. Do NOT answer the ruling ones; do not guess his preference.\n\nThis is a triage node. Read, classify, write the rows. Do not start any of the measurements.",
-   "evidence": [
-    "CORY-ASKS.md"
-   ],
-   "consequence": "For each ask whose answer depends on a number nobody has measured, emit the measurement as its own node and say so in the row. An ask waiting on Cory for a fact is not waiting on Cory.",
-   "needs": [],
-   "writes": [
-    "CORY-ASKS.md"
-   ],
-   "created_by": "site_candidates",
-   "dedupe_key": "asks:waiting-sweep",
-   "status": "ready",
-   "model": "haiku",
-   "effort": "medium",
-   "policy": {
-    "tier": 1,
-    "base_tier": 1,
-    "escalations_applied": [],
-    "why": "classification against a stated rule. Cheap, but a misfiled row is invisible rather than wrong \u2014 medium effort, not low."
-   },
-   "history": []
-  },
-  {
-   "id": "D16",
-   "stream": "data",
-   "task_class": "probe",
-   "title": "season_projections: its fallback is recorded DEAD \u2014 RED upstream \u2014 CBS/ESPN 0 rows",
-   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDATA CLASS 'season_projections' HAS A GAP: its fallback is recorded DEAD \u2014 RED upstream \u2014 CBS/ESPN 0 rows (register 442) \u2014 so the class is single-sourced without saying so.\nIt feeds: the player board (proj_mean, VORP), keeper valuation, the weekly arm's prior\nPrimary: Sleeper season projections + FantasyPros (in build.py) (workflow draft-data.yml, cadence daily)\nFallback: ffanalytics multi-source (CBS/ESPN/FFToday) \u2014 status RED upstream \u2014 CBS/ESPN 0 rows (register 442)\n\nThe registry RECORDS this honestly and nothing acts on it. That is the defect: a dead fallback is indistinguishable from a live one to every consumer of this class.\n\nDATA-LIFECYCLE.md asks eight questions of every data gap. Answer each in one line for this class: why not \u00b7 can we get it \u00b7 should we capture it consistently \u00b7 does it predict \u00b7 should it \u00b7 is it graded \u00b7 should it be \u00b7 does the grade move the weights.\n\n\u26d4 STANDING RULING, DO NOT RE-ASK: no paid props, no odds API, ever (Cory 2026-09-01). If 'can we get it' resolves to a purchase, the answer is no \u2014 find a free source instead. His words: 'we will find more sources'.\n\nSHIP ONE OF THREE, not a report:\n  (a) a FREE second source, with the overlap against the primary MEASURED on real rows \u2014 not assumed, and not a coverage count that hides a scale difference;\n  (b) a control that FAILS when this class goes wrong, with a known-positive proving it can fail;\n  (c) a written decision in source_registry.json saying why neither is worth it \u2014 a real answer, and the one this repo keeps not writing down.\n\nRule 3e applies to whatever you build: a probe that has never returned a positive has not been tested, only run.",
-   "evidence": [
-    "draft/data/source_registry.json",
-    "DATA-LIFECYCLE.md",
-    "draft/tools/weekly_capture_audit.py"
-   ],
-   "consequence": "A named FREE second source with its overlap against the primary MEASURED, or a written decision in source_registry.json saying why none is worth it. Either is an answer; leaving the field reading 'RED' or 'unwired' is not.",
-   "needs": [],
-   "writes": [
-    "draft/data/source_registry.json",
-    "draft/tools/",
-    "draft/tests/"
-   ],
-   "created_by": "data_candidates",
-   "dedupe_key": "source:season_projections:deadfb",
-   "status": "ready",
-   "model": "sonnet",
-   "effort": "medium",
-   "policy": {
-    "tier": 2,
-    "base_tier": 2,
-    "escalations_applied": [],
-    "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
-   },
-   "history": []
-  },
-  {
-   "id": "D17",
-   "stream": "data",
-   "task_class": "probe",
-   "title": "schedule_kickoffs: the source works and NOTHING RUNS IT \u2014 source is \"committed nf",
-   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDATA CLASS 'schedule_kickoffs' HAS A GAP: the source works and NOTHING RUNS IT \u2014 source is \"committed nfl_schedule_2026.json (Ball Don't Lie games, no key needed at capture)\" but workflow is \"manual (captured 08-29; C's opener-date verify open)\".\nIt feeds: game days on THIS-WEEK.md, the lateness cutoff (register 475), TNF timing\nPrimary: committed nfl_schedule_2026.json (Ball Don't Lie games, no key needed at capture) (workflow manual (captured 08-29; C's opener-date verify open), cadence static)\nFallback: nflverse schedules games.csv (keyless release asset) \u2014 status measured 2026-12-30: 272/272 REG games join (LA=LAR, WAS=WSH); 239 kickoffs identical to the minute, 33 differ (25 in weeks 16-18, 8 earlier flexes in weeks 5-14). SGO odds snapshots witness 17 of the 33: nflverse 17, committed 0. Sleeper state gives no kickoffs; ESPN is 403 from CI.\n\nThe registry RECORDS this honestly and nothing acts on it. That is the defect: a dead fallback is indistinguishable from a live one to every consumer of this class.\n\nDATA-LIFECYCLE.md asks eight questions of every data gap. Answer each in one line for this class: why not \u00b7 can we get it \u00b7 should we capture it consistently \u00b7 does it predict \u00b7 should it \u00b7 is it graded \u00b7 should it be \u00b7 does the grade move the weights.\n\n\u26d4 STANDING RULING, DO NOT RE-ASK: no paid props, no odds API, ever (Cory 2026-09-01). If 'can we get it' resolves to a purchase, the answer is no \u2014 find a free source instead. His words: 'we will find more sources'.\n\nSHIP ONE OF THREE, not a report:\n  (a) a FREE second source, with the overlap against the primary MEASURED on real rows \u2014 not assumed, and not a coverage count that hides a scale difference;\n  (b) a control that FAILS when this class goes wrong, with a known-positive proving it can fail;\n  (c) a written decision in source_registry.json saying why neither is worth it \u2014 a real answer, and the one this repo keeps not writing down.\n\nRule 3e applies to whatever you build: a probe that has never returned a positive has not been tested, only run.",
-   "evidence": [
-    "draft/data/source_registry.json",
-    "DATA-LIFECYCLE.md",
-    "draft/tools/weekly_capture_audit.py"
-   ],
-   "consequence": "A named FREE second source with its overlap against the primary MEASURED, or a written decision in source_registry.json saying why none is worth it. Either is an answer; leaving the field reading 'RED' or 'unwired' is not.",
-   "needs": [],
-   "writes": [
-    "draft/data/source_registry.json",
-    "draft/tools/",
-    "draft/tests/"
-   ],
-   "created_by": "data_candidates",
-   "dedupe_key": "source:schedule_kickoffs:unwired",
-   "status": "ready",
-   "model": "sonnet",
-   "effort": "medium",
-   "policy": {
-    "tier": 2,
-    "base_tier": 2,
-    "escalations_applied": [],
-    "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
-   },
-   "history": []
-  },
-  {
    "id": "F18",
    "stream": "football",
    "task_class": "study",
@@ -743,6 +654,164 @@
     "base_tier": 2,
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
+   },
+   "history": []
+  },
+  {
+   "id": "S22",
+   "stream": "site",
+   "task_class": "surface",
+   "title": "/ has never been checked on a phone \u2014 the first page he sees",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\n**/ HAS NEVER BEEN LOOKED AT ON A PHONE.** Measured: the repo's screenshot harnesses assert zero horizontal overflow and zero console errors at phone 390, and they cover 11 of 52 page routes. This is one of the 37 they do not \u2014 and it is the first page he sees.\n\nCORY'S ASK, IN HIS WORDS: *\"improve iphone design (too much overflow currently)\"*, then after one attempt: *\"You didn't really fix the cut off margins..\"* \u2014 he has raised this twice. He also asked that it be *\"very obvious to everyone that all money was paid out to right people\"*.\n\n\u26a0\ufe0f DO NOT WRITE A NEW HARNESS. `draft/tests/shots-member.js` already boots the REAL app on a temp store, seeds a mid-season Sunday through the documents the app actually reads with no module stubbed, captures phone FIRST, and asserts both properties. Copy that pattern and point it at this route. A second harness that seeds differently would disagree with the first and neither would be trustworthy.\n\n\u26a0\ufe0f AND LAUNCH CHROMIUM VIA `require('./rehearsal-browser').launchChromium` \u2014 NEVER a hardcoded executablePath. `rehearsal_browser_portability.test.js` guards exactly that and will fail you.\n\nTHEN FIX WHAT YOU FIND. A capture that records overflow and leaves it there has moved nothing \u2014 he has already been shown one of those. If the page renders clean at both widths, say so WITH the measured scrollWidth against clientWidth, because 'looks fine' is indistinguishable from not looking.\n\n\u26a0\ufe0f IF THE PAGE NEEDS SEASON DATA YOU CANNOT SEED, that is a real finding \u2014 write it down so the next node does not spend its budget discovering the same wall.",
+   "evidence": [
+    "draft/tests/shots-member.js",
+    "dev-server.js"
+   ],
+   "consequence": "/ captured at phone 390 and desktop 1440 with zero horizontal overflow and zero console errors asserted, and whatever that surfaced FIXED \u2014 or a written finding that the page cannot be seeded without the whole season fixture, which is a real answer and tells the next node not to try.",
+   "needs": [],
+   "writes": [
+    "draft/tests/",
+    "views/",
+    "public/",
+    "src/routes/"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "phone:/",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
+   },
+   "history": []
+  },
+  {
+   "id": "S23",
+   "stream": "site",
+   "task_class": "surface",
+   "title": "/history/money has never been checked on a phone \u2014 a money page \u2014 he asked for payouts to be obvious to everyone",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\n**/history/money HAS NEVER BEEN LOOKED AT ON A PHONE.** Measured: the repo's screenshot harnesses assert zero horizontal overflow and zero console errors at phone 390, and they cover 11 of 52 page routes. This is one of the 37 they do not \u2014 and it is a money page \u2014 he asked for payouts to be obvious to everyone.\n\nCORY'S ASK, IN HIS WORDS: *\"improve iphone design (too much overflow currently)\"*, then after one attempt: *\"You didn't really fix the cut off margins..\"* \u2014 he has raised this twice. He also asked that it be *\"very obvious to everyone that all money was paid out to right people\"*.\n\n\u26a0\ufe0f DO NOT WRITE A NEW HARNESS. `draft/tests/shots-member.js` already boots the REAL app on a temp store, seeds a mid-season Sunday through the documents the app actually reads with no module stubbed, captures phone FIRST, and asserts both properties. Copy that pattern and point it at this route. A second harness that seeds differently would disagree with the first and neither would be trustworthy.\n\n\u26a0\ufe0f AND LAUNCH CHROMIUM VIA `require('./rehearsal-browser').launchChromium` \u2014 NEVER a hardcoded executablePath. `rehearsal_browser_portability.test.js` guards exactly that and will fail you.\n\nTHEN FIX WHAT YOU FIND. A capture that records overflow and leaves it there has moved nothing \u2014 he has already been shown one of those. If the page renders clean at both widths, say so WITH the measured scrollWidth against clientWidth, because 'looks fine' is indistinguishable from not looking.\n\n\u26a0\ufe0f IF THE PAGE NEEDS SEASON DATA YOU CANNOT SEED, that is a real finding \u2014 write it down so the next node does not spend its budget discovering the same wall.",
+   "evidence": [
+    "draft/tests/shots-member.js",
+    "dev-server.js"
+   ],
+   "consequence": "/history/money captured at phone 390 and desktop 1440 with zero horizontal overflow and zero console errors asserted, and whatever that surfaced FIXED \u2014 or a written finding that the page cannot be seeded without the whole season fixture, which is a real answer and tells the next node not to try.",
+   "needs": [],
+   "writes": [
+    "draft/tests/",
+    "views/",
+    "public/",
+    "src/routes/"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "phone:/history/money",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
+   },
+   "history": []
+  },
+  {
+   "id": "S24",
+   "stream": "site",
+   "task_class": "surface",
+   "title": "/bank has never been checked on a phone \u2014 a money page \u2014 he asked for payouts to be obvious to everyone",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\n**/bank HAS NEVER BEEN LOOKED AT ON A PHONE.** Measured: the repo's screenshot harnesses assert zero horizontal overflow and zero console errors at phone 390, and they cover 11 of 52 page routes. This is one of the 37 they do not \u2014 and it is a money page \u2014 he asked for payouts to be obvious to everyone.\n\nCORY'S ASK, IN HIS WORDS: *\"improve iphone design (too much overflow currently)\"*, then after one attempt: *\"You didn't really fix the cut off margins..\"* \u2014 he has raised this twice. He also asked that it be *\"very obvious to everyone that all money was paid out to right people\"*.\n\n\u26a0\ufe0f DO NOT WRITE A NEW HARNESS. `draft/tests/shots-member.js` already boots the REAL app on a temp store, seeds a mid-season Sunday through the documents the app actually reads with no module stubbed, captures phone FIRST, and asserts both properties. Copy that pattern and point it at this route. A second harness that seeds differently would disagree with the first and neither would be trustworthy.\n\n\u26a0\ufe0f AND LAUNCH CHROMIUM VIA `require('./rehearsal-browser').launchChromium` \u2014 NEVER a hardcoded executablePath. `rehearsal_browser_portability.test.js` guards exactly that and will fail you.\n\nTHEN FIX WHAT YOU FIND. A capture that records overflow and leaves it there has moved nothing \u2014 he has already been shown one of those. If the page renders clean at both widths, say so WITH the measured scrollWidth against clientWidth, because 'looks fine' is indistinguishable from not looking.\n\n\u26a0\ufe0f IF THE PAGE NEEDS SEASON DATA YOU CANNOT SEED, that is a real finding \u2014 write it down so the next node does not spend its budget discovering the same wall.",
+   "evidence": [
+    "draft/tests/shots-member.js",
+    "dev-server.js"
+   ],
+   "consequence": "/bank captured at phone 390 and desktop 1440 with zero horizontal overflow and zero console errors asserted, and whatever that surfaced FIXED \u2014 or a written finding that the page cannot be seeded without the whole season fixture, which is a real answer and tells the next node not to try.",
+   "needs": [],
+   "writes": [
+    "draft/tests/",
+    "views/",
+    "public/",
+    "src/routes/"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "phone:/bank",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
+   },
+   "history": []
+  },
+  {
+   "id": "R25",
+   "stream": "review",
+   "task_class": "study",
+   "title": "Re-check F11's central claim \u2014 nobody has",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nRE-CHECK WORK NODE F11. ANOTHER AGENT DID THIS WORK, REPORTED IT, AND CLOSED ITS OWN NODE. Nobody has verified it.\n\nWHAT IT CLAIMED: K1: Pass-rate-over-expectation + pace (team context) improve weekl\nWHAT IT SAYS IT PRODUCED: register 576 + P384 + WHAT-STUCK #16 + MEASURED_DEAD entry\nITS OWN NOTE:  K1 graded FALSE; consequence route executed \u2014 PROE added to the loop's own dead list so it cannot be re-bought\n\n\u26a0\ufe0f YOU ARE NOT HERE TO AGREE. This repo has NINE confident wrong probes from a single evening on record \u2014 not one crashed, every one printed clean plausible output, and every one was headed for a register row. A missing `year` argument that exempted every row and printed OK. A name collision that reported a known defect absent. `ctx.starters` where the code reads `ctx.league.starters`. Three were caught only by running the probe against a case whose answer was already known, and ONE was caught by luck.\n\nDO THIS:\n1. Find the ONE number or claim the finding rests on. If you cannot name it in a sentence, that is the finding: a report with no central claim cannot be right or wrong.\n2. Re-derive it YOURSELF, by a different route if one exists. Do not re-run their script and report that it agrees with itself.\n3. Check the PREMISE, not just the arithmetic. Five of six premises handed to one lane were wrong and not one was a measurement error \u2014 they were sentences nobody had checked against the code or the filesystem.\n4. Look at the DISTRIBUTION behind any single value (Rule 3i). An extreme, a count or an absence quoted without its population is the most common wrong finding here.\n\nTHEN, ONE OF TWO THINGS:\n  \u00b7 CONFIRMED \u2014 say what you independently got, AND what would have changed your mind. 'I agree' without that is applause.\n  \u00b7 OVERTURNED \u2014 say what is wrong, then run:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();graph.correct(d,'F11','wasted','review','<why>',today='<YYYY-MM-DD>');graph.save(d)\"\n    and commit the graph. THAT is what penalises the generator that produced it; a review that cannot change the record changes nothing.\n\n\u26a0\ufe0f AND IF YOU FIND NOTHING, SAY WHAT YOU CHECKED. A review that reports 'looks fine' is indistinguishable from one that did not look, which is Rule 3e pointed at you.\n\nEITHER WAY, MARK THE ORIGINAL AS REVIEWED so the next turn moves down the queue instead of re-checking this one:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();[n.__setitem__('reviewed',True) for n in d['nodes'] if n['id']=='F11'];graph.save(d)\"",
+   "evidence": [
+    "FUTURE-PROOF-2027.md",
+    "WHAT-STUCK.md",
+    "GRADING-POLICY.md",
+    "LEARNING-COVERAGE.md"
+   ],
+   "consequence": "Either F11's claim CONFIRMED with the independent number you got, or OVERTURNED \u2014 in which case run `graph.correct` to set its outcome to `wasted` with your reason, which is what penalises the generator that emitted it. A review that cannot change the record is commentary.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md",
+    "draft/data/agent_graph.json"
+   ],
+   "created_by": "review_candidates",
+   "dedupe_key": "review:F11",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
+   },
+   "history": []
+  },
+  {
+   "id": "S26",
+   "stream": "site",
+   "task_class": "study",
+   "title": "Whole-site design review \u2014 never done",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nTHE DESIGN AGENT'S JOB, IN CORY'S OWN WORDS (2026-12-30): \"desgin agents job is to ensure a fun, clean, professional website for league members at all times. should not be too busy, easy to use and understand and fun for the league. it has ability to change everything from theme, to design overhauls when needed to improve fun, clean, professional site\"\n\nYOU ARE JUDGED ON THE FIVE THINGS HE NAMED: fun \u00b7 clean \u00b7 professional \u00b7 NOT TOO BUSY \u00b7 easy to use and understand. You MAY change the theme and you MAY do a real overhaul \u2014 he said so explicitly. A timid margin patch when the page is genuinely cluttered is not doing the job.\n\n\u26a0\ufe0f 'NOT TOO BUSY' IS THE ONE THAT CONSTRAINS THE OTHERS. Adding a badge, a sparkline and a tooltip makes a page look designed and harder to read. If your change adds elements, say what you REMOVED.\n\n\u26d4 TWO LIMITS, NEITHER A STYLE OPINION:\n  \u2460 THE WAR ROOM IS NOT THE MEMBER SITE. His charter says 'for league members'. Member pages \u2014 history, standings, money, matchup \u2014 are yours. The draft board and in-season decision surfaces are governed by LEARNING-CONSTITUTION: changing the ORDERING, DEFAULTS or SALIENCE of a decision surface carries a Tier and is Cory's call, not yours. Making those pages prettier is allowed; moving what the eye lands on first is not. If your change would, build it and FILE THE TIER DECISION instead of shipping it.\n  \u2461 MEMBERS GET RESULTS, NEVER TOOLS (A24, ACCESS-RULE.md \u2014 Cory, 2026-09-02: 'Keep everything private form other owners.. trust wire'). A redesign that surfaces a commissioner instrument to members breaks a standing ruling however clean it looks.\n\n\u26a0\ufe0f AND HE HAS BEEN SHOWN A FIX THAT WAS NOT ONE. After the first attempt at the phone layout he replied: \"You didn't really fix the cut off margins..\" \u2014 so a capture that records a problem and leaves it has moved nothing. Measure, change, then measure again and quote both numbers.\n\nTHIS NODE IS THE PERIODIC REVIEW, not a bug fix. There has never been one. Pages accrete; nothing in this repo measures whether the site is fun, clean or too busy, so it decays silently.\n\nDO THIS:\n1. CAPTURE the member site as a member sees it \u2014 phone 390 FIRST, then desktop 1440 \u2014 using the existing harness pattern in draft/tests/shots-member.js. Do not write a new harness and do not stub a module: what renders must be what production renders.\n2. LOOK AT THE SCREENSHOTS. Grade each page against his five words, one line each, and name the single worst offender.\n3. FIX THE WORST ONE PROPERLY. He gave you authority over the theme and over overhauls \u2014 use it where the page needs it, and if your change adds elements, say what you removed.\n4. RE-CAPTURE and put the before and after side by side.\n\n\u26a0\ufe0f A REVIEW THAT CHANGES NOTHING IS A REVIEW THAT FOUND THE SITE PERFECT. If that is your finding, write it in those words and it is a real answer. What is not an answer is a list of observations with nothing done \u2014 he has had those.",
+   "evidence": [
+    "draft/tests/shots-member.js",
+    "ACCESS-RULE.md",
+    "LEARNING-CONSTITUTION.md"
+   ],
+   "consequence": "A dated verdict in draft/audit/DESIGN-REVIEW-<date>.md against each of his five words, naming what you CHANGED and what you REMOVED \u2014 plus any Tier decision filed rather than shipped. A review that changes nothing is a review that found the site perfect, and it has to say so in those words.",
+   "needs": [],
+   "writes": [
+    "draft/audit/",
+    "views/",
+    "public/",
+    "src/routes/"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "design-review:2026-12",
+   "status": "ready",
+   "model": "opus",
+   "effort": "high",
+   "policy": {
+    "tier": 4,
+    "base_tier": 4,
+    "escalations_applied": [],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
    "history": []
   }
