@@ -88,6 +88,9 @@ change what a decision surface shows first.
   site: `member_site_design_pass_2026-08-16.md` and `OWNER-SITE-REDESIGN-2026-08-23.md`
   came first, and their page order was followed.
 
+* Merging this turns two loop tests red until they are changed: they assume no design
+  review exists. The one-line fix is in register 582.
+
 **To repeat it:** `node draft/audit/design_review_capture.js <tag> <folder>`, about
 30 seconds. It runs the existing screenshot harness and fails if its own planted
 bad examples are not caught.

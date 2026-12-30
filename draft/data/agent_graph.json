@@ -828,7 +828,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "design-review:2026-12",
-   "status": "running",
+   "status": "closed",
    "model": "opus",
    "effort": "high",
    "policy": {
@@ -844,8 +844,16 @@
      "session_id": "session_0191xKdRQw7cixNF1wF4JWhU",
      "model": "opus",
      "effort": "high"
+    },
+    {
+     "date": "2026-12-30",
+     "outcome": "shipped",
+     "produced": "draft/audit/DESIGN-REVIEW-2026-12-30.md + home overhaul, site-wide contrast and margin fix, register 582 (branch claude/agent-s26)",
+     "note": "Home page overhauled and 604 invisible pieces of text on 14 member pages made readable, measured before and after. One Tier decision filed, not shipped: posture advice on the member playoff-odds tile. Premise note: not the first look at the site, two August design passes exist."
     }
-   ]
+   ],
+   "outcome": "shipped",
+   "produced": "draft/audit/DESIGN-REVIEW-2026-12-30.md + home overhaul, site-wide contrast and margin fix, register 582 (branch claude/agent-s26)"
   }
  ]
 }

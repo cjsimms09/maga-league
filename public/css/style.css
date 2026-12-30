@@ -4399,7 +4399,7 @@ table.roll td.num, .pf, .wh-race-scale, .wh-band-note{ color: var(--ink); }
 .sb-side.win .sb-score{ color:var(--green); }
 .sb-side.win .sb-name::after{ content:" ▸"; color:var(--green); }
 .sb-mid{ text-align:center; }
-.sb-badge{ font:800 .56rem/1 var(--font-display); letter-spacing:.1em; text-transform:uppercase;
+.sb-badge{ font:800 .72rem/1 var(--font-display); letter-spacing:.1em; text-transform:uppercase;
   color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:.25rem .5rem; white-space:nowrap; }
 .sb-badge.live{ color:#fff; background:var(--red); border-color:var(--red); animation:pulse 1.6s infinite; }
 .sb-badge.open{ color:var(--blue); border-color:rgba(37,99,235,.35); }
