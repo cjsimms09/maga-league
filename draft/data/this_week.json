@@ -1,6 +1,6 @@
 {
  "_rule": "THE ROSTER RULE: any statement about Cory's roster or matchup cites THIS file (fresh within 3 days) or live Sleeper \u2014 never an older artifact.",
- "generated_at": "2026-12-29T20:53:46+00:00",
+ "generated_at": "2026-12-30T14:48:08+00:00",
  "season": "2026",
  "week": 17,
  "cory": {
@@ -8,8 +8,8 @@
   "display": "coryjsimms"
  },
  "opponent": {
-  "display": "ds7mmet",
-  "roster_id": 2
+  "display": "mhagen",
+  "roster_id": 7
  },
  "my_roster": [
   {
@@ -19,9 +19,9 @@
    "team": "KC",
    "starter": false,
    "injury": null,
-   "game": "at LAC (Sun)",
+   "game": "at LAC (Sat)",
    "home": false,
-   "kickoff_utc": "2027-01-03T05:00:00.000Z"
+   "kickoff_utc": "2027-01-03T01:00:00.000Z"
   },
   {
    "id": "11560",
@@ -41,9 +41,9 @@
    "team": "JAX",
    "starter": true,
    "injury": null,
-   "game": "vs WSH (Sun)",
+   "game": "vs WSH (Sat)",
    "home": true,
-   "kickoff_utc": "2027-01-03T05:00:00.000Z"
+   "kickoff_utc": "2027-01-02T21:30:00.000Z"
   },
   {
    "id": "12501",
@@ -87,7 +87,7 @@
    "injury": "IR",
    "game": "at TB (Sun)",
    "home": false,
-   "kickoff_utc": "2027-01-03T05:00:00.000Z"
+   "kickoff_utc": "2027-01-03T18:00:00.000Z"
   },
   {
    "id": "3163",
@@ -140,9 +140,9 @@
    "team": "KC",
    "starter": true,
    "injury": null,
-   "game": "at LAC (Sun)",
+   "game": "at LAC (Sat)",
    "home": false,
-   "kickoff_utc": "2027-01-03T05:00:00.000Z"
+   "kickoff_utc": "2027-01-03T01:00:00.000Z"
   },
   {
    "id": "9487",
@@ -151,9 +151,9 @@
    "team": "JAX",
    "starter": true,
    "injury": null,
-   "game": "vs WSH (Sun)",
+   "game": "vs WSH (Sat)",
    "home": true,
-   "kickoff_utc": "2027-01-03T05:00:00.000Z"
+   "kickoff_utc": "2027-01-02T21:30:00.000Z"
   },
   {
    "id": "9500",
@@ -162,9 +162,9 @@
    "team": "KC",
    "starter": false,
    "injury": null,
-   "game": "at LAC (Sun)",
+   "game": "at LAC (Sat)",
    "home": false,
-   "kickoff_utc": "2027-01-03T05:00:00.000Z"
+   "kickoff_utc": "2027-01-03T01:00:00.000Z"
   },
   {
    "id": "9753",
@@ -172,7 +172,7 @@
    "pos": "RB",
    "team": "SEA",
    "starter": false,
-   "injury": "Out",
+   "injury": "Questionable",
    "game": "at CAR (Sun)",
    "home": false,
    "kickoff_utc": "2027-01-03T18:00:00.000Z"
@@ -186,47 +186,36 @@
    "injury": null,
    "game": "vs LAR (Sun)",
    "home": true,
-   "kickoff_utc": "2027-01-03T05:00:00.000Z"
+   "kickoff_utc": "2027-01-03T18:00:00.000Z"
   }
  ],
  "opponent_roster": [
   {
-   "id": "11579",
-   "name": "Audric Estime",
+   "id": "11586",
+   "name": "Blake Corum",
    "pos": "RB",
-   "team": "NO",
-   "starter": false,
+   "team": "LAR",
+   "starter": true,
    "injury": null,
-   "game": "at ATL (Sun)",
+   "game": "at TB (Sun)",
    "home": false,
    "kickoff_utc": "2027-01-03T18:00:00.000Z"
   },
   {
-   "id": "11584",
-   "name": "Bucky Irving",
-   "pos": "RB",
-   "team": "TB",
-   "starter": false,
-   "injury": "Out",
-   "game": "vs LAR (Sun)",
-   "home": true,
-   "kickoff_utc": "2027-01-03T05:00:00.000Z"
-  },
-  {
-   "id": "11604",
-   "name": "Brock Bowers",
-   "pos": "TE",
-   "team": "LV",
-   "starter": true,
-   "injury": null,
-   "game": "at ARI (Sun)",
-   "home": false,
-   "kickoff_utc": "2027-01-03T21:05:00.000Z"
-  },
-  {
-   "id": "11632",
-   "name": "Malik Nabers",
+   "id": "11635",
+   "name": "Ladd McConkey",
    "pos": "WR",
+   "team": "LAC",
+   "starter": false,
+   "injury": null,
+   "game": "vs KC (Sat)",
+   "home": true,
+   "kickoff_utc": "2027-01-03T01:00:00.000Z"
+  },
+  {
+   "id": "12481",
+   "name": "Cam Skattebo",
+   "pos": "RB",
    "team": "NYG",
    "starter": true,
    "injury": null,
@@ -235,75 +224,53 @@
    "kickoff_utc": "2027-01-03T18:00:00.000Z"
   },
   {
-   "id": "12469",
-   "name": "Dylan Sampson",
-   "pos": "RB",
-   "team": "CLE",
-   "starter": true,
-   "injury": null,
-   "game": "vs IND (Sun)",
-   "home": true,
-   "kickoff_utc": "2027-01-03T18:00:00.000Z"
-  },
-  {
-   "id": "13298",
-   "name": "KC Concepcion Jr.",
+   "id": "12519",
+   "name": "Luther Burden III",
    "pos": "WR",
-   "team": "CLE",
+   "team": "CHI",
    "starter": true,
    "injury": null,
-   "game": "vs IND (Sun)",
+   "game": "vs DET (Sun)",
    "home": true,
-   "kickoff_utc": "2027-01-03T18:00:00.000Z"
+   "kickoff_utc": "2027-01-03T21:25:00.000Z"
   },
   {
-   "id": "13421",
-   "name": "Eli Raridon",
+   "id": "1466",
+   "name": "Travis Kelce",
    "pos": "TE",
-   "team": "NE",
-   "starter": false,
-   "injury": null,
-   "game": "vs DEN (Sun)",
-   "home": true,
-   "kickoff_utc": "2027-01-03T05:00:00.000Z"
-  },
-  {
-   "id": "4881",
-   "name": "Lamar Jackson",
-   "pos": "QB",
-   "team": "BAL",
-   "starter": false,
-   "injury": "IR",
-   "game": "at CIN (Thu)",
-   "home": false,
-   "kickoff_utc": "2027-01-01T01:15:00.000Z"
-  },
-  {
-   "id": "5947",
-   "name": "Jakobi Meyers",
-   "pos": "WR",
-   "team": "JAX",
-   "starter": false,
-   "injury": null,
-   "game": "vs WSH (Sun)",
-   "home": true,
-   "kickoff_utc": "2027-01-03T05:00:00.000Z"
-  },
-  {
-   "id": "6804",
-   "name": "Jordan Love",
-   "pos": "QB",
-   "team": "GB",
+   "team": "KC",
    "starter": true,
    "injury": null,
-   "game": "vs HOU (Mon)",
-   "home": true,
+   "game": "at LAC (Sat)",
+   "home": false,
+   "kickoff_utc": "2027-01-03T01:00:00.000Z"
+  },
+  {
+   "id": "3451",
+   "name": "Ka'imi Fairbairn",
+   "pos": "K",
+   "team": "HOU",
+   "starter": true,
+   "injury": null,
+   "game": "at GB (Mon)",
+   "home": false,
    "kickoff_utc": "2027-01-05T01:15:00.000Z"
   },
   {
-   "id": "7042",
-   "name": "Tyler Bass",
-   "pos": "K",
+   "id": "4034",
+   "name": "Christian McCaffrey",
+   "pos": "RB",
+   "team": "SF",
+   "starter": true,
+   "injury": null,
+   "game": "vs PHI (Sun)",
+   "home": true,
+   "kickoff_utc": "2027-01-03T21:25:00.000Z"
+  },
+  {
+   "id": "4984",
+   "name": "Josh Allen",
+   "pos": "QB",
    "team": "BUF",
    "starter": true,
    "injury": null,
@@ -312,59 +279,81 @@
    "kickoff_utc": "2027-01-03T18:00:00.000Z"
   },
   {
-   "id": "7525",
-   "name": "DeVonta Smith",
+   "id": "7547",
+   "name": "Amon-Ra St. Brown",
    "pos": "WR",
-   "team": "PHI",
+   "team": "DET",
+   "starter": false,
+   "injury": null,
+   "game": "at CHI (Sun)",
+   "home": false,
+   "kickoff_utc": "2027-01-03T21:25:00.000Z"
+  },
+  {
+   "id": "8167",
+   "name": "Christian Watson",
+   "pos": "WR",
+   "team": "GB",
    "starter": true,
    "injury": null,
-   "game": "at SF (Sun)",
+   "game": "vs HOU (Mon)",
+   "home": true,
+   "kickoff_utc": "2027-01-05T01:15:00.000Z"
+  },
+  {
+   "id": "8228",
+   "name": "Jaylen Warren",
+   "pos": "RB",
+   "team": "PIT",
+   "starter": false,
+   "injury": null,
+   "game": "at TEN (Sun)",
+   "home": false,
+   "kickoff_utc": "2027-01-03T18:00:00.000Z"
+  },
+  {
+   "id": "CAR",
+   "name": "CAR D/ST",
+   "pos": "DEF",
+   "team": "CAR",
+   "starter": false,
+   "injury": null,
+   "game": "vs SEA (Sun)",
+   "home": true,
+   "kickoff_utc": "2027-01-03T18:00:00.000Z"
+  },
+  {
+   "id": "DEN",
+   "name": "DEN D/ST",
+   "pos": "DEF",
+   "team": "DEN",
+   "starter": false,
+   "injury": null,
+   "game": "at NE (Sun)",
    "home": false,
    "kickoff_utc": "2027-01-04T01:20:00.000Z"
   },
   {
-   "id": "8408",
-   "name": "Jordan Mason",
-   "pos": "RB",
-   "team": "MIN",
-   "starter": true,
-   "injury": null,
-   "game": "at NYJ (Sun)",
-   "home": false,
-   "kickoff_utc": "2027-01-03T18:00:00.000Z"
-  },
-  {
-   "id": "9758",
-   "name": "C.J. Stroud",
-   "pos": "QB",
-   "team": "HOU",
+   "id": "KC",
+   "name": "KC D/ST",
+   "pos": "DEF",
+   "team": "KC",
    "starter": false,
    "injury": null,
-   "game": "at GB (Mon)",
+   "game": "at LAC (Sat)",
    "home": false,
-   "kickoff_utc": "2027-01-05T01:15:00.000Z"
+   "kickoff_utc": "2027-01-03T01:00:00.000Z"
   },
   {
-   "id": "CLE",
-   "name": "CLE D/ST",
+   "id": "NO",
+   "name": "NO D/ST",
    "pos": "DEF",
-   "team": "CLE",
+   "team": "NO",
    "starter": true,
    "injury": null,
-   "game": "vs IND (Sun)",
-   "home": true,
+   "game": "at ATL (Sun)",
+   "home": false,
    "kickoff_utc": "2027-01-03T18:00:00.000Z"
-  },
-  {
-   "id": "JAX",
-   "name": "JAX D/ST",
-   "pos": "DEF",
-   "team": "JAX",
-   "starter": false,
-   "injury": null,
-   "game": "vs WSH (Sun)",
-   "home": true,
-   "kickoff_utc": "2027-01-03T05:00:00.000Z"
   }
  ],
  "named_gaps": [
