@@ -173,16 +173,46 @@ def test_panel2_gate_is_not_inert_known_positive(capsys, tmp_path, monkeypatch):
 
 
 def test_panel2_gate_is_not_inert_known_negative(capsys, tmp_path, monkeypatch):
-    """Sabotage the known-NEGATIVE by inflating every z: halves of one
-    population now 'resolve', which means the comparison machinery is lying and
-    the run must go red."""
+    """Sabotage the known-NEGATIVE: halves of one population now 'resolve',
+    which means the comparison machinery is lying and the run must go red.
+
+    ⛔ THIS TEST WAS ITSELF INERT, AND IT BECAME SO BY THE DATA GETTING BETTER.
+    It used to scale every z by 40 — and a MULTIPLICATIVE sabotage cannot move a
+    quantity that is legitimately ~0. Measured 2026-12-30 on the real store:
+
+        known-negative  real R1-3 picks split against themselves  z = -0.0028
+        -0.0028 x 40 = -0.11,  and the gate asks abs(z) <= 1.96
+
+    So the sabotaged run passed its own known-negative, `c_neg_ok` stayed True,
+    the grader exited 0 and this test failed on `assert rc == 1`. It was one of
+    the five failures blocking the nightly board (register 553).
+
+    THE GRADER IS FINE. Its real run prints `known-negative z=-0.00 ok (does not
+    resolve)` and `known-positive z=+3.67 ok (resolves)` — both controls pass and
+    the honest path is green. The defect was ONLY in the strength of the
+    sabotage: the tighter the true null becomes, the weaker a multiplier gets,
+    so this test was guaranteed to rot the moment the null got clean. A test
+    written to prove a gate is not inert, going inert, is the exact failure its
+    own name warns about.
+
+    Additive now, so it bites whatever the honest magnitude is, and the test
+    ASSERTS that the sabotage is big enough rather than assuming it — which is
+    the step whose absence is the whole story above.
+    """
     K = _load()
     monkeypatch.setattr(K, "OUT", tmp_path / "out.json")
     orig = K.contrast
+    #: +10 on the z only. abs(z_neg + 10) > 1.96 so the known-negative must
+    #: refuse; z_pos (+3.67 honestly) becomes 13.67 and still resolves, so the
+    #: refusal is attributable to the NEGATIVE control and not to both at once.
+    BUMP = 10.0
     monkeypatch.setattr(K, "contrast",
-                        lambda a, b: (lambda t: (t[0], t[1], t[2] * 40))(orig(a, b)))
+                        lambda a, b: (lambda t: (t[0], t[1], t[2] + BUMP))(orig(a, b)))
+    assert BUMP > 1.96, "the sabotage must exceed the gate's own threshold"
     rc, out = _main_quietly(K, capsys)
-    assert rc == 1
+    assert rc == 1, (
+        "the sabotaged run was ACCEPTED — either the gate is inert, or this "
+        f"sabotage is too weak to trip it. Output:\n{out[-1500:]}")
     assert "REFUSING" in out and "panel2 known-negative" in out
 
 
