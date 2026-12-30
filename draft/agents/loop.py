@@ -56,7 +56,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "draft"))
 
 from agents import (budget, context, generators, graph, policy,  # noqa: E402
-                    scoreboard)
+                    reconcile, scoreboard)
 
 #: A turn's ceiling. Deliberately small: the loop runs daily, so the throughput
 #: that matters is per-week, and a small cap means a bad generator wastes one
@@ -271,6 +271,20 @@ def main(argv=None) -> int:
     print("\n── THE NUMBER THIS LOOP EXISTS TO MOVE ──")
     for line in scoreboard.report(today):
         print("  " + line)
+
+    #: ⛔ BEFORE ANYTHING ELSE: bring the graph into line with verdicts the
+    #: register already holds. Review node R19 overturned S7 in register 580 and
+    #: did NOT run `graph.correct`, so S7 kept reading `found` and the
+    #: generator that produced it kept a clean yield — the one mechanism that
+    #: makes this loop improve never saw the correction. Any step that depends
+    #: on an agent voluntarily running a bookkeeping command at the end of its
+    #: turn gets skipped some of the time. Read it off the artifact instead,
+    #: which is what `ledger_triage.py` has always done with grades.
+    applied = reconcile.apply(d, today.isoformat())
+    if applied:
+        print("\n── RECONCILED FROM THE REGISTER ──")
+        for line in applied:
+            print("  " + line)
 
     #: ⚠️ SPEND AGAINST YIELD, not spend. A loop that spends its whole allowance
     #: on work that lands is doing what it should; one that spends a tenth of it

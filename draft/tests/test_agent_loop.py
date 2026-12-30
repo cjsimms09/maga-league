@@ -1115,3 +1115,96 @@ def test_an_honest_null_is_the_one_verdict_that_may_return():
                        prompt="x" * 200, evidence=["CLAUDE.md"], consequence="c",
                        created_by="g", dedupe_key="k")
     assert how == "added"
+
+
+# ── reading the verdict off the artifact ────────────────────────────────────
+
+def test_RECONCILE_READS_VERDICTS_THE_AGENT_DID_NOT_REPORT():
+    """⛔ THE FAILURE THIS EXISTS FOR. Review node R19 re-checked S7, found a
+    real misclassification, wrote OVERTURNED into register 580 -- and did not
+    run graph.correct. S7 kept reading `found`, the generator that produced it
+    kept a clean yield, and the one mechanism that makes this loop improve never
+    saw the correction.
+
+    Not an agent failure: any step depending on an agent voluntarily running a
+    bookkeeping command at the end of its turn gets skipped some of the time.
+    """
+    from agents import reconcile
+    for passed, why in reconcile.controls():
+        assert passed, why
+
+
+def test_reconcile_folds_case_because_the_register_shouts():
+    """Register 578 opens "**REVIEW OF D8 ...**" in full capitals, and TWO
+    separate patterns missed it for that reason within five minutes -- `of`
+    written `OF`, then `review` written `REVIEW`."""
+    from agents import reconcile
+    vs = {v["register"]: v for v in reconcile.verdicts()}
+    assert "578" in vs and vs["578"]["node"] == "D8"
+    assert "580" in vs and vs["580"]["node"] == "S7"
+
+
+def test_reconcile_will_not_guess_a_verdict():
+    """OVERTURNED and CONFIRMED are words the prompt tells the reviewer to use,
+    so finding one is evidence a verdict was reached. Guessing from prose is how
+    a correction lands on a node whose reviewer never reached one, and an unjust
+    `wasted` poisons the yield measure in the other direction."""
+    from agents import reconcile
+    for v in reconcile.verdicts():
+        assert v["verdict"] in ("overturned", "confirmed")
+    #: a row carrying BOTH words is ambiguous, not a double verdict
+    src = (ROOT / "draft" / "agents" / "reconcile.py").read_text()
+    assert "if over == conf:" in src and "continue" in src
+
+
+def test_AN_OVERTURN_REACHES_THE_YIELD_MEASURE():
+    """This is the whole point: a review that cannot change the record is
+    commentary, and the record is what the generator is judged on."""
+    gd = graph._blank()
+    n, _ = _node(gd, dedupe_key="k", created_by="sig")
+    graph.close(gd, n["id"], "found", "p", note="n", today="2026-12-30")
+    assert graph.yield_report(gd)["sig"]["waste_rate"] == 0.0
+    graph.correct(gd, n["id"], "wasted", "review", "did not reproduce",
+                  today="2026-12-30")
+    assert graph.yield_report(gd)["sig"]["waste_rate"] == 1.0
+
+
+def test_reconcile_runs_before_the_turn_spends_anything():
+    src = (ROOT / "draft" / "agents" / "loop.py").read_text()
+    assert "reconcile.apply" in src
+    assert src.index("reconcile.apply") < src.index("── GENERATED"), (
+        "the turn generates work before reconciling what already happened")
+
+
+# ── the triage signal a review node found could not fire ────────────────────
+
+def test_THE_ASK_SIGNAL_CAN_ACTUALLY_FIRE():
+    """⛔ RULE 3e POINTED AT CODE WRITTEN THE SAME DAY. Review R19 (register
+    580) found the rule -- a table cell reading exactly CORY -- "returns 0 on
+    the file both before and after S7, so as written it cannot fire". The rule
+    it replaced returns 11 and is ALSO wrong: most of those are already ruled,
+    which is how a haiku node came to ask Cory to create an API key for a
+    service he had CLOSED four months earlier with "Fantasy nerds cost money".
+    """
+    for passed, why in generators._ask_controls():
+        assert passed, why
+
+
+def test_a_closed_ask_does_not_read_as_waiting():
+    """A24 and A23 are themselves standing rulings. A triage node that reads
+    them as open re-asks a settled question, which is the Odds API coming back
+    three times."""
+    waiting = generators._asks_waiting_on_cory()
+    for closed in ("A24", "A23", "A22", "A20", "A19", "A16"):
+        assert closed not in waiting, f"{closed} is ruled and reads as waiting"
+    assert "A26" in waiting, "A26 is genuinely unanswered and reads as closed"
+
+
+def test_the_ask_marker_is_read_from_the_cell_head_not_the_whole_row():
+    """The first version searched the WHOLE row and A26 -- genuinely open --
+    read as closed because its thousand-character body DISCUSSES a prior ruling.
+    Matching a keyword anywhere in an essay is the same mistake as quoting a
+    number without its distribution."""
+    src = (ROOT / "draft" / "agents" / "generators.py").read_text()
+    assert "cells[1] if len(cells) > 1 else" in src
+    assert "_ASK_TERMINAL.search(head)" in src

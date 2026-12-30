@@ -236,6 +236,57 @@ including the 11 already covered. Rule 3e: that null was a bug report.
 `/matchup` is the known-positive. **And the suite's own evidence guard then
 caught the replacement citing `src/app.js`, which does not exist.**
 
+## READING THE VERDICT OFF THE ARTIFACT — `draft/agents/reconcile.py`
+
+**Review works.** The first two ever dispatched split: R20 **confirmed** D8
+(register 578, re-derived without Sleeper or any scoring), R19 **overturned**
+S7 (register 580). The adversarial framing is not a rubber stamp.
+
+⛔ **But R19 wrote OVERTURNED into the register and did not run
+`graph.correct`.** S7 kept reading `found`, `site_candidates` kept a clean
+yield, and the one mechanism that makes this loop improve never saw the
+correction — exactly what that node's own prompt warned about, in those words.
+
+**That is a design failure, not an agent failure.** Any step that depends on an
+agent voluntarily running a bookkeeping command at the end of its turn gets
+skipped some fraction of the time, and the fraction is not small.
+
+Fixed by the rule this repo already learned: `ledger_triage.py` never asks the
+lane that made a prediction whether it came true — it reads the grade off the
+artifact. `reconcile` reads `OVERTURNED` / `CONFIRMED` out of the review's
+register row and applies it, first thing, every turn. The voluntary command
+stays as the fast path.
+
+It will not guess: a row with neither word, or **both**, is left alone — a
+review that confirms one claim and overturns another is a real thing to write
+and an impossible thing to apply automatically, and an unjust `wasted` poisons
+the yield measure in the other direction.
+
+⚠️ **It cost three bugs in five minutes, two the same class.** Register 578
+opens `**REVIEW OF D8 ...**` in full capitals and both `of` and `review` were
+matched case-sensitively; the fix then shadowed the outer regex match so
+`m.group(1)` raised. The register's house style is a shouted bold headline, so
+every keyword match over it is folded in one place now — with the node id left
+case-sensitive, because folding that lets a token like `a1` in prose read as a
+node.
+
+## WHAT THE FIRST REVIEW ACTUALLY FOUND
+
+Worse than a miscount, and only one of the three is about the loop:
+
+1. **S7 asked Cory to create an API key for a service he closed on 08-29** — in
+   that same row, verbatim: *"Fantasy nerds cost money"*. A16's body recorded
+   the closure and its **head** went on presenting an open ask, so a haiku node
+   read it as live and brushed the standing no-purchase ruling. Head now marked.
+2. **`weekly-recap.yml` has failed all twelve of its newest runs** (weeks 5-16)
+   on a Resend 403, unverified sending domain — **the league has had no
+   recaps**. Filed as "set the secrets" by someone who had not read a log.
+3. **The triage signal shipped that morning could not fire at all** — a cell
+   reading exactly `CORY` returns 0 on the file. Rule 3e pointed at same-day
+   code. Rebuilt on the cell **head**, because the first attempt searched the
+   whole row and read genuinely-open A26 as closed off a body that merely
+   *discusses* a ruling. **7 of 24 rows genuinely wait on Cory.**
+
 ## THE OBJECTIVE FUNCTION — `draft/agents/scoreboard.py`
 
 Printed above the work on every turn, because measured on 2026-12-30 **zero of

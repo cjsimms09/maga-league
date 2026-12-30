@@ -248,10 +248,20 @@
      "outcome": "found",
      "produced": "register 573",
      "note": "triaged the Cory-owned asks; 7 open rows in the WAITING table, classified ruling vs measurement"
+    },
+    {
+     "date": "2026-12-30",
+     "event": "corrected",
+     "was": "found",
+     "now": "wasted",
+     "by": "review",
+     "why": "overturned by the review in register 580; applied by reconcile because the reviewer did not run graph.correct itself"
     }
    ],
-   "outcome": "found",
-   "produced": "register 573"
+   "outcome": "wasted",
+   "produced": "register 573",
+   "reviewed": true,
+   "corrected_by": "review"
   },
   {
    "id": "D8",
@@ -298,7 +308,8 @@
     }
    ],
    "outcome": "found",
-   "produced": "register 575"
+   "produced": "register 575",
+   "reviewed": true
   },
   {
    "id": "D9",
