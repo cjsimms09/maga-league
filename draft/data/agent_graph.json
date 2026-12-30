@@ -5,6 +5,7 @@
   "study": "experimenting new ways for advantages, graded vs a null",
   "site": "improving league site interface",
   "data": "looking for more data that's useful",
+  "promote": "turn a finding that graded TRUE into a SHIPPED change. The only stream whose output is a change rather than a finding \u2014 45 rows are TRUE and 11 record a consequence executed, so without this the other three just grow the pile.",
   "meta": "write a NEW generator when a stream stops producing \u2014 the rarest node on purpose"
  },
  "_standing": [
@@ -16,7 +17,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 11,
+ "next_id": 12,
  "nodes": [
   {
    "id": "S1",
@@ -324,6 +325,41 @@
     "base_tier": 2,
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
+   },
+   "history": []
+  },
+  {
+   "id": "P11",
+   "stream": "promote",
+   "task_class": "fix",
+   "title": "P317 graded TRUE and nothing shipped \u2014 build the change it names",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nPREDICTION P317 IS GRADED **TRUE** AND NOTHING SHIPPED FROM IT. Its own row names a consequence route and no part of this repo records that route being executed.\n\nTHIS IS THE PROJECT'S LARGEST MEASURED FAILURE AND YOU ARE FIXING ONE INSTANCE OF IT: 45 ledger rows are graded TRUE and only 11 record a consequence executed. Finding is not improving.\n\n1. READ P317's row in full, and WHAT-STUCK.md. Say exactly what its route promised, in one sentence.\n2. CHECK WHETHER IT ALREADY SHIPPED UNDER ANOTHER NAME before building anything. This repo has retracted 'never been graded' and 'does not exist' claims five times for want of a grep (Rule 3i). If it shipped, the defect is the ROW, not the code: fix the row, cite the commit, and stop.\n3. IF IT GENUINELY DID NOT SHIP: build the change, and prove it on THE SAME EVIDENCE THAT GRADED THE ROW TRUE \u2014 not a new test that happens to agree.\n4. STATE ITS TIER from LEARNING-CONSTITUTION.md. \u26d4 If the change alters a number, or the ordering, defaults or salience of a decision surface, it is Tier 0 or 1 and **IT IS NOT YOURS TO SHIP**. Build it, prove it, and file the decision in CORY-ASKS.md with an ASK, the EVIDENCE, a RECOMMENDATION and a DEFAULT, so silence is consent and nobody idles. An unreviewed edit to the board Cory drafts on is not improvement.\n5. IF THE ROUTE IS NO LONGER WORTH EXECUTING, say so IN THE ROW with the measurement that makes it not worth it. That is a real answer and this repo keeps failing to write it down.\n\n\u26a0\ufe0f READ `WHAT-STUCK.md`'s 'DID NOT STICK' SECTION FIRST. Six things have been tested and lost \u2014 ceiling-on-everyone, pace, weather on top of player lines, the one-knob season ceiling. If this route points at one of those, the answer is already measured and you are about to re-buy it.",
+   "evidence": [
+    "PREDICTION-LEDGER.md",
+    "LEARNING-CONSTITUTION.md",
+    "GRADING-POLICY.md",
+    "WHAT-STUCK.md"
+   ],
+   "consequence": "Either the change P317's route names, SHIPPED with its Tier stated and its proof on the same evidence that graded the row TRUE \u2014 or a written finding that the route is no longer worth executing, in the row itself. Both are answers. Leaving a TRUE row with no executed consequence is the one thing that is not.",
+   "needs": [],
+   "writes": [
+    "PREDICTION-LEDGER.md",
+    "DEFECT-REGISTER.md",
+    "CORY-ASKS.md",
+    "WHAT-STUCK.md"
+   ],
+   "created_by": "promote_candidates",
+   "dedupe_key": "promote:P317",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
    },
    "history": []
   }

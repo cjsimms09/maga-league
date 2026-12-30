@@ -125,17 +125,22 @@ def test_a_generator_offers_few_enough_to_be_affordable():
 
 def test_META_DOES_NOT_FIRE_WHILE_A_STREAM_IS_PRODUCING():
     """③ pinned by name. Its happy path passed; the bug was WHEN it was called."""
+    #: ⚠️ ALL FOUR WATCHED STREAMS, not three. This fixture listed study/site/
+    #: data and broke the day `promote` was added — correctly: a fixture that
+    #: names the streams by hand goes stale the moment one is added, so it is
+    #: derived from the generator's own list now.
+    watched = ("study", "site", "data", "promote")
     doc = graph._blank()
-    doc["nodes"] = [{"id": "S1", "stream": "study"}, {"id": "T1", "stream": "site"},
-                    {"id": "D1", "stream": "data"}]
+    doc["nodes"] = [{"id": f"X{i}", "stream": s} for i, s in enumerate(watched)]
     assert generators.meta_candidates(doc, dt.date(2026, 12, 30)) == [], (
         "meta emitted a 'this stream produced nothing' node for a stream that "
         "has nodes")
-    #: KNOWN POSITIVE — it must still fire on a genuinely empty stream
+    #: KNOWN POSITIVE — it must still fire on the genuinely empty ones
     doc["nodes"] = [{"id": "S1", "stream": "study"}]
     fired = generators.meta_candidates(doc, dt.date(2026, 12, 30))
     assert {c["stream"] for c in fired} == {"meta"}
-    assert len(fired) == 2, "meta did not fire for the two empty streams"
+    assert len(fired) == len(watched) - 1, (
+        f"meta fired for {len(fired)} of the {len(watched) - 1} empty streams")
 
 
 def test_meta_is_the_rarest_node_and_costs_the_most():
@@ -275,9 +280,10 @@ def test_quiet_streams_reports_both_directions(tmp_path, monkeypatch):
         {"stream": "study", "status": "ready"}]}))
     assert qs.live_streams() == {"study"}
 
-    #: KNOWN NEGATIVE — all three producing
+    #: KNOWN NEGATIVE — every watched stream producing. Derived from qs.STREAMS
+    #: rather than hand-listed, which is what broke when `promote` was added.
     store.write_text(json.dumps({"nodes": [
-        {"stream": s, "status": "ready"} for s in ("study", "site", "data")]}))
+        {"stream": s, "status": "ready"} for s in qs.STREAMS]}))
     assert all(s in qs.live_streams() for s in qs.STREAMS)
 
     #: a CLOSED node is not live work — otherwise a stream looks healthy forever
@@ -316,3 +322,60 @@ def test_the_workflow_that_runs_this_loop_actually_parses():
     assert not heredocs, (
         "a heredoc redirection is back inside the block scalar; this file will "
         f"stop parsing: {heredocs}")
+
+
+# ── the promote stream: the one whose output is a CHANGE ─────────────────────
+
+def test_THE_PROMOTE_SIGNAL_CAN_ACTUALLY_FIRE():
+    """The gap that makes the other three streams decoration.
+
+    45 ledger rows are graded TRUE and only 11 record a consequence executed.
+    If this generator returns nothing, either every TRUE finding has shipped —
+    which the count says is false — or the signal cannot see them.
+    """
+    got = generators.promote_candidates()
+    assert got, (
+        "the promote stream emits nothing while rows are graded TRUE with no "
+        "executed consequence. Check the CONSEQUENCE EXECUTED match and the "
+        "route pattern before accepting this zero (Rule 3e).")
+
+
+def test_a_promote_node_is_priced_as_a_change_to_a_number():
+    for c in generators.promote_candidates():
+        assert c["task_class"] == "fix"
+        assert "touches_a_number" in (c["escalations"] or []), (
+            "a promote node ships something Cory acts on; it must carry the "
+            "escalation that says so")
+        r = policy.resolve(c["task_class"], c["escalations"])
+        assert r["model"] == "opus", r
+
+
+def test_promote_is_hard_capped_at_one_per_turn():
+    """34 of these exist. They are opus/xhigh and they ship code Cory drafts
+    on, so they drain one a day with a human reading each."""
+    assert len(generators.promote_candidates()) <= 1
+
+
+def test_a_promote_prompt_refuses_to_ship_a_tiered_change_by_itself():
+    """LEARNING-CONSTITUTION is ratified. A change that moves a number is Tier
+    0/1 and goes to Cory with an ASK; shipping it unreviewed is not improvement.
+    """
+    for c in generators.promote_candidates():
+        p = c["prompt"]
+        assert "LEARNING-CONSTITUTION" in p
+        assert "NOT YOURS TO SHIP" in p
+        assert "CORY-ASKS" in p
+        assert "DID NOT STICK" in p, (
+            "a promote node must read what has already been tested and lost, or "
+            "it will re-buy a measured negative")
+
+
+def test_meta_watches_the_promote_stream_too():
+    """A quiet finder is a slow month; a quiet promoter is the pile returning."""
+    doc = graph._blank()
+    doc["nodes"] = [{"id": "S1", "stream": "study"}, {"id": "T1", "stream": "site"},
+                    {"id": "D1", "stream": "data"}]
+    fired = {c["dedupe_key"].split(":")[1]
+             for c in generators.meta_candidates(doc, dt.date(2026, 12, 30))}
+    assert "promote" in fired, (
+        "meta did not notice that the promote stream has no nodes")

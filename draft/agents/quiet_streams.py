@@ -19,7 +19,7 @@ import json
 import pathlib
 import sys
 
-STREAMS = ("study", "site", "data")
+STREAMS = ("study", "site", "data", "promote")
 STORE = pathlib.Path(__file__).resolve().parents[2] / "draft" / "data" / "agent_graph.json"
 
 

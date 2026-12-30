@@ -51,7 +51,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STORE = ROOT / "draft" / "data" / "agent_graph.json"
 
-STREAMS = ("study", "site", "data", "meta")
+STREAMS = ("study", "site", "data", "promote", "meta")
 STATUSES = ("ready", "blocked", "running", "graded", "closed", "refused")
 
 #: Every node inherits these. A fresh agent has no memory of a ruling, and the
@@ -87,6 +87,11 @@ def _blank() -> dict:
             "study": "experimenting new ways for advantages, graded vs a null",
             "site": "improving league site interface",
             "data": "looking for more data that's useful",
+            "promote": "turn a finding that graded TRUE into a SHIPPED change. "
+                       "The only stream whose output is a change rather than a "
+                       "finding — 45 rows are TRUE and 11 record a consequence "
+                       "executed, so without this the other three just grow "
+                       "the pile.",
             "meta": "write a NEW generator when a stream stops producing — the "
                     "rarest node on purpose",
         },

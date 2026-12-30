@@ -385,6 +385,113 @@ def data_candidates() -> list[dict]:
     return out[:3]
 
 
+# ── PROMOTE: the stream that turns a TRUE finding into a shipped change ──────
+
+def promote_candidates() -> list[dict]:
+    """⛔ THE GAP THAT MAKES EVERYTHING ELSE DECORATION.
+
+    Cory, 2026-12-30: *"So will this model get better? Look for more data? Look
+    for edge? Experiment?"*
+
+    The other three streams FIND things. Finding is not improving, and this repo
+    has the number: **45 ledger rows are graded TRUE and only 11 record a
+    consequence actually executed.** Thirty-four true findings changed nothing.
+    CLAUDE.md says the same thing about an earlier snapshot in its own words —
+    *"12 graded, 11 of them FALSE — and nothing shipped from any of them, which
+    is the point."*
+
+    A loop that generates studies faster, into that, just grows the pile. So
+    this stream reads the pile: a row GRADED TRUE whose consequence route names
+    a change, with nothing recorded as executed. It is the only stream whose
+    output is a CHANGE rather than a finding.
+
+    ⚠️ IT DOES NOT SHIP A NUMBER BY ITSELF, AND MUST NOT. `LEARNING-CONSTITUTION
+    .md` is ratified: any change that alters a number, or the ordering,
+    defaults or salience of a decision surface, carries a Tier. So a promote
+    node BUILDS the change, states its Tier, proves it on the same evidence that
+    graded the row TRUE, and routes the Tier-0/1 decision to Cory instead of
+    taking it. Shipping without that is not improvement, it is an unreviewed
+    edit to the thing he drafts on.
+    """
+    out: list[dict] = []
+    led = ROOT / "PREDICTION-LEDGER.md"
+    if not led.exists():
+        return out
+
+    for line in led.read_text().split("\n"):
+        s = line.strip()
+        if not s.startswith("| P"):
+            continue
+        if not re.search(r"\*\*TRUE", s):
+            continue
+        #: already acted on — the phrase this repo uses when it ships from a grade
+        if re.search(r"CONSEQUENCE EXECUTED", s):
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        pid = cells[0]
+        #: the row must NAME a change, or there is nothing to promote. A TRUE
+        #: finding whose route is "record it and move on" is already finished.
+        if not re.search(r"→\s*(ship|file|enter|the arm|promote|re-?base|becomes)",
+                         cells[1], re.I):
+            continue
+        out.append({
+            "stream": "promote", "task_class": "fix",
+            "escalations": ["touches_a_number"],
+            "title": f"{pid} graded TRUE and nothing shipped — build the change it names",
+            "dedupe_key": f"promote:{pid}",
+            "evidence": ["PREDICTION-LEDGER.md", "LEARNING-CONSTITUTION.md",
+                         "GRADING-POLICY.md", "WHAT-STUCK.md"],
+            "consequence": (
+                f"Either the change {pid}'s route names, SHIPPED with its Tier "
+                "stated and its proof on the same evidence that graded the row "
+                "TRUE — or a written finding that the route is no longer worth "
+                "executing, in the row itself. Both are answers. Leaving a TRUE "
+                "row with no executed consequence is the one thing that is not."),
+            "writes": ["PREDICTION-LEDGER.md", "DEFECT-REGISTER.md",
+                       "CORY-ASKS.md", "WHAT-STUCK.md"],
+            "prompt": (
+                f"{PREAMBLE}\n"
+                f"PREDICTION {pid} IS GRADED **TRUE** AND NOTHING SHIPPED FROM "
+                "IT. Its own row names a consequence route and no part of this "
+                "repo records that route being executed.\n\n"
+                "THIS IS THE PROJECT'S LARGEST MEASURED FAILURE AND YOU ARE "
+                "FIXING ONE INSTANCE OF IT: 45 ledger rows are graded TRUE and "
+                "only 11 record a consequence executed. Finding is not "
+                "improving.\n\n"
+                f"1. READ {pid}'s row in full, and WHAT-STUCK.md. Say exactly "
+                "what its route promised, in one sentence.\n"
+                "2. CHECK WHETHER IT ALREADY SHIPPED UNDER ANOTHER NAME before "
+                "building anything. This repo has retracted 'never been graded' "
+                "and 'does not exist' claims five times for want of a grep "
+                "(Rule 3i). If it shipped, the defect is the ROW, not the code: "
+                "fix the row, cite the commit, and stop.\n"
+                "3. IF IT GENUINELY DID NOT SHIP: build the change, and prove "
+                "it on THE SAME EVIDENCE THAT GRADED THE ROW TRUE — not a new "
+                "test that happens to agree.\n"
+                "4. STATE ITS TIER from LEARNING-CONSTITUTION.md. ⛔ If the "
+                "change alters a number, or the ordering, defaults or salience "
+                "of a decision surface, it is Tier 0 or 1 and **IT IS NOT YOURS "
+                "TO SHIP**. Build it, prove it, and file the decision in "
+                "CORY-ASKS.md with an ASK, the EVIDENCE, a RECOMMENDATION and a "
+                "DEFAULT, so silence is consent and nobody idles. An unreviewed "
+                "edit to the board Cory drafts on is not improvement.\n"
+                "5. IF THE ROUTE IS NO LONGER WORTH EXECUTING, say so IN THE "
+                "ROW with the measurement that makes it not worth it. That is a "
+                "real answer and this repo keeps failing to write it down.\n\n"
+                "⚠️ READ `WHAT-STUCK.md`'s 'DID NOT STICK' SECTION FIRST. Six "
+                "things have been tested and lost — ceiling-on-everyone, pace, "
+                "weather on top of player lines, the one-knob season ceiling. "
+                "If this route points at one of those, the answer is already "
+                "measured and you are about to re-buy it."),
+        })
+    #: HARD CAP AT ONE. These are opus/xhigh and they ship code Cory drafts on;
+    #: a backlog of 34 must drain one a day with a human reading each, not four
+    #: in a morning.
+    return out[:1]
+
+
 # ── META: the generator that writes generators ───────────────────────────────
 
 def meta_candidates(graph_doc: dict, today: dt.date, quiet_days: int = 14) -> list[dict]:
@@ -398,7 +505,12 @@ def meta_candidates(graph_doc: dict, today: dt.date, quiet_days: int = 14) -> li
     emitted NOTHING for `quiet_days`, and only one per stream at a time.
     """
     out = []
-    for stream in ("study", "site", "data"):
+    #: ⚠️ `promote` IS WATCHED TOO, AND IT WAS LEFT OUT ON THE FIRST WIRING.
+    #: It is the only stream whose output is a CHANGE rather than a finding, so
+    #: a promote stream that goes silent is the project's largest measured
+    #: failure quietly resuming — 45 rows graded TRUE, 11 with a consequence
+    #: executed. A quiet finder is a slow month; a quiet promoter is the pile.
+    for stream in ("study", "site", "data", "promote"):
         emitted = [n for n in graph_doc.get("nodes", [])
                    if n["stream"] == stream]
         if emitted:
