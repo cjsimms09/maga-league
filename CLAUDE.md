@@ -48,6 +48,32 @@ draft-week instruction without checking its date.** What governs NOW:
   register; the capture rail (waiver/stream/lineup auto-capture, Tuesday wire,
   weekly probe) is live and self-verifying.
 
+## 🤖 THE LOOP WRITES ITS OWN PROMPTS NOW — `AGENT-LOOP.md` (Cory, 2026-12-30)
+
+**Cory, verbatim: *"I want agents — loops — graphs — agents that build agents..
+I want a loop where I don't have to do my own prompts"*** — studies for edge,
+site interface, and more useful data — ***"smart and token conscious. Using
+highest available model and effort when needed and lowest when not"*** and
+***"self sustaining and improving."***
+
+**`draft/agents/` + `.github/workflows/agent-loop.yml` (06:41Z daily, free) +
+a 14:23Z dispatch routine.** Generators read the repo's own state and emit work
+with the PROMPT ALREADY WRITTEN; the dispatcher spawns one session per ready
+node at the model and effort **`draft/agents/policy.py` resolves from the task
+class, never from the asker** — *a generator that picks its own model picks the
+big one every time, because the big one is never wrong, only expensive.* Caps:
+4 nodes a turn, 1 opus, **and the opus slot is RESERVED** or cheap work starves
+the experiments to zero (it did, on the first run).
+
+**Before you build anything that spawns an agent, read `AGENT-LOOP.md`.** Most
+of what this needed was already here and unwired — `projection_breadth.js
+--emit` has been writing ledger-ready prompts for one stream since September.
+**Add a standing ruling to `graph.STANDING` and every future agent inherits it;
+that is the only place it needs to go.** The loop closes through the
+instruments that already exist (a ledger grade or a register row →
+`ledger_triage.py` reads it back → the next node), which is why the whole thing
+is five short files. Register 571.
+
 ## 🏟️ THE LEAGUE'S OWN RULES — STOP RE-DERIVING THESE (Cory, 2026-12-22)
 
 **Cory, verbatim: *"record these things to memory, you should already know this and
