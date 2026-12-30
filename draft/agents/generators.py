@@ -38,6 +38,8 @@ import json
 import pathlib
 import re
 import subprocess
+
+from . import graph
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -772,6 +774,115 @@ def promote_candidates() -> list[dict]:
     #: a backlog of 34 must drain one a day with a human reading each, not four
     #: in a morning.
     return out[:1]
+
+
+# ── REVIEW: nothing was checking the agents' work ────────────────────────────
+
+def review_candidates(graph_doc: dict) -> list[dict]:
+    """⛔ THE LARGEST OPEN RISK IN THE WHOLE SYSTEM, and it is not a bug.
+
+    On the first dispatch (2026-12-30) four agents produced four findings —
+    registers 573, 574, 575, 576 — self-reported them, and self-closed their own
+    nodes. **Nothing verified a single claim.** That is fine at four nodes a day
+    with somebody reading; it is not fine as a standing loop, because this
+    repo's own record is nine confident wrong probes in ONE evening, not one of
+    which crashed and every one of which printed clean plausible output headed
+    for a register row.
+
+    An unverified loop that scales manufactures plausible findings faster than
+    anyone can disbelieve them. So one closed node per turn gets its central
+    number re-checked by a DIFFERENT agent that was not told the answer is
+    probably right.
+
+    ── WHAT MAKES THIS REVIEW AND NOT APPLAUSE ─────────────────────────────
+
+    · it is adversarial by instruction — the reviewer's job is to try to break
+      the claim, and "I agree" is only an answer once it has said what WOULD
+      have changed its mind;
+    · it can OVERTURN the record: `graph.correct` rewrites the node's outcome
+      to `wasted`, which flows into `yield_report` and penalises the generator
+      that emitted it. Without that, review is commentary and the loop keeps
+      buying from a signal that is wrong;
+    · and Rule 3f applies to the reviewer too — a review that found nothing has
+      to say what it checked, or it is indistinguishable from one that did not
+      look.
+
+    ⚠️ PRICED OFF THE ORIGINAL, NOT FLAT. Re-checking a triage node's count is a
+    `probe`; re-checking an opus study's design is a `study`, because a reviewer
+    too cheap to understand the design will agree with it. A review cheaper than
+    the work it reviews is a rubber stamp with a budget line.
+    """
+    out: list[dict] = []
+    for n in graph.unreviewed(graph_doc)[:1]:
+        heavy = n.get("policy", {}).get("tier", 0) >= 4
+        out.append({
+            "stream": "review", "task_class": "study" if heavy else "probe",
+            "escalations": ["touches_a_number"] if heavy else None,
+            "title": f"Re-check {n['id']}'s central claim — nobody has",
+            "dedupe_key": f"review:{n['id']}",
+            "evidence": [p for p in n.get("evidence", [])
+                         if (ROOT / p).exists()] or ["DEFECT-REGISTER.md"],
+            "consequence": (
+                f"Either {n['id']}'s claim CONFIRMED with the independent "
+                "number you got, or OVERTURNED — in which case run "
+                "`graph.correct` to set its outcome to `wasted` with your "
+                "reason, which is what penalises the generator that emitted it. "
+                "A review that cannot change the record is commentary."),
+            "writes": ["DEFECT-REGISTER.md", "draft/data/agent_graph.json"],
+            "prompt": (
+                f"{PREAMBLE}\n"
+                f"RE-CHECK WORK NODE {n['id']}. ANOTHER AGENT DID THIS WORK, "
+                "REPORTED IT, AND CLOSED ITS OWN NODE. Nobody has verified it.\n\n"
+                f"WHAT IT CLAIMED: {n['title']}\n"
+                f"WHAT IT SAYS IT PRODUCED: {n.get('produced', '(unrecorded)')}\n"
+                f"ITS OWN NOTE: "
+                + " ".join(h.get("note", "") for h in (n.get("history") or []))[:400]
+                + "\n\n"
+                "⚠️ YOU ARE NOT HERE TO AGREE. This repo has NINE confident wrong "
+                "probes from a single evening on record — not one crashed, every "
+                "one printed clean plausible output, and every one was headed "
+                "for a register row. A missing `year` argument that exempted "
+                "every row and printed OK. A name collision that reported a "
+                "known defect absent. `ctx.starters` where the code reads "
+                "`ctx.league.starters`. Three were caught only by running the "
+                "probe against a case whose answer was already known, and ONE "
+                "was caught by luck.\n\n"
+                "DO THIS:\n"
+                "1. Find the ONE number or claim the finding rests on. If you "
+                "cannot name it in a sentence, that is the finding: a report "
+                "with no central claim cannot be right or wrong.\n"
+                "2. Re-derive it YOURSELF, by a different route if one exists. "
+                "Do not re-run their script and report that it agrees with "
+                "itself.\n"
+                "3. Check the PREMISE, not just the arithmetic. Five of six "
+                "premises handed to one lane were wrong and not one was a "
+                "measurement error — they were sentences nobody had checked "
+                "against the code or the filesystem.\n"
+                "4. Look at the DISTRIBUTION behind any single value (Rule 3i). "
+                "An extreme, a count or an absence quoted without its "
+                "population is the most common wrong finding here.\n\n"
+                "THEN, ONE OF TWO THINGS:\n"
+                "  · CONFIRMED — say what you independently got, AND what would "
+                "have changed your mind. 'I agree' without that is applause.\n"
+                "  · OVERTURNED — say what is wrong, then run:\n"
+                "      python3 -c \"import sys;sys.path.insert(0,'draft');"
+                "from agents import graph;d=graph.load();"
+                f"graph.correct(d,'{n['id']}','wasted','review',"
+                "'<why>',today='<YYYY-MM-DD>');graph.save(d)\"\n"
+                "    and commit the graph. THAT is what penalises the generator "
+                "that produced it; a review that cannot change the record "
+                "changes nothing.\n\n"
+                "⚠️ AND IF YOU FIND NOTHING, SAY WHAT YOU CHECKED. A review that "
+                "reports 'looks fine' is indistinguishable from one that did not "
+                "look, which is Rule 3e pointed at you.\n\n"
+                "EITHER WAY, MARK THE ORIGINAL AS REVIEWED so the next turn "
+                "moves down the queue instead of re-checking this one:\n"
+                "      python3 -c \"import sys;sys.path.insert(0,'draft');"
+                "from agents import graph;d=graph.load();"
+                f"[n.__setitem__('reviewed',True) for n in d['nodes'] "
+                f"if n['id']=='{n['id']}'];graph.save(d)\""),
+        })
+    return out
 
 
 # ── META: the generator that writes generators ───────────────────────────────

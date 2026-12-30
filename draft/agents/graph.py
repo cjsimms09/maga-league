@@ -51,7 +51,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STORE = ROOT / "draft" / "data" / "agent_graph.json"
 
-STREAMS = ("study", "site", "data", "football", "fix", "promote", "meta")
+STREAMS = ("study", "site", "data", "football", "fix", "promote",
+           "review", "meta")
 
 #: ⚠️ ONE DEFINITION OF "WHICH STREAMS ARE WATCHED", AND IT TOOK THREE BREAKS TO
 #: LEARN THAT. `meta_candidates`, `quiet_streams` and the suite each carried
@@ -105,6 +106,12 @@ def _blank() -> dict:
                         "FUTURE-PROOF-2027's twelve-claim queue, skipping what "
                         "is graded and REFUSING what WHAT-STUCK records as "
                         "already measured dead.",
+            "review": "adversarially re-check a closed node's central number. "
+                      "Four agents self-reported and self-closed on the first "
+                      "dispatch with nothing verifying a single claim, and this "
+                      "repo has nine confident wrong probes from one evening on "
+                      "record — an unverified loop that scales manufactures "
+                      "plausible findings faster than anyone can disbelieve them.",
             "promote": "turn a finding that graded TRUE into a SHIPPED change. "
                        "The only stream whose output is a change rather than a "
                        "finding — 45 rows are TRUE and 11 record a consequence "
@@ -326,6 +333,63 @@ def close(d: dict, node_id: str, outcome: str, produced: str,
     node.setdefault("history", []).append(
         {"date": today, "outcome": outcome, "produced": produced, "note": note})
     return node
+
+
+def correct(d: dict, node_id: str, new_outcome: str, by: str, why: str,
+            today: str = "") -> dict:
+    """A REVIEW OVERTURNS A CLOSED NODE'S VERDICT, and the yield follows.
+
+    ⛔ WITHOUT THIS, REVIEW IS COMMENTARY. A reviewer that disproves a finding
+    and cannot change the record leaves the generator that produced it looking
+    productive, so the loop keeps buying from a signal that is wrong — which is
+    the precise shape of every "a grade that moved nothing" entry in this repo.
+
+    The original verdict is NOT erased. It is kept in `history` with who
+    overturned it and why, because a correction that destroys what it corrected
+    makes the second mistake unauditable — and this project has already paid
+    for a merge resolver that silently deleted 9,400 characters.
+    """
+    if new_outcome not in OUTCOMES:
+        raise ValueError(f"unknown outcome {new_outcome!r}")
+    if not why:
+        raise ValueError("a correction needs its reason — an unexplained "
+                         "overturn is indistinguishable from a second guess")
+    node = next((n for n in d["nodes"] if n["id"] == node_id), None)
+    if node is None:
+        raise KeyError(f"no node {node_id}")
+    if not node.get("outcome"):
+        raise ValueError(f"{node_id} has no verdict to correct — it never closed")
+    was = node["outcome"]
+    node["outcome"] = new_outcome
+    node["corrected_by"] = by
+    node.setdefault("history", []).append(
+        {"date": today, "event": "corrected", "was": was, "now": new_outcome,
+         "by": by, "why": why})
+    return node
+
+
+def unreviewed(d: dict) -> list[dict]:
+    """Closed nodes whose central claim nobody has independently re-checked.
+
+    Only `found` and `shipped` are reviewable: a `nothing` has no positive
+    claim to overturn, and a `wasted` or `refused` node already reports that it
+    produced nothing.
+    """
+    #: ⚠️ A NODE WITH A REVIEW ALREADY QUEUED IS NOT UNREVIEWED, and leaving it
+    #: in blocked the whole queue: the dedupe key stopped a second review of the
+    #: same node, so nothing ELSE got reviewed until the first one closed. One
+    #: review a turn, head-of-line blocked forever — found by reading the list
+    #: and noticing S7 was still in it after its reviewer existed.
+    in_flight = {n["dedupe_key"].split(":", 1)[1]
+                 for n in d["nodes"]
+                 if n.get("stream") == "review"
+                 and n.get("dedupe_key", "").startswith("review:")
+                 and n["status"] not in ("closed", "refused")}
+    return [n for n in d["nodes"]
+            if n.get("outcome") in ("found", "shipped")
+            and not n.get("reviewed")
+            and n["stream"] != "review"
+            and n["id"] not in in_flight]
 
 
 def yield_report(d: dict) -> dict:

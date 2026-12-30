@@ -88,6 +88,9 @@ def generate(d: dict, today: dt.date) -> dict:
         #: what the finders produced on earlier turns. It is the only stream
         #: whose output is a CHANGE; the rest only find.
         ("promote", generators.promote_candidates),
+        #: REVIEW RUNS AFTER the finders and before meta: it reads what
+        #: earlier turns CLOSED, and meta must see its nodes.
+        ("review", lambda: generators.review_candidates(d)),
         ("meta", lambda: generators.meta_candidates(d, today)),
     ]
     for stream, make in batches:

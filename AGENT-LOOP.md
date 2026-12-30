@@ -47,7 +47,7 @@ system is five short files.
 |---|---|
 | `draft/agents/policy.py` | model + effort, from the TASK CLASS, never the asker |
 | `draft/agents/graph.py` | nodes, `needs` edges, cycle refusal, validation |
-| `draft/agents/generators.py` | the six streams — they write the prompts |
+| `draft/agents/generators.py` | the seven streams — they write the prompts |
 | `draft/agents/loop.py` | one turn: generate, validate, pick within caps |
 | `draft/agents/quiet_streams.py` | which streams stopped producing |
 | `.github/workflows/agent-loop.yml` | the free half, on a timer |
@@ -67,6 +67,7 @@ questions and they needed two different streams.
 | `football` | **FUTURE-PROOF-2027's twelve-claim queue** | a finding |
 | `fix` | **DEFECT-REGISTER rows past their recheck, evidence on disk** | a repair |
 | `promote` | **a row graded TRUE whose change never shipped** | **A CHANGE** |
+| `review` | **a closed finding nobody independently re-checked** | a confirmation, or an OVERTURN |
 | `meta` | a silent stream, a wasteful one, **or a node that stopped for want of a capability** | a new generator or instrument |
 
 **`promote` exists because finding is not improving, and the number says so:
@@ -118,6 +119,50 @@ spawns nothing, and that is asserted both directions in the suite. The prompt
 also has to check the thing does not already exist under another name — this
 repo has retracted "does not exist" five times for want of a grep, once for a
 13KB file somebody called missing after running `ls` in the wrong directory.
+
+## `review` — NOTHING WAS CHECKING THE AGENTS' WORK
+
+On the first dispatch four agents produced four findings, self-reported them,
+and self-closed their own nodes. **Nothing verified a single claim.** That is
+fine at four a day with somebody reading; it is not fine as a standing loop,
+because this repo's own record is **nine confident wrong probes in ONE
+evening** — not one crashed, every one printed clean plausible output, three
+were caught only by running the probe against a known answer, and **one was
+caught by luck**.
+
+An unverified loop that scales manufactures plausible findings faster than
+anyone can disbelieve them. So one closed finding per turn is re-checked by a
+different agent that was **not told the answer is probably right**.
+
+Three things make it review rather than applause:
+
+* **it is adversarial by instruction** — "I agree" is only an answer once it has
+  said what WOULD have changed its mind;
+* **it can overturn the record.** `graph.correct` rewrites the node's outcome to
+  `wasted`, which flows into `yield_report` and penalises the generator that
+  emitted it. Without that, review is commentary and the loop keeps buying from
+  a signal that is wrong. The original verdict is kept in `history` — a
+  correction that erases what it corrected makes the second mistake
+  unauditable;
+* **it is never cheaper than the work it reviews.** Re-checking a triage count
+  is a `probe`; re-checking an opus study's design is a `study`. A reviewer too
+  cheap to understand the design will agree with it.
+
+⚠️ And it must not head-of-line block. The first version left a node in
+`unreviewed` after its reviewer existed; the dedupe key then stopped a second
+review of it, so **nothing else got reviewed until that one closed**.
+
+## THE OBJECTIVE FUNCTION — `draft/agents/scoreboard.py`
+
+Printed above the work on every turn, because measured on 2026-12-30 **zero of
+the streams referenced the draft outcome at all.** The loop was busy and not
+accountable.
+
+The shipped engine finishes **8th of 10** (7.80 mean rank over 30 seat-years)
+and takes a top-3 seat in **10%** of them against a 30% chance rate — below
+luck. **Reweighting is a CLOSED question**: six configurations were measured
+and every paired CI spans zero, so `reweight` and `weight arm` are on the
+refusal list. Top-3 needs better projections or a different selection rule.
 
 ## THE LOOP MEASURES ITS OWN YIELD, OR IT CANNOT IMPROVE
 

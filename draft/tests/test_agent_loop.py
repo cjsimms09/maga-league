@@ -694,3 +694,102 @@ def test_the_scoreboard_reads_git_not_mtime():
         "mtime moved — it is reading the filesystem, and a fresh container "
         "would report every artifact as brand new")
     assert before > 0 or before == 0
+
+
+# ── review: the thing that was checking nobody's work ───────────────────────
+
+def _closed(gd, cls="sweep", outcome="found", **kw):
+    n, _ = _node(gd, task_class=cls, **kw)
+    graph.close(gd, n["id"], outcome, "a product", note="n", today="2026-12-30")
+    return n
+
+
+def test_REVIEW_FIRES_ON_A_FINDING_NOBODY_CHECKED():
+    """Four agents self-reported and self-closed on the first dispatch with
+    nothing verifying a single claim. This repo has NINE confident wrong probes
+    from one evening on record."""
+    gd = graph._blank()
+    _closed(gd, dedupe_key="a")
+    got = generators.review_candidates(gd)
+    assert len(got) == 1
+    assert got[0]["stream"] == "review"
+
+
+def test_review_does_not_review_a_null_or_a_waste():
+    """A `nothing` has no positive claim to overturn; a `wasted` already reports
+    that it produced nothing. Reviewing either burns budget on a settled row."""
+    gd = graph._blank()
+    _closed(gd, outcome="nothing", dedupe_key="n1")
+    _closed(gd, outcome="wasted", dedupe_key="w1")
+    _closed(gd, outcome="refused", dedupe_key="r1")
+    assert generators.review_candidates(gd) == []
+
+
+def test_THE_REVIEW_QUEUE_DOES_NOT_HEAD_OF_LINE_BLOCK():
+    """The first version left a node in `unreviewed` after its reviewer existed.
+    The dedupe key then stopped a second review of it — so NOTHING ELSE got
+    reviewed until that one closed. One review a turn, blocked forever."""
+    gd = graph._blank()
+    a = _closed(gd, dedupe_key="a")
+    _closed(gd, dedupe_key="b")
+    first = generators.review_candidates(gd)[0]
+    #: queue the review the way the loop does
+    graph.add(gd, stream="review", task_class="probe", title=first["title"],
+              prompt=first["prompt"], evidence=first["evidence"],
+              consequence=first["consequence"], created_by="review_candidates",
+              dedupe_key=first["dedupe_key"])
+    assert a["id"] not in {n["id"] for n in graph.unreviewed(gd)}, (
+        "a node with a review already in flight is still listed unreviewed")
+    nxt = generators.review_candidates(gd)
+    assert nxt and nxt[0]["dedupe_key"] != first["dedupe_key"], (
+        "the review queue is head-of-line blocked — the second finding can "
+        "never be checked")
+
+
+def test_a_review_is_never_cheaper_than_the_work_it_reviews():
+    """A reviewer too cheap to understand the design will agree with it — a
+    rubber stamp with a budget line."""
+    gd = graph._blank()
+    heavy = _closed(gd, cls="study", dedupe_key="h")
+    r = generators.review_candidates(gd)[0]
+    orig = policy.resolve(heavy["task_class"])
+    rev = policy.resolve(r["task_class"], r["escalations"])
+    assert rev["tier"] >= orig["tier"], (
+        f"reviewing a tier-{orig['tier']} study at tier {rev['tier']}")
+
+
+def test_A_REVIEW_CAN_OVERTURN_THE_RECORD_AND_THE_YIELD_FOLLOWS():
+    """Without this, review is commentary: the generator that produced a wrong
+    finding keeps looking productive and the loop keeps buying from it."""
+    gd = graph._blank()
+    n = _closed(gd, dedupe_key="x", created_by="sig")
+    assert graph.yield_report(gd)["sig"]["waste_rate"] == 0.0
+    graph.correct(gd, n["id"], "wasted", "review",
+                  "the central number does not reproduce", today="2026-12-30")
+    assert graph.yield_report(gd)["sig"]["waste_rate"] == 1.0, (
+        "overturning a finding did not reach the yield measure")
+    #: the original verdict is KEPT — a correction that erases what it corrected
+    #: makes the second mistake unauditable
+    hist = " ".join(str(h) for h in n["history"])
+    assert "found" in hist and "corrected" in hist
+    assert n["corrected_by"] == "review"
+
+
+def test_a_correction_needs_a_reason_and_a_real_verdict_to_correct():
+    gd = graph._blank()
+    n, _ = _node(gd, dedupe_key="y")
+    with pytest.raises(ValueError):
+        graph.correct(gd, n["id"], "wasted", "review", "")        # no reason
+    with pytest.raises(ValueError):
+        graph.correct(gd, n["id"], "wasted", "review", "why")     # never closed
+
+
+def test_the_reviewer_is_told_to_attack_and_to_say_what_it_checked():
+    gd = graph._blank()
+    _closed(gd, dedupe_key="z")
+    p = generators.review_candidates(gd)[0]["prompt"]
+    assert "YOU ARE NOT HERE TO AGREE" in p
+    assert "graph.correct" in p, "the reviewer cannot change the record"
+    assert "what would have changed your mind" in p.lower()
+    assert "SAY WHAT YOU CHECKED" in p
+    assert "reviewed" in p, "the reviewer is not told to unblock the queue"
