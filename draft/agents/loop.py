@@ -55,7 +55,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "draft"))
 
-from agents import context, generators, graph, policy, scoreboard  # noqa: E402
+from agents import (budget, context, generators, graph, policy,  # noqa: E402
+                    scoreboard)
 
 #: A turn's ceiling. Deliberately small: the loop runs daily, so the throughput
 #: that matters is per-week, and a small cap means a bad generator wastes one
@@ -270,6 +271,23 @@ def main(argv=None) -> int:
     print("\n── THE NUMBER THIS LOOP EXISTS TO MOVE ──")
     for line in scoreboard.report(today):
         print("  " + line)
+
+    #: ⚠️ SPEND AGAINST YIELD, not spend. A loop that spends its whole allowance
+    #: on work that lands is doing what it should; one that spends a tenth of it
+    #: on nothing is the failure, and a ceiling cannot tell those apart.
+    print("\n── WHAT IT HAS SPENT, AND WHETHER IT BOUGHT ANYTHING ──")
+    for line in budget.report(d, today):
+        print("  " + line)
+
+    #: a ceiling breach stops the turn. The per-turn caps cannot produce one on
+    #: their own, so a breach means they were raised, bypassed, or something is
+    #: dispatching outside the loop — none of which should keep spending.
+    hard = [a for a in budget.alarms(d, today) if a.startswith("⛔")]
+    if hard:
+        print("\n⛔ DISPATCH HELD — the loop will not spend through this:")
+        for a in hard:
+            print("   " + a)
+        return 2
     print("\n── GENERATED (prompts written from the repo's own state) ──")
     for stream, t in tally.items():
         print(f"  {stream:<6} offered {t['offered']:>2} · new {t['added']:>2} · "

@@ -862,3 +862,71 @@ def test_a_subject_nobody_wrote_about_adds_no_heading():
     stronger claim than a grep can make."""
     from agents import context
     assert context.block("zzzqqxx frobnicate wibblethorp") == ""
+
+
+# ── spend, and whether it bought anything ───────────────────────────────────
+
+def test_THE_BUDGET_ALARMS_CAN_ACTUALLY_FIRE():
+    """Rule 3e: a budget alarm that has never fired has not been tested, only
+    written. Six controls, both directions."""
+    from agents import budget
+    for passed, why in budget.controls(dt.date(2026, 12, 30)):
+        assert passed, why
+
+
+def test_ZERO_USEFUL_IS_THE_WORST_CASE_NOT_AN_UNKNOWN():
+    """The first version returned None for a zero denominator and the alarm
+    guarded on `is not None` -- so spend that bought NOTHING was the one case
+    the 'buying nothing' alarm could not fire in. Caught by its own
+    known-positive."""
+    from agents import budget
+    today = dt.date(2026, 12, 30)
+    waste = {"nodes": [
+        {"id": f"W{i}", "policy": {"tier": 2}, "outcome": "wasted",
+         "history": [{"event": "dispatched", "date": today.isoformat(),
+                      "model": "sonnet"}]}
+        for i in range(8)]}
+    s = budget.spend(waste, today, budget.MONTH_DAYS)
+    assert s["cost_per_useful"] == float("inf")
+    assert any("BUYING NOTHING" in a for a in budget.alarms(waste, today))
+
+
+def test_an_honest_null_is_not_charged_as_waste():
+    """A budget that punished nulls would teach every generator to manufacture
+    positives, which is worse than a quiet stream."""
+    from agents import budget
+    today = dt.date(2026, 12, 30)
+    nulls = {"nodes": [
+        {"id": f"N{i}", "policy": {"tier": 2}, "outcome": "nothing",
+         "history": [{"event": "dispatched", "date": today.isoformat(),
+                      "model": "sonnet"}]}
+        for i in range(8)]}
+    assert not any("BUYING NOTHING" in a for a in budget.alarms(nulls, today))
+
+
+def test_the_week_ceiling_cannot_be_hit_by_the_caps_working_correctly():
+    """4 nodes a turn with one dear slot is at most 7x(3x6 + 30) = 336 units a
+    week. A ceiling under that would fire on correct behaviour; one far above
+    it would never fire at all."""
+    from agents import budget
+    worst_week = 7 * (3 * budget.TIER_COST[2] + budget.TIER_COST[5])
+    assert worst_week < budget.WEEK_CEILING, (
+        f"the caps working correctly produce {worst_week} units, over the "
+        f"{budget.WEEK_CEILING} ceiling — it would fire on healthy turns")
+    assert budget.WEEK_CEILING < worst_week * 2, (
+        "the ceiling is so far above the caps that nothing could ever trip it")
+
+
+def test_a_ceiling_breach_holds_the_turn_rather_than_warning():
+    src = (ROOT / "draft" / "agents" / "loop.py").read_text()
+    assert "DISPATCH HELD" in src
+    assert "budget.alarms" in src
+    i = src.index("DISPATCH HELD")
+    assert "return 2" in src[i:i + 400], (
+        "a ceiling breach prints and then keeps spending")
+
+
+def test_the_budget_states_that_it_counts_nodes_not_tokens():
+    """A proxy presented as a measurement is how a number gets quoted as fact."""
+    src = (ROOT / "draft" / "agents" / "budget.py").read_text()
+    assert "not tokens" in src or "NODES AND THEIR TIER, not tokens" in src

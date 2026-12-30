@@ -197,6 +197,39 @@ luck. **Reweighting is a CLOSED question**: six configurations were measured
 and every paired CI spans zero, so `reweight` and `weight arm` are on the
 refusal list. Top-3 needs better projections or a different selection rule.
 
+## SPEND — `draft/agents/budget.py`
+
+Cory asked for *"smart and token conscious"*. The per-turn caps answered the
+first half: 4 nodes, 1 opus, cheapest-first, priced by task class so no
+generator can award itself the big model. **Nothing answered the second half** —
+4 a day is ~28 a week and ~120 a month, and nothing was counting.
+
+⚠️ **A ceiling alone is the wrong instrument.** A loop that spends its whole
+allowance on work that lands is doing exactly what it should; one that spends a
+tenth of it on nothing is the failure. So spend is reported **against yield**,
+and the thing it escalates on is **cost per useful node**. A ceiling breach
+**holds the turn** rather than warning, because the caps cannot produce one on
+their own — a breach means they were raised, bypassed, or something is
+dispatching outside the loop.
+
+An honest `nothing` counts as useful. A budget that punished nulls would teach
+every generator to manufacture positives.
+
+⛔ **The honest limit, stated rather than papered over: it counts NODES AND
+THEIR TIER, not tokens.** The dispatcher gets a session id back and no
+accounting, so tier is a cost proxy weighted by the ladder — a node that runs an
+hour and one that exits in a minute count the same. It is still the right shape
+for catching *more opus than the cap allows* and *a month of spend with nothing
+to show*.
+
+⚠️ **Its own known-positive caught the bug that mattered**: zero useful nodes
+made `cost_per_useful` return `None`, and the alarm guarded on `is not None` —
+so **spend that bought nothing was the one case the "buying nothing" alarm
+could not fire in.** It reads `inf` now, with a regression control.
+
+Today: **44 units in 7 days against a 400 ceiling, 11.0 units per useful node,
+4 of 4 closed useful.**
+
 ## THE LOOP MEASURES ITS OWN YIELD, OR IT CANNOT IMPROVE
 
 A node ends with an OUTCOME and **what it produced** — a register row, a ledger
