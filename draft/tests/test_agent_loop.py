@@ -673,7 +673,24 @@ def test_REWEIGHTING_IS_REFUSED_BECAUSE_IT_IS_A_CLOSED_QUESTION():
 
 def test_the_scoreboard_reads_git_not_mtime():
     """A fresh checkout resets every mtime to today and would report every
-    artifact as just-moved — this container is rebuilt constantly."""
-    src = (ROOT / "draft" / "agents" / "scoreboard.py").read_text()
-    assert "git log" in src
-    assert "st_mtime" not in src and "getmtime" not in src
+    artifact as just-moved — this container is rebuilt constantly.
+
+    ⚠️ THE FIRST VERSION OF THIS GREPPED THE SOURCE for the string "git log" and
+    failed: the code uses a subprocess ARG LIST, `["git", "log", ...]`, so the
+    literal never appears. The test was wrong about the implementation, not the
+    other way round — and grepping source text for a behaviour was the weak form
+    regardless. This touches the file and checks the answer does not move, which
+    is the property that actually matters.
+    """
+    from agents import scoreboard
+    today = dt.date(2026, 12, 30)
+    before = scoreboard.read(today)["days_since_scoreboard_moved"]
+    if before is None:
+        pytest.skip("no git history for the scoreboard artifact here")
+    scoreboard.LAB.touch()            # mtime is now; git history is not
+    after = scoreboard.read(today)["days_since_scoreboard_moved"]
+    assert after == before, (
+        f"the last-moved age changed from {before} to {after} when only the "
+        "mtime moved — it is reading the filesystem, and a fresh container "
+        "would report every artifact as brand new")
+    assert before > 0 or before == 0
