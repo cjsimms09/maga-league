@@ -4,9 +4,9 @@
  "provenance": {
   "method": "For each 2025 player-week in the component store, fantasy points under the league's own scoring table (public/draft_data.json league.scoring) are credited AGAINST that week's opponent defense, derived from the vegas store's complete 2025 pairings (272 games; the component store carries team but not opponent). Per-game = total / games the defense actually played. A team's playoff softness at a position = mean of its 2026 week-15/16/17 opponents' per-game allowed; rank 1 = softest, ties broken by team code A-Z. Team codes normalized through adp.TEAM_ALIASES (board vocabulary, LA->LAR).",
   "sources": {
-   "board": "public/draft_data.json (built_at 2026-12-28T19:03:51Z)",
+   "board": "public/draft_data.json (built_at 2026-12-30T22:39:15Z)",
    "components": "draft/backtest/component_stats_2025.json (fetched 2026-08-18)",
-   "pairings": "draft/backtest/vegas_lines_2021_2026.json (fetched 2026-12-22)",
+   "pairings": "draft/backtest/vegas_lines_2021_2026.json (fetched 2026-12-29)",
    "schedule": "draft/data/playoff_sched_2026.json (fetched 2026-08-16)"
   },
   "allowed_season": 2025,
@@ -28,8 +28,8 @@
     17
    ]
   },
-  "players_ranked": 574,
-  "players_absent": 89
+  "players_ranked": 572,
+  "players_absent": 91
  },
  "defense_allowed_2025": {
   "ARI": {
@@ -8257,19 +8257,19 @@
   "13400": {
    "name": "Justin Joly",
    "position": "TE",
-   "team": "MIA",
+   "team": "TEN",
    "opponents": {
-    "15": "GB",
-    "16": "LAC",
-    "17": "BUF"
+    "15": "IND",
+    "16": "LV",
+    "17": "PIT"
    },
    "opp_allowed_per_game": {
-    "15": 9.35,
-    "16": 8.39,
-    "17": 6.22
+    "15": 12.24,
+    "16": 8.03,
+    "17": 13.49
    },
-   "avg_allowed_per_game": 7.99,
-   "softness_rank": 31
+   "avg_allowed_per_game": 11.25,
+   "softness_rank": 10
   },
   "13408": {
    "name": "Tanner Koziol",
@@ -10056,6 +10056,23 @@
    "avg_allowed_per_game": 26.12,
    "softness_rank": 9
   },
+  "13850": {
+   "name": "Octavian Smith Jr.",
+   "position": "WR",
+   "team": "BAL",
+   "opponents": {
+    "15": "PIT",
+    "16": "CLE",
+    "17": "CIN"
+   },
+   "opp_allowed_per_game": {
+    "15": 28.97,
+    "16": 21.74,
+    "17": 21.11
+   },
+   "avg_allowed_per_game": 23.94,
+   "softness_rank": 24
+  },
   "13825": {
    "name": "Malik McClain",
    "position": "WR",
@@ -10123,23 +10140,6 @@
    },
    "avg_allowed_per_game": 25.17,
    "softness_rank": 16
-  },
-  "11210": {
-   "name": "Malik Heath",
-   "position": "WR",
-   "team": "WAS",
-   "opponents": {
-    "15": "ATL",
-    "16": "MIN",
-    "17": "JAX"
-   },
-   "opp_allowed_per_game": {
-    "15": 27.72,
-    "16": 19.34,
-    "17": 25.06
-   },
-   "avg_allowed_per_game": 24.04,
-   "softness_rank": 22
   },
   "13963": {
    "name": "Nick DeGennaro",
@@ -10565,23 +10565,6 @@
    },
    "avg_allowed_per_game": 28.02,
    "softness_rank": 4
-  },
-  "8143": {
-   "name": "Jerome Ford",
-   "position": "RB",
-   "team": "ARI",
-   "opponents": {
-    "15": "NYJ",
-    "16": "NO",
-    "17": "LV"
-   },
-   "opp_allowed_per_game": {
-    "15": 26.18,
-    "16": 19.13,
-    "17": 21.1
-   },
-   "avg_allowed_per_game": 22.14,
-   "softness_rank": 3
   },
   "13297": {
    "name": "Reggie Virgil",
@@ -11758,23 +11741,6 @@
   },
   "13313": {
    "name": "Emmanuel Henderson Jr.",
-   "position": "WR",
-   "team": "SEA",
-   "opponents": {
-    "15": "PHI",
-    "16": "LAR",
-    "17": "CAR"
-   },
-   "opp_allowed_per_game": {
-    "15": 21.51,
-    "16": 25.65,
-    "17": 21.64
-   },
-   "avg_allowed_per_game": 22.93,
-   "softness_rank": 28
-  },
-  "13904": {
-   "name": "Jacob De Jesus",
    "position": "WR",
    "team": "SEA",
    "opponents": {
@@ -13400,12 +13366,6 @@
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
-  "13850": {
-   "name": "Octavian Smith",
-   "position": "WR",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
   "13849": {
    "name": "Cortez Braham",
    "position": "WR",
@@ -13420,6 +13380,12 @@
   },
   "14058": {
    "name": "Malick Meiga",
+   "position": "WR",
+   "team": "FA",
+   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
+  },
+  "11210": {
+   "name": "Malik Heath",
    "position": "WR",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
@@ -13463,6 +13429,12 @@
   "14085": {
    "name": "Matthew Henry",
    "position": "WR",
+   "team": "FA",
+   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
+  },
+  "8143": {
+   "name": "Jerome Ford",
+   "position": "RB",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
@@ -13594,6 +13566,12 @@
   },
   "13776": {
    "name": "Hank Beatty",
+   "position": "WR",
+   "team": "FA",
+   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
+  },
+  "13904": {
+   "name": "Jacob De Jesus",
    "position": "WR",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"

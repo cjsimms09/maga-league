@@ -85,7 +85,7 @@
       "source": "Master sheet rules tab, confirmed. Corroborated by Cory's 2024 8.2-point tiebreak miss."
     }
   },
-  "imported_at": "2026-12-28T19:02:41Z",
+  "imported_at": "2026-12-30T22:38:04Z",
   "keepers": {
     "cost_model": "top_picks_flat",
     "count": 3,
@@ -409,13 +409,13 @@
         "12495",
         "12527",
         "13287",
+        "4993",
         "5119",
         "5967",
         "5995",
         "6770",
         "6801",
         "9224",
-        "9228",
         "9501",
         "9997",
         "DET",
@@ -524,7 +524,6 @@
       "display_name": "Richard2121",
       "players": [
         "11620",
-        "12524",
         "3294",
         "4037",
         "4199",
@@ -536,6 +535,7 @@
         "8130",
         "8137",
         "9509",
+        "BUF",
         "CHI",
         "HOU"
       ],
