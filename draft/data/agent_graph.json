@@ -331,7 +331,7 @@
    ],
    "created_by": "data_candidates",
    "dedupe_key": "source:snaps_usage:deadfb",
-   "status": "running",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -347,8 +347,16 @@
      "session_id": "session_0191xKdPvjSzx9kF9FQ18dfo",
      "model": "sonnet",
      "effort": "medium"
+    },
+    {
+     "date": "2026-12-30",
+     "outcome": "shipped",
+     "produced": "claude/agent-d9: Sleeper weekly off_snp registered as snaps_usage fallback, draft/tools/snap_crosscheck.py; register 579",
+     "note": "Measured from Actions, 2026 weeks 1-15: 5240/5240 compared rows exact. On the branch, awaiting merge to main. Nothing schedules the crosscheck (needs a workflow edit outside this node)."
     }
-   ]
+   ],
+   "outcome": "shipped",
+   "produced": "claude/agent-d9: Sleeper weekly off_snp registered as snaps_usage fallback, draft/tools/snap_crosscheck.py; register 579"
   },
   {
    "id": "D10",

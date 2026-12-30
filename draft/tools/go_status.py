@@ -57,7 +57,7 @@ WATCHED = [
     ("ffanalytics-probe.yml",     "nightly multi-source projections"),
     ("weekly-proj-snapshot.yml",  "the 2027-gradeable proj freeze"),
     ("week-brief.yml",            "THIS-WEEK roster fact sheet (the roster rule's target)"),
-    ("weekly-snap-counts.yml",    "nflverse snaps (Wed) — the usage arm's input, NO fallback"),
+    ("weekly-snap-counts.yml",    "nflverse snaps (Wed) — the usage arm's input (fallback: Sleeper, tools/snap_crosscheck.py)"),
     ("own-weekly-proj.yml",       "our weekly projection emission (Wed/Thu)"),
     ("own-weekly-grade.yml",      "the Tuesday grader (reads the props file too)"),
     ("weekly-grade.yml",          "Tuesday component grades + tool-vs-random"),

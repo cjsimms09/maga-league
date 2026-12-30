@@ -64,6 +64,7 @@ CANDIDATES = [
     {"class": "injuries_practice", "name": "espn_injuries", "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries", "shape": r'"injuries"|"status"'},
     {"class": "injuries_practice", "name": "sleeper_players_injury", "url": "https://api.sleeper.app/v1/players/nfl", "shape": r'"injury_status"'},
     # snaps / usage
+    {"class": "snaps_usage", "name": "sleeper_stats_week_snaps", "url": "https://api.sleeper.app/v1/stats/nfl/regular/2025/1", "shape": r'"off_snp"\s*:\s*\d'},
     {"class": "snaps_usage", "name": "nflverse_snap_counts_release", "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2025.csv", "shape": r'offense_snaps|offense_pct'},
     {"class": "snaps_usage", "name": "nflverse_pbp_participation", "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2024.csv", "shape": r'offense_players|players_on_play'},
     {"class": "snaps_usage", "name": "espn_boxscore_sample", "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401671716", "shape": r'"boxscore"|"players"'},

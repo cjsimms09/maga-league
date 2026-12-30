@@ -103,7 +103,7 @@
   },
   {
    "class": "snaps_usage",
-   "feeds": "the usage arm (K-queue \u2464, D), opportunity checks on waivers",
+   "feeds": "the usage arm (K-queue ⑤, D), opportunity checks on waivers",
    "primary": {
     "source": "nflverse snap counts",
     "workflow": "weekly-snap-counts.yml",
@@ -111,11 +111,22 @@
     "control": "row count vs prior week"
    },
    "fallback": {
-    "source": "NONE",
-    "workflow": "none",
-    "status": "NO INDEPENDENT FALLBACK \u2014 nflverse pbp_participation answers (census 09-02) but is the same source family; ESPN box scores are 403 from Actions runners, so that candidate is dead from CI"
+    "source": "Sleeper weekly stats off_snp / tm_off_snp (Sleeper ids, no crosswalk, a different publisher and host from nflverse)",
+    "workflow": "manual — draft/tools/snap_crosscheck.py (run where api.sleeper.app answers: Actions yes, dev sandbox no); fetch_week() returns the primary's row shape",
+    "status": "measured 2026-12-30 from Actions (CI run 52794747891), 2026 weeks 1-15: 5,614 of 5,640 nflverse rows joined (worst week 98.8%); all 5,240 with a Sleeper value match the snap count exactly; share within 0.02 on >=97.9% of rows every week (max gap 0.052). The other 374 joined are 0-snap rows Sleeper omits. Committed 2025 season rows: 9 of 9 equal nflverse weeks 1-17, not 1-18. Nothing swaps it in automatically.",
+    "limits": "Covers an nflverse publishing outage, not an error in the official count: exact agreement suggests both trace to one official record (not verified). Compare by week: Sleeper's season tm_off_snp counts games a player missed."
    },
-   "cost": "free"
+   "cost": "free",
+   "lifecycle": {
+    "why_not": "nobody had looked at Sleeper; the 09-02 census listed only nflverse and ESPN candidates for this class",
+    "can_we_get_it": "yes, free and keyless; past weeks still answered on 12-30",
+    "capture_consistently": "primary yes (weekly); fallback not captured, fetched on demand because past weeks still answer",
+    "does_it_predict": "not shown: snap_share_arm.json clears=false (beat its null in 2 of 4 folds)",
+    "should_it": "open: that test was season grain; nothing here measures the weekly grain",
+    "is_it_graded": "the season-grain arm is; no weekly usage arm exists (projection_breadth axis 'usage', date passed)",
+    "should_it_be": "yes if a weekly arm is built (K-queue 5, D)",
+    "does_the_grade_move_weights": "no: the arm did not clear, so nothing shipped"
+   }
   },
   {
    "class": "rosters_transactions",
