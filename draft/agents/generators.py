@@ -170,6 +170,74 @@ def study_candidates() -> list[dict]:
 
 # ── SITE ─────────────────────────────────────────────────────────────────────
 
+#: ⛔ THE TRIAGE SIGNAL WAS BROKEN AND A REVIEW NODE CAUGHT IT (R19, register
+#: 580): the rule was a table cell reading exactly `CORY`, which "returns 0 on
+#: the file both before and after S7, so as written it cannot fire" — rule 3e,
+#: pointed at code written the same day. The earlier rule it replaced (any `A<n>`
+#: row mentioning Cory in its first 160 characters) returns 11 and is ALSO
+#: wrong: most of those are already ruled, closed or delegated, which is why S7
+#: asked Cory to create an API key for a service he had CLOSED on 08-29 saying
+#: *"Fantasy nerds cost money"* — a cheap node brushing against the standing
+#: no-purchase ruling because its premise was false.
+#:
+#: The real signal is a row in the WAITING ON CORY section with no terminal
+#: marker in it. Controlled both directions below: A26 must read OPEN, A24 —
+#: which is itself a standing ruling — must read CLOSED.
+_ASK_TERMINAL = re.compile(r"✅|RULED|CLOSED|ANSWERED|WITHDRAWN|SUPERSEDED", re.I)
+
+
+def _asks_waiting_on_cory() -> list[str]:
+    """Row ids in CORY-ASKS.md that genuinely still need a ruling."""
+    f = ROOT / "CORY-ASKS.md"
+    if not f.exists():
+        return []
+    lines = f.read_text(errors="replace").split("\n")
+    try:
+        start = next(i for i, l in enumerate(lines)
+                     if l.startswith("## WAITING ON CORY"))
+    except StopIteration:
+        return []
+    end = next((i for i, l in enumerate(lines[start + 1:], start + 1)
+                if l.startswith("## ")), len(lines))
+    out = []
+    for l in lines[start + 1:end]:
+        s = l.strip()
+        if not s.startswith("|") or re.match(r"^\|[\s:|-]+\|$", s):
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if not cells or not re.match(r"^\*{0,2}[A-Z]+-?\d+", cells[0]):
+            continue
+        #: ⚠️ ONLY THE HEAD OF THE DESCRIPTION CELL. The first version searched
+        #: the WHOLE row and A26 — genuinely open — read as closed because its
+        #: thousand-character body DISCUSSES a prior ruling. Matching a keyword
+        #: anywhere in an essay is the same mistake as quoting a number without
+        #: its distribution (Rule 3i). The convention these rows actually use is
+        #: a marker at the START of the cell: `**✅ RULED 2026-09-02 —`,
+        #: `**✅ CLOSED —`, `✅ **RULED BY CORY`.
+        head = (cells[1] if len(cells) > 1 else "")[:70]
+        if _ASK_TERMINAL.search(head):
+            continue
+        out.append(re.sub(r"[^A-Za-z0-9-]", "", cells[0]))
+    return out
+
+
+def _ask_controls() -> list[tuple[bool, str]]:
+    """Rule 3e for the signal a review node found could not fire."""
+    got = _asks_waiting_on_cory()
+    return [
+        (bool(got), "KNOWN POSITIVE — the ask signal returns something; the "
+                    "rule it replaced returned 0 on this file (register 580)"),
+        ("A26" in got, "KNOWN POSITIVE — A26 (the member win-odds line, "
+                       "unanswered and only Cory's) reads as OPEN"),
+        ("A24" not in got, "KNOWN NEGATIVE — A24 is itself a standing ruling "
+                           "('Keep everything private form other owners') and "
+                           "must NOT read as waiting"),
+        ("A23" not in got, "KNOWN NEGATIVE — A23 is the no-paid-props ruling, "
+                           "closed, and asking it again is the exact failure "
+                           "register 580 found"),
+    ]
+
+
 #: ── THE DESIGN AGENT'S JOB, IN CORY'S WORDS (2026-12-30) ────────────────────
 #:
 #: "desgin agents job is to ensure a fun, clean, professional website for league
@@ -429,11 +497,10 @@ def site_candidates(today: dt.date | None = None) -> list[dict]:
         })
 
     #: the Cory-asks triage stays: it is cheap and it clears his queue
-    asks = ROOT / "CORY-ASKS.md"
-    if asks.exists():
-        n = len(re.findall(r"^\|.*\|\s*CORY\s*\|", asks.read_text(errors="replace"),
-                           re.M))
-        if n:
+    waiting = _asks_waiting_on_cory()
+    if waiting:
+        n = len(waiting)
+        if True:
             out.append({
                 "stream": "site", "task_class": "triage", "escalations": None,
                 "title": f"{n} ask(s) wait on Cory — find the ones that only "
@@ -448,9 +515,18 @@ def site_candidates(today: dt.date | None = None) -> list[dict]:
                 "writes": ["CORY-ASKS.md"],
                 "prompt": (
                     f"{PREAMBLE}\n"
-                    f"{n} row(s) in CORY-ASKS.md carry status CORY — nobody but "
-                    "Cory can move them. That is correct for a preference and "
-                    "WRONG for a fact.\n\nFOR EACH ONE, decide which it is: "
+                    f"{n} row(s) in CORY-ASKS.md's WAITING ON CORY section "
+                    f"carry no terminal marker — {', '.join(waiting)}. Nobody "
+                    "but Cory can move them. That is correct for a preference "
+                    "and WRONG for a fact.\n\n"
+                    "⚠️ CHECK EACH ROW IS GENUINELY OPEN BEFORE YOU WRITE "
+                    "ANYTHING. The last node to do this job asked Cory to "
+                    "create an API key for a service he had CLOSED four months "
+                    "earlier with \"Fantasy nerds cost money\" — it read a "
+                    "closed row as open and nearly re-opened a purchase "
+                    "decision against a standing ruling (register 580). If a "
+                    "row is already ruled, say so and mark it; that is a real "
+                    "answer.\n\nFOR EACH ONE, decide which it is: "
                     "does answering require a RULING (his taste, his money, his "
                     "risk) or a MEASUREMENT (a number nobody has taken)? Say "
                     "which, per row, with the sentence from the row that decides "
