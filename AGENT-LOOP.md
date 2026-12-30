@@ -152,6 +152,39 @@ Three things make it review rather than applause:
 `unreviewed` after its reviewer existed; the dedupe key then stopped a second
 review of it, so **nothing else got reviewed until that one closed**.
 
+## WHAT THE REPO ALREADY KNOWS — `draft/agents/context.py`
+
+⛔ **THIS IS THE GAP THAT MADE A PERSON NECESSARY.** Two of the first four
+prompts ever dispatched needed hand-patching before they were safe to send, and
+both patches were facts the register already held:
+
+* **D8** was told its fallback was "recorded DEAD". True — and **register 478**
+  says CBS and ESPN did not break, they stopped serving SEASON totals and serve
+  WEEKLY rows. Without it, an agent re-requests season totals, gets 0 rows, and
+  reports an outage that is not one.
+* **F11** was told to beat "the props arm", without knowing the props arm
+  already beat the champion at all four positions in two backtests (463, 471) —
+  so it could have graded against the wrong baseline and declared victory.
+
+A person caught both by reading the prompts. **That person is what this loop
+exists to remove**, so the lookup they did by hand now runs for every node, in
+`session_call`, above the standing rulings.
+
+It returns **rows, never conclusions** — several hundred register rows are
+wrong, superseded or retracted, and the prompt says so: *if a row contradicts
+your premise, THAT is your finding.*
+
+⚠️ **Three of its five controls failed on the first run, and two were real
+bugs.** The token rule required 4+ characters and **silently dropped `CBS`** —
+the most load-bearing term in the example that motivated the whole module.
+Scoring by match *count* let a common word tie with the subject's own
+identifier, and the tie broke **alphabetically**, which is how the
+known-positive returned registers 100/197/203 instead of 478. Rarity is now
+measured against the file rather than hand-listed. **The third failure was the
+control itself**: a "pure nonsense" known-negative containing the word
+`subject`, which is in 18 register rows — Rule 3f, the control needed
+controlling.
+
 ## THE OBJECTIVE FUNCTION — `draft/agents/scoreboard.py`
 
 Printed above the work on every turn, because measured on 2026-12-30 **zero of

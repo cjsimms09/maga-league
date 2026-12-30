@@ -793,3 +793,72 @@ def test_the_reviewer_is_told_to_attack_and_to_say_what_it_checked():
     assert "what would have changed your mind" in p.lower()
     assert "SAY WHAT YOU CHECKED" in p
     assert "reviewed" in p, "the reviewer is not told to unblock the queue"
+
+
+# ── what the repo already knows ─────────────────────────────────────────────
+
+def test_THE_CONTEXT_LOOKUP_FINDS_WHAT_A_HUMAN_HAD_TO_PATCH_IN():
+    """The gap that made a person necessary.
+
+    Two of the first four prompts ever dispatched needed hand-patching with
+    facts the register already held: 478 (CBS/ESPN switched from season totals
+    to weekly rows) and the props-arm baseline. A person did that lookup by
+    hand. That person is what this loop exists to remove.
+    """
+    from agents import context
+    for passed, why in context.controls():
+        assert passed, why
+
+
+def test_context_keeps_short_uppercase_identifiers():
+    """The first version required 4+ characters and silently dropped `CBS` --
+    the single most load-bearing term in the example that motivated the module,
+    which is exactly why its known-positive failed."""
+    from agents import context
+    got = context.terms("CBS and ESPN stopped serving season totals")
+    assert "cbs" in got and "espn" in got
+
+
+def test_context_scores_by_rarity_not_by_match_count():
+    """Counting matches let a row matching one common word tie with a row
+    matching the subject's own identifier, and the tie broke ALPHABETICALLY --
+    which is how the known-positive came back with registers 100/197/203
+    instead of the 478 a person had to patch in."""
+    from agents import context
+    hits = context.lookup("season_projections ffanalytics CBS ESPN FFToday",
+                          limit=6)
+    assert hits, "no hits at all"
+    assert hits == sorted(hits, key=lambda h: -h["score"])
+    #: the top hit must have matched a real identifier, not a stray word
+    assert any("_" in m or len(m) <= 4 for m in hits[0]["matched"])
+
+
+def test_context_returns_rows_not_conclusions():
+    """Several hundred register rows are wrong, superseded or retracted. A node
+    that trusts a matched row has swapped one unchecked premise for another."""
+    from agents import context
+    b = context.block("season_projections fallback ffanalytics CBS")
+    assert b
+    assert "ROWS TO CHECK, NOT FACTS TO BELIEVE" in b
+    assert "contradicts" in b, (
+        "the node is not told that a contradicting row IS its finding")
+
+
+def test_every_stream_gets_the_context_block_not_just_data():
+    """It is wired in session_call, where every stream's prompt is assembled --
+    so a football or fix node gets the same lookup a data node does."""
+    gd = graph._blank()
+    for stream in ("football", "fix", "site"):
+        n, _ = _node(gd, stream=stream, dedupe_key=f"k{stream}",
+                     title="season_projections ffanalytics CBS ESPN",
+                     prompt="x" * 200)
+        p = loop.session_call(n, graph.STANDING)["prompt"]
+        assert "WHAT THIS REPO ALREADY KNOWS" in p, f"{stream} got no context"
+        assert p.index("WHAT THIS REPO") < p.index("STANDING RULINGS")
+
+
+def test_a_subject_nobody_wrote_about_adds_no_heading():
+    """A heading over zero rows reads as 'the repo knows nothing', which is a
+    stronger claim than a grep can make."""
+    from agents import context
+    assert context.block("zzzqqxx frobnicate wibblethorp") == ""

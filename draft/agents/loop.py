@@ -55,7 +55,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "draft"))
 
-from agents import generators, graph, policy, scoreboard  # noqa: E402
+from agents import context, generators, graph, policy, scoreboard  # noqa: E402
 
 #: A turn's ceiling. Deliberately small: the loop runs daily, so the throughput
 #: that matters is per-week, and a small cap means a bad generator wastes one
@@ -156,6 +156,16 @@ def session_call(n: dict, standing: list[str]) -> dict:
     scope = ("\n\nYOU MAY WRITE: " + ", ".join(n["writes"])
              if n["writes"] else
              "\n\nTHIS NODE IS READ-ONLY. Report; change nothing.")
+
+    #: ⚠️ WHAT THE REPO ALREADY KNOWS, LOOKED UP HERE SO EVERY STREAM GETS IT.
+    #: Two of the first four prompts ever dispatched needed a HUMAN to patch in
+    #: a fact the register already held (478: CBS/ESPN switched from season
+    #: totals to weekly rows; 463/471: the props arm already beats the
+    #: champion). That human is the thing this loop exists to remove, so the
+    #: lookup they did by hand runs for every node — and it goes in ABOVE the
+    #: standing rulings, because a prior row is likelier to change the work than
+    #: a ruling the node was never going to break.
+    prior = context.block(n["title"], n["prompt"][:900])
     return {
         "title": f"[{n['id']}] {n['title'][:70]}",
         "model": n["model"],
@@ -167,6 +177,7 @@ def session_call(n: dict, standing: list[str]) -> dict:
             + "\n\nEVIDENCE (read these, do not go looking elsewhere first):\n"
             + "".join(f"  - {p}\n" for p in n["evidence"])
             + "\nWHERE THIS ROUTES WHEN YOU ARE DONE:\n  " + n["consequence"]
+            + (("\n\n" + prior) if prior else "")
             + "\n\nSTANDING RULINGS — these are settled; do not re-open them:\n"
             + "".join(f"  ⛔ {s}\n" for s in standing)
             + "\nBRANCH: work on claude/agent-" + n["id"].lower()
