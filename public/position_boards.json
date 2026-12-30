@@ -4,9 +4,9 @@
  "_sources": "projections/floor/ceiling = Draft Sharks; ADP/adp_sd = our board (Sleeper/FantasyPros)",
  "_blend_toggle_caveat": "proj/floor/ceiling are Draft Sharks, which SELECTS and RANKS every list here — that is unchanged. proj_blend/floor_blend/ceiling_blend carry the SAME already-selected player's blend numbers (public/draft_data.json's proj_mean/proj_floor/proj_ceiling) for the war room's toggle to display instead. They never change who is in the list or its order — every player here has a Draft Sharks line by construction, so the blend fields are always present too.",
  "_survival_caveat": "pct_still_there_next_pick is ADP-DRAIN ONLY over 300 simulated rooms. The war room MUST override it with survival.js, which composes ADP with opponent-need Layer 2 and needs live draft context.",
- "built_at": "2026-12-05T22:00:06Z",
- "generated_at": "2026-12-23T20:29:41.936Z",
- "board_post_processed_at": "2026-12-05T22:13:59Z",
+ "built_at": "2026-12-28T19:03:51Z",
+ "generated_at": "2026-12-30T21:07:39.823Z",
+ "board_post_processed_at": "2026-12-28T19:14:56Z",
  "rooms": 300,
  "adjuster_a": 0,
  "top_n": {
@@ -137,7 +137,7 @@
      "VONA": 9.5,
      "VONA_by_source": {
       "ds": 9.5,
-      "sleeper": 35.1,
+      "sleeper": null,
       "cbs": 4.3,
       "espn": 10.4,
       "fftoday": 26.3,
@@ -147,7 +147,7 @@
      },
      "best_now_by_source": {
       "ds": 340,
-      "sleeper": 277.1,
+      "sleeper": null,
       "cbs": 380.8,
       "espn": 382.6,
       "fftoday": 382.9,
@@ -157,7 +157,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 330.5,
-      "sleeper": 242,
+      "sleeper": null,
       "cbs": 376.4,
       "espn": 372.2,
       "fftoday": 356.6,
@@ -167,7 +167,7 @@
      },
      "covered_by_source": {
       "ds": 29,
-      "sleeper": 29,
+      "sleeper": 0,
       "cbs": 29,
       "espn": 29,
       "fftoday": 29,
@@ -178,7 +178,7 @@
      "surplus_over_wire": 44,
      "surplus_over_wire_by_source": {
       "ds": 44,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 47.1,
       "espn": 67.9,
       "fftoday": 68.2,
@@ -198,7 +198,7 @@
      },
      "note_by_source": {
       "ds": "neutral — 10 to wait, +44 over the wire",
-      "sleeper": "skip — the best QB left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "neutral — 4 to wait, +47 over the wire",
       "espn": "neutral — 10 to wait, +68 over the wire",
       "fftoday": "STRIKE — waiting costs 26 and he is +68 over the wire",
@@ -320,17 +320,17 @@
      "VONA": 38.5,
      "VONA_by_source": {
       "ds": 38.5,
-      "sleeper": 39,
+      "sleeper": null,
       "cbs": 33.2,
       "espn": 49.5,
       "fftoday": 33.5,
       "fantasypros": 52.4,
       "clay": 49.5,
-      "ownmodel": 44
+      "ownmodel": 41.5
      },
      "best_now_by_source": {
       "ds": 234,
-      "sleeper": 243.8,
+      "sleeper": null,
       "cbs": 228.4,
       "espn": 252.5,
       "fftoday": 231.9,
@@ -340,17 +340,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 195.5,
-      "sleeper": 204.8,
+      "sleeper": null,
       "cbs": 195.2,
       "espn": 203,
       "fftoday": 198.4,
       "fantasypros": 171.2,
       "clay": 203,
-      "ownmodel": 149.4
+      "ownmodel": 152
      },
      "covered_by_source": {
       "ds": 65,
-      "sleeper": 65,
+      "sleeper": 0,
       "cbs": 58,
       "espn": 63,
       "fftoday": 64,
@@ -361,7 +361,7 @@
      "surplus_over_wire": 130,
      "surplus_over_wire_by_source": {
       "ds": 130,
-      "sleeper": 155.9,
+      "sleeper": null,
       "cbs": 109.7,
       "espn": 138.3,
       "fftoday": 131.2,
@@ -381,13 +381,13 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 39 and he is +130 over the wire",
-      "sleeper": "STRIKE — waiting costs 39 and he is +156 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 33 and he is +110 over the wire",
       "espn": "STRIKE — waiting costs 50 and he is +138 over the wire",
       "fftoday": "STRIKE — waiting costs 34 and he is +131 over the wire",
       "fantasypros": "STRIKE — waiting costs 52 and he is +119 over the wire",
       "clay": "STRIKE — waiting costs 50 and he is +138 over the wire",
-      "ownmodel": "STRIKE — waiting costs 44 and he is +110 over the wire"
+      "ownmodel": "STRIKE — waiting costs 42 and he is +110 over the wire"
      },
      "cliff_after_rank": 1,
      "cliff_size": 10,
@@ -571,7 +571,7 @@
      "VONA": 45.8,
      "VONA_by_source": {
       "ds": 45.8,
-      "sleeper": 38.2,
+      "sleeper": null,
       "cbs": 65.8,
       "espn": 53.3,
       "fftoday": 33.3,
@@ -581,7 +581,7 @@
      },
      "best_now_by_source": {
       "ds": 224,
-      "sleeper": 233.9,
+      "sleeper": null,
       "cbs": 251.1,
       "espn": 225.7,
       "fftoday": 201.7,
@@ -591,7 +591,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 178.2,
-      "sleeper": 195.7,
+      "sleeper": null,
       "cbs": 185.3,
       "espn": 172.4,
       "fftoday": 168.4,
@@ -601,7 +601,7 @@
      },
      "covered_by_source": {
       "ds": 60,
-      "sleeper": 60,
+      "sleeper": 0,
       "cbs": 57,
       "espn": 59,
       "fftoday": 59,
@@ -612,7 +612,7 @@
      "surplus_over_wire": 85,
      "surplus_over_wire_by_source": {
       "ds": 85,
-      "sleeper": 101.2,
+      "sleeper": null,
       "cbs": 115.6,
       "espn": 101.9,
       "fftoday": 74.5,
@@ -632,7 +632,7 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 46 and he is +85 over the wire",
-      "sleeper": "STRIKE — waiting costs 38 and he is +101 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 66 and he is +116 over the wire",
       "espn": "STRIKE — waiting costs 53 and he is +102 over the wire",
       "fftoday": "STRIKE — waiting costs 33 and he is +75 over the wire",
@@ -822,27 +822,27 @@
      "VONA": 49.4,
      "VONA_by_source": {
       "ds": 49.4,
-      "sleeper": 31.4,
+      "sleeper": null,
       "cbs": 22.3,
       "espn": 46.2,
       "fftoday": 55.3,
       "fantasypros": 30.6,
       "clay": 46.2,
-      "ownmodel": 4.4
+      "ownmodel": 53.7
      },
      "best_now_by_source": {
       "ds": 209,
-      "sleeper": 175.2,
+      "sleeper": null,
       "cbs": 197.4,
       "espn": 192.9,
       "fftoday": 202.3,
       "fantasypros": 186.6,
       "clay": 192.9,
-      "ownmodel": 146.8
+      "ownmodel": 196
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 159.6,
-      "sleeper": 143.7,
+      "sleeper": null,
       "cbs": 175.1,
       "espn": 146.7,
       "fftoday": 147,
@@ -852,7 +852,7 @@
      },
      "covered_by_source": {
       "ds": 25,
-      "sleeper": 25,
+      "sleeper": 0,
       "cbs": 25,
       "espn": 25,
       "fftoday": 25,
@@ -863,13 +863,13 @@
      "surplus_over_wire": 86,
      "surplus_over_wire_by_source": {
       "ds": 86,
-      "sleeper": 61.4,
+      "sleeper": null,
       "cbs": 69.1,
       "espn": 72.1,
       "fftoday": 86.7,
       "fantasypros": 64.9,
       "clay": 72.1,
-      "ownmodel": 51.2
+      "ownmodel": 100.4
      },
      "waiver_by_source": {
       "ds": 123,
@@ -883,13 +883,13 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 49 and he is +86 over the wire",
-      "sleeper": "STRIKE — waiting costs 31 and he is +61 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 22 and he is +69 over the wire",
       "espn": "STRIKE — waiting costs 46 and he is +72 over the wire",
       "fftoday": "STRIKE — waiting costs 55 and he is +87 over the wire",
       "fantasypros": "STRIKE — waiting costs 31 and he is +65 over the wire",
       "clay": "STRIKE — waiting costs 46 and he is +72 over the wire",
-      "ownmodel": "neutral — 4 to wait, +51 over the wire"
+      "ownmodel": "STRIKE — waiting costs 54 and he is +100 over the wire"
      },
      "cliff_after_rank": 3,
      "cliff_size": 21,
@@ -1310,7 +1310,7 @@
      "VONA": 10.5,
      "VONA_by_source": {
       "ds": 10.5,
-      "sleeper": 39.2,
+      "sleeper": null,
       "cbs": 5.2,
       "espn": 11,
       "fftoday": 26.9,
@@ -1320,7 +1320,7 @@
      },
      "best_now_by_source": {
       "ds": 340,
-      "sleeper": 277.1,
+      "sleeper": null,
       "cbs": 380.8,
       "espn": 382.6,
       "fftoday": 382.9,
@@ -1330,7 +1330,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 329.5,
-      "sleeper": 237.9,
+      "sleeper": null,
       "cbs": 375.6,
       "espn": 371.6,
       "fftoday": 356,
@@ -1340,7 +1340,7 @@
      },
      "covered_by_source": {
       "ds": 29,
-      "sleeper": 29,
+      "sleeper": 0,
       "cbs": 29,
       "espn": 29,
       "fftoday": 29,
@@ -1351,7 +1351,7 @@
      "surplus_over_wire": 44,
      "surplus_over_wire_by_source": {
       "ds": 44,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 47.1,
       "espn": 67.9,
       "fftoday": 68.2,
@@ -1371,7 +1371,7 @@
      },
      "note_by_source": {
       "ds": "neutral — 11 to wait, +44 over the wire",
-      "sleeper": "skip — the best QB left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "neutral — 5 to wait, +47 over the wire",
       "espn": "neutral — 11 to wait, +68 over the wire",
       "fftoday": "STRIKE — waiting costs 27 and he is +68 over the wire",
@@ -1493,17 +1493,17 @@
      "VONA": 49.1,
      "VONA_by_source": {
       "ds": 49.1,
-      "sleeper": 32.5,
+      "sleeper": null,
       "cbs": 40.7,
       "espn": 51.9,
       "fftoday": 36.2,
       "fantasypros": 44.9,
       "clay": 51.9,
-      "ownmodel": 36.6
+      "ownmodel": 33.6
      },
      "best_now_by_source": {
       "ds": 234,
-      "sleeper": 233.1,
+      "sleeper": null,
       "cbs": 228.4,
       "espn": 244.4,
       "fftoday": 226.7,
@@ -1513,17 +1513,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 184.9,
-      "sleeper": 200.6,
+      "sleeper": null,
       "cbs": 187.7,
       "espn": 192.5,
       "fftoday": 190.5,
       "fantasypros": 166.7,
       "clay": 192.5,
-      "ownmodel": 143.8
+      "ownmodel": 146.8
      },
      "covered_by_source": {
       "ds": 61,
-      "sleeper": 61,
+      "sleeper": 0,
       "cbs": 54,
       "espn": 59,
       "fftoday": 60,
@@ -1534,7 +1534,7 @@
      "surplus_over_wire": 130,
      "surplus_over_wire_by_source": {
       "ds": 130,
-      "sleeper": 145.2,
+      "sleeper": null,
       "cbs": 109.7,
       "espn": 130.2,
       "fftoday": 126,
@@ -1554,13 +1554,13 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 49 and he is +130 over the wire",
-      "sleeper": "STRIKE — waiting costs 33 and he is +145 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 41 and he is +110 over the wire",
       "espn": "STRIKE — waiting costs 52 and he is +130 over the wire",
       "fftoday": "STRIKE — waiting costs 36 and he is +126 over the wire",
       "fantasypros": "STRIKE — waiting costs 45 and he is +107 over the wire",
       "clay": "STRIKE — waiting costs 52 and he is +130 over the wire",
-      "ownmodel": "STRIKE — waiting costs 37 and he is +97 over the wire"
+      "ownmodel": "STRIKE — waiting costs 34 and he is +97 over the wire"
      },
      "cliff_after_rank": 1,
      "cliff_size": 27,
@@ -1744,7 +1744,7 @@
      "VONA": 22.6,
      "VONA_by_source": {
       "ds": 22.6,
-      "sleeper": 31.8,
+      "sleeper": null,
       "cbs": 12,
       "espn": 29.6,
       "fftoday": 29.4,
@@ -1754,7 +1754,7 @@
      },
      "best_now_by_source": {
       "ds": 197,
-      "sleeper": 223.6,
+      "sleeper": null,
       "cbs": 197.2,
       "espn": 201.6,
       "fftoday": 195.5,
@@ -1764,7 +1764,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 174.4,
-      "sleeper": 191.8,
+      "sleeper": null,
       "cbs": 185.2,
       "espn": 172,
       "fftoday": 166.1,
@@ -1774,7 +1774,7 @@
      },
      "covered_by_source": {
       "ds": 54,
-      "sleeper": 54,
+      "sleeper": 0,
       "cbs": 51,
       "espn": 53,
       "fftoday": 53,
@@ -1785,7 +1785,7 @@
      "surplus_over_wire": 58,
      "surplus_over_wire_by_source": {
       "ds": 58,
-      "sleeper": 90.9,
+      "sleeper": null,
       "cbs": 61.7,
       "espn": 77.8,
       "fftoday": 68.3,
@@ -1805,7 +1805,7 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 23 and he is +58 over the wire",
-      "sleeper": "STRIKE — waiting costs 32 and he is +91 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 12 and he is +62 over the wire",
       "espn": "STRIKE — waiting costs 30 and he is +78 over the wire",
       "fftoday": "STRIKE — waiting costs 29 and he is +68 over the wire",
@@ -1995,7 +1995,7 @@
      "VONA": 40.1,
      "VONA_by_source": {
       "ds": 40.1,
-      "sleeper": 21.7,
+      "sleeper": null,
       "cbs": 20.6,
       "espn": 24,
       "fftoday": 14.4,
@@ -2005,7 +2005,7 @@
      },
      "best_now_by_source": {
       "ds": 197,
-      "sleeper": 162.5,
+      "sleeper": null,
       "cbs": 193.7,
       "espn": 169.3,
       "fftoday": 157.3,
@@ -2015,7 +2015,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 156.9,
-      "sleeper": 140.9,
+      "sleeper": null,
       "cbs": 173.1,
       "espn": 145.3,
       "fftoday": 142.9,
@@ -2025,7 +2025,7 @@
      },
      "covered_by_source": {
       "ds": 24,
-      "sleeper": 24,
+      "sleeper": 0,
       "cbs": 24,
       "espn": 24,
       "fftoday": 24,
@@ -2036,7 +2036,7 @@
      "surplus_over_wire": 74,
      "surplus_over_wire_by_source": {
       "ds": 74,
-      "sleeper": 48.7,
+      "sleeper": null,
       "cbs": 65.4,
       "espn": 48.5,
       "fftoday": 41.7,
@@ -2056,7 +2056,7 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 40 and he is +74 over the wire",
-      "sleeper": "STRIKE — waiting costs 22 and he is +49 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 21 and he is +65 over the wire",
       "espn": "STRIKE — waiting costs 24 and he is +49 over the wire",
       "fftoday": "STRIKE — waiting costs 14 and he is +42 over the wire",
@@ -2483,7 +2483,7 @@
      "VONA": 12.3,
      "VONA_by_source": {
       "ds": 12.3,
-      "sleeper": 44.4,
+      "sleeper": null,
       "cbs": 6.8,
       "espn": 12.4,
       "fftoday": 27.5,
@@ -2493,7 +2493,7 @@
      },
      "best_now_by_source": {
       "ds": 340,
-      "sleeper": 262.1,
+      "sleeper": null,
       "cbs": 376.7,
       "espn": 381,
       "fftoday": 382.9,
@@ -2503,7 +2503,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 327.7,
-      "sleeper": 217.7,
+      "sleeper": null,
       "cbs": 369.9,
       "espn": 368.7,
       "fftoday": 355.4,
@@ -2513,7 +2513,7 @@
      },
      "covered_by_source": {
       "ds": 28,
-      "sleeper": 28,
+      "sleeper": 0,
       "cbs": 28,
       "espn": 28,
       "fftoday": 28,
@@ -2524,7 +2524,7 @@
      "surplus_over_wire": 44,
      "surplus_over_wire_by_source": {
       "ds": 44,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 43,
       "espn": 66.3,
       "fftoday": 68.2,
@@ -2544,7 +2544,7 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 12 and he is +44 over the wire",
-      "sleeper": "skip — the best QB left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "neutral — 7 to wait, +43 over the wire",
       "espn": "STRIKE — waiting costs 12 and he is +66 over the wire",
       "fftoday": "STRIKE — waiting costs 28 and he is +68 over the wire",
@@ -2666,17 +2666,17 @@
      "VONA": 74,
      "VONA_by_source": {
       "ds": 74,
-      "sleeper": 37.2,
+      "sleeper": null,
       "cbs": 58.1,
       "espn": 78.2,
       "fftoday": 60.8,
       "fantasypros": 35.8,
       "clay": 78.2,
-      "ownmodel": 48.9
+      "ownmodel": 46.4
      },
      "best_now_by_source": {
       "ds": 234,
-      "sleeper": 227.8,
+      "sleeper": null,
       "cbs": 228.4,
       "espn": 244.4,
       "fftoday": 226.7,
@@ -2686,17 +2686,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 160,
-      "sleeper": 190.6,
+      "sleeper": null,
       "cbs": 170.3,
       "espn": 166.2,
       "fftoday": 165.9,
       "fantasypros": 158.8,
       "clay": 166.2,
-      "ownmodel": 131.5
+      "ownmodel": 134
      },
      "covered_by_source": {
       "ds": 59,
-      "sleeper": 59,
+      "sleeper": 0,
       "cbs": 52,
       "espn": 57,
       "fftoday": 58,
@@ -2707,7 +2707,7 @@
      "surplus_over_wire": 130,
      "surplus_over_wire_by_source": {
       "ds": 130,
-      "sleeper": 139.9,
+      "sleeper": null,
       "cbs": 109.7,
       "espn": 130.2,
       "fftoday": 126,
@@ -2727,13 +2727,13 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 74 and he is +130 over the wire",
-      "sleeper": "STRIKE — waiting costs 37 and he is +140 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 58 and he is +110 over the wire",
       "espn": "STRIKE — waiting costs 78 and he is +130 over the wire",
       "fftoday": "STRIKE — waiting costs 61 and he is +126 over the wire",
       "fantasypros": "STRIKE — waiting costs 36 and he is +90 over the wire",
       "clay": "STRIKE — waiting costs 78 and he is +130 over the wire",
-      "ownmodel": "STRIKE — waiting costs 49 and he is +97 over the wire"
+      "ownmodel": "STRIKE — waiting costs 46 and he is +97 over the wire"
      },
      "cliff_after_rank": 1,
      "cliff_size": 37,
@@ -2917,17 +2917,17 @@
      "VONA": 28.5,
      "VONA_by_source": {
       "ds": 28.5,
-      "sleeper": 37.2,
+      "sleeper": null,
       "cbs": 12.5,
       "espn": 36.1,
       "fftoday": 25.4,
       "fantasypros": 25.9,
       "clay": 36.1,
-      "ownmodel": 13.6
+      "ownmodel": 13.7
      },
      "best_now_by_source": {
       "ds": 194,
-      "sleeper": 217.5,
+      "sleeper": null,
       "cbs": 191.7,
       "espn": 201.6,
       "fftoday": 188,
@@ -2937,17 +2937,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 165.5,
-      "sleeper": 180.3,
+      "sleeper": null,
       "cbs": 179.2,
       "espn": 165.5,
       "fftoday": 162.6,
       "fantasypros": 161.7,
       "clay": 165.5,
-      "ownmodel": 151.6
+      "ownmodel": 151.5
      },
      "covered_by_source": {
       "ds": 50,
-      "sleeper": 50,
+      "sleeper": 0,
       "cbs": 47,
       "espn": 49,
       "fftoday": 49,
@@ -2958,7 +2958,7 @@
      "surplus_over_wire": 55,
      "surplus_over_wire_by_source": {
       "ds": 55,
-      "sleeper": 84.8,
+      "sleeper": null,
       "cbs": 56.2,
       "espn": 77.8,
       "fftoday": 60.8,
@@ -2978,7 +2978,7 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 29 and he is +55 over the wire",
-      "sleeper": "STRIKE — waiting costs 37 and he is +85 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 13 and he is +56 over the wire",
       "espn": "STRIKE — waiting costs 36 and he is +78 over the wire",
       "fftoday": "STRIKE — waiting costs 25 and he is +61 over the wire",
@@ -3168,17 +3168,17 @@
      "VONA": 49.9,
      "VONA_by_source": {
       "ds": 49.9,
-      "sleeper": 33,
+      "sleeper": null,
       "cbs": 22.1,
       "espn": 25.1,
       "fftoday": 21.8,
       "fantasypros": 18.6,
       "clay": 25.1,
-      "ownmodel": 14.5
+      "ownmodel": 15.6
      },
      "best_now_by_source": {
       "ds": 197,
-      "sleeper": 162.5,
+      "sleeper": null,
       "cbs": 193.7,
       "espn": 169.3,
       "fftoday": 157.3,
@@ -3188,17 +3188,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 147.1,
-      "sleeper": 129.5,
+      "sleeper": null,
       "cbs": 171.6,
       "espn": 144.2,
       "fftoday": 135.5,
       "fantasypros": 152.6,
       "clay": 144.2,
-      "ownmodel": 132.3
+      "ownmodel": 131.1
      },
      "covered_by_source": {
       "ds": 24,
-      "sleeper": 24,
+      "sleeper": 0,
       "cbs": 24,
       "espn": 24,
       "fftoday": 24,
@@ -3209,7 +3209,7 @@
      "surplus_over_wire": 74,
      "surplus_over_wire_by_source": {
       "ds": 74,
-      "sleeper": 48.7,
+      "sleeper": null,
       "cbs": 65.4,
       "espn": 48.5,
       "fftoday": 41.7,
@@ -3229,13 +3229,13 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 50 and he is +74 over the wire",
-      "sleeper": "STRIKE — waiting costs 33 and he is +49 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 22 and he is +65 over the wire",
       "espn": "STRIKE — waiting costs 25 and he is +49 over the wire",
       "fftoday": "STRIKE — waiting costs 22 and he is +42 over the wire",
       "fantasypros": "STRIKE — waiting costs 19 and he is +49 over the wire",
       "clay": "STRIKE — waiting costs 25 and he is +49 over the wire",
-      "ownmodel": "STRIKE — waiting costs 15 and he is +51 over the wire"
+      "ownmodel": "STRIKE — waiting costs 16 and he is +51 over the wire"
      },
      "cliff_after_rank": 2,
      "cliff_size": 21,
@@ -3656,7 +3656,7 @@
      "VONA": 6.8,
      "VONA_by_source": {
       "ds": 6.8,
-      "sleeper": 41.4,
+      "sleeper": null,
       "cbs": 8.1,
       "espn": 7.6,
       "fftoday": 4.5,
@@ -3666,7 +3666,7 @@
      },
      "best_now_by_source": {
       "ds": 334,
-      "sleeper": 251.3,
+      "sleeper": null,
       "cbs": 376.7,
       "espn": 375,
       "fftoday": 359.8,
@@ -3676,7 +3676,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 327.2,
-      "sleeper": 209.9,
+      "sleeper": null,
       "cbs": 368.6,
       "espn": 367.3,
       "fftoday": 355.4,
@@ -3686,7 +3686,7 @@
      },
      "covered_by_source": {
       "ds": 26,
-      "sleeper": 26,
+      "sleeper": 0,
       "cbs": 26,
       "espn": 26,
       "fftoday": 26,
@@ -3697,7 +3697,7 @@
      "surplus_over_wire": 38,
      "surplus_over_wire_by_source": {
       "ds": 38,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 43,
       "espn": 60.3,
       "fftoday": 45.1,
@@ -3717,7 +3717,7 @@
      },
      "note_by_source": {
       "ds": "neutral — 7 to wait, +38 over the wire",
-      "sleeper": "skip — the best QB left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "neutral — 8 to wait, +43 over the wire",
       "espn": "neutral — 8 to wait, +60 over the wire",
       "fftoday": "neutral — 5 to wait, +45 over the wire",
@@ -3839,17 +3839,17 @@
      "VONA": 79.8,
      "VONA_by_source": {
       "ds": 79.8,
-      "sleeper": 29.2,
+      "sleeper": null,
       "cbs": 62.9,
       "espn": 83.1,
       "fftoday": 67.9,
       "fantasypros": 24.6,
       "clay": 83.1,
-      "ownmodel": 50.3
+      "ownmodel": 48.7
      },
      "best_now_by_source": {
       "ds": 234,
-      "sleeper": 216.4,
+      "sleeper": null,
       "cbs": 228.4,
       "espn": 244.4,
       "fftoday": 226.7,
@@ -3859,17 +3859,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 154.2,
-      "sleeper": 187.2,
+      "sleeper": null,
       "cbs": 165.5,
       "espn": 161.3,
       "fftoday": 158.8,
       "fantasypros": 154,
       "clay": 161.3,
-      "ownmodel": 130.1
+      "ownmodel": 131.6
      },
      "covered_by_source": {
       "ds": 55,
-      "sleeper": 55,
+      "sleeper": 0,
       "cbs": 48,
       "espn": 53,
       "fftoday": 54,
@@ -3880,7 +3880,7 @@
      "surplus_over_wire": 130,
      "surplus_over_wire_by_source": {
       "ds": 130,
-      "sleeper": 128.5,
+      "sleeper": null,
       "cbs": 109.7,
       "espn": 130.2,
       "fftoday": 126,
@@ -3900,13 +3900,13 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 80 and he is +130 over the wire",
-      "sleeper": "STRIKE — waiting costs 29 and he is +129 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 63 and he is +110 over the wire",
       "espn": "STRIKE — waiting costs 83 and he is +130 over the wire",
       "fftoday": "STRIKE — waiting costs 68 and he is +126 over the wire",
       "fantasypros": "STRIKE — waiting costs 25 and he is +74 over the wire",
       "clay": "STRIKE — waiting costs 83 and he is +130 over the wire",
-      "ownmodel": "STRIKE — waiting costs 50 and he is +97 over the wire"
+      "ownmodel": "STRIKE — waiting costs 49 and he is +97 over the wire"
      },
      "cliff_after_rank": 1,
      "cliff_size": 54,
@@ -4034,8 +4034,8 @@
       {
        "player_id": "6806",
        "name": "J.K. Dobbins",
-       "team": "FA",
-       "bye": null,
+       "team": "JAX",
+       "bye": 7,
        "proj": 161,
        "floor": 137,
        "ceiling": 255,
@@ -4090,7 +4090,7 @@
      "VONA": 29,
      "VONA_by_source": {
       "ds": 29,
-      "sleeper": 28.8,
+      "sleeper": null,
       "cbs": 15.5,
       "espn": 22.6,
       "fftoday": 13,
@@ -4100,7 +4100,7 @@
      },
      "best_now_by_source": {
       "ds": 194,
-      "sleeper": 202.4,
+      "sleeper": null,
       "cbs": 185.4,
       "espn": 180.4,
       "fftoday": 172.7,
@@ -4110,17 +4110,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 165,
-      "sleeper": 173.6,
+      "sleeper": null,
       "cbs": 169.9,
       "espn": 157.8,
       "fftoday": 159.7,
       "fantasypros": 155.5,
       "clay": 157.8,
-      "ownmodel": 151.3
+      "ownmodel": 151.2
      },
      "covered_by_source": {
       "ds": 45,
-      "sleeper": 45,
+      "sleeper": 0,
       "cbs": 42,
       "espn": 44,
       "fftoday": 44,
@@ -4131,7 +4131,7 @@
      "surplus_over_wire": 55,
      "surplus_over_wire_by_source": {
       "ds": 55,
-      "sleeper": 69.7,
+      "sleeper": null,
       "cbs": 49.9,
       "espn": 56.6,
       "fftoday": 45.5,
@@ -4151,7 +4151,7 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 29 and he is +55 over the wire",
-      "sleeper": "STRIKE — waiting costs 29 and he is +70 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 16 and he is +50 over the wire",
       "espn": "STRIKE — waiting costs 23 and he is +57 over the wire",
       "fftoday": "STRIKE — waiting costs 13 and he is +46 over the wire",
@@ -4341,17 +4341,17 @@
      "VONA": 40,
      "VONA_by_source": {
       "ds": 40,
-      "sleeper": 30.9,
+      "sleeper": null,
       "cbs": 4.6,
       "espn": 25.2,
       "fftoday": 18.1,
       "fantasypros": 5,
       "clay": 25.2,
-      "ownmodel": 17.7
+      "ownmodel": 20
      },
      "best_now_by_source": {
       "ds": 182,
-      "sleeper": 156.8,
+      "sleeper": null,
       "cbs": 175.9,
       "espn": 169.3,
       "fftoday": 152.6,
@@ -4361,17 +4361,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 142,
-      "sleeper": 125.9,
+      "sleeper": null,
       "cbs": 171.3,
       "espn": 144.1,
       "fftoday": 134.5,
       "fantasypros": 151.1,
       "clay": 144.1,
-      "ownmodel": 129.1
+      "ownmodel": 126.8
      },
      "covered_by_source": {
       "ds": 23,
-      "sleeper": 23,
+      "sleeper": 0,
       "cbs": 23,
       "espn": 23,
       "fftoday": 23,
@@ -4382,7 +4382,7 @@
      "surplus_over_wire": 59,
      "surplus_over_wire_by_source": {
       "ds": 59,
-      "sleeper": 43,
+      "sleeper": null,
       "cbs": 47.6,
       "espn": 48.5,
       "fftoday": 37,
@@ -4402,13 +4402,13 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 40 and he is +59 over the wire",
-      "sleeper": "STRIKE — waiting costs 31 and he is +43 over the wire",
+      "sleeper": null,
       "cbs": "neutral — 5 to wait, +48 over the wire",
       "espn": "STRIKE — waiting costs 25 and he is +49 over the wire",
       "fftoday": "waiting costs 18, but he is only +37 over the wire — thin",
       "fantasypros": "neutral — 5 to wait, +35 over the wire",
       "clay": "STRIKE — waiting costs 25 and he is +49 over the wire",
-      "ownmodel": "STRIKE — waiting costs 18 and he is +51 over the wire"
+      "ownmodel": "STRIKE — waiting costs 20 and he is +51 over the wire"
      },
      "cliff_after_rank": 1,
      "cliff_size": 21,
@@ -4829,7 +4829,7 @@
      "VONA": 7.9,
      "VONA_by_source": {
       "ds": 7.9,
-      "sleeper": 52.1,
+      "sleeper": null,
       "cbs": 13,
       "espn": 18.2,
       "fftoday": 4.8,
@@ -4839,7 +4839,7 @@
      },
      "best_now_by_source": {
       "ds": 334,
-      "sleeper": 251.3,
+      "sleeper": null,
       "cbs": 376.7,
       "espn": 375,
       "fftoday": 359.8,
@@ -4849,7 +4849,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 326.1,
-      "sleeper": 199.2,
+      "sleeper": null,
       "cbs": 363.7,
       "espn": 356.7,
       "fftoday": 355.1,
@@ -4859,7 +4859,7 @@
      },
      "covered_by_source": {
       "ds": 26,
-      "sleeper": 26,
+      "sleeper": 0,
       "cbs": 26,
       "espn": 26,
       "fftoday": 26,
@@ -4870,7 +4870,7 @@
      "surplus_over_wire": 38,
      "surplus_over_wire_by_source": {
       "ds": 38,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 43,
       "espn": 60.3,
       "fftoday": 45.1,
@@ -4890,7 +4890,7 @@
      },
      "note_by_source": {
       "ds": "neutral — 8 to wait, +38 over the wire",
-      "sleeper": "skip — the best QB left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 13 and he is +43 over the wire",
       "espn": "STRIKE — waiting costs 18 and he is +60 over the wire",
       "fftoday": "neutral — 5 to wait, +45 over the wire",
@@ -5012,17 +5012,17 @@
      "VONA": 97,
      "VONA_by_source": {
       "ds": 97,
-      "sleeper": 44.5,
+      "sleeper": null,
       "cbs": 76.4,
       "espn": 89.2,
       "fftoday": 79.7,
       "fantasypros": 30.8,
       "clay": 89.2,
-      "ownmodel": 50.9
+      "ownmodel": 51
      },
      "best_now_by_source": {
       "ds": 234,
-      "sleeper": 212.7,
+      "sleeper": null,
       "cbs": 228.4,
       "espn": 244.4,
       "fftoday": 226.7,
@@ -5032,17 +5032,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 137,
-      "sleeper": 168.2,
+      "sleeper": null,
       "cbs": 152,
       "espn": 155.2,
       "fftoday": 147,
       "fantasypros": 147.8,
       "clay": 155.2,
-      "ownmodel": 129.5
+      "ownmodel": 129.4
      },
      "covered_by_source": {
       "ds": 54,
-      "sleeper": 54,
+      "sleeper": 0,
       "cbs": 47,
       "espn": 52,
       "fftoday": 53,
@@ -5053,7 +5053,7 @@
      "surplus_over_wire": 130,
      "surplus_over_wire_by_source": {
       "ds": 130,
-      "sleeper": 124.8,
+      "sleeper": null,
       "cbs": 109.7,
       "espn": 130.2,
       "fftoday": 126,
@@ -5073,7 +5073,7 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 97 and he is +130 over the wire",
-      "sleeper": "STRIKE — waiting costs 45 and he is +125 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 76 and he is +110 over the wire",
       "espn": "STRIKE — waiting costs 89 and he is +130 over the wire",
       "fftoday": "STRIKE — waiting costs 80 and he is +126 over the wire",
@@ -5190,8 +5190,8 @@
       {
        "player_id": "6806",
        "name": "J.K. Dobbins",
-       "team": "FA",
-       "bye": null,
+       "team": "JAX",
+       "bye": 7,
        "proj": 161,
        "floor": 137,
        "ceiling": 255,
@@ -5263,7 +5263,7 @@
      "VONA": 21,
      "VONA_by_source": {
       "ds": 21,
-      "sleeper": 37.6,
+      "sleeper": null,
       "cbs": 36.7,
       "espn": 18.2,
       "fftoday": 20,
@@ -5273,7 +5273,7 @@
      },
      "best_now_by_source": {
       "ds": 183,
-      "sleeper": 199,
+      "sleeper": null,
       "cbs": 185.4,
       "espn": 172,
       "fftoday": 172,
@@ -5283,7 +5283,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 162,
-      "sleeper": 161.4,
+      "sleeper": null,
       "cbs": 148.7,
       "espn": 153.8,
       "fftoday": 152,
@@ -5293,7 +5293,7 @@
      },
      "covered_by_source": {
       "ds": 43,
-      "sleeper": 43,
+      "sleeper": 0,
       "cbs": 40,
       "espn": 42,
       "fftoday": 42,
@@ -5304,7 +5304,7 @@
      "surplus_over_wire": 44,
      "surplus_over_wire_by_source": {
       "ds": 44,
-      "sleeper": 66.3,
+      "sleeper": null,
       "cbs": 49.9,
       "espn": 48.2,
       "fftoday": 44.8,
@@ -5324,7 +5324,7 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 21 and he is +44 over the wire",
-      "sleeper": "STRIKE — waiting costs 38 and he is +66 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 37 and he is +50 over the wire",
       "espn": "STRIKE — waiting costs 18 and he is +48 over the wire",
       "fftoday": "STRIKE — waiting costs 20 and he is +45 over the wire",
@@ -5514,17 +5514,17 @@
      "VONA": 26.4,
      "VONA_by_source": {
       "ds": 26.4,
-      "sleeper": 27.8,
+      "sleeper": null,
       "cbs": 10,
       "espn": 4.3,
       "fftoday": 16.6,
       "fantasypros": 9.1,
       "clay": 4.3,
-      "ownmodel": 22.9
+      "ownmodel": 26.2
      },
      "best_now_by_source": {
       "ds": 161,
-      "sleeper": 145.9,
+      "sleeper": null,
       "cbs": 175.9,
       "espn": 147.7,
       "fftoday": 148.6,
@@ -5534,17 +5534,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 134.6,
-      "sleeper": 118.1,
+      "sleeper": null,
       "cbs": 165.9,
       "espn": 143.4,
       "fftoday": 132,
       "fantasypros": 147,
       "clay": 143.4,
-      "ownmodel": 122.2
+      "ownmodel": 118.9
      },
      "covered_by_source": {
       "ds": 22,
-      "sleeper": 22,
+      "sleeper": 0,
       "cbs": 22,
       "espn": 22,
       "fftoday": 22,
@@ -5555,7 +5555,7 @@
      "surplus_over_wire": 38,
      "surplus_over_wire_by_source": {
       "ds": 38,
-      "sleeper": 32.1,
+      "sleeper": null,
       "cbs": 47.6,
       "espn": 26.9,
       "fftoday": 33,
@@ -5575,13 +5575,13 @@
      },
      "note_by_source": {
       "ds": "waiting costs 26, but he is only +38 over the wire — thin",
-      "sleeper": "waiting costs 28, but he is only +32 over the wire — thin",
+      "sleeper": null,
       "cbs": "neutral — 10 to wait, +48 over the wire",
       "espn": "neutral — 4 to wait, +27 over the wire",
       "fftoday": "waiting costs 17, but he is only +33 over the wire — thin",
       "fantasypros": "neutral — 9 to wait, +35 over the wire",
       "clay": "neutral — 4 to wait, +27 over the wire",
-      "ownmodel": "STRIKE — waiting costs 23 and he is +50 over the wire"
+      "ownmodel": "STRIKE — waiting costs 26 and he is +50 over the wire"
      },
      "cliff_after_rank": 3,
      "cliff_size": 7,
@@ -6002,7 +6002,7 @@
      "VONA": 3.3,
      "VONA_by_source": {
       "ds": 3.3,
-      "sleeper": 43.7,
+      "sleeper": null,
       "cbs": 16,
       "espn": 21,
       "fftoday": 1.8,
@@ -6012,7 +6012,7 @@
      },
      "best_now_by_source": {
       "ds": 329,
-      "sleeper": 239,
+      "sleeper": null,
       "cbs": 376.7,
       "espn": 371.2,
       "fftoday": 355.4,
@@ -6022,7 +6022,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 325.7,
-      "sleeper": 195.3,
+      "sleeper": null,
       "cbs": 360.6,
       "espn": 350.1,
       "fftoday": 353.6,
@@ -6032,7 +6032,7 @@
      },
      "covered_by_source": {
       "ds": 24,
-      "sleeper": 24,
+      "sleeper": 0,
       "cbs": 24,
       "espn": 24,
       "fftoday": 24,
@@ -6043,7 +6043,7 @@
      "surplus_over_wire": 33,
      "surplus_over_wire_by_source": {
       "ds": 33,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 43,
       "espn": 56.5,
       "fftoday": 40.7,
@@ -6063,7 +6063,7 @@
      },
      "note_by_source": {
       "ds": "wait — only 3 lost by waiting, the tier holds",
-      "sleeper": "skip — the best QB left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 16 and he is +43 over the wire",
       "espn": "STRIKE — waiting costs 21 and he is +57 over the wire",
       "fftoday": "wait — only 2 lost by waiting, the tier holds",
@@ -6185,17 +6185,17 @@
      "VONA": 99.6,
      "VONA_by_source": {
       "ds": 99.6,
-      "sleeper": 41.4,
+      "sleeper": null,
       "cbs": 79.3,
       "espn": 90.4,
       "fftoday": 82.1,
       "fantasypros": 18.7,
       "clay": 90.4,
-      "ownmodel": 51.2
+      "ownmodel": 51.4
      },
      "best_now_by_source": {
       "ds": 234,
-      "sleeper": 204.8,
+      "sleeper": null,
       "cbs": 228.4,
       "espn": 244.4,
       "fftoday": 226.7,
@@ -6205,17 +6205,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 134.4,
-      "sleeper": 163.4,
+      "sleeper": null,
       "cbs": 149.1,
       "espn": 154,
       "fftoday": 144.6,
       "fantasypros": 146.9,
       "clay": 154,
-      "ownmodel": 129.2
+      "ownmodel": 129
      },
      "covered_by_source": {
       "ds": 50,
-      "sleeper": 50,
+      "sleeper": 0,
       "cbs": 43,
       "espn": 48,
       "fftoday": 49,
@@ -6226,7 +6226,7 @@
      "surplus_over_wire": 130,
      "surplus_over_wire_by_source": {
       "ds": 130,
-      "sleeper": 116.9,
+      "sleeper": null,
       "cbs": 109.7,
       "espn": 130.2,
       "fftoday": 126,
@@ -6246,7 +6246,7 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 100 and he is +130 over the wire",
-      "sleeper": "STRIKE — waiting costs 41 and he is +117 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 79 and he is +110 over the wire",
       "espn": "STRIKE — waiting costs 90 and he is +130 over the wire",
       "fftoday": "STRIKE — waiting costs 82 and he is +126 over the wire",
@@ -6295,8 +6295,8 @@
       {
        "player_id": "6806",
        "name": "J.K. Dobbins",
-       "team": "FA",
-       "bye": null,
+       "team": "JAX",
+       "bye": 7,
        "proj": 161,
        "floor": 137,
        "ceiling": 255,
@@ -6436,7 +6436,7 @@
      "VONA": 13.3,
      "VONA_by_source": {
       "ds": 13.3,
-      "sleeper": 31.8,
+      "sleeper": null,
       "cbs": 38.1,
       "espn": 18.6,
       "fftoday": 16,
@@ -6446,7 +6446,7 @@
      },
      "best_now_by_source": {
       "ds": 173,
-      "sleeper": 190.2,
+      "sleeper": null,
       "cbs": 185.2,
       "espn": 172,
       "fftoday": 164.7,
@@ -6456,7 +6456,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 159.7,
-      "sleeper": 158.4,
+      "sleeper": null,
       "cbs": 147.1,
       "espn": 153.4,
       "fftoday": 148.7,
@@ -6466,7 +6466,7 @@
      },
      "covered_by_source": {
       "ds": 41,
-      "sleeper": 41,
+      "sleeper": 0,
       "cbs": 38,
       "espn": 40,
       "fftoday": 40,
@@ -6477,7 +6477,7 @@
      "surplus_over_wire": 34,
      "surplus_over_wire_by_source": {
       "ds": 34,
-      "sleeper": 57.5,
+      "sleeper": null,
       "cbs": 49.7,
       "espn": 48.2,
       "fftoday": 37.5,
@@ -6497,7 +6497,7 @@
      },
      "note_by_source": {
       "ds": "waiting costs 13, but he is only +34 over the wire — thin",
-      "sleeper": "STRIKE — waiting costs 32 and he is +58 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 38 and he is +50 over the wire",
       "espn": "STRIKE — waiting costs 19 and he is +48 over the wire",
       "fftoday": "waiting costs 16, but he is only +38 over the wire — thin",
@@ -6687,17 +6687,17 @@
      "VONA": 27.7,
      "VONA_by_source": {
       "ds": 27.7,
-      "sleeper": 30.2,
+      "sleeper": null,
       "cbs": 8.5,
       "espn": 1.7,
       "fftoday": 6.6,
       "fantasypros": 11,
       "clay": 1.7,
-      "ownmodel": 15.1
+      "ownmodel": 18.1
      },
      "best_now_by_source": {
       "ds": 161,
-      "sleeper": 145.9,
+      "sleeper": null,
       "cbs": 171.6,
       "espn": 144.1,
       "fftoday": 137.6,
@@ -6707,17 +6707,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 133.3,
-      "sleeper": 115.7,
+      "sleeper": null,
       "cbs": 163.1,
       "espn": 142.4,
       "fftoday": 131,
       "fantasypros": 145.2,
       "clay": 142.4,
-      "ownmodel": 120.2
+      "ownmodel": 117.2
      },
      "covered_by_source": {
       "ds": 19,
-      "sleeper": 19,
+      "sleeper": 0,
       "cbs": 19,
       "espn": 19,
       "fftoday": 19,
@@ -6728,7 +6728,7 @@
      "surplus_over_wire": 38,
      "surplus_over_wire_by_source": {
       "ds": 38,
-      "sleeper": 32.1,
+      "sleeper": null,
       "cbs": 43.3,
       "espn": 23.3,
       "fftoday": 22,
@@ -6748,13 +6748,13 @@
      },
      "note_by_source": {
       "ds": "waiting costs 28, but he is only +38 over the wire — thin",
-      "sleeper": "waiting costs 30, but he is only +32 over the wire — thin",
+      "sleeper": null,
       "cbs": "neutral — 9 to wait, +43 over the wire",
       "espn": "neutral — 2 to wait, +23 over the wire",
       "fftoday": "neutral — 7 to wait, +22 over the wire",
       "fantasypros": "neutral — 11 to wait, +35 over the wire",
       "clay": "neutral — 2 to wait, +23 over the wire",
-      "ownmodel": "waiting costs 15, but he is only +40 over the wire — thin"
+      "ownmodel": "waiting costs 18, but he is only +40 over the wire — thin"
      },
      "cliff_after_rank": 3,
      "cliff_size": 15,
@@ -7175,7 +7175,7 @@
      "VONA": 16.9,
      "VONA_by_source": {
       "ds": 16.9,
-      "sleeper": 69.4,
+      "sleeper": null,
       "cbs": 23.3,
       "espn": 47.1,
       "fftoday": 17.5,
@@ -7185,7 +7185,7 @@
      },
      "best_now_by_source": {
       "ds": 329,
-      "sleeper": 239,
+      "sleeper": null,
       "cbs": 372.8,
       "espn": 371.2,
       "fftoday": 355.4,
@@ -7195,7 +7195,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 312.1,
-      "sleeper": 169.6,
+      "sleeper": null,
       "cbs": 349.5,
       "espn": 324,
       "fftoday": 337.9,
@@ -7205,7 +7205,7 @@
      },
      "covered_by_source": {
       "ds": 23,
-      "sleeper": 23,
+      "sleeper": 0,
       "cbs": 23,
       "espn": 23,
       "fftoday": 23,
@@ -7216,7 +7216,7 @@
      "surplus_over_wire": 33,
      "surplus_over_wire_by_source": {
       "ds": 33,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 39.1,
       "espn": 56.5,
       "fftoday": 40.7,
@@ -7236,7 +7236,7 @@
      },
      "note_by_source": {
       "ds": "waiting costs 17, but he is only +33 over the wire — thin",
-      "sleeper": "skip — the best QB left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "waiting costs 23, but he is only +39 over the wire — thin",
       "espn": "STRIKE — waiting costs 47 and he is +57 over the wire",
       "fftoday": "STRIKE — waiting costs 18 and he is +41 over the wire",
@@ -7358,37 +7358,37 @@
      "VONA": 29.9,
      "VONA_by_source": {
       "ds": 29.9,
-      "sleeper": 46.6,
+      "sleeper": null,
       "cbs": 37,
       "espn": 26.4,
       "fftoday": 42.8,
       "fantasypros": 37.6,
       "clay": 26.4,
-      "ownmodel": 3.6
+      "ownmodel": 8.7
      },
      "best_now_by_source": {
       "ds": 161,
-      "sleeper": 192.2,
+      "sleeper": null,
       "cbs": 171.8,
       "espn": 167.5,
       "fftoday": 171.5,
       "fantasypros": 165.5,
       "clay": 167.5,
-      "ownmodel": 129.7
+      "ownmodel": 134.4
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 131.1,
-      "sleeper": 145.6,
+      "sleeper": null,
       "cbs": 134.8,
       "espn": 141.1,
       "fftoday": 128.7,
       "fantasypros": 127.9,
       "clay": 141.1,
-      "ownmodel": 126.2
+      "ownmodel": 125.7
      },
      "covered_by_source": {
       "ds": 48,
-      "sleeper": 48,
+      "sleeper": 0,
       "cbs": 41,
       "espn": 46,
       "fftoday": 47,
@@ -7399,13 +7399,13 @@
      "surplus_over_wire": 57,
      "surplus_over_wire_by_source": {
       "ds": 57,
-      "sleeper": 104.3,
+      "sleeper": null,
       "cbs": 53.1,
       "espn": 53.3,
       "fftoday": 70.8,
       "fantasypros": 61,
       "clay": 53.4,
-      "ownmodel": 46.1
+      "ownmodel": 50.8
      },
      "waiver_by_source": {
       "ds": 104,
@@ -7419,13 +7419,13 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 30 and he is +57 over the wire",
-      "sleeper": "STRIKE — waiting costs 47 and he is +104 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 37 and he is +53 over the wire",
       "espn": "STRIKE — waiting costs 26 and he is +53 over the wire",
       "fftoday": "STRIKE — waiting costs 43 and he is +71 over the wire",
       "fantasypros": "STRIKE — waiting costs 38 and he is +61 over the wire",
       "clay": "STRIKE — waiting costs 26 and he is +53 over the wire",
-      "ownmodel": "wait — only 4 lost by waiting, the tier holds"
+      "ownmodel": "neutral — 9 to wait, +51 over the wire"
      },
      "cliff_after_rank": 3,
      "cliff_size": 9,
@@ -7434,8 +7434,8 @@
       {
        "player_id": "6806",
        "name": "J.K. Dobbins",
-       "team": "FA",
-       "bye": null,
+       "team": "JAX",
+       "bye": 7,
        "proj": 161,
        "floor": 137,
        "ceiling": 255,
@@ -7609,7 +7609,7 @@
      "VONA": 8.9,
      "VONA_by_source": {
       "ds": 8.9,
-      "sleeper": 41.1,
+      "sleeper": null,
       "cbs": 39,
       "espn": 20.6,
       "fftoday": 20.9,
@@ -7619,7 +7619,7 @@
      },
      "best_now_by_source": {
       "ds": 165,
-      "sleeper": 182.3,
+      "sleeper": null,
       "cbs": 185.2,
       "espn": 172,
       "fftoday": 164.7,
@@ -7629,7 +7629,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 156.1,
-      "sleeper": 141.2,
+      "sleeper": null,
       "cbs": 146.2,
       "espn": 151.4,
       "fftoday": 143.8,
@@ -7639,7 +7639,7 @@
      },
      "covered_by_source": {
       "ds": 37,
-      "sleeper": 37,
+      "sleeper": 0,
       "cbs": 34,
       "espn": 36,
       "fftoday": 36,
@@ -7650,7 +7650,7 @@
      "surplus_over_wire": 26,
      "surplus_over_wire_by_source": {
       "ds": 26,
-      "sleeper": 49.6,
+      "sleeper": null,
       "cbs": 49.7,
       "espn": 48.2,
       "fftoday": 37.5,
@@ -7670,7 +7670,7 @@
      },
      "note_by_source": {
       "ds": "neutral — 9 to wait, +26 over the wire",
-      "sleeper": "STRIKE — waiting costs 41 and he is +50 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 39 and he is +50 over the wire",
       "espn": "STRIKE — waiting costs 21 and he is +48 over the wire",
       "fftoday": "waiting costs 21, but he is only +38 over the wire — thin",
@@ -7860,17 +7860,17 @@
      "VONA": 31,
      "VONA_by_source": {
       "ds": 31,
-      "sleeper": 42.6,
+      "sleeper": null,
       "cbs": 21.1,
       "espn": 12.7,
       "fftoday": 12.8,
       "fantasypros": 22.1,
       "clay": 12.7,
-      "ownmodel": 20.2
+      "ownmodel": 21.7
      },
      "best_now_by_source": {
       "ds": 161,
-      "sleeper": 145.9,
+      "sleeper": null,
       "cbs": 171.6,
       "espn": 144.1,
       "fftoday": 137.6,
@@ -7880,17 +7880,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 130,
-      "sleeper": 103.2,
+      "sleeper": null,
       "cbs": 150.5,
       "espn": 131.4,
       "fftoday": 124.8,
       "fantasypros": 134.1,
       "clay": 131.4,
-      "ownmodel": 115.1
+      "ownmodel": 113.6
      },
      "covered_by_source": {
       "ds": 19,
-      "sleeper": 19,
+      "sleeper": 0,
       "cbs": 19,
       "espn": 19,
       "fftoday": 19,
@@ -7901,7 +7901,7 @@
      "surplus_over_wire": 38,
      "surplus_over_wire_by_source": {
       "ds": 38,
-      "sleeper": 32.1,
+      "sleeper": null,
       "cbs": 43.3,
       "espn": 23.3,
       "fftoday": 22,
@@ -7921,13 +7921,13 @@
      },
      "note_by_source": {
       "ds": "waiting costs 31, but he is only +38 over the wire — thin",
-      "sleeper": "waiting costs 43, but he is only +32 over the wire — thin",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 21 and he is +43 over the wire",
       "espn": "waiting costs 13, but he is only +23 over the wire — thin",
       "fftoday": "waiting costs 13, but he is only +22 over the wire — thin",
       "fantasypros": "waiting costs 22, but he is only +35 over the wire — thin",
       "clay": "waiting costs 13, but he is only +23 over the wire — thin",
-      "ownmodel": "waiting costs 20, but he is only +40 over the wire — thin"
+      "ownmodel": "waiting costs 22, but he is only +40 over the wire — thin"
      },
      "cliff_after_rank": 3,
      "cliff_size": 15,
@@ -8348,7 +8348,7 @@
      "VONA": 25,
      "VONA_by_source": {
       "ds": 25,
-      "sleeper": 48.6,
+      "sleeper": null,
       "cbs": 21,
       "espn": 52,
       "fftoday": 19.1,
@@ -8358,7 +8358,7 @@
      },
      "best_now_by_source": {
       "ds": 327,
-      "sleeper": 207.6,
+      "sleeper": null,
       "cbs": 368.1,
       "espn": 371.2,
       "fftoday": 355.4,
@@ -8368,7 +8368,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 302,
-      "sleeper": 159.1,
+      "sleeper": null,
       "cbs": 347.1,
       "espn": 319.2,
       "fftoday": 336.2,
@@ -8378,7 +8378,7 @@
      },
      "covered_by_source": {
       "ds": 20,
-      "sleeper": 20,
+      "sleeper": 0,
       "cbs": 20,
       "espn": 20,
       "fftoday": 20,
@@ -8389,7 +8389,7 @@
      "surplus_over_wire": 31,
      "surplus_over_wire_by_source": {
       "ds": 31,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 34.4,
       "espn": 56.5,
       "fftoday": 40.7,
@@ -8409,7 +8409,7 @@
      },
      "note_by_source": {
       "ds": "waiting costs 25, but he is only +31 over the wire — thin",
-      "sleeper": "skip — the best QB left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "waiting costs 21, but he is only +34 over the wire — thin",
       "espn": "STRIKE — waiting costs 52 and he is +57 over the wire",
       "fftoday": "STRIKE — waiting costs 19 and he is +41 over the wire",
@@ -8531,17 +8531,17 @@
      "VONA": 24.5,
      "VONA_by_source": {
       "ds": 24.5,
-      "sleeper": 42.1,
+      "sleeper": null,
       "cbs": 30.1,
       "espn": 22.3,
       "fftoday": 31.5,
       "fantasypros": 27.3,
       "clay": 22.3,
-      "ownmodel": 7
+      "ownmodel": 7.2
      },
      "best_now_by_source": {
       "ds": 155,
-      "sleeper": 182.1,
+      "sleeper": null,
       "cbs": 161.3,
       "espn": 159,
       "fftoday": 153.9,
@@ -8551,17 +8551,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 130.5,
-      "sleeper": 140,
+      "sleeper": null,
       "cbs": 131.2,
       "espn": 136.7,
       "fftoday": 122.4,
       "fantasypros": 120.8,
       "clay": 136.7,
-      "ownmodel": 122.7
+      "ownmodel": 122.6
      },
      "covered_by_source": {
       "ds": 43,
-      "sleeper": 43,
+      "sleeper": 0,
       "cbs": 37,
       "espn": 41,
       "fftoday": 42,
@@ -8572,7 +8572,7 @@
      "surplus_over_wire": 51,
      "surplus_over_wire_by_source": {
       "ds": 51,
-      "sleeper": 94.2,
+      "sleeper": null,
       "cbs": 42.6,
       "espn": 44.8,
       "fftoday": 53.2,
@@ -8592,7 +8592,7 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 25 and he is +51 over the wire",
-      "sleeper": "STRIKE — waiting costs 42 and he is +94 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 30 and he is +43 over the wire",
       "espn": "STRIKE — waiting costs 22 and he is +45 over the wire",
       "fftoday": "STRIKE — waiting costs 32 and he is +53 over the wire",
@@ -8782,7 +8782,7 @@
      "VONA": 9.9,
      "VONA_by_source": {
       "ds": 9.9,
-      "sleeper": 33.8,
+      "sleeper": null,
       "cbs": 14.3,
       "espn": 4.6,
       "fftoday": 12.8,
@@ -8792,7 +8792,7 @@
      },
      "best_now_by_source": {
       "ds": 165,
-      "sleeper": 166.9,
+      "sleeper": null,
       "cbs": 160.4,
       "espn": 154.3,
       "fftoday": 155.7,
@@ -8802,7 +8802,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 155.1,
-      "sleeper": 133.1,
+      "sleeper": null,
       "cbs": 146.1,
       "espn": 149.7,
       "fftoday": 142.9,
@@ -8812,7 +8812,7 @@
      },
      "covered_by_source": {
       "ds": 33,
-      "sleeper": 33,
+      "sleeper": 0,
       "cbs": 30,
       "espn": 32,
       "fftoday": 32,
@@ -8823,7 +8823,7 @@
      "surplus_over_wire": 26,
      "surplus_over_wire_by_source": {
       "ds": 26,
-      "sleeper": 34.2,
+      "sleeper": null,
       "cbs": 24.9,
       "espn": 30.5,
       "fftoday": 28.5,
@@ -8843,7 +8843,7 @@
      },
      "note_by_source": {
       "ds": "neutral — 10 to wait, +26 over the wire",
-      "sleeper": "waiting costs 34, but he is only +34 over the wire — thin",
+      "sleeper": null,
       "cbs": "waiting costs 14, but he is only +25 over the wire — thin",
       "espn": "neutral — 5 to wait, +31 over the wire",
       "fftoday": "waiting costs 13, but he is only +29 over the wire — thin",
@@ -9033,17 +9033,17 @@
      "VONA": 17,
      "VONA_by_source": {
       "ds": 17,
-      "sleeper": 28.2,
+      "sleeper": null,
       "cbs": 23.1,
       "espn": 17,
       "fftoday": 15.3,
       "fantasypros": 19,
       "clay": 17,
-      "ownmodel": 21.7
+      "ownmodel": 22.7
      },
      "best_now_by_source": {
       "ds": 146,
-      "sleeper": 125.3,
+      "sleeper": null,
       "cbs": 171.6,
       "espn": 144.1,
       "fftoday": 137.6,
@@ -9053,17 +9053,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 129,
-      "sleeper": 97.1,
+      "sleeper": null,
       "cbs": 148.5,
       "espn": 127.1,
       "fftoday": 122.3,
       "fantasypros": 131.2,
       "clay": 127.1,
-      "ownmodel": 113.6
+      "ownmodel": 112.6
      },
      "covered_by_source": {
       "ds": 17,
-      "sleeper": 17,
+      "sleeper": 0,
       "cbs": 17,
       "espn": 17,
       "fftoday": 17,
@@ -9074,7 +9074,7 @@
      "surplus_over_wire": 23,
      "surplus_over_wire_by_source": {
       "ds": 23,
-      "sleeper": 11.5,
+      "sleeper": null,
       "cbs": 43.3,
       "espn": 23.3,
       "fftoday": 22,
@@ -9094,13 +9094,13 @@
      },
      "note_by_source": {
       "ds": "waiting costs 17, but he is only +23 over the wire — thin",
-      "sleeper": "waiting costs 28, but he is only +12 over the wire — thin",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 23 and he is +43 over the wire",
       "espn": "waiting costs 17, but he is only +23 over the wire — thin",
       "fftoday": "waiting costs 15, but he is only +22 over the wire — thin",
       "fantasypros": "waiting costs 19, but he is only +29 over the wire — thin",
       "clay": "waiting costs 17, but he is only +23 over the wire — thin",
-      "ownmodel": "waiting costs 22, but he is only +40 over the wire — thin"
+      "ownmodel": "waiting costs 23, but he is only +40 over the wire — thin"
      },
      "cliff_after_rank": 1,
      "cliff_size": 15,
@@ -9521,7 +9521,7 @@
      "VONA": 32.3,
      "VONA_by_source": {
       "ds": 32.3,
-      "sleeper": 61.5,
+      "sleeper": null,
       "cbs": 24.8,
       "espn": 55.1,
       "fftoday": 23.2,
@@ -9531,7 +9531,7 @@
      },
      "best_now_by_source": {
       "ds": 327,
-      "sleeper": 207.6,
+      "sleeper": null,
       "cbs": 368.1,
       "espn": 371.2,
       "fftoday": 355.4,
@@ -9541,7 +9541,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 294.7,
-      "sleeper": 146.2,
+      "sleeper": null,
       "cbs": 343.3,
       "espn": 316,
       "fftoday": 332.2,
@@ -9551,7 +9551,7 @@
      },
      "covered_by_source": {
       "ds": 20,
-      "sleeper": 20,
+      "sleeper": 0,
       "cbs": 20,
       "espn": 20,
       "fftoday": 20,
@@ -9562,7 +9562,7 @@
      "surplus_over_wire": 31,
      "surplus_over_wire_by_source": {
       "ds": 31,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 34.4,
       "espn": 56.5,
       "fftoday": 40.7,
@@ -9582,7 +9582,7 @@
      },
      "note_by_source": {
       "ds": "waiting costs 32, but he is only +31 over the wire — thin",
-      "sleeper": "skip — the best QB left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "waiting costs 25, but he is only +34 over the wire — thin",
       "espn": "STRIKE — waiting costs 55 and he is +57 over the wire",
       "fftoday": "STRIKE — waiting costs 23 and he is +41 over the wire",
@@ -9704,17 +9704,17 @@
      "VONA": 28,
      "VONA_by_source": {
       "ds": 28,
-      "sleeper": 52.1,
+      "sleeper": null,
       "cbs": 35.2,
       "espn": 27.5,
       "fftoday": 40.9,
       "fantasypros": 37.2,
       "clay": 27.5,
-      "ownmodel": 24.8
+      "ownmodel": 14.5
      },
      "best_now_by_source": {
       "ds": 155,
-      "sleeper": 182.1,
+      "sleeper": null,
       "cbs": 161.3,
       "espn": 159,
       "fftoday": 153.9,
@@ -9724,17 +9724,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 127,
-      "sleeper": 130,
+      "sleeper": null,
       "cbs": 126.1,
       "espn": 131.5,
       "fftoday": 113,
       "fantasypros": 110.8,
       "clay": 131.5,
-      "ownmodel": 105
+      "ownmodel": 115.2
      },
      "covered_by_source": {
       "ds": 42,
-      "sleeper": 42,
+      "sleeper": 0,
       "cbs": 36,
       "espn": 40,
       "fftoday": 41,
@@ -9745,7 +9745,7 @@
      "surplus_over_wire": 51,
      "surplus_over_wire_by_source": {
       "ds": 51,
-      "sleeper": 94.2,
+      "sleeper": null,
       "cbs": 42.6,
       "espn": 44.8,
       "fftoday": 53.2,
@@ -9765,13 +9765,13 @@
      },
      "note_by_source": {
       "ds": "STRIKE — waiting costs 28 and he is +51 over the wire",
-      "sleeper": "STRIKE — waiting costs 52 and he is +94 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 35 and he is +43 over the wire",
       "espn": "STRIKE — waiting costs 28 and he is +45 over the wire",
       "fftoday": "STRIKE — waiting costs 41 and he is +53 over the wire",
       "fantasypros": "STRIKE — waiting costs 37 and he is +44 over the wire",
       "clay": "STRIKE — waiting costs 28 and he is +45 over the wire",
-      "ownmodel": "STRIKE — waiting costs 25 and he is +46 over the wire"
+      "ownmodel": "STRIKE — waiting costs 15 and he is +46 over the wire"
      },
      "cliff_after_rank": 1,
      "cliff_size": 16,
@@ -9955,7 +9955,7 @@
      "VONA": 22.4,
      "VONA_by_source": {
       "ds": 22.4,
-      "sleeper": 48.9,
+      "sleeper": null,
       "cbs": 20.8,
       "espn": 16.5,
       "fftoday": 20.7,
@@ -9965,7 +9965,7 @@
      },
      "best_now_by_source": {
       "ds": 165,
-      "sleeper": 166.9,
+      "sleeper": null,
       "cbs": 160.4,
       "espn": 154.3,
       "fftoday": 155.7,
@@ -9975,7 +9975,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 142.6,
-      "sleeper": 117.9,
+      "sleeper": null,
       "cbs": 139.6,
       "espn": 137.8,
       "fftoday": 135,
@@ -9985,7 +9985,7 @@
      },
      "covered_by_source": {
       "ds": 33,
-      "sleeper": 33,
+      "sleeper": 0,
       "cbs": 30,
       "espn": 32,
       "fftoday": 32,
@@ -9996,7 +9996,7 @@
      "surplus_over_wire": 26,
      "surplus_over_wire_by_source": {
       "ds": 26,
-      "sleeper": 34.2,
+      "sleeper": null,
       "cbs": 24.9,
       "espn": 30.5,
       "fftoday": 28.5,
@@ -10016,7 +10016,7 @@
      },
      "note_by_source": {
       "ds": "waiting costs 22, but he is only +26 over the wire — thin",
-      "sleeper": "waiting costs 49, but he is only +34 over the wire — thin",
+      "sleeper": null,
       "cbs": "waiting costs 21, but he is only +25 over the wire — thin",
       "espn": "waiting costs 17, but he is only +31 over the wire — thin",
       "fftoday": "waiting costs 21, but he is only +29 over the wire — thin",
@@ -10206,17 +10206,17 @@
      "VONA": 18.4,
      "VONA_by_source": {
       "ds": 18.4,
-      "sleeper": 42.4,
+      "sleeper": null,
       "cbs": 26.6,
       "espn": 22.3,
       "fftoday": 19.1,
       "fantasypros": 24.3,
       "clay": 22.3,
-      "ownmodel": 24.3
+      "ownmodel": 24.6
      },
      "best_now_by_source": {
       "ds": 146,
-      "sleeper": 125.3,
+      "sleeper": null,
       "cbs": 171.6,
       "espn": 144.1,
       "fftoday": 137.6,
@@ -10226,17 +10226,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 127.6,
-      "sleeper": 82.9,
+      "sleeper": null,
       "cbs": 145,
       "espn": 121.8,
       "fftoday": 118.5,
       "fantasypros": 126,
       "clay": 121.8,
-      "ownmodel": 111
+      "ownmodel": 110.7
      },
      "covered_by_source": {
       "ds": 17,
-      "sleeper": 17,
+      "sleeper": 0,
       "cbs": 17,
       "espn": 17,
       "fftoday": 17,
@@ -10247,7 +10247,7 @@
      "surplus_over_wire": 23,
      "surplus_over_wire_by_source": {
       "ds": 23,
-      "sleeper": 11.5,
+      "sleeper": null,
       "cbs": 43.3,
       "espn": 23.3,
       "fftoday": 22,
@@ -10267,13 +10267,13 @@
      },
      "note_by_source": {
       "ds": "waiting costs 18, but he is only +23 over the wire — thin",
-      "sleeper": "waiting costs 42, but he is only +12 over the wire — thin",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 27 and he is +43 over the wire",
       "espn": "waiting costs 22, but he is only +23 over the wire — thin",
       "fftoday": "waiting costs 19, but he is only +22 over the wire — thin",
       "fantasypros": "waiting costs 24, but he is only +29 over the wire — thin",
       "clay": "waiting costs 22, but he is only +23 over the wire — thin",
-      "ownmodel": "waiting costs 24, but he is only +40 over the wire — thin"
+      "ownmodel": "waiting costs 25, but he is only +40 over the wire — thin"
      },
      "cliff_after_rank": 1,
      "cliff_size": 15,
@@ -10694,7 +10694,7 @@
      "VONA": 34.4,
      "VONA_by_source": {
       "ds": 34.4,
-      "sleeper": 66.1,
+      "sleeper": null,
       "cbs": 26.1,
       "espn": 37.6,
       "fftoday": 26.6,
@@ -10704,7 +10704,7 @@
      },
      "best_now_by_source": {
       "ds": 327,
-      "sleeper": 207.6,
+      "sleeper": null,
       "cbs": 368.1,
       "espn": 352.9,
       "fftoday": 355.4,
@@ -10714,7 +10714,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 292.6,
-      "sleeper": 141.6,
+      "sleeper": null,
       "cbs": 342.1,
       "espn": 315.3,
       "fftoday": 328.8,
@@ -10724,7 +10724,7 @@
      },
      "covered_by_source": {
       "ds": 18,
-      "sleeper": 18,
+      "sleeper": 0,
       "cbs": 18,
       "espn": 18,
       "fftoday": 18,
@@ -10735,7 +10735,7 @@
      "surplus_over_wire": 31,
      "surplus_over_wire_by_source": {
       "ds": 31,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 34.4,
       "espn": 38.2,
       "fftoday": 40.7,
@@ -10755,7 +10755,7 @@
      },
      "note_by_source": {
       "ds": "waiting costs 34, but he is only +31 over the wire — thin",
-      "sleeper": "skip — the best QB left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "waiting costs 26, but he is only +34 over the wire — thin",
       "espn": "waiting costs 38, but he is only +38 over the wire — thin",
       "fftoday": "STRIKE — waiting costs 27 and he is +41 over the wire",
@@ -10877,17 +10877,17 @@
      "VONA": 7,
      "VONA_by_source": {
       "ds": 7,
-      "sleeper": 39.3,
+      "sleeper": null,
       "cbs": 37.4,
       "espn": 24.9,
       "fftoday": 44.5,
       "fantasypros": 40.7,
       "clay": 24.9,
-      "ownmodel": 34.3
+      "ownmodel": 16.2
      },
      "best_now_by_source": {
       "ds": 131,
-      "sleeper": 166.1,
+      "sleeper": null,
       "cbs": 161.3,
       "espn": 154.3,
       "fftoday": 153.9,
@@ -10897,17 +10897,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 124,
-      "sleeper": 126.8,
+      "sleeper": null,
       "cbs": 123.9,
       "espn": 129.4,
       "fftoday": 109.4,
       "fantasypros": 107.3,
       "clay": 129.4,
-      "ownmodel": 95.4
+      "ownmodel": 113.5
      },
      "covered_by_source": {
       "ds": 39,
-      "sleeper": 39,
+      "sleeper": 0,
       "cbs": 33,
       "espn": 37,
       "fftoday": 38,
@@ -10918,7 +10918,7 @@
      "surplus_over_wire": 27,
      "surplus_over_wire_by_source": {
       "ds": 27,
-      "sleeper": 78.2,
+      "sleeper": null,
       "cbs": 42.6,
       "espn": 40.1,
       "fftoday": 53.2,
@@ -10938,13 +10938,13 @@
      },
      "note_by_source": {
       "ds": "neutral — 7 to wait, +27 over the wire",
-      "sleeper": "STRIKE — waiting costs 39 and he is +78 over the wire",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 37 and he is +43 over the wire",
       "espn": "STRIKE — waiting costs 25 and he is +40 over the wire",
       "fftoday": "STRIKE — waiting costs 45 and he is +53 over the wire",
       "fantasypros": "STRIKE — waiting costs 41 and he is +44 over the wire",
       "clay": "STRIKE — waiting costs 25 and he is +40 over the wire",
-      "ownmodel": "STRIKE — waiting costs 34 and he is +46 over the wire"
+      "ownmodel": "STRIKE — waiting costs 16 and he is +46 over the wire"
      },
      "cliff_after_rank": 5,
      "cliff_size": 7,
@@ -11128,7 +11128,7 @@
      "VONA": 20.6,
      "VONA_by_source": {
       "ds": 20.6,
-      "sleeper": 50.2,
+      "sleeper": null,
       "cbs": 8.5,
       "espn": 21.9,
       "fftoday": 15.5,
@@ -11138,7 +11138,7 @@
      },
      "best_now_by_source": {
       "ds": 156,
-      "sleeper": 162,
+      "sleeper": null,
       "cbs": 146.4,
       "espn": 153,
       "fftoday": 143.6,
@@ -11148,7 +11148,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 135.4,
-      "sleeper": 111.8,
+      "sleeper": null,
       "cbs": 137.9,
       "espn": 131.1,
       "fftoday": 128.1,
@@ -11158,7 +11158,7 @@
      },
      "covered_by_source": {
       "ds": 27,
-      "sleeper": 27,
+      "sleeper": 0,
       "cbs": 24,
       "espn": 26,
       "fftoday": 26,
@@ -11169,7 +11169,7 @@
      "surplus_over_wire": 17,
      "surplus_over_wire_by_source": {
       "ds": 17,
-      "sleeper": 29.3,
+      "sleeper": null,
       "cbs": 10.9,
       "espn": 29.2,
       "fftoday": 16.4,
@@ -11189,7 +11189,7 @@
      },
      "note_by_source": {
       "ds": "wait — Jakobi Meyers is there next pick 94% of the time",
-      "sleeper": "wait — Jakobi Meyers is there next pick 94% of the time",
+      "sleeper": null,
       "cbs": "wait — Jakobi Meyers is there next pick 94% of the time",
       "espn": "wait — Jakobi Meyers is there next pick 94% of the time",
       "fftoday": "wait — Jakobi Meyers is there next pick 94% of the time",
@@ -11379,17 +11379,17 @@
      "VONA": 19.1,
      "VONA_by_source": {
       "ds": 19.1,
-      "sleeper": 46.1,
+      "sleeper": null,
       "cbs": 27.7,
       "espn": 22.8,
       "fftoday": 20.2,
       "fantasypros": 26.4,
       "clay": 22.8,
-      "ownmodel": 25.2
+      "ownmodel": 25.4
      },
      "best_now_by_source": {
       "ds": 146,
-      "sleeper": 125.3,
+      "sleeper": null,
       "cbs": 171.6,
       "espn": 144.1,
       "fftoday": 137.6,
@@ -11399,17 +11399,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 126.9,
-      "sleeper": 79.2,
+      "sleeper": null,
       "cbs": 143.9,
       "espn": 121.3,
       "fftoday": 117.4,
       "fantasypros": 123.8,
       "clay": 121.3,
-      "ownmodel": 110.1
+      "ownmodel": 109.9
      },
      "covered_by_source": {
       "ds": 17,
-      "sleeper": 17,
+      "sleeper": 0,
       "cbs": 17,
       "espn": 17,
       "fftoday": 17,
@@ -11420,7 +11420,7 @@
      "surplus_over_wire": 23,
      "surplus_over_wire_by_source": {
       "ds": 23,
-      "sleeper": 11.5,
+      "sleeper": null,
       "cbs": 43.3,
       "espn": 23.3,
       "fftoday": 22,
@@ -11440,7 +11440,7 @@
      },
      "note_by_source": {
       "ds": "waiting costs 19, but he is only +23 over the wire — thin",
-      "sleeper": "waiting costs 46, but he is only +12 over the wire — thin",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 28 and he is +43 over the wire",
       "espn": "waiting costs 23, but he is only +23 over the wire — thin",
       "fftoday": "waiting costs 20, but he is only +22 over the wire — thin",
@@ -11867,7 +11867,7 @@
      "VONA": 44.9,
      "VONA_by_source": {
       "ds": 44.9,
-      "sleeper": 65.2,
+      "sleeper": null,
       "cbs": 26,
       "espn": 32.2,
       "fftoday": 38.3,
@@ -11877,7 +11877,7 @@
      },
      "best_now_by_source": {
       "ds": 325,
-      "sleeper": 194.2,
+      "sleeper": null,
       "cbs": 363.1,
       "espn": 342.7,
       "fftoday": 342.7,
@@ -11887,7 +11887,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 280.1,
-      "sleeper": 129,
+      "sleeper": null,
       "cbs": 337.1,
       "espn": 310.5,
       "fftoday": 304.5,
@@ -11897,7 +11897,7 @@
      },
      "covered_by_source": {
       "ds": 15,
-      "sleeper": 15,
+      "sleeper": 0,
       "cbs": 15,
       "espn": 15,
       "fftoday": 15,
@@ -11908,7 +11908,7 @@
      "surplus_over_wire": 29,
      "surplus_over_wire_by_source": {
       "ds": 29,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 29.4,
       "espn": 28,
       "fftoday": 28,
@@ -11928,7 +11928,7 @@
      },
      "note_by_source": {
       "ds": "waiting costs 45, but he is only +29 over the wire — thin",
-      "sleeper": "skip — the best QB left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "waiting costs 26, but he is only +29 over the wire — thin",
       "espn": "waiting costs 32, but he is only +28 over the wire — thin",
       "fftoday": "waiting costs 38, but he is only +28 over the wire — thin",
@@ -12050,17 +12050,17 @@
      "VONA": 18.6,
      "VONA_by_source": {
       "ds": 18.6,
-      "sleeper": 38.6,
+      "sleeper": null,
       "cbs": 26.4,
       "espn": 33.9,
       "fftoday": 56.6,
       "fantasypros": 53.1,
       "clay": 33.9,
-      "ownmodel": 52.8
+      "ownmodel": 19.1
      },
      "best_now_by_source": {
       "ds": 131,
-      "sleeper": 152.8,
+      "sleeper": null,
       "cbs": 142,
       "espn": 153.1,
       "fftoday": 153.9,
@@ -12070,17 +12070,17 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 112.4,
-      "sleeper": 114.2,
+      "sleeper": null,
       "cbs": 115.6,
       "espn": 119.2,
       "fftoday": 97.3,
       "fantasypros": 95,
       "clay": 119.2,
-      "ownmodel": 76.9
+      "ownmodel": 110.7
      },
      "covered_by_source": {
       "ds": 38,
-      "sleeper": 38,
+      "sleeper": 0,
       "cbs": 32,
       "espn": 36,
       "fftoday": 37,
@@ -12091,7 +12091,7 @@
      "surplus_over_wire": 27,
      "surplus_over_wire_by_source": {
       "ds": 27,
-      "sleeper": 64.9,
+      "sleeper": null,
       "cbs": 23.3,
       "espn": 38.9,
       "fftoday": 53.2,
@@ -12111,13 +12111,13 @@
      },
      "note_by_source": {
       "ds": "wait — Tyjae Spears is there next pick 80% of the time",
-      "sleeper": "STRIKE — waiting costs 39 and he is +65 over the wire",
+      "sleeper": null,
       "cbs": "wait — Tyjae Spears is there next pick 80% of the time",
       "espn": "wait — Tyjae Spears is there next pick 80% of the time",
       "fftoday": "STRIKE — waiting costs 57 and he is +53 over the wire",
       "fantasypros": "STRIKE — waiting costs 53 and he is +44 over the wire",
       "clay": "wait — Tyjae Spears is there next pick 80% of the time",
-      "ownmodel": "STRIKE — waiting costs 53 and he is +46 over the wire"
+      "ownmodel": "STRIKE — waiting costs 19 and he is +46 over the wire"
      },
      "cliff_after_rank": 4,
      "cliff_size": 7,
@@ -12301,7 +12301,7 @@
      "VONA": 29.1,
      "VONA_by_source": {
       "ds": 29.1,
-      "sleeper": 46.3,
+      "sleeper": null,
       "cbs": 9.9,
       "espn": 36.2,
       "fftoday": 32.9,
@@ -12311,7 +12311,7 @@
      },
      "best_now_by_source": {
       "ds": 156,
-      "sleeper": 149.6,
+      "sleeper": null,
       "cbs": 146.4,
       "espn": 153,
       "fftoday": 143.6,
@@ -12321,7 +12321,7 @@
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 126.9,
-      "sleeper": 103.3,
+      "sleeper": null,
       "cbs": 136.5,
       "espn": 116.8,
       "fftoday": 110.7,
@@ -12331,7 +12331,7 @@
      },
      "covered_by_source": {
       "ds": 25,
-      "sleeper": 25,
+      "sleeper": 0,
       "cbs": 22,
       "espn": 24,
       "fftoday": 24,
@@ -12342,7 +12342,7 @@
      "surplus_over_wire": 17,
      "surplus_over_wire_by_source": {
       "ds": 17,
-      "sleeper": 16.9,
+      "sleeper": null,
       "cbs": 10.9,
       "espn": 29.2,
       "fftoday": 16.4,
@@ -12362,7 +12362,7 @@
      },
      "note_by_source": {
       "ds": "waiting costs 29, but he is only +17 over the wire — thin",
-      "sleeper": "waiting costs 46, but he is only +17 over the wire — thin",
+      "sleeper": null,
       "cbs": "neutral — 10 to wait, +11 over the wire",
       "espn": "waiting costs 36, but he is only +29 over the wire — thin",
       "fftoday": "waiting costs 33, but he is only +16 over the wire — thin",
@@ -12552,27 +12552,27 @@
      "VONA": 8.7,
      "VONA_by_source": {
       "ds": 8.7,
-      "sleeper": 36,
+      "sleeper": null,
       "cbs": 38.3,
       "espn": 23.5,
       "fftoday": 15.5,
       "fantasypros": 34.2,
       "clay": 23.5,
-      "ownmodel": 11.3
+      "ownmodel": 5.8
      },
      "best_now_by_source": {
       "ds": 131,
-      "sleeper": 110.4,
+      "sleeper": null,
       "cbs": 171.6,
       "espn": 144.1,
       "fftoday": 131,
       "fantasypros": 150.3,
       "clay": 144.1,
-      "ownmodel": 119.9
+      "ownmodel": 114.4
      },
      "expected_best_at_next_pick_by_source": {
       "ds": 122.3,
-      "sleeper": 74.4,
+      "sleeper": null,
       "cbs": 133.3,
       "espn": 120.6,
       "fftoday": 115.5,
@@ -12582,7 +12582,7 @@
      },
      "covered_by_source": {
       "ds": 14,
-      "sleeper": 14,
+      "sleeper": 0,
       "cbs": 14,
       "espn": 14,
       "fftoday": 14,
@@ -12593,13 +12593,13 @@
      "surplus_over_wire": 8,
      "surplus_over_wire_by_source": {
       "ds": 8,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 43.3,
       "espn": 23.3,
       "fftoday": 15.4,
       "fantasypros": 28.6,
       "clay": 23.3,
-      "ownmodel": 24.3
+      "ownmodel": 18.8
      },
      "waiver_by_source": {
       "ds": 123,
@@ -12613,13 +12613,13 @@
      },
      "note_by_source": {
       "ds": "neutral — 9 to wait, +8 over the wire",
-      "sleeper": "skip — the best TE left is worth 0 over a free one",
+      "sleeper": null,
       "cbs": "STRIKE — waiting costs 38 and he is +43 over the wire",
       "espn": "waiting costs 24, but he is only +23 over the wire — thin",
       "fftoday": "waiting costs 16, but he is only +15 over the wire — thin",
       "fantasypros": "waiting costs 34, but he is only +29 over the wire — thin",
       "clay": "waiting costs 24, but he is only +23 over the wire — thin",
-      "ownmodel": "neutral — 11 to wait, +24 over the wire"
+      "ownmodel": "neutral — 6 to wait, +19 over the wire"
      },
      "cliff_after_rank": 4,
      "cliff_size": 3,
@@ -13050,7 +13050,7 @@
      },
      "best_now_by_source": {
       "ds": 296,
-      "sleeper": 156.1,
+      "sleeper": null,
       "cbs": 347.8,
       "espn": 317.3,
       "fftoday": 335.7,
@@ -13070,7 +13070,7 @@
      },
      "covered_by_source": {
       "ds": 13,
-      "sleeper": 13,
+      "sleeper": 0,
       "cbs": 13,
       "espn": 13,
       "fftoday": 13,
@@ -13081,7 +13081,7 @@
      "surplus_over_wire": 0,
      "surplus_over_wire_by_source": {
       "ds": 0,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 14.1,
       "espn": 2.6,
       "fftoday": 21,
@@ -13233,7 +13233,7 @@
      },
      "best_now_by_source": {
       "ds": 131,
-      "sleeper": 150.6,
+      "sleeper": null,
       "cbs": 140.2,
       "espn": 145.5,
       "fftoday": 153.9,
@@ -13253,7 +13253,7 @@
      },
      "covered_by_source": {
       "ds": 36,
-      "sleeper": 36,
+      "sleeper": 0,
       "cbs": 30,
       "espn": 34,
       "fftoday": 35,
@@ -13264,7 +13264,7 @@
      "surplus_over_wire": 27,
      "surplus_over_wire_by_source": {
       "ds": 27,
-      "sleeper": 62.7,
+      "sleeper": null,
       "cbs": 21.5,
       "espn": 31.3,
       "fftoday": 53.2,
@@ -13484,7 +13484,7 @@
      },
      "best_now_by_source": {
       "ds": 156,
-      "sleeper": 127.1,
+      "sleeper": null,
       "cbs": 146,
       "espn": 150.5,
       "fftoday": 143.6,
@@ -13504,7 +13504,7 @@
      },
      "covered_by_source": {
       "ds": 21,
-      "sleeper": 21,
+      "sleeper": 0,
       "cbs": 18,
       "espn": 20,
       "fftoday": 20,
@@ -13515,7 +13515,7 @@
      "surplus_over_wire": 17,
      "surplus_over_wire_by_source": {
       "ds": 17,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 10.5,
       "espn": 26.7,
       "fftoday": 16.4,
@@ -13735,7 +13735,7 @@
      },
      "best_now_by_source": {
       "ds": 131,
-      "sleeper": 107.1,
+      "sleeper": null,
       "cbs": 149.3,
       "espn": 142.3,
       "fftoday": 131,
@@ -13755,7 +13755,7 @@
      },
      "covered_by_source": {
       "ds": 12,
-      "sleeper": 12,
+      "sleeper": 0,
       "cbs": 12,
       "espn": 12,
       "fftoday": 12,
@@ -13766,7 +13766,7 @@
      "surplus_over_wire": 8,
      "surplus_over_wire_by_source": {
       "ds": 8,
-      "sleeper": 0,
+      "sleeper": null,
       "cbs": 21,
       "espn": 21.5,
       "fftoday": 15.4,
