@@ -169,7 +169,11 @@ router.post('/recap/send', aw(async (req, res) => {
         await setDoc(`weekly-recap-sent:${season}:${week}`,
           { at: new Date().toISOString(), season, week, manual: true,
             recipients: owners.filter(o => o.email).length });
-      } else outcome = (r && (r.error ? 'send-failed' : r.reason)) || 'send-skipped';
+      // A classified reason outranks the generic one — see the same fix in
+      // routes/member.js: the sandbox-sender 403 returns BOTH an `error` and a
+      // `reason`, and reporting it as a bare 'send-failed' hid a remedy the
+      // mailer had already named (register 580).
+      } else outcome = (r && (r.reason || (r.error ? 'send-failed' : null))) || 'send-skipped';
     }
   }
   res.redirect(`/admin/recap?week=${week}&sent=${encodeURIComponent(outcome)}`);

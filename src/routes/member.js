@@ -203,8 +203,18 @@ router.get('/api/weekly-recap', aw(async (req, res) => {
   const sent = (r && !r.skipped && !r.error) ? 1 : 0;
   if (sent) await setDoc(stampKey, { at: new Date().toISOString(), season, week: weekNo,
     recipients: owners.filter(o => o.email).length, thin: !!recap.thin });
+  // ⛔ A CLASSIFIED REASON OUTRANKS THE GENERIC ONE. `r.error ? 'send-failed'`
+  // swallowed it: the sandbox-sender 403 returns BOTH an `error` and a
+  // `reason`, so twelve consecutive runs (weeks 5-16, register 580) reported
+  // the same undifferentiated "send-failed" for a fault whose remedy the mailer
+  // had already identified. weekly-recap.yml branches on this exact string to
+  // print the remedy in its title, so dropping it here makes that branch dead
+  // code — which is how it was found.
+  const reason = sent ? null
+    : (r && r.reason) || (r && r.error ? 'send-failed' : 'send-skipped');
   res.json({ ok: true, sent, quiet: false, emailConfigured, week: weekNo, thin: !!recap.thin,
-    ...(sent ? {} : { reason: r && r.error ? 'send-failed' : 'send-skipped',
+    ...(sent ? {} : { reason,
+                      ...(r && r.remedy ? { remedy: r.remedy } : {}),
                       note: (r && (r.error || r.note)) || 'the mailer declined to send' }) });
 }));
 
