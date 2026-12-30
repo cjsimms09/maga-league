@@ -90,7 +90,7 @@
 
 <%- include('partials/_season_sched', { mySeason: (typeof mySeason !== 'undefined' ? mySeason : null), weekNo, viewingWeek: viewWeek }) %>
 
-<p style="text-align:center; margin-top:1rem">
+<p class="btn-row">
   <a class="btn gold" href="/matchup"><%- ic('versus') %> Back to this week</a>
   <a class="btn navy" href="/scoreboard<%= viewWeek === weekNo ? '' : '?week=' + viewWeek %>">🏈 The whole league, week <%= viewWeek %></a>
 </p>

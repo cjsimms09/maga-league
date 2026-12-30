@@ -48,16 +48,23 @@
 
 /* the incomplete-info banner (recurring, dismissible per session) */
 .contact-nag {
-  display: none; background: var(--panel-soft); border: 1px solid var(--line);
-  border-left: 3px solid var(--gold); border-radius: 8px;
-  padding: 10px 14px; margin: 0 0 12px; gap: 10px; align-items: center; flex-wrap: wrap; color: var(--ink);
+  display: none; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; margin: 0 0 1.1rem; color: var(--ink);
 }
-.contact-nag form { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 0; }
+/* folded to one line: it is an ask that can wait, and it used to be a form at rest */
+.contact-nag > summary { display: flex; align-items: center; gap: .65rem; cursor: pointer;
+  padding: .7rem var(--gut); font-size: .92rem; list-style: none; }
+.contact-nag > summary::-webkit-details-marker { display: none; }
+.contact-nag > summary > span { flex: 1; }
+.contact-nag > summary::after { content: "add →"; font-weight: 700; color: var(--muted); }
+.contact-nag[open] > summary::after { content: "close"; }
+.contact-nag form { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 0; padding: 0 var(--gut) .6rem; }
 .contact-nag input {
   padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px;
   background: var(--panel); color: var(--ink); font: inherit; max-width: 11rem;
 }
-.contact-nag .dismiss { margin-left: auto; background: none; border: none; color: var(--muted); cursor: pointer; }
+.contact-nag .dismiss { margin: 0; padding: 0 var(--gut) .7rem; background: none; border: none;
+  color: var(--muted); cursor: pointer; text-decoration: underline; }
 
 /* PHONE READABILITY FLOOR — same measured rule as style.css's block:
    on phones only, lift each small tier by 0.08rem, never below 0.70rem

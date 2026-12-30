@@ -28,8 +28,9 @@
 <link rel="stylesheet" href="/css/style.css">
 <%# Contact directory card + tap targets — site-wide, behind login. %>
 <link rel="stylesheet" href="/css/contact.css">
-<%# The Chronicle carries its own stylesheet, loaded only where it renders. %>
-<% if (typeof currentPath !== 'undefined' && /^\/history(\/|$|\?)/.test(currentPath) && !(typeof section !== 'undefined' && section)) { %>
+<%# The Chronicle carries its own stylesheet, loaded only where it renders —
+    and on /rivalry, whose stat cards are its classes and rendered bare without it. %>
+<% if (typeof currentPath !== 'undefined' && /^\/(history|rivalry)(\/|$|\?)/.test(currentPath) && !(typeof section !== 'undefined' && section)) { %>
 <link rel="stylesheet" href="/css/chronicle.css">
 <% } %>
 <%# The War Room design system (tokens + draft components) — same page-scoped
@@ -73,6 +74,7 @@
     sim-state classes, idempotent). Neither may drop the other. %>
 <body class="<%= [
       (typeof viewerIsChamp !== 'undefined' && viewerIsChamp) ? 'is-champ' : '',
+      (typeof currentPath !== 'undefined' && currentPath === '/' && typeof owner !== 'undefined' && owner) ? 'home-page' : '',
       (typeof currentPath !== 'undefined' && /^\/admin\/warroom/.test(currentPath)) ? 'warroom-page' : '',
       /* Desktop-first commissioner tools (doctrine §7, 2026-08-16): these four
          pages widen the content column — side-by-side panels need the room. */
@@ -257,7 +259,9 @@
   // supposed to be introducing, so we cap what renders expanded — and the cap
   // is tighter away from the dashboard, where you arrived wanting a specific
   // page, not the announcements you already read on the way in.
-  const _sorted = [..._alerts].sort((a, b) =>
+  // On home the Needs You panel is the very next thing and already lists open
+  // ballots; the same sentence twice in 200px is the page talking over itself.
+  const _sorted = _alerts.filter(a => !(_path === '/' && a.href === '/votes')).sort((a, b) =>
     (b.level === 'urgent') - (a.level === 'urgent'));
   const _cap = _home ? 2 : _sorted.filter(a => a.level === 'urgent').length ? 1 : 0;
   const _shown = _sorted.slice(0, _cap);

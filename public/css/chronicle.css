@@ -30,7 +30,7 @@
 .chron-eyebrow {
   text-align: center; font-family: var(--font-display); font-weight: 800;
   letter-spacing: .3em; text-transform: uppercase; font-size: .7rem;
-  color: var(--gold); margin: 0 0 .4rem;
+  color: var(--gold-bright); margin: 0 0 .4rem;
 }
 .chron-title {
   text-align: center; font-family: var(--font-display); font-weight: 900;
@@ -65,7 +65,7 @@
   align-items: center; padding: .55rem .2rem; border-bottom: 1px solid var(--line);
 }
 .reign:last-child { border-bottom: 0; }
-.reign .yr { font-family: var(--font-display); font-weight: 900; color: var(--gold); font-size: 1.1rem; }
+.reign .yr { font-family: var(--font-display); font-weight: 900; color: var(--gold-bright); font-size: 1.1rem; }
 .reign .who { font-weight: 700; color: var(--ink); }
 .reign .who .flag { margin-left: .3rem; }
 .reign .buyin { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
@@ -76,7 +76,7 @@
 /* ---- amendment ledger ---- */
 .amend { border-left: 2px solid var(--gold); padding: .1rem 0 .1rem 1rem; margin: 0 0 1rem; }
 .amend .step { display: flex; gap: .6rem; align-items: baseline; padding: .3rem 0; }
-.amend .step .yr { font-family: var(--font-display); font-weight: 800; color: var(--gold); min-width: 3rem; }
+.amend .step .yr { font-family: var(--font-display); font-weight: 800; color: var(--gold-bright); min-width: 3rem; }
 .buyin-track { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin: .6rem 0; }
 .buyin-track .amt {
   font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums;
@@ -141,14 +141,14 @@ a.tl-row:hover { background: rgba(245, 196, 69, .06); }
 .chapter > p { margin: 0 0 1.05rem; }
 .chapter p:first-of-type::first-letter {
   font-family: var(--font-display); font-weight: 900; float: left;
-  font-size: 3.1rem; line-height: .8; padding: .25rem .5rem .1rem 0; color: var(--gold);
+  font-size: 3.1rem; line-height: .8; padding: .25rem .5rem .1rem 0; color: var(--gold-bright);
 }
 .chapter h3 {
   font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
   letter-spacing: .04em; font-size: 1.05rem; color: var(--ink);
   margin: 1.8rem 0 .6rem; padding-top: 1rem; border-top: 1px solid var(--line);
 }
-.chapter h3 .n { color: var(--gold); margin-right: .4rem; }
+.chapter h3 .n { color: var(--gold-bright); margin-right: .4rem; }
 .chapter em { color: #12294a; }
 .chapter b, .chapter strong { color:#12294a; }
 .chapter .stat { color: var(--gold-bright); font-variant-numeric: tabular-nums; font-weight: 700; }
@@ -160,7 +160,7 @@ a.tl-row:hover { background: rgba(245, 196, 69, .06); }
   padding: 1.1rem 1.2rem; margin: 1.4rem 0;
 }
 .respect .crown { font-family: var(--font-display); font-weight: 900; letter-spacing: .06em;
-  text-transform: uppercase; font-size: .72rem; color: var(--gold); margin: 0 0 .4rem; }
+  text-transform: uppercase; font-size: .72rem; color: var(--gold-bright); margin: 0 0 .4rem; }
 
 /* pull quote — the ceremonial register (Richard tragedy, etc.) */
 .decree {
@@ -171,7 +171,7 @@ a.tl-row:hover { background: rgba(245, 196, 69, .06); }
 /* ---- the asterisk footnote ---- */
 .asterisk-note {
   border: 1px solid rgba(255,70,85,.35); border-radius: var(--radius);
-  background: var(--panel); padding: 1rem 1.1rem; margin: 1.4rem 0; font-size: .92rem; color: #4a5972;
+  background: var(--panel); padding: 1rem 1.1rem; margin: 1.4rem 0; font-size: .92rem; color: var(--ink);
 }
 .asterisk-note h4 { font-family: var(--font-display); font-weight: 800; color: var(--red-bright); margin: 0 0 .4rem; font-size: .95rem; }
 
@@ -202,6 +202,7 @@ a.tl-row:hover { background: rgba(245, 196, 69, .06); }
 
 /* generic stat cards */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .7rem; }
+@media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr 1fr; } }
 .stat-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: .9rem 1rem; }
 .stat-card .label { font-family: var(--font-display); font-weight: 800; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 .35rem; }
 .stat-card .big { font-family: var(--font-display); font-weight: 900; font-size: 1.35rem; color: var(--ink); line-height: 1.1; }
@@ -240,7 +241,7 @@ a.tl-row:hover { background: rgba(245, 196, 69, .06); }
 .h2h-grid td.lose { color: var(--red-bright); }
 
 /* small caption / provenance */
-.provenance { text-align: center; color: var(--muted); font-size: .72rem; margin: 2rem 0 0; opacity: .7; }
+.provenance { text-align: center; color: var(--muted); font-size: .72rem; margin: 2rem 0 0; }
 
 .back-link { display: inline-block; color: var(--muted); text-decoration: none; font-size: .82rem; margin: 0 0 1rem; }
 .back-link:hover { color: var(--gold-bright); }

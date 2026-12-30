@@ -101,7 +101,7 @@
           <% if (c.inWHRace) { %><span class="sb-chip hot"><%- ic('target') %> in the $100 race</span><% } %>
           <% if (c.worth) { %><span class="sb-chip"><%- ic('ticket') %> worth <b><%= c.worth.swing %>%</b> to <%= c.worth.name %>'s playoff odds</span><% } %>
           <% if (c.po) { for (const side of [['a',g.a],['b',g.b]]) { const p = c.po[side[0]]; if (p && p.status === 'clinched') { %><span class="sb-chip in"><%- ic('lock') %> <%= side[1].name %> clinched</span><% } else if (p && p.status === 'eliminated') { %><span class="sb-chip out"><%- ic('x') %> <%= side[1].name %> out</span><% } } } %>
-          <% if (c.sweat) { %><span class="sb-chip sweat"><%= c.sweat.icon %> <%= c.sweat.leader ? c.sweat.leader + ' up ' + c.sweat.margin : c.sweat.word %></span><% } %>
+          <% if (c.sweat) { %><span class="sb-chip sweat"><%- ic(c.sweat.icon) %> <%= c.sweat.leader ? c.sweat.leader + ' up ' + c.sweat.margin : c.sweat.word %></span><% } %>
         </div>
         <div class="sb-open muted"><%= mine(g) ? 'Open your matchup →' : 'Watch this game →' %></div>
       </a>
@@ -117,7 +117,7 @@
     slate is posted. The real scoreboard; the weekly race above is one week of it. %>
 <%- include('partials/money-line') %>
 
-<p style="text-align:center; margin-top:1rem">
+<p class="btn-row">
   <a class="btn navy" href="/pickem"><%- ic('vote') %> Pick'em</a>
   <%# Races is out of the top nav (nav-consolidation map, ROUTES.md 08-18,
       A-approved) — a real page, boxed here since it's league-wide standings

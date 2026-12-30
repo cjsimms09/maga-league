@@ -47,12 +47,12 @@
   --navy-soft: #eef1f6;
   --muted: #3c4a60;   /* darkened for AA contrast on paper (Cory: contrast pass) */
   /* signal */
-  --red: #d4242f;             /* flag red */
-  --red-bright: #e0313c;
+  --red: #cc202b;             /* flag red — 5.0:1 on paper (was 4.4 on tinted chips) */
+  --red-bright: #c8252f;      /* text red — was #e0313c, 3.9:1 on its own red chip */
   --blue: #2563eb;            /* interactive / data accent */
   --gold: #b9822a;            /* the $ + crown accent, darkened for light */
-  --gold-bright: #a06f1e;
-  --green: #0f8a4d;
+  --gold-bright: #84580f;     /* gold as TEXT — was #a06f1e, 3.9-4.4:1 everywhere it was used */
+  --green: #0b7540;           /* was #0f8a4d, 4.0:1 on its own green chip */
   --cream: #f7f6f2;
   --paper: #ffffff;
   /* depth — soft, not glow (glows read wrong on light) */
@@ -265,6 +265,16 @@ a { color: var(--gold); }
 .card > h2 .sub { color: var(--muted); font-family: var(--font-body); font-size: .7rem; letter-spacing: .02em; text-transform: none; font-weight: 500; }
 .card .body { padding: 1rem; }
 .card .body.tight { padding: 0; }
+/* THE GUTTER. `.body.tight` is edge-to-edge because table cells carry their own
+   side padding. Everything that is NOT a table used to be dropped into it with
+   none, so text sat on the card's border — "you didn't really fix the cut off
+   margins". Every row and note inside a tight body pads itself by --gut. */
+:root { --gut: 1rem; }
+.card .body.tight > p, .card .body.chron-scroll > p { padding: 0 var(--gut) .85rem; }
+.card .body.mu-bench-wrap { padding: .7rem var(--gut) .85rem; }
+details.card:not(.entry-card):not(.sa-preview) > summary { padding: .8rem var(--gut); cursor: pointer; font-weight: 700; color: var(--navy); }
+details.card:not(.entry-card):not(.sa-preview) > summary .sub { font-weight: 400; font-size: .8rem; color: var(--muted); }
+.btn-row { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1rem 0 0; }
 
 h1.page-title {
   font-family: var(--font-display);
@@ -334,7 +344,7 @@ table.roll.mu-starters th.mu-slot-h { text-align: center; }
 .badge.paid, .badge.open { background: rgba(47, 213, 118, .12); color: var(--green); border: 1px solid rgba(47, 213, 118, .35); }
 .badge.owes { background: rgba(255, 70, 85, .12); color: var(--red-bright); border: 1px solid rgba(255, 70, 85, .4); }
 .badge.gold { background: rgba(245, 196, 69, .12); color: var(--gold-bright); border: 1px solid rgba(245, 196, 69, .4); }
-.badge.navy { background: rgba(122, 150, 255, .12); color: #a9bcff; border: 1px solid rgba(122, 150, 255, .35); }
+.badge.navy { background: rgba(122, 150, 255, .12); color: var(--navy); border: 1px solid rgba(122, 150, 255, .35); }
 .badge.closed { background: rgba(255, 255, 255, .06); color: var(--muted); border: 1px solid var(--line); }
 
 /* `hidden` is display:none in the UA sheet, which means ANY author rule that
@@ -388,24 +398,24 @@ form.asis { display: inline; }
 /* ---------- login ---------- */
 .login-box { max-width: 430px; margin: 2.4rem auto; width: calc(100% - 2rem); }
 .login-box .card .body { padding: 1.5rem; }
-.error-note { background: rgba(255, 70, 85, .12); border: 1px solid rgba(255, 70, 85, .4); color: #ffb9c0; border-radius: 9px; padding: .65rem .85rem; font-size: .88rem; margin-bottom: .9rem; }
-.flash-note { background: rgba(47, 213, 118, .1); border: 1px solid rgba(47, 213, 118, .35); color: #9ae7bd; border-radius: 9px; padding: .65rem .85rem; font-size: .88rem; margin-bottom: .9rem; }
+.error-note { background: rgba(255, 70, 85, .12); border: 1px solid rgba(255, 70, 85, .4); color: var(--red-bright); border-radius: 9px; padding: .65rem .85rem; font-size: .88rem; margin-bottom: .9rem; }
+.flash-note { background: rgba(47, 213, 118, .1); border: 1px solid rgba(47, 213, 118, .35); color: var(--green); border-radius: 9px; padding: .65rem .85rem; font-size: .88rem; margin-bottom: .9rem; }
 
 /* ---------- owner cards ---------- */
 .owner-card { text-align: center; }
 .owner-card .seal {
   width: 64px; height: 64px; border-radius: 50%; margin: 1rem auto .35rem;
-  background: linear-gradient(140deg, var(--panel-soft), #0b0e16);
-  color: var(--gold-bright);
+  background: var(--navy);
+  color: #ffd873;
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-display); font-size: 1.5rem; font-weight: 900;
   border: 2px solid rgba(245, 196, 69, .55);
   box-shadow: var(--glow-gold);
 }
-.owner-card h3 { margin: .1rem 0; font-family: var(--font-display); font-size: 1.1rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: #fff; }
+.owner-card h3 { margin: .1rem 0; font-family: var(--font-display); font-size: 1.1rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: var(--navy); }
 .owner-card .trophies { min-height: 1.3rem; font-size: .95rem; }
 .owner-card .stat-row { display: flex; justify-content: space-around; padding: .6rem .6rem .95rem; }
-.owner-card .stat b { display: block; font-size: 1.02rem; color: #fff; font-variant-numeric: tabular-nums; }
+.owner-card .stat b { display: block; font-size: 1.02rem; color: var(--navy); font-variant-numeric: tabular-nums; }
 .owner-card .stat span { font-family: var(--font-display); font-size: .56rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
 .owner-card .money-line {
   background: rgba(245, 196, 69, .07); border-top: 1px solid rgba(245, 196, 69, .25);
@@ -434,7 +444,7 @@ form.asis { display: inline; }
   animation: pulse 1.8s ease-in-out infinite;
 }
 @keyframes pulse { 50% { box-shadow: 0 0 38px rgba(255, 70, 85, .45); } }
-.turn-banner .big { font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; color: #fff; }
+.turn-banner .big { font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; color: var(--navy); }
 .order-list { counter-reset: pick; list-style: none; margin: 0; padding: 0; }
 .order-list li { display: flex; align-items: center; gap: .6rem; padding: .5rem .8rem; border-bottom: 1px solid rgba(255, 255, 255, .05); }
 .order-list li:last-child { border-bottom: none; }
@@ -499,7 +509,7 @@ details.season .body { padding: 1rem; }
   border-top: 1px solid var(--line);
 }
 .footer .stars { display: block; margin-bottom: .5rem; }
-.footer em { color: #aeb6c8; }
+.footer em { color: var(--muted); }
 
 /* ---------- hero strip ---------- */
 .hero {
@@ -564,7 +574,7 @@ td.neg, .neg { color: var(--red-bright); font-weight: 700; }
   letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
   border-top: 1px solid var(--line);
 }
-.ledger-history summary:hover { color: #fff; }
+.ledger-history summary:hover { color: var(--navy); }
 .muted-row td { color: var(--muted); }
 
 /* ---------- sleeper scoreboard ---------- */
@@ -587,7 +597,7 @@ tr.last-place td { background: rgba(255, 70, 85, .07); }
   border: 1px solid rgba(255, 70, 85, .45); border-radius: 11px; background: rgba(255, 70, 85, .07);
   padding: .5rem .85rem; text-align: center; display: flex; flex-direction: column;
 }
-.shame-item b { color: #fff; }
+.shame-item b { color: var(--navy); }
 .shame-item .shame-year { font-family: var(--font-display); font-size: .58rem; font-weight: 800; letter-spacing: .14em; color: var(--red-bright); }
 
 /* ---------- mobile polish ---------- */
@@ -640,7 +650,7 @@ tr.last-place td { background: rgba(255, 70, 85, .07); }
 }
 .chat-msg.mine .chat-bubble { background: rgba(245, 196, 69, .09); border-color: rgba(245, 196, 69, .35); }
 .chat-meta { display: flex; gap: .5rem; align-items: baseline; font-size: .66rem; color: var(--muted); }
-.chat-meta b { color: #fff; font-size: .74rem; }
+.chat-meta b { color: var(--navy); font-size: .74rem; }
 .chat-del { background: none; border: none; color: var(--muted); cursor: pointer; font-size: .7rem; padding: 0; }
 .chat-del:hover { color: var(--red-bright); }
 .chat-reactions { display: flex; gap: .3rem; margin-top: .35rem; }
@@ -671,7 +681,7 @@ details.bal-row.me > summary { box-shadow: inset 3px 0 0 var(--gold); }
   background: rgba(255, 255, 255, .06); border: 1px solid rgba(245, 196, 69, .4);
   font-family: var(--font-display); font-weight: 800; color: var(--gold-bright);
 }
-.bal-name { flex: 1; font-family: var(--font-display); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; line-height: 1.2; }
+.bal-name { flex: 1; font-family: var(--font-display); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--navy); line-height: 1.2; }
 .bal-name small { display: block; font-family: var(--font-body); font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); font-size: .72rem; }
 .bal-detail { border-top: 1px solid var(--line); background: rgba(0, 0, 0, .18); }
 .bal-history-label {
@@ -947,7 +957,7 @@ input[type=range] { accent-color: var(--gold); }
   background: rgba(255, 255, 255, .03); border-bottom: 1px solid var(--line);
 }
 .alert-more > summary::-webkit-details-marker { display: none; }
-.alert-more > summary:hover { color: #fff; }
+.alert-more > summary:hover { color: var(--navy); }
 
 /* ---------- "needs you" strip ----------
    The one place on the dashboard that tells a member to do something. Sits
@@ -982,7 +992,7 @@ input[type=range] { accent-color: var(--gold); }
   text-align: center;
 }
 .reference-block > summary::-webkit-details-marker { display: none; }
-.reference-block > summary:hover { color: #fff; border-color: var(--gold); }
+.reference-block > summary:hover { color: var(--navy); border-color: var(--gold); }
 
 /* Nav: hint that it scrolls, so the last tabs aren't invisible on a phone. */
 @media (max-width: 640px) {
@@ -1391,7 +1401,7 @@ table.ledger tr.is-settled td:nth-child(2) { text-decoration: line-through; text
   cursor: pointer; padding: .5rem .9rem; border-top: 1px solid var(--line);
   font-size: .76rem; color: var(--muted);
 }
-.settled-block > summary:hover { color: #fff; }
+.settled-block > summary:hover { color: var(--navy); }
 
 /* Record a payment / credit. */
 .entry-form .ef-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .6rem; }
@@ -1465,7 +1475,7 @@ table.ledger tr.is-settled td:nth-child(2) { text-decoration: line-through; text
 .owner-ledger h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
 .owner-ledger h2 .ledger-bal { margin-left: auto; }
 table.ledger .st { white-space: nowrap; font-size: .76rem; }
-table.ledger .owner-link { color: var(--gold); text-decoration: none; font-weight: 700; white-space: nowrap; }
+table.ledger .owner-link { color: var(--gold-bright); text-decoration: none; font-weight: 700; white-space: nowrap; }
 table.ledger .owner-link:hover { text-decoration: underline; }
 /* Which rows belong to the ledger open above — makes the link between the two
    tables obvious without a second click. */
@@ -1479,7 +1489,7 @@ table.ledger tr.is-viewing td:first-child { border-left: 2px solid var(--gold); 
   max-width: 640px; margin: .6rem auto 0; padding: .7rem .9rem;
   border: 1px dashed rgba(245, 196, 69, .5); border-radius: var(--radius);
   background: rgba(245, 196, 69, .05);
-  color: #d9dfee; font-size: .82rem; line-height: 1.6; text-align: center;
+  color: var(--ink); font-size: .82rem; line-height: 1.6; text-align: center;
 }
 .asterisk-note b { color: var(--gold-bright); }
 
@@ -1501,7 +1511,7 @@ table.standings-chart .owner-link { font-size: .92rem; }
 .sc-k { display: block; font-family: var(--font-display); font-size: .68rem;
         letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .shortcut.mine .sc-k { color: var(--gold-bright); }
-.sc-spot { display: block; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: #fff; }
+.sc-spot { display: block; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: var(--navy); }
 .sc-pick { display: block; font-size: .72rem; color: var(--muted); margin-top: .1rem; }
 
 /* Every open tile carries its own consequence, so the cheat sheet is a
@@ -1523,11 +1533,11 @@ table.standings-chart .owner-link { font-size: .92rem; }
   box-shadow: 0 24px 70px rgba(0, 0, 0, .75);
 }
 .claim-dialog::backdrop { background: rgba(0, 0, 0, .72); }
-.claim-dialog h3 { margin: 0 0 .2rem; font-family: var(--font-display); font-size: 1.15rem; color: #fff; }
+.claim-dialog h3 { margin: 0 0 .2rem; font-family: var(--font-display); font-size: 1.15rem; color: var(--navy); }
 .claim-dialog .cd-lede { margin: 0 0 .8rem; color: var(--muted); font-size: .85rem; }
 .claim-dialog table { width: 100%; font-size: .82rem; }
 .claim-dialog tr.cd-mine { background: rgba(245, 196, 69, .1); }
-.claim-dialog tr.cd-mine td { color: #fff; }
+.claim-dialog tr.cd-mine td { color: var(--navy); }
 .claim-dialog .cd-warn { margin: .8rem 0; font-size: .8rem; color: var(--red-bright); }
 .claim-dialog .cd-actions { display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; }
 
@@ -1651,7 +1661,7 @@ table.ledger .btn.ghost:hover { color: var(--gold-bright); border-color: var(--g
   accent-color: var(--gold);
 }
 .sb-person:has(input:checked) {
-  border-color: var(--gold); background: rgba(245, 196, 69, .12); color: #fff;
+  border-color: var(--gold); background: rgba(245, 196, 69, .12); color: var(--ink);
 }
 
 /* Everybody's side of the bet, one line each.
@@ -1667,6 +1677,7 @@ table.ledger .btn.ghost:hover { color: var(--gold-bright); border-color: var(--g
   background: rgba(255, 255, 255, .03); border-left: 2px solid var(--line);
 }
 .sb-sides li b { color: #4a5972; flex: 0 0 auto; min-width: 5.5rem; }
+.sb-sides li form.sb-pos { flex: 1 1 0; min-width: 0; } .sb-sides li form.sb-pos input { width: 100%; max-width: 100%; }
 .sb-sides li span { color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
 /* You, so you can find your own row instantly in a ten-handed bet. */
 .sb-sides li.me { border-left-color: var(--gold); background: rgba(245, 196, 69, .07); }
@@ -1754,7 +1765,7 @@ table .num.zero { color: var(--muted); font-weight: 400; }
 .cond-preview {
   margin: .6rem 0 0; padding: .55rem .7rem; border-radius: 8px;
   background: rgba(245, 196, 69, .09); border-left: 3px solid var(--gold);
-  color: #f2e6c8; font-size: .82rem; line-height: 1.5; font-style: italic;
+  color: var(--ink); font-size: .82rem; line-height: 1.5; font-style: italic;
 }
 
 .market-toggle {
@@ -1816,7 +1827,7 @@ table .num.zero { color: var(--muted); font-weight: 400; }
 .owe-main { flex: 1 1 200px; min-width: 0; }
 .owe-verb { color: var(--muted); font-size: .8rem; margin: 0 .3rem; }
 .owe-amt { font-weight: 800; font-variant-numeric: tabular-nums; }
-.owe-row.in .owe-amt { color: #4ade80; }
+.owe-row.in .owe-amt { color: var(--green); }
 .owe-row.out .owe-amt { color: var(--red-bright, #ff6b7a); }
 .owe-actions { display: flex; gap: .3rem; flex-wrap: wrap; }
 
@@ -1848,8 +1859,8 @@ table .num.zero { color: var(--muted); font-weight: 400; }
   min-height: 34px; font-family: inherit;
 }
 .pay-chip code { color: var(--ink); font-size: .76rem; }
-.pay-chip:hover, .pay-chip:focus-visible { border-color: var(--gold); color: #fff; }
-.pay-chip.copied { border-color: #4ade80; color: #86efac; }
+.pay-chip:hover, .pay-chip:focus-visible { border-color: var(--gold); color: var(--navy); }
+.pay-chip.copied { border-color: #4ade80; color: var(--green); }
 
 /* ---------- this week's matchup ---------- */
 .mu { display: flex; align-items: center; gap: .5rem; }
@@ -2168,7 +2179,7 @@ details.sa-preview[open] > summary { border-bottom: 1px solid var(--line); }
 .h2h-stat-lbl { display: block; font-size: .66rem; text-transform: uppercase;
                 letter-spacing: .07em; color: var(--muted); font-weight: 800; }
 .h2h-stat-val { display: block; font-size: 1.05rem; font-weight: 800;
-                font-variant-numeric: tabular-nums; color: #fff; margin: .15rem 0; }
+                font-variant-numeric: tabular-nums; color: var(--navy); margin: .15rem 0; }
 .h2h-stat-sub { display: block; font-size: .68rem; color: var(--muted);
                 overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .h2h-log { margin-top: .8rem; }
@@ -2229,7 +2240,7 @@ details.sa-preview[open] > summary { border-bottom: 1px solid var(--line); }
   color: var(--muted); font-size: 1rem; cursor: pointer; padding: .35rem .5rem;
   min-height: 38px; min-width: 38px;
 }
-.install-x:hover { color: #fff; }
+.install-x:hover { color: var(--navy); }
 .ic-head { font-weight: 800; font-size: .95rem; color: var(--ink); margin-bottom: .25rem; }
 .ic-lede { font-size: .82rem; color: #4a5972; line-height: 1.5; margin: 0 0 .7rem; padding-right: 1.6rem; }
 .ic-steps { display: grid; gap: .5rem; }
@@ -2253,7 +2264,7 @@ details.sa-preview[open] > summary { border-bottom: 1px solid var(--line); }
    because "+$375" alone does not say who owes whom. */
 .co-row {
   display: flex; gap: .7rem; align-items: center; flex-wrap: wrap;
-  padding: .5rem .2rem; border-bottom: 1px solid var(--line);
+  padding: .6rem var(--gut); border-bottom: 1px solid var(--line);
 }
 .co-row:last-of-type { border-bottom: none; }
 .co-main { flex: 1 1 180px; min-width: 0; }
@@ -2261,7 +2272,7 @@ details.sa-preview[open] > summary { border-bottom: 1px solid var(--line); }
 .co-amt b { font-size: 1.02rem; display: block; }
 .co-verb { display: block; font-size: .7rem; text-transform: uppercase;
            letter-spacing: .06em; color: var(--muted); }
-.co-amt.pos b { color: #4ade80; }
+.co-amt.pos b { color: var(--green); }
 .co-amt.neg b { color: var(--red-bright, #ff6b7a); }
 .co-done { font-size: .7rem; color: var(--muted); }
 .co-row.total { border-top: 1px solid var(--line); margin-top: .3rem; padding-top: .5rem; border-bottom: none; }
@@ -2294,7 +2305,7 @@ details.sa-preview[open] > summary { border-bottom: 1px solid var(--line); }
 }
 .rule-row select { flex: 1 1 auto; min-width: 0; font-size: .8rem; padding: .35rem .5rem; min-height: 38px; }
 .rule-row .rule-del { flex: 0 0 auto; }
-.ok-count { color: #4ade80; font-weight: 700; }
+.ok-count { color: var(--green); font-weight: 700; }
 
 /* ---------- people have money on you ---------- */
 .about-me { border-color: rgba(96, 165, 250, .35); }
@@ -2302,7 +2313,7 @@ details.sa-preview[open] > summary { border-bottom: 1px solid var(--line); }
 .am-row:last-child { border-bottom: none; }
 .am-terms { font-size: .85rem; font-weight: 700; color: var(--ink); line-height: 1.4; }
 .am-sides { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .2rem; font-size: .78rem; }
-.am-for { color: #86efac; }
+.am-for { color: var(--green); }
 .am-vs { color: var(--red-bright, #ff6b7a); }
 
 /* Betting on this week is shut. Said plainly rather than by hiding the button —
@@ -2346,7 +2357,7 @@ details.sa-preview[open] > summary { border-bottom: 1px solid var(--line); }
   padding: .5rem .7rem; border-radius: 10px; font-size: .82rem;
   background: rgba(74, 222, 128, .08); border: 1px solid rgba(74, 222, 128, .35);
 }
-.buyout.live b { color: #86efac; }
+.buyout.live b { color: var(--green); }
 
 /* An offer that has run out of time. Muted rather than hidden — you need to see
    it to decide whether to send it again. */
@@ -3479,18 +3490,18 @@ body.warroom-page #doctrine-banner .db-confidence { white-space: normal; overflo
 .rv-verdict.a { border-color: rgba(47, 213, 118, .5); }
 .rv-verdict.b { border-color: rgba(255, 70, 85, .5); }
 .rv-verdict .body { padding: 1.1rem 1rem; }
-.rv-record { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; letter-spacing: .01em; color: #fff; }
-.rv-verdict.a .rv-record { color: #b9f5d3; }
-.rv-verdict.b .rv-record { color: #ffb4bb; }
+.rv-record { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; letter-spacing: .01em; color: var(--navy); }
+.rv-verdict.a .rv-record { color: var(--green); }
+.rv-verdict.b .rv-record { color: var(--red-bright); }
 .rv-streak { margin-top: .3rem; font-size: .9rem; color: var(--gold-bright); font-weight: 700; }
 .rv-pts { margin-top: .45rem; font-size: .78rem; }
 
 .rv-stats { margin-bottom: 1.1rem; }
 
 .rv-playoffs { margin-bottom: 1.1rem; border-color: rgba(245, 196, 69, .4); }
-.rv-po-line { display: flex; gap: .5rem; align-items: baseline; padding: .3rem 0; font-size: .9rem; color: #dfe6f5; line-height: 1.4; }
+.rv-po-line { display: flex; gap: .5rem; align-items: baseline; padding: .3rem 0; font-size: .9rem; color: var(--ink); line-height: 1.4; }
 .rv-po-line + .rv-po-line { border-top: 1px dashed rgba(255, 255, 255, .07); }
-.rv-po-line.final { color: #fff; font-weight: 600; }
+.rv-po-line.final { color: var(--navy); font-weight: 600; }
 .rv-po-badge { flex: 0 0 auto; }
 
 .rv-game { padding: .7rem 0; border-bottom: 1px solid var(--line); }
@@ -3498,19 +3509,19 @@ body.warroom-page #doctrine-banner .db-confidence { white-space: normal; overflo
 .rv-when { font-family: var(--font-display); font-size: .64rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .25rem; }
 .rv-score { display: flex; align-items: center; justify-content: center; gap: .6rem; font-size: 1.02rem; flex-wrap: wrap; }
 .rv-team { color: var(--muted); font-variant-numeric: tabular-nums; }
-.rv-team b { color: #cdd6ea; font-variant-numeric: tabular-nums; }
-.rv-team.won { color: #fff; }
+.rv-team b { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rv-team.won { color: var(--navy); }
 .rv-team.won b { color: var(--gold-bright); }
-.rv-team.lost { opacity: .72; }
+.rv-team.lost { font-weight: 400; }
 .rv-dash { color: var(--muted); }
 .rv-verdict-line { text-align: center; margin-top: .2rem; }
-.rv-by { font-size: .8rem; color: #c6cfe0; font-weight: 600; }
+.rv-by { font-size: .8rem; color: var(--muted); font-weight: 600; }
 .rv-tie { font-size: .8rem; color: var(--muted); font-style: italic; }
 .rv-notes { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; margin-top: .45rem; }
-.rv-note { font-size: .68rem; font-weight: 700; letter-spacing: .02em; padding: .12rem .5rem; border-radius: 999px; border: 1px solid var(--line); color: #c6cfe0; white-space: nowrap; }
-.rv-note.nail { border-color: rgba(255, 70, 85, .5); color: #ffb4bb; }
-.rv-note.close { border-color: rgba(245, 196, 69, .35); color: #ffd873; }
-.rv-note.high { border-color: rgba(47, 213, 118, .45); color: #b9f5d3; }
+.rv-note { font-size: .68rem; font-weight: 700; letter-spacing: .02em; padding: .12rem .5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.rv-note.nail { border-color: rgba(255, 70, 85, .5); color: var(--red-bright); }
+.rv-note.close { border-color: rgba(245, 196, 69, .35); color: var(--gold-bright); }
+.rv-note.high { border-color: rgba(47, 213, 118, .45); color: var(--green); }
 .rv-note.bench { border-color: rgba(255, 255, 255, .12); color: var(--muted); }
 
 /* Rivalry entry points — the matchup card record + "every meeting" link, and the
@@ -3522,7 +3533,7 @@ body.warroom-page #doctrine-banner .db-confidence { white-space: normal; overflo
   display: block; margin-top: .9rem; padding-top: .8rem; border-top: 1px solid var(--line);
   text-align: center; font-weight: 700; font-size: .86rem; color: var(--gold-bright); text-decoration: none;
 }
-.h2h-full-link:hover { color: #fff; }
+.h2h-full-link:hover { color: var(--navy); }
 .h2h-row { cursor: pointer; }
 .h2h-row:hover { background: rgba(255, 255, 255, .04); }
 .h2h-row-cue { text-align: right; opacity: .4; transition: opacity .12s, transform .12s; }
@@ -3576,7 +3587,7 @@ body.is-champ .tabbar { box-shadow: inset 0 2px 0 rgba(245, 196, 69, .5), 0 -8px
 /* "You're playing the champ" — the matchup callout when your opponent holds the
    crown (B). Fun, not loud. */
 .mu-champ-note {
-  margin: .7rem 0 0; text-align: center; font-size: .82rem; color: #f2e2b4;
+  margin: .7rem 0 0; text-align: center; font-size: .82rem; color: var(--ink);
   background: rgba(245, 196, 69, .1); border: 1px solid rgba(245, 196, 69, .4);
   border-radius: 8px; padding: .5rem .7rem;
 }
@@ -3609,7 +3620,7 @@ body.is-champ .tabbar { box-shadow: inset 0 2px 0 rgba(245, 196, 69, .5), 0 -8px
 .trophy-base {
   width: 82px; margin: 0 auto; padding: .38rem; border-radius: 4px;
   background: linear-gradient(#d9a441, #8a5a12); box-shadow: 0 8px 18px rgba(0, 0, 0, .4);
-  font-family: var(--font-display); font-size: .55rem; font-weight: 800; letter-spacing: .1em; color: #3a2600;
+  font-family: var(--font-display); font-size: .55rem; font-weight: 800; letter-spacing: .1em; color: #1c1200;
 }
 @media (prefers-reduced-motion: reduce) { .trophy-shine { animation: none; } }
 .trophy-holder { color: var(--gold-bright); font-weight: 700; margin: .5rem 0 1.5rem; }
@@ -3628,7 +3639,7 @@ body.is-champ .tabbar { box-shadow: inset 0 2px 0 rgba(245, 196, 69, .5), 0 -8px
 .plate-crown { margin-left: .2rem; }
 .plate-aster { color: var(--gold-bright); }
 .plate.current { border-color: rgba(245, 196, 69, .6); background: linear-gradient(90deg, rgba(245, 196, 69, .22), transparent); }
-.plate.current .plate-name { color: #fff; }
+.plate.current .plate-name { color: var(--navy); }
 
 /* ── RIVALRY GAME OF THE WEEK (B) — billed on the matchup screen and the home page.
    Tone drives the palette: grudge is hostile, friendship is warm, german is the
@@ -3809,7 +3820,7 @@ body.is-champ .tabbar { box-shadow: inset 0 2px 0 rgba(245, 196, 69, .5), 0 -8px
 /* graded (post-lock) */
 .pk-opt.win { border-color: rgba(47,213,118,.55); }
 .pk-opt.win .pk-opt-name { color: #0c1a2b; }
-.pk-opt.lose { opacity: .62; }
+.pk-opt.lose { background: var(--panel-soft); }
 .pk-opt.correct { background: rgba(47,213,118,.14); border-color: var(--green); box-shadow: none; }
 .pk-opt.correct .pk-opt-tag { color: var(--green); }
 .pk-opt.wrong { background: rgba(255,70,85,.12); border-color: rgba(255,70,85,.55); }
@@ -3918,12 +3929,12 @@ body.is-champ .tabbar { box-shadow: inset 0 2px 0 rgba(245, 196, 69, .5), 0 -8px
 .dispatch-card-top { display: flex; align-items: center; gap: .5rem; }
 .dispatch-icon { font-size: 1.15rem; }
 .dispatch-title { font-family: var(--font-display); font-weight: 800; font-size: .82rem;
-  letter-spacing: .04em; text-transform: uppercase; color: #fff; flex: 1 1 auto; min-width: 0; }
+  letter-spacing: .04em; text-transform: uppercase; color: var(--navy); flex: 1 1 auto; min-width: 0; }
 .dispatch-dismiss-form { margin: 0; flex: 0 0 auto; }
 .dispatch-x { background: none; border: none; color: var(--muted); cursor: pointer;
   font-size: 1rem; line-height: 1; padding: .3rem .4rem; min-width: 40px; min-height: 40px;
   border-radius: 8px; }
-.dispatch-x:hover { color: #fff; background: rgba(255,255,255,.08); }
+.dispatch-x:hover { color: var(--navy); background: rgba(255,255,255,.08); }
 .dispatch-body { margin: .45rem 0 0; font-size: .92rem; line-height: 1.5; color: var(--ink); }
 
 .dispatch-card.gone { animation: dispatch-out .18s ease-in forwards; }
@@ -3971,7 +3982,7 @@ body.is-champ .tabbar { box-shadow: inset 0 2px 0 rgba(245, 196, 69, .5), 0 -8px
   border-radius: 12px; padding: .55rem .7rem; }
 .tt-post.mine { background: rgba(245,196,69,.08); border-color: rgba(245,196,69,.35); }
 .tt-meta { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .2rem; }
-.tt-who { font-family: var(--font-display); font-weight: 800; font-size: .8rem; color: #fff; }
+.tt-who { font-family: var(--font-display); font-weight: 800; font-size: .8rem; color: var(--navy); }
 .tt-when { font-size: .68rem; }
 .tt-body { font-size: .92rem; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
 .tt-form { display: flex; gap: .5rem; }
@@ -4217,7 +4228,7 @@ a{ color: var(--navy); } a:hover{ color: var(--red); }
 table.roll td.num, .pf, .wh-race-scale, .wh-band-note{ color: var(--ink); }
 .wh-race-scale{ color: var(--muted); }
 /* secondary/muted small caps labels a touch darker so they don't wash out */
-.hero-label, .tb-label, .nav-badge, .page-sub{ color: var(--muted); }
+.hero-label, .tb-label, .page-sub{ color: var(--muted); }
 
 /* ---- THE MARK — one logo, used consistently (masthead here; icon/splash via PNGs) ---- */
 .masthead .eagle{ line-height:0; }
@@ -4669,8 +4680,7 @@ body.warroom-page #tier-cliff-wrap { display: none !important; }
      some carry real information ("2026 season", "straight from Sleeper") —
      but stop it competing with the title it sits beside. */
   .card > h2 .sub {
-    font-size: .68rem;
-    opacity: .72;
+    font-size: .72rem;
     font-weight: 400;
   }
 
@@ -4680,6 +4690,7 @@ body.warroom-page #tier-cliff-wrap { display: none !important; }
 
   /* Tighter body padding buys back the vertical space the gutter costs, so
      pages get calmer WITHOUT getting longer. */
+  :root { --gut: .85rem; }
   .card .body { padding: .85rem; }
 
   /* The page title was the loudest thing on screen: 1.7rem, uppercase, .12em
@@ -4978,15 +4989,6 @@ body::before {
 }
 .ny-main:hover + .ny-cue, .ny-cue:hover { color: var(--navy); }
 
-/* The contact nag keeps its inputs — it is an action, not a notice — but it
-   stops being a sixth visual language. */
-.contact-nag {
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--gold);
-  border-radius: 12px;
-  background: var(--panel);
-}
-
 /* ═══════════════════════════════════════════════════════════════════════════
    THE ALERT BAND — one region, one width, one style (Cory, 2026-12-22)
 
@@ -5026,7 +5028,6 @@ body::before {
    kicker carried none. One step between blocks in the band. */
 .needs-you { margin-bottom: 1.1rem; }
 .dispatch-region { margin-top: 1.1rem; }
-.contact-nag { margin: 1.1rem 0; }
 
 /* ═══════════════════════════════════════════════════════════════════════════
    THE RECEIPTS (Cory, 2026-12-23: "needs to be very obvious to everyone that
@@ -5060,3 +5061,72 @@ body::before {
 .rc-amt  { grid-area: amt; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rc-when { grid-area: when; color: var(--muted); font-size: .76rem;
   display: flex; flex-wrap: wrap; gap: .1rem .5rem; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE HOME PAGE, CALMED (design review, 2026-12-30)
+   Cory: "should not be too busy, easy to use and understand and fun". On a
+   phone this page was 5,318px, 21 type sizes, three stacked navy billboards and
+   boxes inside boxes. One loud thing now — your game — and everything else is a
+   plain card. These rules mostly REMOVE: borders, fills, a second typeface size.
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* ONE TYPE SCALE. Five steps, by job: score · figure · body · small · label.
+   There were 21 sizes here, many a third of a pixel apart. */
+.home-page main { --t-score: 1.9rem; --t-figure: 1.45rem; --t-body: .94rem; --t-small: .82rem; --t-label: .72rem; font-size: var(--t-body); }
+.home-page main :is(.whs-pts) { font-size: var(--t-score); }
+.home-page main :is(.riv-banner-name, .hero-value, .mb-you-amt) { font-size: var(--t-figure); }
+.home-page main :is(.card > h2, .ny-text, .ny-cue, .contact-nag > summary, .whs-team, .mrow, .mrow b, .riv-banner-record,
+  .riv-banner-blurb, .dispatch-title, .dispatch-body, .roast-banner, .hero-label, .wh-race-lead, .ic-head, .body > p.muted,
+  .mb-name, .mb-won, .lh-feed li, table.roll td, .flag) { font-size: var(--t-body); }
+.home-page main :is(.week-hero-state, .week-hero-prev, .week-hero-foot, .week-hero-cue, .week-hero-warn, .card > h2 .sub, .card > h2 .sub a,
+  .card-foot, .weekhub-cta.races, .riv-banner-tag, .riv-banner-note, .riv-banner-link, .riv-banner-record .muted, .fun p.muted, .hero-sub, .wh-race-gap,
+  .mb-you-net, .mb-you-rank, .mb-foot, .mb-zero, .wh-band-note, .st-team, .po-arrow, .ic-how > summary, .reference-block > summary, .btn) { font-size: var(--t-small); }
+.home-page main :is(.week-hero-kicker, .whs-who, .whs-vs, table.roll th, .champ-rings, .champ-crown, .bet-money, .riv-banner-eyebrow,
+  .dispatch-kicker, .dispatch-count, .wh-race-scale, .wh-race-scale span, .po-line, .badge) { font-size: var(--t-label); }
+.home-page main table.roll td.po-line { font-size: var(--t-label); }
+
+/* games: rows in a card, not cards in a card */
+.home-games .matchup { border: 0; border-radius: 0; margin: 0; border-bottom: 1px solid var(--line); padding: .4rem 0; }
+.home-games .matchup:last-child { border-bottom: 0; }
+.home-games .matchup .mrow { border: 0; background: none; padding: .18rem 2.2rem .18rem var(--gut); color: var(--muted); }
+.home-games .matchup .mrow b { font-weight: 600; }
+.home-games .matchup .mrow.winning { color: var(--navy); font-weight: 700; }
+.home-games .matchup .mrow.winning b { font-weight: 800; }
+.home-games a.matchup.clickable:hover { box-shadow: none; background: var(--panel-soft); }
+@media (min-width: 800px) { /* beside a taller standings card: the five games share the height, no hollow */
+  .card:has(> .home-games) { display: flex; flex-direction: column; }
+  .home-games { flex: 1; display: flex; flex-direction: column; }
+  .home-games .matchup { flex: 1; display: flex !important; flex-direction: column; justify-content: center; } }
+/* the way on, at the foot of the card it continues */
+.card-foot, .weekhub-cta.races {
+  display: block; margin: 0; padding: .75rem var(--gut); border: 0; border-top: 1px solid var(--line);
+  border-radius: 0; background: none; box-shadow: none;
+  color: var(--navy); font-size: .82rem; font-weight: 700; text-decoration: none; }
+.card-foot:hover, .weekhub-cta.races:hover { color: var(--red); }
+@media (max-width: 560px) {
+  .st-team { display: none; }
+  .home-page main table.roll :is(td, td b, .flag, .po-odds) { font-size: var(--t-small); } }
+.wh-race { padding-bottom: .85rem; }
+
+/* rivalry beside the dispatches on a desk, stacked on a phone; either one alone takes the row */
+.fun { margin: 1.2rem 0; align-items: start; }
+.fun > :only-child { grid-column: 1 / -1; }
+.fun .riv-banner, .fun .roast-banner, .fun .dispatch-region.card { margin-bottom: 1rem; }
+/* the dispatches share one card; the roast is its own punchline */
+.dispatch-region.card { margin: 0 0 1.2rem; }
+.dispatch-region .dispatch-head { margin: 0; padding: .7rem var(--gut) 0; }
+.dispatch-region .dispatch-card { border: 0; border-radius: 0; margin: 0; padding: .35rem .3rem .75rem var(--gut); animation: none; }
+.dispatch-region .dispatch-card + .dispatch-card { border-top: 1px solid var(--line); }
+.dispatch-region .dispatch-title { text-transform: none; letter-spacing: 0; font-size: .92rem; }
+.dispatch-region .dispatch-body { margin: 0; padding-right: 1rem; font-size: 1rem; }
+
+/* your own money: a line, not a tile wall */
+.hero.yours { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: .6rem; }
+.hero.yours .hero-item { display: grid; grid-template-columns: 1fr auto; align-items: center; text-align: left; padding: .7rem var(--gut); }
+.hero.yours .hero-label { grid-area: 1 / 1; font-size: .92rem; letter-spacing: 0; text-transform: none; color: var(--navy); }
+.hero.yours .hero-sub { grid-area: 2 / 1; font-size: .82rem; color: var(--muted); }
+.hero.yours .hero-value { grid-area: 1 / 2 / 3 / 3; font-size: 1.4rem; }
+.mb-zero { margin: .6rem 0 0; font-size: .82rem; color: var(--muted); }
+
+/* asks that can wait are one line until you want them (the contact one is in contact.css) */
+.ic-how > summary { cursor: pointer; font-size: .82rem; color: var(--muted); }
+.ic-how[open] > summary { margin-bottom: .6rem; }

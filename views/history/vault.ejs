@@ -21,7 +21,7 @@
         <ul class="vault-dispatches">
           <% for (const d of dispatches) { %>
             <li class="vault-dispatch">
-              <span class="vault-d-icon" aria-hidden="true"><%= d.icon || '📌' %></span>
+              <span class="vault-d-icon" aria-hidden="true"><%# icon NAMES since the icon pass; older archived rows still hold an emoji %><% if (ic(d.icon)) { %><%- ic(d.icon) %><% } else { %><%= d.icon || '📌' %><% } %></span>
               <div class="vault-d-text">
                 <div class="vault-d-title"><%= d.title || d.kind || 'Dispatch' %></div>
                 <div class="vault-d-body"><%= d.body %></div>
@@ -56,7 +56,7 @@
     </div>
   <% } %>
 
-  <p style="text-align:center; margin-top:1rem">
+  <p class="btn-row">
     <a class="btn navy" href="/history">← The Chronicle</a>
     <% if (currentYear) { %><a class="btn navy" href="/history/vault/<%= currentYear %>">This season's vault</a><% } %>
   </p>

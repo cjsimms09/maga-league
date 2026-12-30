@@ -77,13 +77,13 @@
     <h2><%- ic('card') %> Weird &amp; Unique <span class="sub">auto-detected absurdities</span></h2>
     <div class="body">
       <% if (R.weird.lastBeatFirst.length) { %>
-        <p style="color:#cdd3e2"><b>Last beat first:</b>
+        <p><b>Last beat first:</b>
         <% for (const x of R.weird.lastBeatFirst) { %>
           <%= x.year %> Wk<%= x.week %> — <b><%= x.winner %></b> (#<%= x.winner_rank %>) over <%= x.loser %> (#<%= x.loser_rank %>).
         <% } %></p>
       <% } %>
       <% if (R.weird.bothUnder80.length) { %>
-        <p style="color:#cdd3e2"><b>Both teams under 80:</b>
+        <p><b>Both teams under 80:</b>
         <% for (const x of R.weird.bothUnder80) { %>
           <%= x.year %> Wk<%= x.week %> — <%= x.a %> <%= fmt(x.pa) %>, <%= x.b %> <%= fmt(x.pb) %>.
         <% } %></p>

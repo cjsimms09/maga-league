@@ -28,16 +28,19 @@
     <% } %>
 
     <%# The board — everyone, ranked by dollars. This is the scoreboard. %>
-    <ol class="mb-list">
-      <% for (const r of mb.rows) { %>
-        <li class="mb-row<%= r.owner_id === meId ? ' me' : '' %><%= r.owner_id === leader.owner_id && r.won > 0 ? ' lead' : '' %>">
-          <span class="mb-rank"><%= r.won > 0 ? r.rank : '—' %></span>
-          <span class="mb-name"><%= r.name %><% if (r.owner_id === leader.owner_id && r.won > 0) { %> 👑<% } %></span>
-          <span class="mb-won"><%= r.won > 0 ? money(r.won) : '—' %></span>
+    <% const _paid = mb.rows.filter(r => r.won > 0), _zero = mb.rows.filter(r => !(r.won > 0)); %>
+    <% if (_paid.length) { %><ol class="mb-list">
+      <% for (const r of _paid) { %>
+        <li class="mb-row<%= r.owner_id === meId ? ' me' : '' %><%= r.owner_id === leader.owner_id ? ' lead' : '' %>">
+          <span class="mb-rank"><%= r.rank %></span>
+          <span class="mb-name"><%= r.name %><% if (r.owner_id === leader.owner_id) { %> 👑<% } %></span>
+          <span class="mb-won"><%= money(r.won) %></span>
           <% if (r.net > 0) { %><span class="mb-chip">+<%= money(r.net) %></span><% } %>
         </li>
       <% } %>
-    </ol>
+    </ol><% } %>
+    <%# A row of dashes per man said one thing ten times. Said once: %>
+    <% if (_paid.length && _zero.length) { %><p class="mb-zero">Still at zero: <%= _zero.map(r => r.name).join(', ') %>.</p><% } %>
 
     <div class="mb-foot muted">
       <% if (mb.weeklyWeeks) { %>
