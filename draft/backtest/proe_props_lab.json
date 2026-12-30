@@ -1,0 +1,412 @@
+{
+ "_territory": "TERRITORY: A \u2014 produced by draft/backtest/proe_props_lab.py",
+ "claim": "K1 / P384: team pass rate over expectation improves weekly WR/TE start/sit over the props arm",
+ "graded": [
+  "P384"
+ ],
+ "synthetic": null,
+ "folds": [
+  2024,
+  2025
+ ],
+ "weeks": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "not_read": {
+  "2023": "P347's blind fold \u2014 neither its props nor its play-by-play",
+  "2026": "reserved as the confirmation fold"
+ },
+ "params": {
+  "kappa_plays": 120.0,
+  "pass_rate": 0.606,
+  "grid": [
+   0.25,
+   0.5,
+   1.0
+  ],
+  "seed": 20261230,
+  "material": 0.005,
+  "n_perm": 2000,
+  "n_boot": 2000,
+  "n_sim": 300
+ },
+ "controls": [
+  {
+   "id": "C1",
+   "what": "k=0 moves nothing, and the fast metric equals the frozen pairwise_accuracy",
+   "ok": true,
+   "max_abs_gap": 4.5e-05
+  },
+  {
+   "id": "C2",
+   "what": "props WR/TE accuracy reproduces the committed artifacts of registers 463/471 (within 0.002)",
+   "ok": true,
+   "got_vs_committed": {
+    "2024": {
+     "WR": [
+      0.7657,
+      0.7652
+     ],
+     "TE": [
+      0.7658,
+      0.7662
+     ]
+    },
+    "2025": {
+     "WR": [
+      0.7985,
+      0.7985
+     ],
+     "TE": [
+      0.7923,
+      0.7923
+     ]
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "what": "pbp dropbacks track the stat store's team pass attempts; re-dealt labels do not",
+   "ok": true,
+   "r": 0.949,
+   "r_redealt": 0.024
+  },
+  {
+   "id": "C4",
+   "what": "proe_hat predicts the next game's PROE in each fold",
+   "ok": true,
+   "r_by_fold": [
+    0.405,
+    0.354
+   ]
+  },
+  {
+   "id": "C5",
+   "what": "known-positive: injected g=8 is called TRUE in >= 95% of draws",
+   "ok": true,
+   "rate": 1.0
+  },
+  {
+   "id": "C6",
+   "what": "known-negative: fresh re-deals are called TRUE in <= 8% of draws and centre on the null",
+   "ok": true,
+   "rate": 0.003,
+   "mean_percentile": 0.493
+  }
+ ],
+ "verdict": "FALSE",
+ "rule": {
+  "k": 0.25,
+  "delta_accuracy": 0.00017076225015856495,
+  "ci95": [
+   -0.00021160212140833773,
+   0.0005209389800900531
+  ],
+  "p_max_stat": 0.4572713643178411,
+  "folds": [
+   0.0005016665532956942,
+   -0.00013245239505095522
+  ],
+  "fires": false
+ },
+ "power_of_the_full_rule_by_injected_g": {
+  "0.5": {
+   "rule_fires": 0.22,
+   "mean_gain_at_k1": 0.00035
+  },
+  "1.0": {
+   "rule_fires": 0.65,
+   "mean_gain_at_k1": 0.00125
+  },
+  "2.0": {
+   "rule_fires": 1.0,
+   "mean_gain_at_k1": 0.00303
+  },
+  "3.0": {
+   "rule_fires": 1.0,
+   "mean_gain_at_k1": 0.00467
+  },
+  "4.0": {
+   "rule_fires": 1.0,
+   "mean_gain_at_k1": 0.00633
+  },
+  "8.0": {
+   "rule_fires": 1.0,
+   "mean_gain_at_k1": 0.01166
+  }
+ },
+ "population": {
+  "player_weeks": {
+   "WR": 3048,
+   "TE": 1631
+  },
+  "decided_pairs": {
+   "WR": 98993,
+   "TE": 23985
+  },
+  "tilt_at_k1": {
+   "sd": 0.0518,
+   "abs_quantiles_50_90_99": [
+    0.0357,
+    0.0851,
+    0.1291
+   ],
+   "points_moved_median_max": [
+    0.128,
+    2.66
+   ]
+  }
+ },
+ "by_k": {
+  "0.25": {
+   "delta_accuracy": 0.00017,
+   "ci95": [
+    -0.00021,
+    0.00052
+   ],
+   "p_shuffle_one_sided": 0.3518,
+   "null_sd": 0.00019,
+   "by_position": {
+    "WR": 0.00019,
+    "TE": 0.0001
+   },
+   "by_fold": {
+    "2024": 0.0005,
+    "2025": -0.00013
+   },
+   "reversed_sign": 8e-05,
+   "pairs_flipped": 773,
+   "of_pairs": 186043,
+   "win_rate_when_flipped": 0.5307,
+   "points_per_flip": 0.516
+  },
+  "0.5": {
+   "delta_accuracy": 2e-05,
+   "ci95": [
+    -0.00043,
+    0.00044
+   ],
+   "p_shuffle_one_sided": 0.5157,
+   "null_sd": 0.00032,
+   "by_position": {
+    "WR": 0.00012,
+    "TE": -0.00035
+   },
+   "by_fold": {
+    "2024": 0.0005,
+    "2025": -0.00041
+   },
+   "reversed_sign": -0.00018,
+   "pairs_flipped": 1570,
+   "of_pairs": 186043,
+   "win_rate_when_flipped": 0.5062,
+   "points_per_flip": 0.223
+  },
+  "1.0": {
+   "delta_accuracy": -0.00069,
+   "ci95": [
+    -0.00153,
+    5e-05
+   ],
+   "p_shuffle_one_sided": 0.6157,
+   "null_sd": 0.00057,
+   "by_position": {
+    "WR": -0.00041,
+    "TE": -0.00186
+   },
+   "by_fold": {
+    "2024": 4e-05,
+    "2025": -0.00136
+   },
+   "reversed_sign": -0.0007,
+   "pairs_flipped": 3299,
+   "of_pairs": 186043,
+   "win_rate_when_flipped": 0.4829,
+   "points_per_flip": -0.2
+  }
+ },
+ "unpriced_fraction": {
+  "_read_as": "0 = the line already carries all of PROE, 1 = it carries none",
+  "props": {
+   "slope": 0.159,
+   "se_team_season": 0.302,
+   "ci95": [
+    -0.433,
+    0.751
+   ],
+   "n": 4679
+  },
+  "champion_blend_v1_pull3": {
+   "slope": 0.24,
+   "se_team_season": 0.303,
+   "ci95": [
+    -0.353,
+    0.833
+   ],
+   "n": 4679
+  },
+  "props_by_position": {
+   "WR": {
+    "slope": 0.454,
+    "se_team_season": 0.33,
+    "ci95": [
+     -0.193,
+     1.101
+    ],
+    "n": 3048
+   },
+   "TE": {
+    "slope": -1.126,
+    "se_team_season": 0.467,
+    "ci95": [
+     -2.041,
+     -0.212
+    ],
+    "n": 1631
+   }
+  },
+  "position_cut_check_ADDED_AFTER_THE_READ": {
+   "WR": {
+    "p_shuffle_two_sided": 0.1558,
+    "null_sd": 0.319,
+    "by_fold": {
+     "2024": [
+      0.935,
+      [
+       0.12,
+       1.749
+      ]
+     ],
+     "2025": [
+      -0.114,
+      [
+       -0.752,
+       0.524
+      ]
+     ]
+    }
+   },
+   "TE": {
+    "p_shuffle_two_sided": 0.029,
+    "null_sd": 0.515,
+    "by_fold": {
+     "2024": [
+      -1.853,
+      [
+       -2.958,
+       -0.749
+      ]
+     ],
+     "2025": [
+      -0.354,
+      [
+       -1.494,
+       0.786
+      ]
+     ]
+    }
+   }
+  },
+  "props_shuffle_p_two_sided": {
+   "p": 0.5988,
+   "null_mean": -0.003,
+   "null_sd": 0.273
+  }
+ },
+ "oracle": {
+  "_what": "HINDSIGHT: tilt by that game's own actual PROE \u2014 a ceiling, never available before kickoff",
+  "by_k": {
+   "0.25": {
+    "delta_accuracy": 0.00294,
+    "ci95": [
+     0.00217,
+     0.00372
+    ],
+    "p_shuffle_one_sided": 0.002
+   },
+   "0.5": {
+    "delta_accuracy": 0.0042,
+    "ci95": [
+     0.00304,
+     0.00535
+    ],
+    "p_shuffle_one_sided": 0.002
+   },
+   "1.0": {
+    "delta_accuracy": 0.00592,
+    "ci95": [
+     0.00392,
+     0.00781
+    ],
+    "p_shuffle_one_sided": 0.002
+   }
+  },
+  "slope": {
+   "slope": 0.814,
+   "se_team_season": 0.116,
+   "ci95": [
+    0.586,
+    1.042
+   ],
+   "n": 4679
+  }
+ },
+ "lineups_all_ten_owners": {
+  "0.25": {
+   "points_per_owner_week": 0.08,
+   "ci95": [
+    -0.048,
+    0.199
+   ],
+   "lineups_changed": 13,
+   "owner_weeks": 320,
+   "null_mean": 0.038,
+   "null_sd": 0.081,
+   "p_shuffle_one_sided": 0.3156
+  },
+  "0.5": {
+   "points_per_owner_week": 0.102,
+   "ci95": [
+    -0.107,
+    0.329
+   ],
+   "lineups_changed": 25,
+   "owner_weeks": 320,
+   "null_mean": 0.027,
+   "null_sd": 0.121,
+   "p_shuffle_one_sided": 0.2658
+  },
+  "1.0": {
+   "points_per_owner_week": 0.105,
+   "ci95": [
+    -0.206,
+    0.399
+   ],
+   "lineups_changed": 49,
+   "owner_weeks": 320,
+   "null_mean": -0.039,
+   "null_sd": 0.181,
+   "p_shuffle_one_sided": 0.2027
+  },
+  "_level": {
+   "props_lineup": 97.09,
+   "hindsight": 110.62,
+   "left_on_bench": 13.54
+  }
+ }
+}
