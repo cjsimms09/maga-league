@@ -82,6 +82,8 @@ def generate(d: dict, today: dt.date) -> dict:
         ("study", generators.study_candidates),
         ("site", generators.site_candidates),
         ("data", generators.data_candidates),
+        ("football", generators.football_candidates),
+        ("fix", lambda: generators.fix_candidates(today)),
         #: PROMOTE RUNS BEFORE META and after the finders, because it reads
         #: what the finders produced on earlier turns. It is the only stream
         #: whose output is a CHANGE; the rest only find.

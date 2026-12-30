@@ -19,7 +19,14 @@ import json
 import pathlib
 import sys
 
-STREAMS = ("study", "site", "data", "promote")
+#: One definition, from the graph module — this file carried its own copy and
+#: it went stale twice (see graph.WATCHED_STREAMS).
+try:
+    from agents.graph import WATCHED_STREAMS as STREAMS
+except ImportError:  # run as a bare script from the repo root
+    import sys as _sys, pathlib as _pl
+    _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1]))
+    from agents.graph import WATCHED_STREAMS as STREAMS
 STORE = pathlib.Path(__file__).resolve().parents[2] / "draft" / "data" / "agent_graph.json"
 
 

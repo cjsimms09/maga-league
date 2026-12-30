@@ -47,11 +47,106 @@ system is five short files.
 |---|---|
 | `draft/agents/policy.py` | model + effort, from the TASK CLASS, never the asker |
 | `draft/agents/graph.py` | nodes, `needs` edges, cycle refusal, validation |
-| `draft/agents/generators.py` | the three streams — they write the prompts |
+| `draft/agents/generators.py` | the six streams — they write the prompts |
 | `draft/agents/loop.py` | one turn: generate, validate, pick within caps |
 | `draft/agents/quiet_streams.py` | which streams stopped producing |
 | `.github/workflows/agent-loop.yml` | the free half, on a timer |
 | `draft/tests/test_agent_loop.py` | 24 controls, including three by name |
+
+## THE FIVE STREAMS — and only one of them ships
+
+Cory, 2026-12-30, twice: *"will this model get better?"* and *"built to
+continually improve and get better by any means."* Those are two different
+questions and they needed two different streams.
+
+| stream | reads | output |
+|---|---|---|
+| `study` | overdue ledger rows whose evidence is on disk; uncovered axes | a finding |
+| `site` | routes with no suite; asks still on Cory | a finding |
+| `data` | registry gaps: dead fallback, no fallback, **a source nothing runs** | a finding |
+| `football` | **FUTURE-PROOF-2027's twelve-claim queue** | a finding |
+| `fix` | **DEFECT-REGISTER rows past their recheck, evidence on disk** | a repair |
+| `promote` | **a row graded TRUE whose change never shipped** | **A CHANGE** |
+| `meta` | a silent stream, a wasteful one, **or a node that stopped for want of a capability** | a new generator or instrument |
+
+**`promote` exists because finding is not improving, and the number says so:
+45 ledger rows are graded TRUE and only 11 record a consequence executed.**
+Thirty-four true findings changed nothing. Three streams that find faster,
+pointed at that pile, just grow it. It is hard-capped at ONE a turn, it takes
+the dear slot ahead of studies, and **it may not ship a Tier 0/1 change** — it
+builds, proves, states the Tier, and files the decision to Cory.
+
+**`football` is the substance** — teams, coaches, usage, schedule — and it was
+already written down as twelve claims with nothing dispatching them. **It
+refuses what WHAT-STUCK records as measured dead:** Cory named pace of play on
+12-30 and pace of play is WHAT-STUCK #8, tested as a draft signal *and* a
+weekly tilt, and lost. K1 survives only because it is pass-rate-over-expectation
+*plus* pace as team context, and its prompt says so, so the agent cannot drift
+back into the dead claim.
+
+## `fix` — THE LIST NOTHING WAS READING
+
+**`DEFECT-REGISTER.md` IS the list of what is broken** — CLAUDE.md calls the GO
+sweep's red list "the agenda" — and the first four streams all read somewhere
+else. Measured 2026-12-30: **412 live rows, 343 past their own recheck date,
+and 171 of those name an artifact that still exists.** The evidence is not the
+obstacle.
+
+`register_recheck_check.js` already fails the build on an overdue row. What it
+cannot do is the work. This stream does the work, oldest first — a row overdue
+by 133 days has outlasted every mechanism built to chase it.
+
+**Its prompt leads with: VERIFY THE PREMISE.** Five of six premises handed to
+one lane on 08-17 were wrong and not one was a measurement error — they were
+sentences nobody had checked against the code. A single false claim appeared in
+three files and cost a graded fold. **If the premise is false, that IS the
+finding**: correct the row and stop. Do not build a fix for a defect that is
+not there.
+
+## AGENTS THAT CREATE AGENTS — the gate is a node that already paid
+
+Cory, 2026-12-30: *"agents that create other agents when needed to solve
+problems."*
+
+`meta` builds a new instrument when a node **that already ran, already spent its
+budget, and closed `refused`** names the specific thing it needed — a store, a
+harness, a fetcher. The node says so itself; nothing here guesses.
+
+**⚠️ It is NOT "spawn a tool-builder whenever something is hard."** That is how
+a football project becomes a framework project. A refusal naming no capability
+spawns nothing, and that is asserted both directions in the suite. The prompt
+also has to check the thing does not already exist under another name — this
+repo has retracted "does not exist" five times for want of a grep, once for a
+13KB file somebody called missing after running `ls` in the wrong directory.
+
+## THE LOOP MEASURES ITS OWN YIELD, OR IT CANNOT IMPROVE
+
+A node ends with an OUTCOME and **what it produced** — a register row, a ledger
+id, a commit. `yield_report` groups that by the SIGNAL that emitted it, because
+the signal is the thing that can be changed.
+
+**⚠️ `nothing` IS A GOOD OUTCOME AND IS NOT COUNTED AS WASTE.** A graded null is
+knowledge — Rule 3e, GRADING-POLICY, and every "we tested it and it LOST" entry
+on WHAT-STUCK. A yield measure that punished nulls would teach every generator
+to emit work that *looks* productive, which is worse than a quiet stream. Only
+`wasted` — the premise was wrong, the file was not there, the claim had already
+shipped — counts against a signal, because that is the generator's fault.
+
+`meta` fires on a stream that is silent **or** one whose waste rate is over 40%
+across 5+ closed nodes. Both bars matter: a rate off two nodes is noise, and
+this repo has a rule about reading numbers inside one SE.
+
+**And a refusal sticks.** A node the agent correctly declined, or whose premise
+was wrong, is never re-emitted — otherwise it returns every morning forever,
+which is the Odds API coming back three times, mechanised. An honest `nothing`
+*may* return, because the evidence underneath it moves.
+
+## ONE DEFINITION OF ANYTHING THAT LISTS THE STREAMS
+
+`graph.WATCHED_STREAMS`. Three separate hand-written tuples existed and adding
+`promote` broke two of them, adding `football` broke a third — correctly, and
+expensively. **A list of streams written by hand in N places goes stale the
+moment stream N+1 exists.**
 
 ## THE SPEND, WHICH IS THE WHOLE TOKEN-CONSCIOUSNESS STORY
 

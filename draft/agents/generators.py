@@ -385,6 +385,272 @@ def data_candidates() -> list[dict]:
     return out[:3]
 
 
+# ── FIX: the register — the repo's own list of what is broken ────────────────
+
+#: A row whose body names one of these can change a value Cory drafts, starts
+#: or is paid on, so it is priced as a `fix` and carries the escalation. Narrow
+#: on purpose: everything else is a `probe`, which is cheaper and is what most
+#: register rows actually need.
+_NUMBER_WORDS = re.compile(
+    r"\bboard\b|\bweight\b|\bprojection\b|\bVORP\b|\bADP\b|\bpayout\b|"
+    r"\bledger\b|\bodds\b|\bkeeper\b|proj_|MEASURED_WEIGHTS", re.I)
+
+
+def fix_candidates(today: dt.date | None = None) -> list[dict]:
+    """Cory, 2026-12-30: *"We need agents that are going to fix these things
+    constantly."*
+
+    ⛔ AND NOTHING IN THE LOOP WAS READING THE LIST. `DEFECT-REGISTER.md` IS the
+    list of what is broken — CLAUDE.md calls the GO sweep's red list "the
+    agenda" — and the first four streams all read somewhere else. Measured
+    2026-12-30: **412 live rows, 343 past their own recheck date, and 171 of
+    those name an artifact that still exists**, i.e. the evidence is not the
+    obstacle.
+
+    The same discipline as the study stream: a row is only emitted if the file
+    it names is actually there. `register_recheck_check.js` already fails the
+    build on an overdue row; what it cannot do is the work.
+    """
+    out: list[dict] = []
+    reg = ROOT / "DEFECT-REGISTER.md"
+    if not reg.exists():
+        return out
+    today = today or dt.date.today()
+
+    LIVE = ("OPEN", "IN HAND", "WAITING")
+    cands = []
+    for line in reg.read_text().split("\n"):
+        s = line.strip()
+        if not re.match(r"^\| \d+ \|", s):
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", s.strip("|"))]
+        if len(cells) < 5:
+            continue
+        rid, body, owner, action = cells[0], cells[1], cells[2], cells[4]
+        if not any(w in " ".join(cells).upper() for w in LIVE):
+            continue
+        #: the recheck date, parsed the way the guard itself parses it
+        m = re.search(r"recheck\b[\s:]*[*_~`]*\s*(?:[a-z]+-)?(?:(\d{4})-)?"
+                      r"(\d{2})-(\d{2})", action, re.I)
+        if not m:
+            continue
+        year = int(m.group(1)) if m.group(1) else 2026
+        try:
+            due = dt.date(year, int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            continue
+        if due >= today:
+            continue
+        #: only rows whose evidence EXISTS — same bar as every other stream
+        paths = re.findall(r"`([A-Za-z0-9_./-]+\.(?:py|js|json|jsonl|yml|md))`", body)
+        found = [q for q in paths if (ROOT / q).exists()]
+        if not found:
+            continue
+        cands.append((rid, body, re.sub(r"[*_`]", "", owner), action,
+                      (today - due).days, found))
+
+    #: OLDEST FIRST. A row overdue by 92 days has outlasted every mechanism
+    #: built to chase it, which is the strongest evidence it needs a person —
+    #: or in this case an agent — rather than another reminder.
+    cands.sort(key=lambda c: -c[4])
+
+    for rid, body, owner, action, days, found in cands[:2]:
+        touches = bool(_NUMBER_WORDS.search(body))
+        out.append({
+            "stream": "fix",
+            "task_class": "fix" if touches else "probe",
+            "escalations": ["touches_a_number"] if touches else None,
+            "title": f"Register {rid} — {days}d past its recheck, evidence on disk",
+            "dedupe_key": f"register:{rid}",
+            "evidence": found + ["DEFECT-REGISTER.md"],
+            "consequence": (
+                f"Row {rid} closes with a terminal word (CLOSED / RESOLVED / "
+                "RULED / WITHDRAWN / SUPERSEDED / RETRACTED) and the sha, or it "
+                "gets a NEW recheck date WITH A REASON. ⚠️ `FIXED`, `BUILT`, "
+                "`GRADED` and `MEASURED` are deliberately NOT terminal — they "
+                "claim the work is done without closing the row, and a fixed "
+                "defect can still owe a test or a follow-up."),
+            "writes": ["DEFECT-REGISTER.md", "draft/", "src/", "views/"],
+            "prompt": (
+                f"{PREAMBLE}\n"
+                f"DEFECT-REGISTER ROW {rid} IS {days} DAYS PAST ITS OWN RECHECK "
+                "DATE and every artifact it names is on disk, so the evidence "
+                "is not what is stopping it.\n\n"
+                f"OWNER AS RECORDED: {owner or '(none)'}\n"
+                f"NEXT ACTION AS RECORDED: {action[:400]}\n\n"
+                "THE ROW ITSELF:\n"
+                f"{body[:1400]}\n\n"
+                "⚠️ VERIFY THE ROW'S PREMISE BEFORE WORKING IT. This is the "
+                "repo's most expensive repeated mistake: five of six premises "
+                "handed to one lane on 08-17 were wrong, and not one was a "
+                "measurement error — they were sentences nobody had checked "
+                "against the code or the filesystem. A single false claim "
+                "appeared in three files and cost a graded fold. **If the "
+                "premise is false, that IS the finding**: say so, correct the "
+                "row, and stop. Do not build the fix for a defect that is not "
+                "there.\n\n"
+                "IF THE PREMISE HOLDS: fix it, prove the fix with a "
+                "known-positive (revert your change and watch the guard fail), "
+                "and close the row with a terminal word and the sha.\n\n"
+                "IF IT CANNOT BE CLOSED TODAY: give it a NEW recheck date with "
+                "the reason, and say what would unblock it. A 'no' is only "
+                "finished with a measurement, an unblock condition, an owner "
+                "and a date.\n\n"
+                "⛔ NO ROUTING. Cory, 2026-10-07: 'Don't route from here on out. "
+                "Fix yourselves.' 'Routed to D' is not an outcome, it is a "
+                "deferral, and register 504 measured what deferral costs — "
+                "twenty-two days waiting on a human who never came, with the "
+                "answer in the CI log the whole time."),
+        })
+    return out
+
+
+# ── FOOTBALL: the substance — teams, coaches, usage, schedule ────────────────
+
+#: Subjects this repo has ALREADY TESTED AND LOST. A football generator that
+#: does not read this list will re-buy a measured negative, which is the most
+#: expensive thing it can do: it costs the budget AND it looks like progress.
+#: Sourced from WHAT-STUCK.md's "DID NOT STICK" section, which is the record.
+MEASURED_DEAD = {
+    "pace": "WHAT-STUCK #8 — pace of play was tested as a draft signal AND as a "
+            "weekly tilt, and lost both times.",
+    "vegas tilt": "WHAT-STUCK #6 — the Vegas game-total tilt adds almost nothing "
+                  "on top of the prior.",
+    "ceiling on everyone": "WHAT-STUCK #7, and Cory ruled the weight to 0.0 on "
+                           "2026-08-20: 'switch it off, its so arbitrary.'",
+    "weather on top of player lines": "WHAT-STUCK #9 — weather and the game total "
+                                      "on top of the player lines was Cory's own "
+                                      "question and it lost.",
+    "one-knob season ceiling": "WHAT-STUCK #10 — turning weekly swings into a "
+                               "season ceiling with one knob.",
+}
+
+
+def football_candidates() -> list[dict]:
+    """Cory, 2026-12-30: *"It should be looking at everything, teams, coaches,
+    pace of play, plays ran, target share, bye weeks. To help me draft a winning
+    team next year."*
+
+    ⛔ IT IS ALREADY WRITTEN DOWN AND NOTHING DISPATCHES IT. `FUTURE-PROOF-2027
+    .md` §2 holds TWELVE football claims — K2 is the coaching/OC change, K1 is
+    pass-rate-over-expectation and team context, K12 is usage against Sleeper,
+    K10 is the late-season schedule. They have sat in a markdown table with no
+    mechanism behind them. This generator is the mechanism.
+
+    ⚠️ AND IT REFUSES TWO THINGS CORY NAMED, ON HIS OWN EVIDENCE. **Pace of play
+    is measured dead here** — WHAT-STUCK #8, tested as a draft signal and as a
+    weekly tilt. So is the Vegas game-total tilt. A node for either would spend
+    opus re-buying a negative this repo already paid for. K1 survives because it
+    is pass-rate-over-expectation *plus* pace as team context, which is a
+    different claim from pace alone — and the node says so, so the agent cannot
+    quietly drift back into the dead one.
+
+    ⚠️ AND IT SKIPS WHAT IS ALREADY GRADED. K4 and K9 were graded on 2026-12-24
+    (P371 TRUE, P372 FALSE) and the queue did not know until today. A generator
+    that cannot see a grade re-runs finished science.
+    """
+    out: list[dict] = []
+    src = ROOT / "FUTURE-PROOF-2027.md"
+    if not src.exists():
+        return out
+
+    for line in src.read_text().split("\n"):
+        s = line.strip()
+        m = re.match(r"^\|\s*(K\d+)\s*\|", s)
+        if not m:
+            continue
+        kid = m.group(1)
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if len(cells) < 3:
+            continue
+        claim, needs_data = cells[1], cells[2]
+        tail = " ".join(cells[3:])
+
+        #: already graded — the queue now carries it, so read it
+        if "GRADED" in tail.upper():
+            continue
+
+        #: already measured dead — refuse, loudly, with the citation
+        dead = next((why for k, why in MEASURED_DEAD.items()
+                     if k in claim.lower()), None)
+        if dead and "over-expectation" not in claim.lower():
+            continue
+
+        #: does the data it names exist? If not, the study BLOCKS on a data node
+        #: and the graph's `needs` edge is what makes that real rather than a
+        #: note. K2 is the live example: team_context_2026.json carries no coach
+        #: or scheme field at all, so "did the OC change" cannot be asked yet.
+        paths = re.findall(r"`([A-Za-z0-9_./-]+\.(?:py|js|json|jsonl))`", needs_data)
+        missing = [q for q in paths if not (ROOT / q).exists()
+                   and not list(ROOT.rglob(pathlib.Path(q).name))]
+
+        caveat = ""
+        if dead:
+            caveat = ("\n\n⚠️ PART OF THIS CLAIM IS ALREADY DEAD AND YOU MUST NOT "
+                      f"DRIFT INTO IT: {dead} This claim survives only as the "
+                      "OTHER half — test that half, and if your design reduces "
+                      "to the dead one, say so and stop rather than re-running "
+                      "it.")
+
+        out.append({
+            "stream": "football", "task_class": "study",
+            "escalations": ["touches_a_number"],
+            "title": f"{kid}: {claim[:62]}",
+            "dedupe_key": f"claim:{kid}",
+            "evidence": ["FUTURE-PROOF-2027.md", "WHAT-STUCK.md",
+                         "GRADING-POLICY.md", "LEARNING-COVERAGE.md"],
+            "consequence": (
+                f"A graded verdict on {kid} written into PREDICTION-LEDGER.md "
+                f"AND back into {kid}'s row in FUTURE-PROOF-2027.md — the queue "
+                "did not know K4 and K9 were graded for six days because "
+                "nothing wrote back. Zero effects are KEPT as knowledge on "
+                "WHAT-STUCK; a dead claim that nobody records gets re-bought."),
+            "writes": ["PREDICTION-LEDGER.md", "FUTURE-PROOF-2027.md",
+                       "WHAT-STUCK.md", "draft/backtest/", "draft/data/"],
+            "prompt": (
+                f"{PREAMBLE}\n"
+                f"FOOTBALL CLAIM {kid}, from FUTURE-PROOF-2027.md §2 — the queue "
+                "Cory asked for on 2026-12-30 when he said the model should be "
+                "'looking at everything, teams, coaches, pace of play, plays "
+                "ran, target share, bye weeks. To help me draft a winning team "
+                "next year.'\n\n"
+                f"THE CLAIM: {claim}\n"
+                f"THE DATA IT NAMES: {needs_data}\n"
+                f"PRIOR / STATUS: {tail[:300] or '(none recorded)'}\n"
+                + caveat +
+                ("\n\n⛔ THE DATA DOES NOT EXIST YET: " + ", ".join(missing) +
+                 ". Do NOT fabricate a proxy and grade on it. Either build the "
+                 "store FIRST with its own controls, or report that the claim is "
+                 "blocked on a named store and stop — a blocked claim honestly "
+                 "reported is worth more than a graded one built on a substitute."
+                 if missing else "") +
+                "\n\n⚠️ READ WHAT-STUCK.md's 'DID NOT STICK' SECTION BEFORE YOU "
+                "DESIGN ANYTHING. Five things have been tested here and lost — "
+                "pace of play (as a draft signal AND a weekly tilt), the Vegas "
+                "game-total tilt, ceiling-on-everyone, weather on top of the "
+                "player lines, and the one-knob season ceiling. If your design "
+                "reduces to one of those, the answer is already measured and you "
+                "are about to re-buy it.\n\n"
+                "GRADE IT TO GRADING-POLICY'S STANDARD: a DECISION against a "
+                "CONSTRUCTED NULL, not outcome persistence. Paired on identical "
+                "cells. State the CI; if it spans zero, say so in the same "
+                "sentence as the point estimate. A known-positive AND a "
+                "known-negative, or the null is a bug report (Rule 3e).\n\n"
+                "2023 is a BLIND FOLD held by P347 — draft/data/blind_folds.json "
+                "refuses it at the harness door. Do not route around that.\n\n"
+                "PREREGISTER the claim in PREDICTION-LEDGER.md BEFORE you read "
+                "the fold, with its LEARNING TARGET, SKILL DESIGN, CONSEQUENCE "
+                f"ROUTE and the artifact it is graded from. Then write the "
+                f"verdict back into {kid}'s row."),
+            #: the id of the data node this blocks on is resolved by the loop,
+            #: which knows what the data stream emitted this turn
+            "_blocked_on_data": missing,
+        })
+    #: ONE a turn. These are opus studies on real football questions; twelve of
+    #: them in a morning is a bill, and the queue is a year's work by design.
+    return out[:1]
+
+
 # ── PROMOTE: the stream that turns a TRUE finding into a shipped change ──────
 
 def promote_candidates() -> list[dict]:
@@ -505,12 +771,67 @@ def meta_candidates(graph_doc: dict, today: dt.date, quiet_days: int = 14) -> li
     emitted NOTHING for `quiet_days`, and only one per stream at a time.
     """
     out = []
+
+    #: ── AGENTS THAT CREATE AGENTS WHEN A PROBLEM NEEDS ONE ──────────────────
+    #: Cory, 2026-12-30: *"agents that create other agents when needed to solve
+    #: problems"*. A node that stopped because the CAPABILITY did not exist —
+    #: no store, no harness, no fetcher — is the only honest trigger for
+    #: building a new one. The node says so itself when it closes `refused` with
+    #: a note naming what was missing; nothing here guesses.
+    #:
+    #: ⚠️ THIS IS NOT "SPAWN A TOOL-BUILDER WHENEVER SOMETHING IS HARD." That is
+    #: how a football project becomes a framework project. The gate is a node
+    #: that ALREADY RAN, already spent its budget, and reported the specific
+    #: thing it needed.
+    for n in graph_doc.get("nodes", []):
+        if n.get("outcome") != "refused":
+            continue
+        note = " ".join(h.get("note", "") for h in (n.get("history") or []))
+        m = re.search(r"needs?(?: a)? (?:new )?(?:capability|tool|store|harness|"
+                      r"fetcher|instrument)[:\s]+([^.;\n]{6,90})", note, re.I)
+        if not m:
+            continue
+        want = m.group(1).strip()
+        out.append({
+            "stream": "meta", "task_class": "probe",
+            "escalations": None,
+            "title": f"{n['id']} stopped for want of: {want[:52]}",
+            "dedupe_key": f"capability:{n['id']}",
+            "evidence": ["draft/agents/generators.py", "AGENT-LOOP.md",
+                         "DEFECT-REGISTER.md"],
+            "consequence": (
+                f"Either the instrument {n['id']} needed, with a known-positive "
+                "proving it works, after which that node is re-opened — or a "
+                "written finding that it is not worth building, which unblocks "
+                "nothing but stops the node being re-attempted forever."),
+            "writes": ["draft/tools/", "draft/backtest/", "draft/tests/"],
+            "prompt": (
+                f"{PREAMBLE}\n"
+                f"WORK NODE {n['id']} RAN, SPENT ITS BUDGET, AND STOPPED because "
+                f"a capability did not exist: **{want}**.\n\n"
+                f"Its own note: {note[:400]}\n\n"
+                "BUILD THE SMALLEST THING THAT UNBLOCKS IT. Not a framework, "
+                "not a general solution — the one instrument that node needed, "
+                "with a known-positive proving it can return a real answer and a "
+                "known-negative proving it can say no (Rule 3e). A probe that "
+                "has never returned a positive has not been tested, only run.\n\n"
+                "⚠️ CHECK IT DOES NOT ALREADY EXIST UNDER ANOTHER NAME FIRST. "
+                "This repo has retracted 'does not exist' five times for want of "
+                "a grep, including a 13KB file somebody called missing because "
+                "they ran `ls` in the wrong directory (Rule 3i). If it exists, "
+                "the finding is the NODE's premise, not the gap — say so.\n\n"
+                "IF IT IS NOT WORTH BUILDING, say that with the reason. An "
+                "honest 'no' with a measurement is a real answer and stops the "
+                "node being re-attempted forever."),
+        })
+
     #: ⚠️ `promote` IS WATCHED TOO, AND IT WAS LEFT OUT ON THE FIRST WIRING.
     #: It is the only stream whose output is a CHANGE rather than a finding, so
     #: a promote stream that goes silent is the project's largest measured
     #: failure quietly resuming — 45 rows graded TRUE, 11 with a consequence
     #: executed. A quiet finder is a slow month; a quiet promoter is the pile.
-    for stream in ("study", "site", "data", "promote"):
+    from . import graph as _g  # one definition, see graph.WATCHED_STREAMS
+    for stream in _g.WATCHED_STREAMS:
         emitted = [n for n in graph_doc.get("nodes", [])
                    if n["stream"] == stream]
         if emitted:

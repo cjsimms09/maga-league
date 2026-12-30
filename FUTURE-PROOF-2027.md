@@ -91,12 +91,12 @@ Priors are stated honestly from what already failed; a FALSE is a result.
 | K1 | Pass-rate-over-expectation + pace (team context) improve weekly WR/TE start/sit over the props arm | nflverse pbp 2021-25, `nflverse_pace.json` | low — P14 open since 08-18 |
 | K2 | Coaching/OC change resets a team's target distribution — prior-year usage should be discounted for those teams | team_context store × 2021-25 usage | medium |
 | K3 | Practice participation (LP/DNP Wed-Fri) predicts a Questionable player's realized points better than the injury tag alone | `practice_participation.json` | medium — store exists (P308) |
-| K4 | Red-zone share is stickier week to week than TD rate — price RZ share, not last week's TDs | `test_red_zone_additive` lineage | medium |
+| K4 | Red-zone share is stickier week to week than TD rate — price RZ share, not last week's TDs | `test_red_zone_additive` lineage | medium **GRADED 2026-12-24 → P371 TRUE.** Red-zone share autocorrelates +0.367 vs TD rate +0.238 (gap +0.129) on the claim's population, 2021-25 nflverse pbp. The mechanism is TD rate COLLAPSING as volume rises — r +0.092 at >=3 touches to **-0.002 at >=15**. Shipped as a PROHIBITION: nothing extrapolates a player's own TD rate. Successor P381 (price TDs off RZ opportunity at the WEEK grain) is open. |
 | K5 | The 2027 keeper rule: keeper value = replacement gap at his 2027 price, not raw points | register 289 grader, all season | high |
 | K6 | Handcuff value in THIS league: the wire supplies RB2s free, so handcuffs are bench dead weight | conditional_value + 2026 waiver log | medium (lesson 3) |
 | K7 | Weather (wind ≥15 mph) moves K/DEF and deep-passing enough to change a start/sit | `game_weather.py` (unwired) × realized | low-medium |
 | K8 | Cory's overrides beat the tool when they cite injury/news and lose when they cite "feel" | Layer 3 reasons × outcomes | unknown — the point |
-| K9 | The room over-pays at positions it drafted early last year (recency) | 150-pick log + drafter histories, P259 | medium |
+| K9 | The room over-pays at positions it drafted early last year (recency) | 150-pick log + drafter histories, P259 | medium **GRADED 2026-12-24 → P372 FALSE.** Room reach at recency-primed positions is **-0.162 rounds** (wrong sign), shuffled owner x position null centred +0.024 sd 0.396, two-sided p 0.652, three controls green. The design could have seen ~±0.78 rounds. LINE RETIRED: timing stays descriptive, no pricing implication. |
 | K10 | Late-season schedule (weeks 15-17) is priced by nobody in this room | playoff-weighting study + 2026 realized | medium |
 | K11 | Rookie WR/TE priors from draft capital + landing spot beat ADP at pricing them | P9 (rewritten), `nflverse_draft_picks` | low — P8 said rookie ceilings differ |
 | K12 | Our own weekly arm, given usage + market, beats Sleeper at 3 of 4 positions | THE 2027 bar, 09-15 first grade | the program's own question |

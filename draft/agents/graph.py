@@ -51,7 +51,16 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STORE = ROOT / "draft" / "data" / "agent_graph.json"
 
-STREAMS = ("study", "site", "data", "promote", "meta")
+STREAMS = ("study", "site", "data", "football", "fix", "promote", "meta")
+
+#: ⚠️ ONE DEFINITION OF "WHICH STREAMS ARE WATCHED", AND IT TOOK THREE BREAKS TO
+#: LEARN THAT. `meta_candidates`, `quiet_streams` and the suite each carried
+#: their own hand-written tuple, so adding `promote` broke two of them and
+#: adding `football` broke a third — every time correctly, and every time
+#: costing a fix. A list of streams written by hand in N places goes stale the
+#: moment stream N+1 exists. `meta` is excluded because a meta node watching
+#: itself is the nesting this system is explicitly built not to do.
+WATCHED_STREAMS = tuple(s for s in STREAMS if s != "meta")
 STATUSES = ("ready", "blocked", "running", "graded", "closed", "refused")
 
 #: Every node inherits these. A fresh agent has no memory of a ruling, and the
@@ -87,6 +96,15 @@ def _blank() -> dict:
             "study": "experimenting new ways for advantages, graded vs a null",
             "site": "improving league site interface",
             "data": "looking for more data that's useful",
+            "fix": "DEFECT-REGISTER rows past their own recheck date whose "
+                   "evidence is on disk. The repo's own list of what is broken "
+                   "— 412 live rows, 343 overdue, 171 with the artifact still "
+                   "there — which no other stream reads.",
+            "football": "the substance Cory asked for on 2026-12-30 — teams, "
+                        "coaches, usage, schedule — dispatched from "
+                        "FUTURE-PROOF-2027's twelve-claim queue, skipping what "
+                        "is graded and REFUSING what WHAT-STUCK records as "
+                        "already measured dead.",
             "promote": "turn a finding that graded TRUE into a SHIPPED change. "
                        "The only stream whose output is a change rather than a "
                        "finding — 45 rows are TRUE and 11 record a consequence "
@@ -208,7 +226,19 @@ def add(d: dict, *, stream: str, task_class: str, title: str, prompt: str,
 
     key = dedupe_key or title
     for n in d["nodes"]:
-        if n.get("dedupe_key") == key and n["status"] not in ("closed", "refused"):
+        if n.get("dedupe_key") != key:
+            continue
+        #: still open — obviously do not emit it twice
+        if n["status"] not in ("closed", "refused"):
+            return n, "duplicate"
+        #: ⚠️ AND A REFUSAL STICKS. A node the agent correctly declined — out of
+        #: scope, a standing ruling, a Tier decision it may not take — would
+        #: otherwise be re-emitted every single morning forever, which is the
+        #: Odds API coming back three times, mechanised. A `wasted` premise
+        #: sticks too: the question did not exist yesterday and will not exist
+        #: today. `nothing` and `found` and `shipped` are allowed to return,
+        #: because the evidence underneath them moves.
+        if n["status"] == "refused" or n.get("outcome") in ("refused", "wasted"):
             return n, "duplicate"
 
     res = policy.resolve(task_class, escalations)
@@ -235,6 +265,108 @@ def add(d: dict, *, stream: str, task_class: str, title: str, prompt: str,
     }
     d["nodes"].append(node)
     return node, "added"
+
+
+#: ── HOW A NODE ENDS, AND WHY THE VOCABULARY IS THIS ─────────────────────────
+#:
+#: Cory, 2026-12-30: *"We need to make sure it's built to continually improve
+#: and get better by any means."*
+#:
+#: A loop that cannot measure its own yield cannot improve — it can only run.
+#: Until a node records what it PRODUCED, no generator is ever known to be
+#: emitting waste, and the project's own oldest defect (45 rows graded TRUE, 11
+#: with a consequence executed) is reproduced one level up.
+#:
+#: ⚠️ THE CRITICAL DISTINCTION, AND GETTING IT WRONG WOULD BREAK THE SCIENCE:
+#: `nothing` IS A GOOD OUTCOME. A graded null is knowledge — this repo's whole
+#: standard rests on it (Rule 3e, GRADING-POLICY, and every "we tested it and it
+#: LOST" entry on WHAT-STUCK). A yield measure that punishes nulls would push
+#: every generator toward work that looks productive, which is the one failure
+#: mode worse than a quiet stream.
+#:
+#: What is NOT acceptable is `wasted`: the node's premise was wrong, so the
+#: agent spent the budget discovering that the question did not exist. That is
+#: the generator's fault and it is what yield has to measure.
+OUTCOMES = {
+    "shipped": "a change landed, or a Tier decision was filed for Cory with its "
+               "proof. The only outcome that moves the model.",
+    "found":   "a real finding recorded (a register row, a ledger grade) that "
+               "something else can now act on.",
+    "nothing": "ran honestly and the answer was no. A GOOD outcome — a graded "
+               "null is knowledge, and a loop that treats it as failure will "
+               "learn to manufacture positives.",
+    "wasted":  "the premise was wrong: the file was not there, the claim had "
+               "already shipped, the question did not exist. THE GENERATOR'S "
+               "FAULT, and the only outcome yield counts against a signal.",
+    "refused": "the agent correctly declined — out of scope, a standing ruling, "
+               "or it needed a Tier decision it may not take.",
+}
+
+
+def close(d: dict, node_id: str, outcome: str, produced: str,
+          note: str = "", today: str = "") -> dict:
+    """End a node with a verdict and WHAT IT PRODUCED.
+
+    `produced` must name something checkable — a register row, a ledger id, a
+    commit, a path. "did some analysis" is not a product, and a loop that
+    accepts it cannot tell work from motion.
+    """
+    if outcome not in OUTCOMES:
+        raise ValueError(f"unknown outcome {outcome!r}. Known: {sorted(OUTCOMES)}")
+    node = next((n for n in d["nodes"] if n["id"] == node_id), None)
+    if node is None:
+        raise KeyError(f"no node {node_id}")
+    if outcome in ("nothing", "wasted", "refused") and not note:
+        raise ValueError(
+            f"{outcome!r} needs a note saying why — an unexplained null is "
+            "indistinguishable from a broken probe (Rule 3e)")
+    node["status"] = "refused" if outcome == "refused" else "closed"
+    node["outcome"] = outcome
+    node["produced"] = produced
+    node.setdefault("history", []).append(
+        {"date": today, "outcome": outcome, "produced": produced, "note": note})
+    return node
+
+
+def yield_report(d: dict) -> dict:
+    """Per SIGNAL, what its nodes actually produced.
+
+    Keyed by `created_by` — the generator function — because that is the thing
+    that can be changed. A signal whose nodes keep coming back `wasted` is
+    reading something that is not there.
+    """
+    per: dict[str, dict] = {}
+    for n in d["nodes"]:
+        if not n.get("outcome"):
+            continue
+        row = per.setdefault(n["created_by"], {k: 0 for k in OUTCOMES})
+        row[n["outcome"]] += 1
+    for sig, row in per.items():
+        closed = sum(row.values())
+        row["closed"] = closed
+        #: value = it shipped or it found something actionable. A null is NOT
+        #: counted against the signal; a wasted premise is.
+        row["useful"] = row["shipped"] + row["found"]
+        row["waste_rate"] = round(row["wasted"] / closed, 3) if closed else None
+        row["useful_rate"] = round(row["useful"] / closed, 3) if closed else None
+    return per
+
+
+#: A signal is reviewed once it has this many closed nodes AND more than this
+#: share of them were wasted premises. Both bars matter: a rate off two nodes is
+#: noise, and this repo has a rule about exactly that (never read adjacent
+#: numbers inside one SE as a finding).
+YIELD_MIN_CLOSED = 5
+YIELD_MAX_WASTE = 0.4
+
+
+def low_yield_signals(d: dict) -> list[dict]:
+    """Signals producing wasted premises often enough to be worth re-reading."""
+    out = []
+    for sig, row in yield_report(d).items():
+        if row["closed"] >= YIELD_MIN_CLOSED and row["waste_rate"] > YIELD_MAX_WASTE:
+            out.append({"signal": sig, **row})
+    return sorted(out, key=lambda r: -r["waste_rate"])
 
 
 def ready(d: dict) -> list[dict]:

@@ -26,6 +26,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import pathlib
+import re
 import sys
 
 import pytest
@@ -129,7 +130,7 @@ def test_META_DOES_NOT_FIRE_WHILE_A_STREAM_IS_PRODUCING():
     #: data and broke the day `promote` was added — correctly: a fixture that
     #: names the streams by hand goes stale the moment one is added, so it is
     #: derived from the generator's own list now.
-    watched = ("study", "site", "data", "promote")
+    watched = graph.WATCHED_STREAMS   # one definition, never hand-listed
     doc = graph._blank()
     doc["nodes"] = [{"id": f"X{i}", "stream": s} for i, s in enumerate(watched)]
     assert generators.meta_candidates(doc, dt.date(2026, 12, 30)) == [], (
@@ -379,3 +380,204 @@ def test_meta_watches_the_promote_stream_too():
              for c in generators.meta_candidates(doc, dt.date(2026, 12, 30))}
     assert "promote" in fired, (
         "meta did not notice that the promote stream has no nodes")
+
+
+# ── outcomes and yield: the loop measuring its own work ──────────────────────
+
+def test_A_NULL_IS_NOT_COUNTED_AS_WASTE():
+    """The distinction the whole yield measure rests on.
+
+    A graded null is knowledge — Rule 3e, GRADING-POLICY, and every "we tested
+    it and it LOST" entry on WHAT-STUCK. A yield measure that punished nulls
+    would teach every generator to emit work that looks productive, which is
+    worse than a quiet stream. Only a WASTED premise counts against a signal.
+    """
+    gd = graph._blank()
+    for i in range(4):
+        _node(gd, title=f"n{i}", dedupe_key=f"n{i}", created_by="sig")
+    ids = [n["id"] for n in gd["nodes"]]
+    graph.close(gd, ids[0], "nothing", "no effect, CI [-0.1, 0.1]", note="honest null")
+    graph.close(gd, ids[1], "nothing", "no effect", note="honest null")
+    graph.close(gd, ids[2], "found", "DEFECT-REGISTER row (synthetic fixture)")
+    graph.close(gd, ids[3], "shipped", "commit abc123")
+    row = graph.yield_report(gd)["sig"]
+    assert row["waste_rate"] == 0.0, (
+        "honest nulls were counted as waste — a generator would learn to "
+        "manufacture positives")
+    assert row["useful"] == 2
+
+
+def test_a_wasted_premise_IS_counted_against_the_signal():
+    gd = graph._blank()
+    for i in range(5):
+        _node(gd, title=f"w{i}", dedupe_key=f"w{i}", created_by="badsig")
+    for n in gd["nodes"]:
+        graph.close(gd, n["id"], "wasted", "n/a", note="the file was not there")
+    assert graph.yield_report(gd)["badsig"]["waste_rate"] == 1.0
+    low = graph.low_yield_signals(gd)
+    assert [r["signal"] for r in low] == ["badsig"]
+
+
+def test_low_yield_needs_enough_closed_nodes_to_be_a_finding():
+    """This repo's own rule: never read a rate off two observations."""
+    gd = graph._blank()
+    for i in range(2):
+        _node(gd, title=f"t{i}", dedupe_key=f"t{i}", created_by="thin")
+    for n in gd["nodes"]:
+        graph.close(gd, n["id"], "wasted", "n/a", note="why")
+    assert graph.low_yield_signals(gd) == [], (
+        "a 100% waste rate off two nodes was reported as a finding")
+
+
+def test_an_unexplained_null_is_refused():
+    """An unexplained null is indistinguishable from a broken probe."""
+    gd = graph._blank()
+    n, _ = _node(gd, title="x", dedupe_key="x")
+    with pytest.raises(ValueError):
+        graph.close(gd, n["id"], "nothing", "n/a")          # no note
+    with pytest.raises(ValueError):
+        graph.close(gd, n["id"], "invented_outcome", "p", note="w")
+
+
+def test_A_REFUSED_NODE_DOES_NOT_COME_BACK_FOREVER():
+    """The Odds API returned three times. A node the agent correctly declined
+    must not be re-emitted every morning."""
+    gd = graph._blank()
+    n, how = _node(gd, title="declined", dedupe_key="dk")
+    assert how == "added"
+    graph.close(gd, n["id"], "refused", "n/a", note="standing ruling")
+    _n2, how2 = _node(gd, title="declined", dedupe_key="dk")
+    assert how2 == "duplicate", "a refused node was re-emitted"
+    #: and a wasted premise sticks too — the question did not exist yesterday
+    gd2 = graph._blank()
+    m, _ = _node(gd2, title="ghost", dedupe_key="gk")
+    graph.close(gd2, m["id"], "wasted", "n/a", note="premise was false")
+    assert _node(gd2, title="ghost", dedupe_key="gk")[1] == "duplicate"
+    #: KNOWN NEGATIVE — an honest null MAY return, because its evidence moves
+    gd3 = graph._blank()
+    k, _ = _node(gd3, title="again", dedupe_key="ak")
+    graph.close(gd3, k["id"], "nothing", "no effect", note="honest null")
+    assert _node(gd3, title="again", dedupe_key="ak")[1] == "added", (
+        "an honest null can never be re-asked, so the loop can never "
+        "re-measure anything as the data grows")
+
+
+# ── the football stream: the substance, minus what is already dead ───────────
+
+def test_FOOTBALL_REFUSES_WHAT_IS_ALREADY_MEASURED_DEAD():
+    """Cory named pace of play. Pace of play is WHAT-STUCK #8 — tested as a
+    draft signal AND a weekly tilt, and lost. Queueing it would spend opus
+    re-buying a negative this repo already paid for.
+    """
+    assert "pace" in generators.MEASURED_DEAD
+    titles = " ".join(c["title"].lower() for c in generators.football_candidates())
+    #: K1 is pass-rate-over-expectation PLUS pace as team context — a different
+    #: claim from pace alone — and it is the only way 'pace' may appear.
+    if "pace" in titles:
+        assert "over-expectation" in titles, (
+            "a bare pace claim was queued; WHAT-STUCK #8 already measured it dead")
+
+
+def test_football_skips_a_claim_the_queue_records_as_graded():
+    """K4 and K9 graded on 2026-12-24 and the queue did not know for six days.
+    A generator that cannot see a grade re-runs finished science."""
+    ids = {c["dedupe_key"] for c in generators.football_candidates()}
+    assert "claim:K4" not in ids, "K4 is graded TRUE (P371) and was re-queued"
+    assert "claim:K9" not in ids, "K9 is graded FALSE (P372) and was re-queued"
+
+
+def test_a_football_node_tells_its_agent_to_read_what_already_lost():
+    for c in generators.football_candidates():
+        assert "DID NOT STICK" in c["prompt"]
+        assert "blind_folds" in c["prompt"] or "BLIND FOLD" in c["prompt"]
+        assert "CONSTRUCTED NULL" in c["prompt"].upper()
+        #: and it must write the verdict BACK to the queue, or the next
+        #: generation re-queues it
+        assert "FUTURE-PROOF-2027.md" in c["consequence"]
+
+
+def test_football_is_capped_and_priced_as_a_study():
+    got = generators.football_candidates()
+    assert len(got) <= 1, "twelve opus studies in one morning is a bill"
+    for c in got:
+        assert c["task_class"] == "study"
+        assert policy.resolve(c["task_class"], c["escalations"])["model"] == "opus"
+
+
+# ── the fix stream: the register, which nothing else reads ───────────────────
+
+def test_THE_FIX_SIGNAL_CAN_ACTUALLY_FIRE():
+    """412 live register rows, 343 overdue, 171 naming an artifact that exists.
+    A zero here means the signal cannot see the repo's own list of what is
+    broken."""
+    got = generators.fix_candidates(dt.date(2026, 12, 30))
+    assert got, (
+        "the fix stream emits nothing while DEFECT-REGISTER carries overdue "
+        "rows whose evidence is on disk — check the recheck-date parse against "
+        "register_recheck_check.js's own pattern before accepting this zero")
+
+
+def test_a_fix_node_only_fires_on_a_row_whose_evidence_exists():
+    for c in generators.fix_candidates(dt.date(2026, 12, 30)):
+        missing = [p for p in c["evidence"] if not (ROOT / p).exists()]
+        assert not missing, f"{c['title']}: cites {missing}"
+
+
+def test_a_fix_node_is_told_to_verify_the_premise_first():
+    """Five of six premises handed to one lane were wrong and none was a
+    measurement error. A false premise IS the finding."""
+    for c in generators.fix_candidates(dt.date(2026, 12, 30)):
+        p = c["prompt"]
+        assert "VERIFY THE ROW'S PREMISE" in p
+        assert "If the premise is false" in p or "premise is false" in p
+        assert "NO ROUTING" in p, "an agent could defer this to another lane"
+        #: and it must know which words actually close a row
+        assert "not terminal" in c["consequence"].lower()
+
+
+def test_fix_prices_a_number_touching_row_higher_than_a_hygiene_row():
+    """The register holds both; pricing them the same wastes opus on hygiene."""
+    r_num = policy.resolve("fix", ["touches_a_number"])
+    r_hyg = policy.resolve("probe", None)
+    assert r_num["tier"] > r_hyg["tier"]
+    assert r_num["model"] == "opus" and r_hyg["model"] == "sonnet"
+
+
+def test_fix_is_capped_and_takes_the_oldest_first():
+    got = generators.fix_candidates(dt.date(2026, 12, 30))
+    assert len(got) <= 2
+    days = [int(re.search(r"(\d+)d past", c["title"]).group(1)) for c in got]
+    assert days == sorted(days, reverse=True), (
+        "the fix stream is not taking the oldest row first — a row overdue by "
+        "133 days has outlasted every mechanism built to chase it")
+
+
+# ── agents that create agents, when a node says what it needed ───────────────
+
+def test_META_BUILDS_A_CAPABILITY_ONLY_WHEN_A_NODE_ASKED_FOR_ONE():
+    """Cory: "agents that create other agents when needed to solve problems."
+
+    The gate is a node that ALREADY RAN, spent its budget and named the missing
+    thing — not "this looks hard". Otherwise a football project becomes a
+    framework project.
+    """
+    doc = graph._blank()
+    doc["nodes"] = [{"id": f"X{i}", "stream": s, "created_by": "t"}
+                    for i, s in enumerate(graph.WATCHED_STREAMS)]
+    base = len(generators.meta_candidates(doc, dt.date(2026, 12, 30)))
+    assert base == 0, "meta fired with every stream producing"
+
+    #: KNOWN POSITIVE — a node that stopped and said what it needed
+    doc["nodes"].append({
+        "id": "D99", "stream": "data", "created_by": "t", "outcome": "refused",
+        "history": [{"note": "needs a store: per-team weekly coaching changes"}]})
+    fired = generators.meta_candidates(doc, dt.date(2026, 12, 30))
+    assert len(fired) == 1, f"meta did not build the asked-for capability: {fired}"
+    assert "coaching" in fired[0]["title"]
+    assert "smallest thing" in fired[0]["prompt"].lower()
+
+    #: KNOWN NEGATIVE — a refusal that names nothing must NOT spawn a builder
+    doc["nodes"][-1]["history"] = [{"note": "out of scope for this node"}]
+    assert generators.meta_candidates(doc, dt.date(2026, 12, 30)) == [], (
+        "meta spawned a tool-builder off a refusal that named no capability — "
+        "that is how a football project becomes a framework project")

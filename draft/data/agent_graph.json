@@ -5,6 +5,8 @@
   "study": "experimenting new ways for advantages, graded vs a null",
   "site": "improving league site interface",
   "data": "looking for more data that's useful",
+  "fix": "DEFECT-REGISTER rows past their own recheck date whose evidence is on disk. The repo's own list of what is broken \u2014 412 live rows, 343 overdue, 171 with the artifact still there \u2014 which no other stream reads.",
+  "football": "the substance Cory asked for on 2026-12-30 \u2014 teams, coaches, usage, schedule \u2014 dispatched from FUTURE-PROOF-2027's twelve-claim queue, skipping what is graded and REFUSING what WHAT-STUCK records as already measured dead.",
   "promote": "turn a finding that graded TRUE into a SHIPPED change. The only stream whose output is a change rather than a finding \u2014 45 rows are TRUE and 11 record a consequence executed, so without this the other three just grow the pile.",
   "meta": "write a NEW generator when a stream stops producing \u2014 the rarest node on purpose"
  },
@@ -17,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 12,
+ "next_id": 15,
  "nodes": [
   {
    "id": "S1",
@@ -329,7 +331,111 @@
    "history": []
   },
   {
-   "id": "P11",
+   "id": "F11",
+   "stream": "football",
+   "task_class": "study",
+   "title": "K1: Pass-rate-over-expectation + pace (team context) improve weekl",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nFOOTBALL CLAIM K1, from FUTURE-PROOF-2027.md \u00a72 \u2014 the queue Cory asked for on 2026-12-30 when he said the model should be 'looking at everything, teams, coaches, pace of play, plays ran, target share, bye weeks. To help me draft a winning team next year.'\n\nTHE CLAIM: Pass-rate-over-expectation + pace (team context) improve weekly WR/TE start/sit over the props arm\nTHE DATA IT NAMES: nflverse pbp 2021-25, `nflverse_pace.json`\nPRIOR / STATUS: low \u2014 P14 open since 08-18\n\n\n\u26a0\ufe0f PART OF THIS CLAIM IS ALREADY DEAD AND YOU MUST NOT DRIFT INTO IT: WHAT-STUCK #8 \u2014 pace of play was tested as a draft signal AND as a weekly tilt, and lost both times. This claim survives only as the OTHER half \u2014 test that half, and if your design reduces to the dead one, say so and stop rather than re-running it.\n\n\u26a0\ufe0f READ WHAT-STUCK.md's 'DID NOT STICK' SECTION BEFORE YOU DESIGN ANYTHING. Five things have been tested here and lost \u2014 pace of play (as a draft signal AND a weekly tilt), the Vegas game-total tilt, ceiling-on-everyone, weather on top of the player lines, and the one-knob season ceiling. If your design reduces to one of those, the answer is already measured and you are about to re-buy it.\n\nGRADE IT TO GRADING-POLICY'S STANDARD: a DECISION against a CONSTRUCTED NULL, not outcome persistence. Paired on identical cells. State the CI; if it spans zero, say so in the same sentence as the point estimate. A known-positive AND a known-negative, or the null is a bug report (Rule 3e).\n\n2023 is a BLIND FOLD held by P347 \u2014 draft/data/blind_folds.json refuses it at the harness door. Do not route around that.\n\nPREREGISTER the claim in PREDICTION-LEDGER.md BEFORE you read the fold, with its LEARNING TARGET, SKILL DESIGN, CONSEQUENCE ROUTE and the artifact it is graded from. Then write the verdict back into K1's row.",
+   "evidence": [
+    "FUTURE-PROOF-2027.md",
+    "WHAT-STUCK.md",
+    "GRADING-POLICY.md",
+    "LEARNING-COVERAGE.md"
+   ],
+   "consequence": "A graded verdict on K1 written into PREDICTION-LEDGER.md AND back into K1's row in FUTURE-PROOF-2027.md \u2014 the queue did not know K4 and K9 were graded for six days because nothing wrote back. Zero effects are KEPT as knowledge on WHAT-STUCK; a dead claim that nobody records gets re-bought.",
+   "needs": [],
+   "writes": [
+    "PREDICTION-LEDGER.md",
+    "FUTURE-PROOF-2027.md",
+    "WHAT-STUCK.md",
+    "draft/backtest/",
+    "draft/data/"
+   ],
+   "created_by": "football_candidates",
+   "dedupe_key": "claim:K1",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
+   },
+   "history": []
+  },
+  {
+   "id": "F12",
+   "stream": "fix",
+   "task_class": "fix",
+   "title": "Register 28 \u2014 133d past its recheck, evidence on disk",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDEFECT-REGISTER ROW 28 IS 133 DAYS PAST ITS OWN RECHECK DATE and every artifact it names is on disk, so the evidence is not what is stopping it.\n\nOWNER AS RECORDED: A\nNEXT ACTION AS RECORDED: Decide whether the 152 are excluded from dispersion-dependent surfaces or the difference is surfaced. **unblocked by the row-8b ruling, owner A, recheck 08-19.** **\u2705 RE-MEASURED 2026-08-18 ON THE 05:33 BOARD, AND THE SCOPE IS WIDER THAN THIS ROW SAYS \u2014 extending 8b/28 rather than filing a new row.** **(1) The counts moved.** `proj_ceiling_source`: **268 `measured-2023-25-p90-x-player-cv` \u00b7 267 `me\n\nTHE ROW ITSELF:\n\ud83d\udfe0 **`proj_sd` HAS TWO CONSTRUCTIONS TOO \u2014 530 `measured-2023-25-error`, 152 `position_variance`.** Same shape as the ceiling defect (row 8b) in a different field, and `proj_sd` feeds survival odds, `adp_sd` consumers and every confidence interval on the board. **\ud83d\udcd0 ANSWERED AHEAD OF THE 08-19 RECHECK \u2014 THERE ARE THREE CONSTRUCTIONS, NOT TWO, AND THE THIRD IS ONE ABSENT CONFIG KEY (relay, 08-18).** This row frames `proj_sd` as measured-vs-`position_variance`. **The per-player version already exists, preregistered, and is switched off:** `projections.py:454` gates it on `cfg.get(\"player_spread_in_sd\")` and emits the stamp `measured-band-x-player-spread` when it fires. **That key is ABSENT from `draft/config/league_config.json` \u2014 not `false`, absent. Nobody turned it off; it was never turned on**, and the board carries **0** players with that stamp. **AND THAT IS THE HALF OF THE 08-17 DISPERSION FIX THAT DID NOT SHIP.** `capture_registry.py:219` names four fields as *\"`proj_mean` x a per-band constant\u2026 exactly zero player-specific information\"* \u2014 `proj_ceiling`, `proj_floor`, `proj_sd`, `weekly_sd`. **`use_measured_ceiling` and `player_volatility_in_tails` are both `true` and the board carries the `-x-player-cv` stamps to prove they landed. `player_spread_in_sd` is the one that did not.** **MEASURED CONSEQUENCE, using the same within-cell cv this project used for E2 and 4v:** of th\n\n\u26a0\ufe0f VERIFY THE ROW'S PREMISE BEFORE WORKING IT. This is the repo's most expensive repeated mistake: five of six premises handed to one lane on 08-17 were wrong, and not one was a measurement error \u2014 they were sentences nobody had checked against the code or the filesystem. A single false claim appeared in three files and cost a graded fold. **If the premise is false, that IS the finding**: say so, correct the row, and stop. Do not build the fix for a defect that is not there.\n\nIF THE PREMISE HOLDS: fix it, prove the fix with a known-positive (revert your change and watch the guard fail), and close the row with a terminal word and the sha.\n\nIF IT CANNOT BE CLOSED TODAY: give it a NEW recheck date with the reason, and say what would unblock it. A 'no' is only finished with a measurement, an unblock condition, an owner and a date.\n\n\u26d4 NO ROUTING. Cory, 2026-10-07: 'Don't route from here on out. Fix yourselves.' 'Routed to D' is not an outcome, it is a deferral, and register 504 measured what deferral costs \u2014 twenty-two days waiting on a human who never came, with the answer in the CI log the whole time.",
+   "evidence": [
+    "draft/config/league_config.json",
+    "draft/tests/dispersion_flags_shipped.test.js",
+    "DEFECT-REGISTER.md"
+   ],
+   "consequence": "Row 28 closes with a terminal word (CLOSED / RESOLVED / RULED / WITHDRAWN / SUPERSEDED / RETRACTED) and the sha, or it gets a NEW recheck date WITH A REASON. \u26a0\ufe0f `FIXED`, `BUILT`, `GRADED` and `MEASURED` are deliberately NOT terminal \u2014 they claim the work is done without closing the row, and a fixed defect can still owe a test or a follow-up.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md",
+    "draft/",
+    "src/",
+    "views/"
+   ],
+   "created_by": "fix_candidates",
+   "dedupe_key": "register:28",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
+   },
+   "history": []
+  },
+  {
+   "id": "F13",
+   "stream": "fix",
+   "task_class": "fix",
+   "title": "Register 45 \u2014 133d past its recheck, evidence on disk",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDEFECT-REGISTER ROW 45 IS 133 DAYS PAST ITS OWN RECHECK DATE and every artifact it names is on disk, so the evidence is not what is stopping it.\n\nOWNER AS RECORDED: A\nNEXT ACTION AS RECORDED: **ASK: confirm nothing Cory sees on draft night reads the freeze** \u2014 if the answer is \"nothing\", this closes as a documentation note; if anything does, it is draft-critical with four days left. **REC: re-freeze after the final board build**, which `test_freeze_not_stale.py`'s own dated draft-day action already calls for and which fixes both problems at once. **DEFAULT: I do not touch the freeze \u2014 \n\nTHE ROW ITSELF:\n*(renumbered from 38 at merge \u2014 id taken)* \ud83d\udd34 **THE PRE-DRAFT FREEZE CARRIES A REVERTED POLICY \u2014 it still applies the opportunity adjuster Cory switched OFF on 08-17.** Measured 08-18 on committed artifacts: the **live board** (`public/draft_data.json`, built 08-17T16:35Z) carries `opportunity_adj` of exactly `-0.0` for **all 693** players \u2014 the fingerprint of `opportunity_cap: 0.0` \u2014 while `opportunity_z` is still nonzero for 377, so the ruling is verifiably in force. **`draft/data/pre_draft_freeze_2026.json` (08-14) carries nonzero `opportunity_adj` for 375 of 682, and `proj_mean != proj_baseline` for 374 rows.** Gibbs 299.9\u2192344.9, Bijan 292.9\u2192336.8, Nacua 259.0\u2192297.9. **So the freeze is not merely stale in the way `test_freeze_not_stale.py` already flags (14 missing fields) \u2014 it encodes a projection policy Cory has since reversed**, and the 08-16 grade behind that reversal measured the layer as WORSE on level in 18 of 18 cells. Anything reading the freeze reads the pre-ruling board.\n\n\u26a0\ufe0f VERIFY THE ROW'S PREMISE BEFORE WORKING IT. This is the repo's most expensive repeated mistake: five of six premises handed to one lane on 08-17 were wrong, and not one was a measurement error \u2014 they were sentences nobody had checked against the code or the filesystem. A single false claim appeared in three files and cost a graded fold. **If the premise is false, that IS the finding**: say so, correct the row, and stop. Do not build the fix for a defect that is not there.\n\nIF THE PREMISE HOLDS: fix it, prove the fix with a known-positive (revert your change and watch the guard fail), and close the row with a terminal word and the sha.\n\nIF IT CANNOT BE CLOSED TODAY: give it a NEW recheck date with the reason, and say what would unblock it. A 'no' is only finished with a measurement, an unblock condition, an owner and a date.\n\n\u26d4 NO ROUTING. Cory, 2026-10-07: 'Don't route from here on out. Fix yourselves.' 'Routed to D' is not an outcome, it is a deferral, and register 504 measured what deferral costs \u2014 twenty-two days waiting on a human who never came, with the answer in the CI log the whole time.",
+   "evidence": [
+    "public/draft_data.json",
+    "draft/data/pre_draft_freeze_2026.json",
+    "DEFECT-REGISTER.md"
+   ],
+   "consequence": "Row 45 closes with a terminal word (CLOSED / RESOLVED / RULED / WITHDRAWN / SUPERSEDED / RETRACTED) and the sha, or it gets a NEW recheck date WITH A REASON. \u26a0\ufe0f `FIXED`, `BUILT`, `GRADED` and `MEASURED` are deliberately NOT terminal \u2014 they claim the work is done without closing the row, and a fixed defect can still owe a test or a follow-up.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md",
+    "draft/",
+    "src/",
+    "views/"
+   ],
+   "created_by": "fix_candidates",
+   "dedupe_key": "register:45",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
+   },
+   "history": []
+  },
+  {
+   "id": "P14",
    "stream": "promote",
    "task_class": "fix",
    "title": "P317 graded TRUE and nothing shipped \u2014 build the change it names",
