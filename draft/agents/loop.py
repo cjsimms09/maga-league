@@ -169,10 +169,34 @@ def session_call(n: dict, standing: list[str]) -> dict:
             + "\nBRANCH: work on claude/agent-" + n["id"].lower()
             + " and push there. Do not push to main except the mailbox files "
               "(DEFECT-REGISTER.md, PREDICTION-LEDGER.md, CORY-ASKS.md).\n"
-            + "\nWHEN YOU FINISH, the last thing you write is a DEFECT-REGISTER "
-              "row (via `node draft/tools/file_register_row.js`) naming what "
-              "you found and what you changed. A node that ends without one is "
-              "indistinguishable from a node that never ran."),
+            + "\nWHEN YOU FINISH, TWO THINGS, IN THIS ORDER:\n"
+              "  1. File a DEFECT-REGISTER row (`node "
+              "draft/tools/file_register_row.js`) naming what you found and "
+              "what you changed. A node that ends without one is "
+              "indistinguishable from a node that never ran.\n"
+              "  2. CLOSE YOUR OWN NODE, or the loop cannot improve. Run:\n"
+              "       python3 -c \"import sys;sys.path.insert(0,'draft');"
+              "from agents import graph;d=graph.load();"
+              f"graph.close(d,'{n['id']}','<outcome>','<what you produced>',"
+              "note='<why>',today='<YYYY-MM-DD>');graph.save(d)\"\n"
+              "     and commit draft/data/agent_graph.json.\n"
+              "     OUTCOMES: `shipped` (a change landed or a Tier decision was "
+              "filed with its proof) · `found` (a real finding something else "
+              "can act on) · `nothing` (ran honestly, the answer was no — A "
+              "GOOD OUTCOME, a graded null is knowledge) · `wasted` (the "
+              "premise was wrong, the file was not there, it had already "
+              "shipped) · `refused` (out of scope, a standing ruling, or it "
+              "needed a Tier decision you may not take).\n"
+              "     ⚠️ BE HONEST ABOUT `wasted`. It is the only outcome counted "
+              "against the generator that emitted you, and that is the whole "
+              "mechanism by which this loop stops producing work nobody "
+              "needed. Marking a wrong premise `found` to look productive "
+              "breaks the one measurement that makes the system improve.\n"
+              "     ⚠️ IF YOU STOPPED FOR WANT OF A CAPABILITY — no store, no "
+              "harness, no fetcher — close `refused` with a note that says "
+              "`needs a store: <the thing>` in those words. That exact phrasing "
+              "is what makes the loop build it for you; a vague note builds "
+              "nothing."),
     }
 
 

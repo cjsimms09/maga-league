@@ -606,3 +606,29 @@ def test_META_BUILDS_A_CAPABILITY_ONLY_WHEN_A_NODE_ASKED_FOR_ONE():
     assert generators.meta_candidates(doc, dt.date(2026, 12, 30)) == [], (
         "meta spawned a tool-builder off a refusal that named no capability — "
         "that is how a football project becomes a framework project")
+
+
+def test_A_DISPATCHED_NODE_IS_TOLD_TO_CLOSE_ITSELF():
+    """The loop cannot improve on work it never hears back about.
+
+    The first dispatch (2026-12-30) ran four nodes that all produced real
+    findings — register 573/574/575/576 — and every one stayed `running`,
+    because nothing told the agent to close it. The yield measure had no input
+    at all until a human closed them by hand, which is the thing this whole
+    system exists not to need.
+    """
+    gd = _graph_with(cheap=1, dear=0)
+    n = loop.pick(gd)[0][0]
+    p = loop.session_call(n, graph.STANDING)["prompt"]
+    assert "CLOSE YOUR OWN NODE" in p
+    assert "graph.close" in p
+    assert f"'{n['id']}'" in p, "the node's own id is not in its close command"
+    #: every outcome word must be offered, or an agent picks the nearest one
+    for word in graph.OUTCOMES:
+        assert f"`{word}`" in p, f"outcome {word} not explained to the agent"
+    #: and the honesty pressure on `wasted`, which is the measured one
+    assert "BE HONEST ABOUT `wasted`" in p
+    #: and the exact phrasing meta needs to build a capability
+    assert "needs a store:" in p, (
+        "the agent is not told the phrasing that triggers capability-building, "
+        "so a node blocked on a missing store asks for nothing")

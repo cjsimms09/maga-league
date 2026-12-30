@@ -226,7 +226,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "asks:waiting-sweep",
-   "status": "running",
+   "status": "closed",
    "model": "haiku",
    "effort": "medium",
    "policy": {
@@ -242,8 +242,16 @@
      "session_id": "session_0191xKdRMcwMhsqeVuX3v8KS",
      "model": "haiku",
      "effort": "medium"
+    },
+    {
+     "date": "2026-12-30",
+     "outcome": "found",
+     "produced": "register 573",
+     "note": "triaged the Cory-owned asks; 7 open rows in the WAITING table, classified ruling vs measurement"
     }
-   ]
+   ],
+   "outcome": "found",
+   "produced": "register 573"
   },
   {
    "id": "D8",
@@ -265,7 +273,7 @@
    ],
    "created_by": "data_candidates",
    "dedupe_key": "source:season_projections:deadfb",
-   "status": "running",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -281,8 +289,16 @@
      "session_id": "session_0191xKdMRykmGDj3t4ua1q6b",
      "model": "sonnet",
      "effort": "medium"
+    },
+    {
+     "date": "2026-12-30",
+     "outcome": "found",
+     "produced": "register 575",
+     "note": "CORRECTED THE PREMISE: the fallback is NOT dead \u2014 a row count cannot tell a season total from a rest-of-season one"
     }
-   ]
+   ],
+   "outcome": "found",
+   "produced": "register 575"
   },
   {
    "id": "D9",
@@ -335,7 +351,7 @@
    ],
    "created_by": "data_candidates",
    "dedupe_key": "source:schedule_kickoffs:unwired",
-   "status": "running",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -351,8 +367,16 @@
      "session_id": "session_0191xKdNrKWaKMtbjqegiCZa",
      "model": "sonnet",
      "effort": "medium"
+    },
+    {
+     "date": "2026-12-30",
+     "outcome": "found",
+     "produced": "register 574",
+     "note": "LIVE DEFECT: committed 2026 schedule has week-17 Saturday games stored as Sunday, and nothing would have said so"
     }
-   ]
+   ],
+   "outcome": "found",
+   "produced": "register 574"
   },
   {
    "id": "F11",
@@ -377,7 +401,7 @@
    ],
    "created_by": "football_candidates",
    "dedupe_key": "claim:K1",
-   "status": "running",
+   "status": "closed",
    "model": "opus",
    "effort": "xhigh",
    "policy": {
@@ -395,8 +419,16 @@
      "session_id": "session_0191xKdQwFE8z6nuktADyuCV",
      "model": "opus",
      "effort": "xhigh"
+    },
+    {
+     "date": "2026-12-30",
+     "outcome": "shipped",
+     "produced": "register 576 + P384 + WHAT-STUCK #16 + MEASURED_DEAD entry",
+     "note": "K1 graded FALSE; consequence route executed \u2014 PROE added to the loop's own dead list so it cannot be re-bought"
     }
-   ]
+   ],
+   "outcome": "shipped",
+   "produced": "register 576 + P384 + WHAT-STUCK #16 + MEASURED_DEAD entry"
   },
   {
    "id": "F12",
