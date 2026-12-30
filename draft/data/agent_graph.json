@@ -19,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 27,
+ "next_id": 29,
  "nodes": [
   {
    "id": "S1",
@@ -865,6 +865,65 @@
    ],
    "outcome": "shipped",
    "produced": "draft/audit/DESIGN-REVIEW-2026-12-30.md + home overhaul, site-wide contrast and margin fix, register 582 (branch claude/agent-s26)"
+  },
+  {
+   "id": "S27",
+   "stream": "site",
+   "task_class": "triage",
+   "title": "7 ask(s) wait on Cory \u2014 find the ones that only need a measurement",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\n7 row(s) in CORY-ASKS.md's WAITING ON CORY section carry no terminal marker \u2014 A25, A26, A18, A17, A12, A14, A15. Nobody but Cory can move them. That is correct for a preference and WRONG for a fact.\n\n\u26a0\ufe0f CHECK EACH ROW IS GENUINELY OPEN BEFORE YOU WRITE ANYTHING. The last node to do this job asked Cory to create an API key for a service he had CLOSED four months earlier with \"Fantasy nerds cost money\" \u2014 it read a closed row as open and nearly re-opened a purchase decision against a standing ruling (register 580). If a row is already ruled, say so and mark it; that is a real answer.\n\nFOR EACH ONE, decide which it is: does answering require a RULING (his taste, his money, his risk) or a MEASUREMENT (a number nobody has taken)? Say which, per row, with the sentence from the row that decides it.\n\nWhere it is a measurement, write the measurement down as a task someone could run tomorrow \u2014 the evidence it needs and the bar that would settle it \u2014 and note it in the row. Do NOT answer the ruling ones; do not guess his preference.\n\nThis is a triage node. Read, classify, write the rows. Do not start any of the measurements.",
+   "evidence": [
+    "CORY-ASKS.md"
+   ],
+   "consequence": "For each ask whose answer depends on a number nobody has measured, emit the measurement as its own node and say so in the row. An ask waiting on Cory for a fact is not waiting on Cory.",
+   "needs": [],
+   "writes": [
+    "CORY-ASKS.md"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "cory-asks-triage",
+   "status": "ready",
+   "model": "haiku",
+   "effort": "medium",
+   "policy": {
+    "tier": 1,
+    "base_tier": 1,
+    "escalations_applied": [],
+    "why": "classification against a stated rule. Cheap, but a misfiled row is invisible rather than wrong \u2014 medium effort, not low."
+   },
+   "history": []
+  },
+  {
+   "id": "R28",
+   "stream": "review",
+   "task_class": "study",
+   "title": "Re-check S26's central claim \u2014 nobody has",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nRE-CHECK WORK NODE S26. ANOTHER AGENT DID THIS WORK, REPORTED IT, AND CLOSED ITS OWN NODE. Nobody has verified it.\n\nWHAT IT CLAIMED: Whole-site design review \u2014 never done\nWHAT IT SAYS IT PRODUCED: draft/audit/DESIGN-REVIEW-2026-12-30.md + home overhaul, site-wide contrast and margin fix, register 582 (branch claude/agent-s26)\nITS OWN NOTE:  Home page overhauled and 604 invisible pieces of text on 14 member pages made readable, measured before and after. One Tier decision filed, not shipped: posture advice on the member playoff-odds tile. Premise note: not the first look at the site, two August design passes exist.\n\n\u26a0\ufe0f YOU ARE NOT HERE TO AGREE. This repo has NINE confident wrong probes from a single evening on record \u2014 not one crashed, every one printed clean plausible output, and every one was headed for a register row. A missing `year` argument that exempted every row and printed OK. A name collision that reported a known defect absent. `ctx.starters` where the code reads `ctx.league.starters`. Three were caught only by running the probe against a case whose answer was already known, and ONE was caught by luck.\n\nDO THIS:\n1. Find the ONE number or claim the finding rests on. If you cannot name it in a sentence, that is the finding: a report with no central claim cannot be right or wrong.\n2. Re-derive it YOURSELF, by a different route if one exists. Do not re-run their script and report that it agrees with itself.\n3. Check the PREMISE, not just the arithmetic. Five of six premises handed to one lane were wrong and not one was a measurement error \u2014 they were sentences nobody had checked against the code or the filesystem.\n4. Look at the DISTRIBUTION behind any single value (Rule 3i). An extreme, a count or an absence quoted without its population is the most common wrong finding here.\n\nTHEN, ONE OF TWO THINGS:\n  \u00b7 CONFIRMED \u2014 say what you independently got, AND what would have changed your mind. 'I agree' without that is applause.\n  \u00b7 OVERTURNED \u2014 say what is wrong, then run:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();graph.correct(d,'S26','wasted','review','<why>',today='<YYYY-MM-DD>');graph.save(d)\"\n    and commit the graph. THAT is what penalises the generator that produced it; a review that cannot change the record changes nothing.\n\n\u26a0\ufe0f AND IF YOU FIND NOTHING, SAY WHAT YOU CHECKED. A review that reports 'looks fine' is indistinguishable from one that did not look, which is Rule 3e pointed at you.\n\nEITHER WAY, MARK THE ORIGINAL AS REVIEWED so the next turn moves down the queue instead of re-checking this one:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();[n.__setitem__('reviewed',True) for n in d['nodes'] if n['id']=='S26'];graph.save(d)\"",
+   "evidence": [
+    "draft/tests/shots-member.js",
+    "ACCESS-RULE.md",
+    "LEARNING-CONSTITUTION.md"
+   ],
+   "consequence": "Either S26's claim CONFIRMED with the independent number you got, or OVERTURNED \u2014 in which case run `graph.correct` to set its outcome to `wasted` with your reason, which is what penalises the generator that emitted it. A review that cannot change the record is commentary.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md",
+    "draft/data/agent_graph.json"
+   ],
+   "created_by": "review_candidates",
+   "dedupe_key": "review:S26",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
+   },
+   "history": []
   }
  ]
 }
