@@ -80,9 +80,9 @@ builds, proves, states the Tier, and files the decision to Cory.
 already written down as twelve claims with nothing dispatching them. **It
 refuses what WHAT-STUCK records as measured dead:** Cory named pace of play on
 12-30 and pace of play is WHAT-STUCK #8, tested as a draft signal *and* a
-weekly tilt, and lost. K1 survives only because it is pass-rate-over-expectation
-*plus* pace as team context, and its prompt says so, so the agent cannot drift
-back into the dead claim.
+weekly tilt, and lost. K1 was let through once for its other half, pass rate
+over expectation; that was graded FALSE on 12-30 (P384, WHAT-STUCK #16), so it
+is on the dead list too and the exception that carried it is gone.
 
 ## `fix` — THE LIST NOTHING WAS READING
 

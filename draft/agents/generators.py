@@ -511,6 +511,10 @@ def fix_candidates(today: dt.date | None = None) -> list[dict]:
 #: does not read this list will re-buy a measured negative, which is the most
 #: expensive thing it can do: it costs the budget AND it looks like progress.
 #: Sourced from WHAT-STUCK.md's "DID NOT STICK" section, which is the record.
+_PROE_DEAD = ("WHAT-STUCK #16 — a team's pass rate over expectation, on top of the "
+              "player lines at WR and TE, was worth +0.0002 start/sit accuracy "
+              "with a CI spanning zero (P384). P380's usage-share forecast is a "
+              "different question and stays open.")
 MEASURED_DEAD = {
     "pace": "WHAT-STUCK #8 — pace of play was tested as a draft signal AND as a "
             "weekly tilt, and lost both times.",
@@ -523,7 +527,21 @@ MEASURED_DEAD = {
                                       "question and it lost.",
     "one-knob season ceiling": "WHAT-STUCK #10 — turning weekly swings into a "
                                "season ceiling with one knob.",
+    "pass rate over expect": _PROE_DEAD,
+    "proe": _PROE_DEAD,
 }
+
+
+def measured_dead(claim: str) -> str | None:
+    """The citation that already killed this claim, or None. Hyphens and case are
+    ignored on both sides, so `Pass-rate-over-expected` meets `pass rate over
+    expect`. It matches NAMES: a paraphrase that uses none of them gets through,
+    and the prompt's did-not-stick list is what is left to catch it.
+    """
+    def norm(s: str) -> str:
+        return re.sub(r"[-\s]+", " ", s.lower())
+    return next((why for k, why in MEASURED_DEAD.items()
+                 if norm(k) in norm(claim)), None)
 
 
 def football_candidates() -> list[dict]:
@@ -540,10 +558,10 @@ def football_candidates() -> list[dict]:
     ⚠️ AND IT REFUSES TWO THINGS CORY NAMED, ON HIS OWN EVIDENCE. **Pace of play
     is measured dead here** — WHAT-STUCK #8, tested as a draft signal and as a
     weekly tilt. So is the Vegas game-total tilt. A node for either would spend
-    opus re-buying a negative this repo already paid for. K1 survives because it
-    is pass-rate-over-expectation *plus* pace as team context, which is a
-    different claim from pace alone — and the node says so, so the agent cannot
-    quietly drift back into the dead one.
+    opus re-buying a negative this repo already paid for. K1 was
+    let through once for its other half, pass rate over expectation; that half
+    was graded FALSE on 2026-12-30 (P384, WHAT-STUCK #16), so the exception that
+    carried it is gone and both halves are refused.
 
     ⚠️ AND IT SKIPS WHAT IS ALREADY GRADED. K4 and K9 were graded on 2026-12-24
     (P371 TRUE, P372 FALSE) and the queue did not know until today. A generator
@@ -571,9 +589,7 @@ def football_candidates() -> list[dict]:
             continue
 
         #: already measured dead — refuse, loudly, with the citation
-        dead = next((why for k, why in MEASURED_DEAD.items()
-                     if k in claim.lower()), None)
-        if dead and "over-expectation" not in claim.lower():
+        if measured_dead(claim):
             continue
 
         #: does the data it names exist? If not, the study BLOCKS on a data node
@@ -583,14 +599,6 @@ def football_candidates() -> list[dict]:
         paths = re.findall(r"`([A-Za-z0-9_./-]+\.(?:py|js|json|jsonl))`", needs_data)
         missing = [q for q in paths if not (ROOT / q).exists()
                    and not list(ROOT.rglob(pathlib.Path(q).name))]
-
-        caveat = ""
-        if dead:
-            caveat = ("\n\n⚠️ PART OF THIS CLAIM IS ALREADY DEAD AND YOU MUST NOT "
-                      f"DRIFT INTO IT: {dead} This claim survives only as the "
-                      "OTHER half — test that half, and if your design reduces "
-                      "to the dead one, say so and stop rather than re-running "
-                      "it.")
 
         out.append({
             "stream": "football", "task_class": "study",
@@ -617,18 +625,19 @@ def football_candidates() -> list[dict]:
                 f"THE CLAIM: {claim}\n"
                 f"THE DATA IT NAMES: {needs_data}\n"
                 f"PRIOR / STATUS: {tail[:300] or '(none recorded)'}\n"
-                + caveat +
-                ("\n\n⛔ THE DATA DOES NOT EXIST YET: " + ", ".join(missing) +
+                + ("\n\n⛔ THE DATA DOES NOT EXIST YET: " + ", ".join(missing) +
                  ". Do NOT fabricate a proxy and grade on it. Either build the "
                  "store FIRST with its own controls, or report that the claim is "
                  "blocked on a named store and stop — a blocked claim honestly "
                  "reported is worth more than a graded one built on a substitute."
                  if missing else "") +
                 "\n\n⚠️ READ WHAT-STUCK.md's 'DID NOT STICK' SECTION BEFORE YOU "
-                "DESIGN ANYTHING. Five things have been tested here and lost — "
+                "DESIGN ANYTHING. Six things have been tested here and lost — "
                 "pace of play (as a draft signal AND a weekly tilt), the Vegas "
                 "game-total tilt, ceiling-on-everyone, weather on top of the "
-                "player lines, and the one-knob season ceiling. If your design "
+                "player lines, the one-knob season ceiling, and how much more a "
+                "team passes than expected (on top of the player lines at WR "
+                "and TE). If your design "
                 "reduces to one of those, the answer is already measured and you "
                 "are about to re-buy it.\n\n"
                 "GRADE IT TO GRADING-POLICY'S STANDARD: a DECISION against a "
