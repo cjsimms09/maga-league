@@ -54,3 +54,38 @@ draft-day triage (`A-DRAFT-DAY-DECISIONS.md`) made permanent.
 *Filed 2026-08-31 by the relay. The protocol amendment lives in
 `OPERATING-MODEL.md` Rule 3b; the routing of each answer is the relay's job
 within a day.*
+
+## D15 — the publish path ships 75 rows its own prune would remove (register 593, A, 2026-12-30)
+
+**ASK.** May the activity prune be re-run at the END of the step-24 post-processing
+chain in `draft-data.yml`, so the board that ships is the board the prune approved?
+
+**EVIDENCE.** The board published tonight for the first time in 103 days
+(run 52852748710, `built_at 2026-12-30T22:39:15Z`). Step 19 gates the FRESH board;
+step 24 then runs twelve tools that rewrite projections, ranks and VORP; step 25
+commits. `board_activity.dormant` re-run over the SHIPPED artifact flags **75 rows,
+all kickers** — rows the filter exists to remove. A kicker is spared by carrying a
+source projection, never by position; the 75 carry zero provider fields and the
+unpriced ADP sentinel 950, while all 36 survivors carry real CBS/ESPN numbers.
+`dormant` is idempotent to a fixed point, so the prune simply ran before the chain
+changed the fields it judges. Nothing in the publish path notices; only CI does,
+where it has been a permanently-red Python suite nobody could act on.
+
+**WHY IT IS NOT MINE TO SHIP.** It changes the shipped board 806 → 731 rows and it
+is a KICKER change, and Cory ruled kickers on 2026-09-02 (a K is REQUIRED, taken
+dead last). The fix leaves **36 kickers**, which satisfies that ruling with room —
+but it alters a number and the contents of a decision surface, so
+`LEARNING-CONSTITUTION.md` gives it a tier.
+
+**RECOMMENDATION.** Re-run the prune at the end of the step-24 chain. It restores an
+invariant the repo already asserts (`test_prune_wired` demands exactly this) rather
+than introducing a policy.
+
+**DO NOT** reorder the gate — tried 2026-08-20, refused the next build with 18
+blocking failures. **DO NOT** add a blanket K/DEF exemption to `board_activity` —
+`test_a_PROJECTION_IS_WHAT_SPARES_A_KICKER_not_his_position` names that as its
+mutation; it made Gostkowski, Tucker and Dan Bailey permanently invisible.
+
+**DEFAULT if no ruling by 2027-01-07.** Ship the prune re-run as REPORT-ONLY first —
+print what it would drop on every nightly, change nothing — so the size of the
+effect is on the record before any row leaves the board.
