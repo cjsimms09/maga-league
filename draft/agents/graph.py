@@ -409,6 +409,12 @@ def dispatch(d: dict, node_id: str, session_id: str, *, now: str | None = None) 
         "date": (now or _now())[:10], "at": now or _now(),
         "event": "dispatched", "session_id": session_id,
         "attempt": node["attempts"],
+        #: ⚠️ budget.spend() reads the model off the HISTORY ENTRY, not off the
+        #: node, so omitting it here made the two nodes dispatched through
+        #: Actions report `None: 2` in the spend breakdown — the loop could not
+        #: say what it had spent its money on, which is the one question that
+        #: report exists to answer.
+        "model": node.get("model"), "effort": node.get("effort"),
     })
     return node
 

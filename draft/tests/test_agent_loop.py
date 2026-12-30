@@ -1361,3 +1361,74 @@ def test_dispatch_stamps_a_time_because_a_date_cannot_measure_stuck():
     graph.dispatch(gd, n["id"], "session_x", now="2026-12-30T19:00:00+00:00")
     assert n["status"] == "running" and n["attempts"] == 1
     assert n["history"][-1]["at"] == "2026-12-30T19:00:00+00:00"
+
+
+# ── review must not eat the turn, and spend must know what it bought ─────────
+
+def test_REVIEW_CANNOT_TAKE_MORE_THAN_HALF_THE_CHEAP_SLOTS():
+    """⛔ `review_candidates` emits at most ONE node per run, so GENERATION was
+    capped and EXECUTION was not. Three findings closed on 2026-12-30 and the
+    next turn's table came back R21 / R30 / R31 / F12 -- three of four slots
+    re-checking old work, one doing new work.
+
+    Review earns its place: R19 overturned S7 on the first run, which is the
+    only reason that generator's waste rate is honest. But a loop that spends
+    three quarters of its day auditing itself has stopped looking for edge, and
+    reviews beget reviews, so the ratio does not self-correct.
+    """
+    #: ⚠️ THE FIRST VERSION OF THIS TEST ASSERTED A MESSAGE THAT CORRECTLY DID
+    #: NOT APPEAR. It mixed reviews with data nodes, and graph.ready() returned
+    #: the data first, so only one review was taken anyway and the cap never
+    #: bound -- the held reviews were genuine turn-cap holds. The cap has to be
+    #: tested where it actually binds, which means reviews must be the only
+    #: thing competing.
+    gd = graph._blank()
+    for i in range(5):
+        _node(gd, stream="review", task_class="probe", title=f"review {i}",
+              dedupe_key=f"review:X{i}")
+    chosen, held = loop.pick(gd)
+    cap = max(1, loop.MAX_PER_TURN // 2)
+    assert len(chosen) == cap, (
+        f"{len(chosen)} reviews ran with nothing else ready; the cap is {cap}")
+    assert any("review cap" in h for h in held), (
+        "a held review must say WHY it was held, not look like a turn-cap hold")
+
+    #: and with other work ready, the non-review work is what fills the rest
+    gd2 = graph._blank()
+    for i in range(5):
+        _node(gd2, stream="review", task_class="probe", title=f"review {i}",
+              dedupe_key=f"review:Z{i}")
+    for i in range(3):
+        _node(gd2, stream="data", task_class="probe", title=f"data {i}",
+              dedupe_key=f"data:{i}")
+    chosen2, _ = loop.pick(gd2)
+    reviews2 = [n for n in chosen2 if n["stream"] == "review"]
+    assert len(chosen2) == loop.MAX_PER_TURN
+    assert len(reviews2) <= cap, (
+        f"review took {len(reviews2)} of {len(chosen2)} slots")
+    assert len(chosen2) - len(reviews2) >= 2, (
+        "real work was crowded out of its own turn")
+
+
+def test_at_least_one_review_still_runs_when_only_reviews_are_ready():
+    """The cap is `max(1, ...)` on purpose: a backlog of reviews and nothing
+    else must still make progress rather than deadlock."""
+    gd = graph._blank()
+    for i in range(4):
+        _node(gd, stream="review", task_class="probe", title=f"review {i}",
+              dedupe_key=f"review:Y{i}")
+    chosen, _ = loop.pick(gd)
+    assert len(chosen) >= 1 and all(n["stream"] == "review" for n in chosen)
+
+
+def test_dispatch_records_the_model_because_spend_reads_it_off_the_history():
+    """⚠️ budget.spend() reads the model off the HISTORY ENTRY, not off the
+    node. Omitting it made the two nodes dispatched through Actions report
+    `None: 2` in the spend breakdown -- the loop could not say what it had spent
+    its money on, which is the one question that report exists to answer."""
+    gd = graph._blank()
+    n = _node(gd, task_class="study")[0]
+    assert n.get("model"), "policy should have resolved a model at add() time"
+    graph.dispatch(gd, n["id"], "session_x", now="2026-12-30T19:00:00+00:00")
+    h = n["history"][-1]
+    assert h["model"] == n["model"] and h["effort"] == n["effort"]

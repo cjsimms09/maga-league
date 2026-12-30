@@ -19,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 32,
+ "next_id": 33,
  "nodes": [
   {
    "id": "S1",
@@ -1063,6 +1063,36 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:S27",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
+   },
+   "history": []
+  },
+  {
+   "id": "R32",
+   "stream": "review",
+   "task_class": "probe",
+   "title": "Re-check D29's central claim \u2014 nobody has",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nRE-CHECK WORK NODE D29. ANOTHER AGENT DID THIS WORK, REPORTED IT, AND CLOSED ITS OWN NODE. Nobody has verified it.\n\nWHAT IT CLAIMED: weather: the source works and NOTHING RUNS IT \u2014 source is 'open-meteo v\nWHAT IT SAYS IT PRODUCED: register 586; weather decision in draft/data/source_registry.json\nITS OWN NOTE:  As coded, game_weather.py cannot forecast wind for an upcoming game. No control shipped: execution needed approval. Closed by hand-editing the graph; not committed or pushed from the session.\n\n\u26a0\ufe0f YOU ARE NOT HERE TO AGREE. This repo has NINE confident wrong probes from a single evening on record \u2014 not one crashed, every one printed clean plausible output, and every one was headed for a register row. A missing `year` argument that exempted every row and printed OK. A name collision that reported a known defect absent. `ctx.starters` where the code reads `ctx.league.starters`. Three were caught only by running the probe against a case whose answer was already known, and ONE was caught by luck.\n\nDO THIS:\n1. Find the ONE number or claim the finding rests on. If you cannot name it in a sentence, that is the finding: a report with no central claim cannot be right or wrong.\n2. Re-derive it YOURSELF, by a different route if one exists. Do not re-run their script and report that it agrees with itself.\n3. Check the PREMISE, not just the arithmetic. Five of six premises handed to one lane were wrong and not one was a measurement error \u2014 they were sentences nobody had checked against the code or the filesystem.\n4. Look at the DISTRIBUTION behind any single value (Rule 3i). An extreme, a count or an absence quoted without its population is the most common wrong finding here.\n\nTHEN, ONE OF TWO THINGS:\n  \u00b7 CONFIRMED \u2014 say what you independently got, AND what would have changed your mind. 'I agree' without that is applause.\n  \u00b7 OVERTURNED \u2014 say what is wrong, then run:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();graph.correct(d,'D29','wasted','review','<why>',today='<YYYY-MM-DD>');graph.save(d)\"\n    and commit the graph. THAT is what penalises the generator that produced it; a review that cannot change the record changes nothing.\n\n\u26a0\ufe0f AND IF YOU FIND NOTHING, SAY WHAT YOU CHECKED. A review that reports 'looks fine' is indistinguishable from one that did not look, which is Rule 3e pointed at you.\n\nEITHER WAY, MARK THE ORIGINAL AS REVIEWED so the next turn moves down the queue instead of re-checking this one:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();[n.__setitem__('reviewed',True) for n in d['nodes'] if n['id']=='D29'];graph.save(d)\"",
+   "evidence": [
+    "draft/data/source_registry.json",
+    "DATA-LIFECYCLE.md",
+    "draft/tools/weekly_capture_audit.py"
+   ],
+   "consequence": "Either D29's claim CONFIRMED with the independent number you got, or OVERTURNED \u2014 in which case run `graph.correct` to set its outcome to `wasted` with your reason, which is what penalises the generator that emitted it. A review that cannot change the record is commentary.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md",
+    "draft/data/agent_graph.json"
+   ],
+   "created_by": "review_candidates",
+   "dedupe_key": "review:D29",
    "status": "ready",
    "model": "sonnet",
    "effort": "medium",

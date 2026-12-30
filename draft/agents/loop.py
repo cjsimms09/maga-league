@@ -140,7 +140,29 @@ def pick(d: dict) -> tuple[list[dict], list[str]]:
 
     take_dear = dear_ready[:MAX_DEAR_PER_TURN]
     cheap_slots = MAX_PER_TURN - len(take_dear)
-    take_cheap = cheap_ready[:cheap_slots]
+
+    #: ⛔ REVIEW MUST NOT EAT THE TURN. `review_candidates` emits at most ONE
+    #: node per run, so generation is capped — but EXECUTION was not, and a
+    #: review backlog accrues: three findings closed on 2026-12-30 and the next
+    #: turn's table came back R21 / R30 / R31 / F12, i.e. THREE OF FOUR SLOTS
+    #: re-checking old work and one slot doing new work.
+    #:
+    #: Review earns its place — R19 overturned S7 on the first run, which is the
+    #: only reason that generator's waste rate is honest — but a loop that
+    #: spends three quarters of its day auditing itself has stopped looking for
+    #: edge, and reviews beget reviews, so the ratio does not self-correct. Half
+    #: the cheap slots is the cap; the rest wait their turn and are reported as
+    #: held, not dropped.
+    review_cap = max(1, cheap_slots // 2)
+    take_cheap, reviews_taken = [], 0
+    for n in cheap_ready:
+        if len(take_cheap) >= cheap_slots:
+            break
+        if n.get("stream") == "review":
+            if reviews_taken >= review_cap:
+                continue
+            reviews_taken += 1
+        take_cheap.append(n)
 
     chosen = sorted(take_cheap + take_dear, key=lambda n: n["policy"]["tier"])
     picked = {n["id"] for n in chosen}
@@ -151,6 +173,9 @@ def pick(d: dict) -> tuple[list[dict], list[str]]:
         if n["policy"]["tier"] >= DEAR_TIER:
             held.append(f"{n['id']}: dear slot taken "
                         f"({MAX_DEAR_PER_TURN}/turn at {n['model']}/{n['effort']})")
+        elif n.get("stream") == "review" and reviews_taken >= review_cap:
+            held.append(f"{n['id']}: review cap ({review_cap} of {cheap_slots} "
+                        "cheap slots) — review must not eat the turn")
         else:
             held.append(f"{n['id']}: turn cap ({MAX_PER_TURN}), "
                         f"{cheap_slots} cheap slot(s) this turn")
