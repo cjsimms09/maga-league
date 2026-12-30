@@ -1146,6 +1146,57 @@ jobs:
           # bearing: conditional_value.py must precede draft_day_consistency.js
           # or that check grades a stale artifact. Re-running costs 4 seconds
           # and makes the fingerprint mean what it says.
+          #
+          # ── THE BOARD THAT SHIPS IS NOW THE BOARD THE PRUNE APPROVED ───────
+          # Register 593, Cory's ruling 2026-12-30 ("fix it").
+          #
+          # The acceptance gate above is named "nothing untested is published",
+          # and then THIS STEP rewrites projections, ranks and VORP — so the
+          # gate graded one artifact and a different one was committed. Measured
+          # on the 2026-12-30 publish: `board_activity.dormant` re-run over the
+          # SHIPPED board flagged 75 rows, ALL kickers, every one carrying zero
+          # provider projections and the unpriced ADP sentinel of 950.
+          # `test_prune_wired` asserts that cannot happen; it passed at the gate
+          # and failed on `main`, which is why it read for months as a
+          # permanently-red Python suite nobody could act on.
+          #
+          # ⚠️ THE STEP ORDER IS *NOT* THE BUG AND IS NOT CHANGED HERE. Running
+          # this chain before the gate was tried on 2026-08-20 and the very next
+          # build refused with 18 blocking failures. What was missing is this
+          # one invariant, re-applied where the fields it judges are final.
+          #
+          # PLACED HERE DELIBERATELY: after alt_source_rankings.py, the last
+          # tool that writes the board's columns, and BEFORE the
+          # conditional_value.py re-run below — so the fingerprint that re-run
+          # exists to fix is stamped on the PRUNED board. Pruning after it would
+          # stale the stamp again, which is the defect the comment directly
+          # above this one was written to fix.
+          #
+          # It refuses rather than writes if the prune would drop a
+          # market-priced row, a projected row, a rookie, a positive-VORP row,
+          # MOVE A REPLACEMENT LEVEL, or leave the board unable to supply a
+          # kicker (Cory's 2026-09-02 ruling: a K is REQUIRED). Measured
+          # 806 -> 731 rows, 36 kickers left, every replacement level identical
+          # to the decimal and every surviving row byte-identical.
+          python3 draft/tools/prune_post_chain.py
+          # ⚠️ AND THE TWO RANKERS RE-RUN AFTER IT, BECAUSE A RANK IS A FACT
+          # ABOUT A POPULATION AND THE POPULATION JUST CHANGED. Measured, not
+          # assumed: pruning 75 rows and stopping there turned THREE green tests
+          # red — `test_attach_draftsharks_ranking` ("overall_rank is a clean
+          # 1..N with no gaps or duplicates"), `test_qb_scoring_arbitrage`
+          # (recomputed 711 against a stored 712) and
+          # `test_alt_source_rankings` (re-running the precompute no longer
+          # reproduced the committed `vorp_ds`/`tier_ds`). All three were right
+          # to fail: the columns described a board of 806 rows that no longer
+          # existed.
+          #
+          # prune_post_chain.py re-densifies overall_rank/pool_rank itself (with
+          # a parity control pinning its key to attach_draftsharks'), and these
+          # two restamp what is computed over the pool: rerank_by_source.py
+          # rebuilds the four alternate boards, alt_source_rankings.py the
+          # per-source rank/vorp/tier columns. Verified green afterwards.
+          python3 draft/tools/rerank_by_source.py
+          python3 draft/tools/alt_source_rankings.py
           python3 draft/backtest/conditional_value.py
           # ── SELF-DIAGNOSIS, so a post-chain refusal explains itself ───────
           # Run 32426770992 refused on "ten inside Cory's draft range have a flat

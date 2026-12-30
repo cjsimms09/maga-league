@@ -332,3 +332,115 @@ def test_it_cuts_real_search_noise_not_just_row_count():
         "search noise this prune exists to remove: "
         + str([p.get("name") for p in unexplained[:5]])
     )
+
+
+# ── 3. AND THE PRUNE MUST STILL BE APPLIED TO THE BOARD THAT ACTUALLY SHIPS ──
+#
+# Register 593, Cory's ruling 2026-12-30 ("fix it"). The tests above read the
+# COMMITTED board, which for months was not the board the acceptance gate
+# approved: the gate grades the builder's artifact and the post-processing chain
+# then rewrites projections, ranks and VORP before the commit. So these
+# guarantees passed in the gate and failed on `main`, and the failure read as a
+# permanently-red Python suite rather than as the board defect it was.
+#
+# `prune_post_chain.py` closes that by re-applying the verdict where the fields
+# it reads are final. These three assertions exist because a tool that is
+# deleted from a workflow leaves no trace anywhere else — the board simply
+# starts carrying dormant rows again and nothing goes red until somebody reads
+# this file.
+WORKFLOW = ROOT / ".github" / "workflows" / "draft-data.yml"
+
+
+def _chain():
+    """The post-processing step's body, as a list of command lines."""
+    text = WORKFLOW.read_text()
+    start = text.index("Re-apply the blend, the Draft Sharks bands and the source sheet")
+    end = text.index("- name: Commit the artifact", start)
+    return [ln.strip() for ln in text[start:end].splitlines()
+            if ln.strip() and not ln.strip().startswith("#")]
+
+
+def test_the_post_chain_prune_is_actually_wired():
+    assert any("prune_post_chain.py" in ln for ln in _chain()), (
+        "prune_post_chain.py is not called in the post-processing chain, so the "
+        "board that ships is no longer the board the prune approved — the exact "
+        "state register 593 measured (75 dormant kickers on the published board).")
+
+
+def test_the_prune_runs_where_the_vouch_fields_are_FINAL_and_before_the_fingerprint():
+    """Placement is the whole point, so it is pinned, not left to a comment.
+
+    AFTER alt_source_rankings.py: that is the last tool that writes the board's
+    columns, and a kicker is spared by carrying a SOURCE PROJECTION — judge him
+    before the projections are attached and the verdict is about a board that
+    never shipped.
+
+    BEFORE the final conditional_value.py: that re-run exists to stamp
+    `input_fingerprint.board` on the finished artifact (its own comment explains
+    why it runs twice). Prune after it and the stamp describes a board with 75
+    rows the published one does not have — re-creating the provenance defect
+    that re-run was added to fix.
+    """
+    chain = _chain()
+    idx = {name: [i for i, ln in enumerate(chain) if name in ln]
+           for name in ("alt_source_rankings.py", "prune_post_chain.py",
+                        "conditional_value.py")}
+    for name, hits in idx.items():
+        assert hits, f"{name} vanished from the post-processing chain"
+    prune = idx["prune_post_chain.py"][0]
+    assert idx["alt_source_rankings.py"][0] < prune, (
+        "the prune runs BEFORE alt_source_rankings.py, so it judges kickers on "
+        "projections that have not been attached yet")
+    assert any(c > prune for c in idx["conditional_value.py"]), (
+        "no conditional_value.py run follows the prune, so the board "
+        "fingerprint describes the pre-prune artifact")
+
+
+def test_the_prune_tool_refuses_rather_than_writes_when_its_guarantees_break():
+    """KNOWN-NEGATIVE for the tool itself, from the test suite's side.
+
+    A prune that can only ever say yes is not a safety mechanism. Handed a
+    market-priced player as a casualty, `guarantees` must complain -- and handed
+    every kicker on the board, it must refuse on Cory's 2026-09-02 ruling that a
+    K is REQUIRED because nobody else can start in that slot.
+    """
+    sys.path.insert(0, str(ROOT / "draft" / "tools"))
+    import prune_post_chain as P  # noqa: PLC0415
+
+    if not BOARD_PATH.exists():
+        pytest.skip("no built board in this checkout")
+    cfg = json.loads((ROOT / "draft" / "config" / "league_config.json").read_text())
+    rows = json.loads(BOARD_PATH.read_text()).get("players") or []
+
+    priced = dict(rows[0], player_id="t-priced", adp=10.0, adp_source="fantasypros")
+    assert any("market-priced" in b for b in P.guarantees(rows, [priced], cfg)), (
+        "the guarantee did not fire on a market-priced casualty")
+
+    every_k = [p for p in rows if p.get("position") == "K"]
+    if every_k:
+        assert any("REQUIRED" in b for b in P.guarantees(rows, every_k, cfg)), (
+            "dropping every kicker was permitted; Cory's K ruling is not guarded")
+
+
+def test_the_rankers_RE_RUN_after_the_prune_because_a_rank_is_about_a_population():
+    """A rank is a fact about a population, and the prune changes it.
+
+    MEASURED, which is why this is pinned rather than trusted to the comment:
+    pruning 75 rows and stopping there turned THREE green tests red —
+    `test_attach_draftsharks_ranking` ("a clean 1..N with no gaps or
+    duplicates"), `test_qb_scoring_arbitrage` (recomputed 711 against a stored
+    712) and `test_alt_source_rankings` (re-running the precompute no longer
+    reproduced the committed vorp_ds/tier_ds). All three were right: the columns
+    described a board of 806 rows that no longer existed.
+
+    Delete either re-run and the published board goes back to carrying
+    population-derived columns computed over a population it does not have —
+    which is the same class of defect as register 593 itself, one layer down.
+    """
+    chain = _chain()
+    prune = [i for i, ln in enumerate(chain) if "prune_post_chain.py" in ln][0]
+    for tool in ("rerank_by_source.py", "alt_source_rankings.py"):
+        after = [i for i, ln in enumerate(chain) if tool in ln and i > prune]
+        assert after, (
+            f"{tool} does not re-run after the prune, so the board ships "
+            f"per-pool columns computed over 75 rows it no longer carries")
