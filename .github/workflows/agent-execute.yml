@@ -1,0 +1,138 @@
+name: Agent loop — execute one node
+# ⛔ THE HALF THAT MAKES THE LOOP SELF-SUSTAINING RATHER THAN SELF-GENERATING.
+#
+# agent-loop.yml writes the prompts every morning for free. Executing them used
+# to need a live Claude session with MCP tools — THIS session — so the moment it
+# ended, prompts piled up unspawned. That was measured, not assumed:
+#
+#   · A scheduled task that fires a FRESH session does not get the repository.
+#     The environment's `repositories` list makes an environment discoverable
+#     FOR a repo; it does not check the code out. The control session
+#     (2026-12-30, $0.20) stalled at "Waiting on permission: Add Repo" — it did
+#     not fail, it sat waiting for a human, which is the worst mode there is for
+#     unattended work.
+#   · Child sessions created by a running session DO inherit the checkout, which
+#     is why the four live dispatches worked. That path needs a parent alive.
+#
+# So execution runs HERE instead, where the repository is always present and
+# nothing can prompt. The harness is the one annual.yml already describes:
+# headless Claude Code reading ANTHROPIC_API_KEY from a GitHub environment.
+#
+# ⚠️ AND THAT HARNESS WAS NOT AS PROVEN AS ITS OWN COMMENT CLAIMED. annual.yml
+# says "the harness (key path, headless, PR permissions) is proven now" and
+# annual.yml HAS NEVER RUN — zero runs, ever. What was proven is the KEY PATH,
+# by annual-key-smoke.yml, once, on 2026-08-09. Re-run on 2026-12-30: still
+# green, so the key is live today. The headless RUN had never executed, which is
+# rule 3e exactly: a path that has never returned a positive has not been
+# tested, only written. This workflow's first dispatch is that known-positive.
+#
+# TOKEN-CONSCIOUS, which is half of what Cory asked for:
+#   · ONE node per run. Not a queue drain.
+#   · --max-tier 2 keeps this path on cheap work. A tier 4-5 node (a study, a
+#     weight question) is NOT taken here; those stay with a live session that
+#     can give them opus and be watched. An unattended runner is one model, and
+#     the big model is never wrong, only expensive.
+#   · The model comes from draft/agents/policy.py via the node, never from this
+#     file and never from whoever triggered it.
+on:
+  workflow_dispatch:
+    inputs:
+      max_tier:
+        description: 'Highest tier to take (2 = cheap work only)'
+        default: '2'
+      dry_run:
+        description: 'Pick and print the node, run no agent'
+        default: 'false'
+concurrency:
+  group: agent-execute
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    # the secret lives inside this environment and reaches no job that omits it
+    environment: ANTHROPIC_API_KEY
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install what the loop reads
+        run: pip install -q -r draft/requirements.txt pyyaml || pip install -q pyyaml
+
+      - name: Pick one node, cheapest first
+        id: pick
+        run: |
+          set -o pipefail
+          MT="${{ inputs.max_tier }}"
+          NODE=$(python3 draft/agents/loop.py --emit-top --max-tier "${MT:-2}" || true)
+          if [ -z "$NODE" ]; then
+            echo "::notice title=Nothing to run::no ready node at or below tier ${MT:-2}"
+            echo "node=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          MODEL=$(python3 -c "import sys;sys.path.insert(0,'draft');from agents import graph;print(graph.by_id(graph.load())['$NODE'].get('model') or 'sonnet')")
+          echo "node=$NODE"   >> "$GITHUB_OUTPUT"
+          echo "model=$MODEL" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Node picked::$NODE on $MODEL"
+
+      - name: Write its prompt to a file
+        if: steps.pick.outputs.node != ''
+        run: |
+          set -o pipefail
+          python3 draft/agents/loop.py --emit-prompt "${{ steps.pick.outputs.node }}" > /tmp/node-prompt.txt
+          # ⚠️ A SHORT PROMPT IS A BROKEN PROMPT, NOT A TERSE ONE. The assembled
+          # prompt carries the node body, the write-scope and every standing
+          # ruling; a real one runs past 4KB. Handing a truncated prompt to an
+          # agent with acceptEdits is how a standing ruling goes missing.
+          BYTES=$(wc -c < /tmp/node-prompt.txt)
+          echo "prompt bytes: $BYTES"
+          if [ "$BYTES" -lt 2000 ]; then
+            echo "::error title=Prompt too short::$BYTES bytes — the assembly dropped the scope or the standing rulings"
+            exit 1
+          fi
+          grep -q 'YOU MAY WRITE' /tmp/node-prompt.txt || {
+            echo "::error title=No write scope::the prompt reached the agent without its write-scope"; exit 1; }
+
+      - name: Mark it running, stamped with the time
+        if: steps.pick.outputs.node != '' && inputs.dry_run != 'true'
+        run: |
+          python3 -c "import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();graph.dispatch(d,'${{ steps.pick.outputs.node }}','actions-${{ github.run_id }}');graph.save(d)"
+
+      - name: Run the agent
+        if: steps.pick.outputs.node != '' && inputs.dry_run != 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error title=Key not visible::the job must declare environment: ANTHROPIC_API_KEY, run on main, and the secret must live INSIDE that environment"
+            exit 1
+          fi
+          git config user.name  "agent-loop"
+          git config user.email "noreply@anthropic.com"
+          npx -y @anthropic-ai/claude-code@latest \
+            -p "$(cat /tmp/node-prompt.txt)" \
+            --model "${{ steps.pick.outputs.model }}" \
+            --permission-mode acceptEdits \
+            || echo "::warning title=Agent exited non-zero::see the log; anything it committed is still below"
+
+      - name: Push whatever it produced
+        if: steps.pick.outputs.node != '' && inputs.dry_run != 'true'
+        run: |
+          set -o pipefail
+          git add -A
+          if git diff --cached --quiet; then
+            echo "::notice title=No change::the agent ran and wrote nothing"
+            exit 0
+          fi
+          git commit -q -m "Agent loop: ${{ steps.pick.outputs.node }} (run ${{ github.run_id }})" \
+            -m "Executed unattended in Actions by draft/agents/loop.py --emit-prompt." \
+            -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+          for i in 1 2 3 4; do
+            git push origin HEAD:main && break
+            git pull --rebase -q origin main || true
+            sleep $((i * 8))
+          done

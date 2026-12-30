@@ -19,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 29,
+ "next_id": 31,
  "nodes": [
   {
    "id": "S1",
@@ -946,6 +946,67 @@
      "touches_a_number"
     ],
     "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
+   },
+   "history": []
+  },
+  {
+   "id": "D29",
+   "stream": "data",
+   "task_class": "probe",
+   "title": "weather: the source works and NOTHING RUNS IT \u2014 source is 'open-meteo v",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDATA CLASS 'weather' HAS A GAP: the source works and NOTHING RUNS IT \u2014 source is 'open-meteo via game_weather.py + nflverse stadiums' but workflow is 'none \u2014 unwired'.\nIt feeds: K7 (P-queue), K/DEF and deep-passing start/sit hints\nPrimary: open-meteo via game_weather.py + nflverse stadiums (workflow none \u2014 unwired, cadence n/a)\nFallback: NWS api.weather.gov points/forecastHourly (answers from Actions, census 09-02) \u2014 status second free door measured; neither wired yet \u2014 wire at game week (C)\n\nThe registry RECORDS this honestly and nothing acts on it. That is the defect: a dead fallback is indistinguishable from a live one to every consumer of this class.\n\nDATA-LIFECYCLE.md asks eight questions of every data gap. Answer each in one line for this class: why not \u00b7 can we get it \u00b7 should we capture it consistently \u00b7 does it predict \u00b7 should it \u00b7 is it graded \u00b7 should it be \u00b7 does the grade move the weights.\n\n\u26d4 STANDING RULING, DO NOT RE-ASK: no paid props, no odds API, ever (Cory 2026-09-01). If 'can we get it' resolves to a purchase, the answer is no \u2014 find a free source instead. His words: 'we will find more sources'.\n\nSHIP ONE OF THREE, not a report:\n  (a) a FREE second source, with the overlap against the primary MEASURED on real rows \u2014 not assumed, and not a coverage count that hides a scale difference;\n  (b) a control that FAILS when this class goes wrong, with a known-positive proving it can fail;\n  (c) a written decision in source_registry.json saying why neither is worth it \u2014 a real answer, and the one this repo keeps not writing down.\n\nRule 3e applies to whatever you build: a probe that has never returned a positive has not been tested, only run.",
+   "evidence": [
+    "draft/data/source_registry.json",
+    "DATA-LIFECYCLE.md",
+    "draft/tools/weekly_capture_audit.py"
+   ],
+   "consequence": "A named FREE second source with its overlap against the primary MEASURED, or a written decision in source_registry.json saying why none is worth it. Either is an answer; leaving the field reading 'RED' or 'unwired' is not.",
+   "needs": [],
+   "writes": [
+    "draft/data/source_registry.json",
+    "draft/tools/",
+    "draft/tests/"
+   ],
+   "created_by": "data_candidates",
+   "dedupe_key": "source:weather:unwired",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
+   },
+   "history": []
+  },
+  {
+   "id": "R30",
+   "stream": "review",
+   "task_class": "probe",
+   "title": "Re-check D9's central claim \u2014 nobody has",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nRE-CHECK WORK NODE D9. ANOTHER AGENT DID THIS WORK, REPORTED IT, AND CLOSED ITS OWN NODE. Nobody has verified it.\n\nWHAT IT CLAIMED: snaps_usage: its fallback is recorded DEAD \u2014 NO INDEPENDENT FALLBACK \u2014 nflv\nWHAT IT SAYS IT PRODUCED: claude/agent-d9: Sleeper weekly off_snp registered as snaps_usage fallback, draft/tools/snap_crosscheck.py; register 579\nITS OWN NOTE:  Measured from Actions, 2026 weeks 1-15: 5240/5240 compared rows exact. On the branch, awaiting merge to main. Nothing schedules the crosscheck (needs a workflow edit outside this node).\n\n\u26a0\ufe0f YOU ARE NOT HERE TO AGREE. This repo has NINE confident wrong probes from a single evening on record \u2014 not one crashed, every one printed clean plausible output, and every one was headed for a register row. A missing `year` argument that exempted every row and printed OK. A name collision that reported a known defect absent. `ctx.starters` where the code reads `ctx.league.starters`. Three were caught only by running the probe against a case whose answer was already known, and ONE was caught by luck.\n\nDO THIS:\n1. Find the ONE number or claim the finding rests on. If you cannot name it in a sentence, that is the finding: a report with no central claim cannot be right or wrong.\n2. Re-derive it YOURSELF, by a different route if one exists. Do not re-run their script and report that it agrees with itself.\n3. Check the PREMISE, not just the arithmetic. Five of six premises handed to one lane were wrong and not one was a measurement error \u2014 they were sentences nobody had checked against the code or the filesystem.\n4. Look at the DISTRIBUTION behind any single value (Rule 3i). An extreme, a count or an absence quoted without its population is the most common wrong finding here.\n\nTHEN, ONE OF TWO THINGS:\n  \u00b7 CONFIRMED \u2014 say what you independently got, AND what would have changed your mind. 'I agree' without that is applause.\n  \u00b7 OVERTURNED \u2014 say what is wrong, then run:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();graph.correct(d,'D9','wasted','review','<why>',today='<YYYY-MM-DD>');graph.save(d)\"\n    and commit the graph. THAT is what penalises the generator that produced it; a review that cannot change the record changes nothing.\n\n\u26a0\ufe0f AND IF YOU FIND NOTHING, SAY WHAT YOU CHECKED. A review that reports 'looks fine' is indistinguishable from one that did not look, which is Rule 3e pointed at you.\n\nEITHER WAY, MARK THE ORIGINAL AS REVIEWED so the next turn moves down the queue instead of re-checking this one:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();[n.__setitem__('reviewed',True) for n in d['nodes'] if n['id']=='D9'];graph.save(d)\"",
+   "evidence": [
+    "draft/data/source_registry.json",
+    "DATA-LIFECYCLE.md",
+    "draft/tools/weekly_capture_audit.py"
+   ],
+   "consequence": "Either D9's claim CONFIRMED with the independent number you got, or OVERTURNED \u2014 in which case run `graph.correct` to set its outcome to `wasted` with your reason, which is what penalises the generator that emitted it. A review that cannot change the record is commentary.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md",
+    "draft/data/agent_graph.json"
+   ],
+   "created_by": "review_candidates",
+   "dedupe_key": "review:D9",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
    "history": []
   }

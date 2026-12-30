@@ -230,8 +230,52 @@ def main(argv=None) -> int:
     ap.add_argument("--today")
     ap.add_argument("--dry-run", action="store_true",
                     help="generate and report, write nothing")
+    #: ⛔ THE UNATTENDED PATH NEEDS THE PROMPT ON STDOUT AND NOTHING ELSE. A
+    #: scheduled Actions job pipes this straight into headless Claude, so one
+    #: stray banner line becomes part of the agent's own instructions.
+    ap.add_argument("--emit-prompt", metavar="NODE_ID",
+                    help="print one node's full assembled prompt to stdout and "
+                         "exit; nothing else goes to stdout")
+    ap.add_argument("--emit-top", action="store_true",
+                    help="print the id of the node this turn would run first, "
+                         "honouring the caps and the reserved dear slot")
+    ap.add_argument("--max-tier", type=int, default=None,
+                    help="skip nodes above this tier — an unattended runner is "
+                         "ONE model, so it must not be handed an opus node")
     a = ap.parse_args(argv)
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
+
+    if a.emit_prompt or a.emit_top:
+        import sys as _s
+        pf0 = policy.controls()
+        if pf0:
+            print("policy controls failed: " + "; ".join(pf0), file=_s.stderr)
+            return 1
+        d0 = graph.load()
+        reconcile.apply(d0, today.isoformat())
+        generate(d0, today)
+        if graph.validate(d0):
+            print("graph invalid — refusing to emit", file=_s.stderr)
+            return 2
+        graph.save(d0)
+        chosen0, _h = pick(d0)
+        if a.max_tier is not None:
+            chosen0 = [c for c in chosen0
+                       if int((c.get("policy") or {}).get("tier", 99)) <= a.max_tier]
+        if not chosen0:
+            return 3
+        if a.emit_top:
+            print(chosen0[0]["id"])
+            return 0
+        n0 = graph.by_id(d0).get(a.emit_prompt)
+        if n0 is None:
+            print(f"no such node: {a.emit_prompt}", file=_s.stderr)
+            return 4
+        #: session_call returns the create_session ARGUMENTS; the unattended
+        #: runner wants only the prompt, which is the field that carries the
+        #: standing rulings and the write-scope.
+        print(session_call(n0, d0["_standing"])["prompt"])
+        return 0
 
     #: Rule 3f, before anything is dispatched on the table.
     pf = policy.controls()
