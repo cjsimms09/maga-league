@@ -248,10 +248,20 @@
      "outcome": "found",
      "produced": "register 573",
      "note": "triaged the Cory-owned asks; 7 open rows in the WAITING table, classified ruling vs measurement"
+    },
+    {
+     "date": "2026-12-30",
+     "event": "corrected",
+     "was": "found",
+     "now": "wasted",
+     "by": "review",
+     "why": "premise false: the 11 counted rows that merely mention Cory, most already ruled; A16 closed by Cory 08-29 was re-asked; B-E1 filed without reading the log; freeze call dropped"
     }
    ],
-   "outcome": "found",
-   "produced": "register 573"
+   "outcome": "wasted",
+   "produced": "register 573",
+   "corrected_by": "review",
+   "reviewed": true
   },
   {
    "id": "D8",
@@ -594,7 +604,7 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:S7",
-   "status": "running",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -610,8 +620,16 @@
      "session_id": "session_0191xKdPnU7LVfpEHN4s4tQE",
      "model": "sonnet",
      "effort": "medium"
+    },
+    {
+     "date": "2026-12-30",
+     "outcome": "found",
+     "produced": "S7 overturned; weekly recap email failing (Resend 403)",
+     "note": "11 reproduced under the old rule; A16 and B-E1 wrong; one ask dropped; current generator rule returns 0"
     }
-   ]
+   ],
+   "outcome": "found",
+   "produced": "S7 overturned; weekly recap email failing (Resend 403)"
   },
   {
    "id": "R20",
