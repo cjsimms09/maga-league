@@ -1428,9 +1428,30 @@ jobs:
             for p in $EXISTING; do
               git show "FETCH_HEAD:$p" > /tmp/theirs.json 2>/dev/null || continue
               cp "$p" /tmp/ours.json
+              # ⚠️ `|| rc=$?` AND NOT A BARE CALL, BECAUSE THIS STEP RUNS UNDER
+              # `bash -e`. The first version read:
+              #
+              #     python3 draft/tools/union_series.py ... --out "$p"
+              #     rc=$?
+              #
+              # and `rc=$?` was DEAD CODE: under -e a non-zero exit kills the
+              # step at the python line, before the assignment runs. Board run
+              # 52848701568 is the proof -- the union did its job
+              # ("union: ours 369 + theirs 369 -> 369 rows (0 rescued), 2
+              # conflicting key(s)") and the step then died with
+              # "##[error]Process completed with exit code 3", turning a
+              # SUCCESSFUL union with a noted disagreement into a failed rescue.
+              #
+              # Exit 3 means "merged, and one key's payload differed" -- a
+              # result, not an error. Only 2 (refused) is fatal here.
+              #
+              # ⚠️ AND MY OWN CONTROL MISSED IT BECAUSE THE CONTROL'S SHELL WAS
+              # WRONG: I reproduced the push race in a scratch repo and ran the
+              # loop in a plain interactive bash, where `rc=$?` works fine. The
+              # harness has to match the environment, not just the logic.
+              rc=0
               python3 draft/tools/union_series.py \
-                --ours /tmp/ours.json --theirs /tmp/theirs.json --out "$p"
-              rc=$?
+                --ours /tmp/ours.json --theirs /tmp/theirs.json --out "$p" || rc=$?
               # 3 = merged, but a key's payload disagreed. Still a valid union;
               # surfaced here because a changed payload under a fixed key is
               # exp33's retroactive-fetch defect and wants a human.
