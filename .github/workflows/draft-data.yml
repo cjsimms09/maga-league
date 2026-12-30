@@ -1350,9 +1350,43 @@ jobs:
         # it. Those are different questions and this step answers only the second.
         if: always() && steps.publish.outcome != 'success' && github.event.inputs.snapshot != 'true'
         run: |
+          # ⛔ THE DERIVED ARTIFACT MUST TRAVEL WITH THE SERIES IT IS DERIVED
+          # FROM, OR A REFUSED NIGHT REOPENS THE DIVERGENCE THIS RUN JUST FIXED.
+          # `model_update_recommendations.json` is built from proj_series.json,
+          # and the regeneration added above the gate keeps the two in step on a
+          # night that PUBLISHES. On a refused night this step commits the
+          # series and nothing else — so the series would gain a row, the
+          # artifact would not be refreshed, and tomorrow's gate (and every CI
+          # run in between) would correctly refuse on exactly the mismatch that
+          # kept the board from publishing in the first place.
+          #
+          # Measured on CI run 4345 before the fix landed: the suite left
+          # `M draft/data/model_update_recommendations.json`, 46 insertions /
+          # 46 deletions, n 61->64 — the same honest drift, reported by the
+          # register-489 gate as "THE TEST SUITE REWROTE COMMITTED FILES".
+          #
+          # Regenerated here rather than carried from the build, because the
+          # build may not have reached it; `|| echo` for the same reason the
+          # call above the gate has one.
+          python3 draft/backtest/learning_loop.py >/dev/null \
+            || echo "recommendation artifact not refreshed for the rescue commit"
+          # ⚠️ TWO LISTS, AND THE SPLIT IS LOad-BEARING. I first added the
+          # artifact to SERIES and that would have BROKEN THE RESCUE THIS STEP
+          # EXISTS FOR: the union loop below runs `union_series.py` over every
+          # path in SERIES, the artifact is not a series document (no `.series`
+          # list), the tool correctly refuses it with exit 2, and the loop's
+          # `break 2` would abandon the whole rescue — losing the unbackfillable
+          # capture to a derived file that was only ever along for the ride.
+          # Measured before shipping: `union_series --ours <artifact> --theirs
+          # <artifact>` prints "not a series document" and exits 2.
+          #
+          # So: SERIES is unioned AND committed; DERIVED is only committed.
           SERIES="draft/data/proj_series.json draft/data/adp_series.json draft/data/roster_state_series.json"
+          DERIVED="draft/data/model_update_recommendations.json"
           EXISTING=""
           for p in $SERIES; do [ -e "$p" ] && EXISTING="$EXISTING $p"; done
+          COMMITTABLE="$EXISTING"
+          for p in $DERIVED; do [ -e "$p" ] && COMMITTABLE="$COMMITTABLE $p"; done
           if [ -z "$EXISTING" ] || git diff --quiet -- $EXISTING; then
             echo "series rescue: nothing new to save (build may not have reached the capture)"
             exit 0
@@ -1360,7 +1394,7 @@ jobs:
           echo "::warning::Board was NOT published, but rescuing today's unbackfillable series rows."
           git config user.name  "draft-bot"
           git config user.email "actions@github.com"
-          git add $EXISTING
+          git add $COMMITTABLE
           git commit -m "Rescue the daily capture from a refused board [skip deploy]" \
                      -m "The board did not publish. These series are append-only daily captures that cannot be backfilled (exp33), and discarding them is what makes the NEXT run fail on an interior gap. Register 343."
           # ⛔ A REBASE CANNOT RESOLVE TWO INDEPENDENT APPENDS TO ONE JSON ARRAY,
@@ -1406,7 +1440,7 @@ jobs:
               [ "$rc" = 3 ] && echo "::warning::$p — a captured key changed payload; ours kept."
             done
             git reset --soft "$(git rev-parse FETCH_HEAD)" \
-              && git add $EXISTING \
+              && git add $COMMITTABLE \
               && git commit -m "Rescue the daily capture from a refused board [skip deploy]" \
                             -m "Unioned onto origin/main: a rebase cannot merge two appends to one JSON array. Register 343." \
               || break
