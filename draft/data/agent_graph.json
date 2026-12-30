@@ -613,7 +613,7 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:S7",
-   "status": "running",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -629,8 +629,16 @@
      "session_id": "session_0191xKdPnU7LVfpEHN4s4tQE",
      "model": "sonnet",
      "effort": "medium"
+    },
+    {
+     "date": "2026-12-30",
+     "at": "2026-12-30T19:53:16+00:00",
+     "event": "closed",
+     "by": "reconcile",
+     "note": "its verdict on S7 is recorded in the register; closed here because the reviewer did not close its own node"
     }
-   ]
+   ],
+   "outcome": "found"
   },
   {
    "id": "R20",
@@ -651,7 +659,7 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:D8",
-   "status": "running",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -667,8 +675,16 @@
      "session_id": "session_0191xKdMFrZUPTw9gS9LHFgd",
      "model": "sonnet",
      "effort": "medium"
+    },
+    {
+     "date": "2026-12-30",
+     "at": "2026-12-30T19:53:16+00:00",
+     "event": "closed",
+     "by": "reconcile",
+     "note": "its verdict on D8 is recorded in the register; closed here because the reviewer did not close its own node"
     }
-   ]
+   ],
+   "outcome": "found"
   },
   {
    "id": "R21",

@@ -96,6 +96,11 @@ def apply(d: dict, today: str, *, dry_run: bool = False) -> list[str]:
 
     done: list[str] = []
     by_id = {n["id"]: n for n in d.get("nodes", [])}
+    #: a node whose session died holds its dedupe key and counts as neither
+    #: useful nor wasted — requeue it before anything else looks at the graph
+    import datetime as _d
+    done += retry_stale(d, _d.datetime.now(_d.timezone.utc)
+                        .isoformat(timespec="seconds"), dry_run=dry_run)
     for v in verdicts():
         node = by_id.get(v["node"])
         if node is None or not node.get("outcome"):
@@ -114,6 +119,140 @@ def apply(d: dict, today: str, *, dry_run: bool = False) -> list[str]:
                     "graph.correct itself", today=today)
             done.append(f"{v['node']}: {node['outcome'] if dry_run else 'found'}"
                         f" -> wasted (register {v['register']})")
+    return done
+
+
+def _closed_on_a_branch(node_id: str) -> bool:
+    """Did some branch already close this node? Read git, not the graph."""
+    import subprocess
+    try:
+        out = subprocess.run(
+            ["git", "log", "--all", "--oneline", "--grep",
+             rf"{node_id}: close node", "-i", "--max-count=1"],
+            cwd=ROOT, capture_output=True, text=True, timeout=60)
+    except Exception:
+        return False
+    return bool(out.stdout.strip())
+
+
+STALE_HOURS = 6
+MAX_ATTEMPTS = 3
+
+
+def stale_running(d: dict, now: str, hours: int = STALE_HOURS) -> list[dict]:
+    """Nodes still reading `running` long after their session should have ended.
+
+    ⛔ THE SECOND HALF OF THE SAME DESIGN FAILURE. `reconcile` was built because
+    a reviewer reached the right verdict and skipped the command that records
+    it. The identical thing happens one step earlier: **D9, R19 and R20 each did
+    their work and filed a register row (579, 580, 578) and all three nodes
+    still read `running`**, because closing a node is a bookkeeping command at
+    the end of a turn and those get skipped.
+
+    A node that nothing can retry is worse than one that was never dispatched:
+    it holds its dedupe key, so the work cannot be re-offered, and it counts as
+    neither useful nor wasted, so it is invisible to the yield measure.
+
+    ⚠️ IT RETRIES RATHER THAN GUESSES AN OUTCOME. Reading a verdict out of a
+    register row works for a review, which is told to write one of two words.
+    There is no such word for ordinary work, and inferring `found` from the
+    existence of a row would manufacture a finding for a node that may have
+    filed a row saying it found nothing. Retrying costs a cheap turn and
+    invents nothing; guessing an outcome poisons the only measure of whether
+    this loop is worth running.
+    """
+    import datetime as dt
+
+    cut = dt.datetime.fromisoformat(now) - dt.timedelta(hours=hours)
+    out = []
+    for n in d.get("nodes", []):
+        if n.get("status") != "running":
+            continue
+        at = next((h.get("at") for h in reversed(n.get("history") or [])
+                   if h.get("event") == "dispatched" and h.get("at")), None)
+        #: a node dispatched before timestamps existed is stale by definition —
+        #: it is at least as old as the commit that added them.
+        if at and dt.datetime.fromisoformat(at) > cut:
+            continue
+        out.append({"id": n["id"], "stream": n.get("stream"), "at": at,
+                    "attempts": int(n.get("attempts") or 0),
+                    "title": (n.get("title") or "")[:60]})
+    return out
+
+
+def retry_stale(d: dict, now: str, *, dry_run: bool = False) -> list[str]:
+    """Put a stale `running` node back in the queue, or give up on it honestly."""
+    done: list[str] = []
+    by = {n["id"]: n for n in d.get("nodes", [])}
+    for s in stale_running(d, now):
+        n = by[s["id"]]
+        #: ⚠️ A NODE THAT THREE SESSIONS COULD NOT FINISH IS NOT A QUEUE
+        #: PROBLEM, IT IS A NODE PROBLEM. Retrying for ever is how a loop
+        #: becomes a treadmill: it would keep spending on the same node, keep
+        #: its dedupe key held, and keep reporting progress.
+        if s["attempts"] >= MAX_ATTEMPTS:
+            if not dry_run:
+                n["status"] = "closed"
+                n["outcome"] = "refused"
+                n.setdefault("history", []).append({
+                    "date": now[:10], "at": now, "event": "closed",
+                    "by": "reconcile",
+                    "note": f"{s['attempts']} sessions were dispatched on this "
+                            "and none closed it — the node is the problem, not "
+                            "the queue",
+                })
+            done.append(f"{s['id']}: refused after {s['attempts']} attempts")
+            continue
+        #: ⛔ A NODE CLOSED ON AN UNMERGED BRANCH IS NOT A DEAD SESSION, AND
+        #: REQUEUING IT WOULD PAY TWICE FOR FINISHED WORK. The graph is a file
+        #: IN the repo, so a node its agent closed on `claude/agent-d9` still
+        #: reads `running` on main until that branch merges. D9 did close its
+        #: node -- commit a26f023a, "D9: close node (shipped, register 579)" --
+        #: and the first version of this function would have sent the work out
+        #: again. The fix is a merge, which is lane A's, not a retry.
+        #: ⛔ A REVIEW WHOSE VERDICT IS ALREADY IN THE REGISTER HAS DONE ITS
+        #: JOB. R19 and R20 each reached a verdict and wrote it down (registers
+        #: 580 and 578) and neither closed its node, so both read `running`.
+        #: Requeuing them would buy two sessions to re-derive reviews that are
+        #: already written -- the exact double-pay this loop's dedupe exists to
+        #: stop, arriving through the retry path instead.
+        #:
+        #: No heuristics are needed: a review node carries its subject in its
+        #: dedupe key (`review:S7`), and `verdicts()` already reads which
+        #: subjects have a recorded verdict. 578 names the SUBJECT and not the
+        #: reviewer, so matching the row to the reviewer by text would have
+        #: failed on exactly half of the real cases.
+        subject = (n.get("dedupe_key") or "").split("review:")[-1] \
+            if str(n.get("dedupe_key") or "").startswith("review:") else None
+        if subject and subject in {v["node"] for v in verdicts()}:
+            if not dry_run:
+                n["status"] = "closed"
+                n["outcome"] = "found"
+                n.setdefault("history", []).append({
+                    "date": now[:10], "at": now, "event": "closed",
+                    "by": "reconcile",
+                    "note": f"its verdict on {subject} is recorded in the "
+                            "register; closed here because the reviewer did "
+                            "not close its own node",
+                })
+            done.append(f"{s['id']}: closed `found` — its verdict on {subject} "
+                        "is already in the register")
+            continue
+        if _closed_on_a_branch(s["id"]):
+            done.append(f"{s['id']}: closed on an UNMERGED BRANCH — needs a "
+                        "merge, not a retry")
+            continue
+        if not dry_run:
+            n["status"] = "ready"
+            n.pop("session_id", None)
+            n.setdefault("history", []).append({
+                "date": now[:10], "at": now, "event": "requeued",
+                "by": "reconcile",
+                "note": f"dispatched {s['at'] or 'before timestamps existed'} "
+                        "and never closed; back in the queue",
+            })
+        done.append(f"{s['id']}: running -> ready (attempt {s['attempts']} "
+                    "never closed)")
     return done
 
 

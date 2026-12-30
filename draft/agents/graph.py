@@ -43,6 +43,7 @@ every agent inherits, so a fresh session cannot rediscover a settled question.
 """
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import pathlib
 import re
@@ -379,6 +380,36 @@ def correct(d: dict, node_id: str, new_outcome: str, by: str, why: str,
     node.setdefault("history", []).append(
         {"date": today, "event": "corrected", "was": was, "now": new_outcome,
          "by": by, "why": why})
+    return node
+
+
+def _now() -> str:
+    return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def by_id(d: dict) -> dict:
+    return {n["id"]: n for n in d.get("nodes", [])}
+
+
+def dispatch(d: dict, node_id: str, session_id: str, *, now: str | None = None) -> dict:
+    """Mark a node running, STAMPED WITH A TIME.
+
+    ⚠️ The first three dispatches recorded a DATE and no time, which made
+    "stuck" unmeasurable: D9, R19 and R20 each did their work, filed a register
+    row, and left their node reading `running` forever because the agent skipped
+    the closing command. Nothing could tell those from a node dispatched ninety
+    seconds ago, so nothing could retry them. A timestamp is what makes the
+    difference legible, and `reconcile.retry_stale` is what acts on it.
+    """
+    node = by_id(d)[node_id]
+    node["status"] = "running"
+    node["session_id"] = session_id
+    node["attempts"] = int(node.get("attempts") or 0) + 1
+    node.setdefault("history", []).append({
+        "date": (now or _now())[:10], "at": now or _now(),
+        "event": "dispatched", "session_id": session_id,
+        "attempt": node["attempts"],
+    })
     return node
 
 

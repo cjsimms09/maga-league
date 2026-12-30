@@ -1273,3 +1273,91 @@ def test_the_turn_reports_orphans_without_blocking_them():
     i = src.index("orphaned_keys")
     assert "return" not in src[i:i + 300].split("print")[0], (
         "the turn aborts on an orphaned key instead of reporting it")
+
+
+# ── a node whose session died, and the three things that are NOT that ────────
+
+def _dispatched(gd, node, when, attempts=1):
+    node["status"] = "running"
+    node["attempts"] = attempts
+    node.setdefault("history", []).append(
+        {"date": when[:10], "at": when, "event": "dispatched"})
+    return node
+
+
+def test_A_STALE_RUNNING_NODE_IS_REQUEUED_NOT_GUESSED_AT():
+    """⛔ D9, R19 and R20 each did their work and left their node reading
+    `running`. A node nothing can retry is worse than one never dispatched: it
+    holds its dedupe key so the work cannot be re-offered, and it counts as
+    neither useful nor wasted, so the yield measure cannot see it.
+
+    It REQUEUES rather than inferring an outcome. Reading a verdict out of a
+    register row works for a review, which is told to write one of two words;
+    there is no such word for ordinary work, and inferring `found` from the mere
+    existence of a row would manufacture a finding for a node that may have
+    filed a row saying it found nothing.
+    """
+    from agents import reconcile
+    gd = graph._blank()
+    #: ⚠️ distinct titles: _node dedupes on the title, so two bare calls return
+    #: THE SAME node and the test silently checks one object twice.
+    old = _node(gd, title="the stale one")[0]
+    fresh = _node(gd, title="the fresh one")[0]
+    _dispatched(gd, old, "2026-12-30T12:00:00+00:00")
+    _dispatched(gd, fresh, "2026-12-30T19:58:30+00:00")
+    stale = [s["id"] for s in reconcile.stale_running(gd, "2026-12-30T20:00:00+00:00")]
+    assert stale == [old["id"]], "a node dispatched 90 seconds ago is not stale"
+    reconcile.retry_stale(gd, "2026-12-30T20:00:00+00:00")
+    assert old["status"] == "ready" and not old.get("outcome"), (
+        "an outcome was invented for a node nobody graded")
+
+
+def test_a_node_closed_on_an_unmerged_branch_needs_a_merge_not_a_retry():
+    """⛔ THE GRAPH IS A FILE IN THE REPO. D9 DID close its node -- commit
+    a26f023a, "D9: close node (shipped, register 579)" -- on claude/agent-d9,
+    so main read it as `running` until that branch merged. The first version of
+    retry_stale would have sent finished work out again."""
+    from agents import reconcile
+    #: known positive and known negative against real git history
+    assert reconcile._closed_on_a_branch("D9") is True, (
+        "D9 was demonstrably closed on a branch; if this fails the grep is wrong")
+    assert reconcile._closed_on_a_branch("ZZ99") is False
+
+
+def test_a_review_whose_verdict_is_already_recorded_is_not_re_run():
+    """⛔ R19 and R20 reached verdicts and wrote them down (registers 580, 578)
+    and neither closed its node. Requeuing buys two sessions to re-derive
+    reviews that are already written -- the double-pay dedupe exists to stop,
+    arriving by the retry path.
+
+    Matched on the dedupe key (`review:S7`), not on text: register 578 names the
+    SUBJECT and not the reviewer, so matching rows to reviewers by prose would
+    have failed on half the real cases."""
+    from agents import reconcile
+    gd = graph._blank()
+    r = _node(gd, stream="review", dedupe_key="review:S7")[0]
+    _dispatched(gd, r, "2026-12-30T12:00:00+00:00")
+    real = {v["node"] for v in reconcile.verdicts()}
+    assert "S7" in real, "S7's verdict should be in the committed register"
+    reconcile.retry_stale(gd, "2026-12-30T20:00:00+00:00")
+    assert r["status"] == "closed" and r["outcome"] == "found"
+
+
+def test_three_sessions_that_could_not_finish_it_make_it_the_nodes_problem():
+    """Retrying for ever is how a loop becomes a treadmill: it would keep
+    spending on one node, keep its dedupe key held, and keep reporting
+    progress."""
+    from agents import reconcile
+    gd = graph._blank()
+    n = _node(gd)[0]
+    _dispatched(gd, n, "2026-12-30T01:00:00+00:00", attempts=reconcile.MAX_ATTEMPTS)
+    reconcile.retry_stale(gd, "2026-12-30T20:00:00+00:00")
+    assert n["outcome"] == "refused" and "none closed it" in n["history"][-1]["note"]
+
+
+def test_dispatch_stamps_a_time_because_a_date_cannot_measure_stuck():
+    gd = graph._blank()
+    n = _node(gd)[0]
+    graph.dispatch(gd, n["id"], "session_x", now="2026-12-30T19:00:00+00:00")
+    assert n["status"] == "running" and n["attempts"] == 1
+    assert n["history"][-1]["at"] == "2026-12-30T19:00:00+00:00"
