@@ -1450,7 +1450,7 @@
    ],
    "created_by": "hypothesis_candidates",
    "dedupe_key": "hypothesis:starter_spread->margin",
-   "status": "ready",
+   "status": "closed",
    "model": "opus",
    "effort": "high",
    "policy": {
@@ -1459,7 +1459,27 @@
     "escalations_applied": [],
     "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-31",
+     "at": "2026-12-31T23:34:58+00:00",
+     "event": "dispatched",
+     "session_id": "actions-53055991993",
+     "attempt": 1,
+     "model": "opus",
+     "effort": "high"
+    },
+    {
+     "date": "2026-12-31",
+     "outcome": "nothing",
+     "produced": "PREDICTION-LEDGER P385; DEFECT-REGISTER 619 and 620",
+     "note": "Holdout 2026 raw r 0.334 repeats, but the partial with own points fixed is -0.046 (95% CI -0.201 to 0.112, spans zero): the association is own points under another name. Closed by editing this file because the runner refused python3 (register 620)."
+    }
+   ],
+   "session_id": "actions-53055991993",
+   "attempts": 1,
+   "outcome": "nothing",
+   "produced": "PREDICTION-LEDGER P385; DEFECT-REGISTER 619 and 620"
   },
   {
    "id": "S42",
