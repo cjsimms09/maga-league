@@ -123,16 +123,53 @@ def apply(d: dict, today: str, *, dry_run: bool = False) -> list[str]:
 
 
 def _closed_on_a_branch(node_id: str) -> bool:
-    """Did some branch already close this node? Read git, not the graph."""
+    """Did some branch already close this node? Read the GRAPH on the branch.
+
+    ⚠️ THIS USED TO GREP COMMIT SUBJECTS FOR `"<id>: close node"` AND RETURNED
+    FALSE FOR WORK THAT WAS GENUINELY DONE (register 609). D9 happened to write
+    that subject, which is why the format was trusted; **nothing instructs an
+    agent to use it**, and S23 -- which did its work, closed its node and pushed
+    to `claude/agent-s23` -- titled its commit for the fix instead. So the one
+    net standing between a branch-completed node and a second paid dispatch
+    missed the first real case it saw.
+
+    The branch's own `agent_graph.json` is authoritative and needs no format
+    agreement: if any unmerged branch reads the node as finished, it is finished.
+    The subject grep stays as a cheap first pass, because it costs one call and
+    still catches the nodes that did use it.
+    """
+    import json as _json
     import subprocess
-    try:
-        out = subprocess.run(
-            ["git", "log", "--all", "--oneline", "--grep",
-             rf"{node_id}: close node", "-i", "--max-count=1"],
-            cwd=ROOT, capture_output=True, text=True, timeout=60)
-    except Exception:
-        return False
-    return bool(out.stdout.strip())
+
+    def _git(*args, timeout=60):
+        try:
+            out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
+                                 text=True, timeout=timeout)
+        except Exception:
+            return None
+        return out.stdout if out.returncode == 0 else None
+
+    #: cheap pass first — the format D9 used, when an agent happens to use it
+    hit = _git("log", "--all", "--oneline", "--grep",
+               rf"{node_id}: close node", "-i", "--max-count=1")
+    if hit and hit.strip():
+        return True
+
+    #: authoritative pass — what does the node say on each agent branch?
+    refs = _git("for-each-ref", "--format=%(refname)",
+                "refs/remotes/origin/claude/", "refs/heads/claude/")
+    for ref in (refs or "").split():
+        blob = _git("show", f"{ref}:draft/data/agent_graph.json", timeout=30)
+        if not blob:
+            continue
+        try:
+            nodes = _json.loads(blob).get("nodes", [])
+        except Exception:
+            continue
+        for n in nodes:
+            if n.get("id") == node_id and n.get("status") in ("closed", "refused"):
+                return True
+    return False
 
 
 STALE_HOURS = 6

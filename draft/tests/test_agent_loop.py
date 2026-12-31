@@ -1606,3 +1606,33 @@ def test_a_dispatched_node_is_legible_to_reconcile_and_the_budget():
         handwritten, now.isoformat(timespec="seconds"))] == ["ZZ"], (
         "a hand-written dispatch entry should read as stale immediately; if it "
         "no longer does, stale_running changed and this guard is moot")
+
+
+# ── THE BRANCH-CLOSURE NET MUST READ THE GRAPH, NOT A COMMIT SUBJECT (609) ────
+# ⛔ _closed_on_a_branch() is the LAST guard before retry_stale requeues a node
+# and pays for it a second time. It used to grep commit subjects for
+# "<id>: close node" -- a format D9 happened to write and nothing instructs any
+# agent to use -- so it returned False for S23, which had done the work, closed
+# its node and pushed to claude/agent-s23 under a commit titled for its fix.
+def test_the_branch_closure_net_reads_the_branch_graph():
+    from agents import reconcile
+
+    #: KNOWN POSITIVE — S23 was closed on its own branch under a commit subject
+    #: the old grep could never match. If this reds, the net is back to
+    #: trusting a message format.
+    assert reconcile._closed_on_a_branch("S23") is True, (
+        "S23 was closed on claude/agent-s23; the net must see it from the "
+        "branch's own agent_graph.json, not from a commit subject")
+
+    #: KNOWN NEGATIVE — it must not simply answer True. A guard that always
+    #: says 'already done' never requeues anything and silently drains the loop.
+    assert reconcile._closed_on_a_branch("ZZ_NO_SUCH_NODE") is False
+
+    #: and it must read the STATUS, not merely the presence of the id
+    import json
+    import pathlib
+    d = json.loads(pathlib.Path("draft/data/agent_graph.json").read_text())
+    ready = [n["id"] for n in d["nodes"] if n.get("status") == "ready"]
+    assert ready, "no ready node to test against; the graph is drained"
+    assert reconcile._closed_on_a_branch(ready[0]) is False, (
+        f"{ready[0]} is ready everywhere, so no branch closes it")
