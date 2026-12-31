@@ -13,37 +13,37 @@
   "player_anytime_td",
   "player_rush_rec_tds"
  ],
- "captured_at": "2026-12-24T18:48:21.967622Z",
+ "captured_at": "2026-12-31T19:54:17.973191Z",
  "sources": {
   "bovada": {
    "status": 200,
-   "bytes": 5087517,
-   "raw_head": "[{\"path\":[{\"id\":\"241\",\"link\":\"/football/nfl\",\"description\":\"NFL\",\"type\":\"LEAGUE\",\"sportCode\":\"FOOT\",\"order\":2,\"leaf\":true,\"current\":true},{\"id\":\"1\",\"link\":\"/football\",\"description\":\"Football\",\"type\":\"SPORT\",\"sportCode\":\"FOOT\",\"order\":6,\"leaf\":false,\"current\":false}],\"events\":[{\"id\":\"25618911\",\"descr",
+   "bytes": 4493915,
+   "raw_head": "[{\"path\":[{\"id\":\"241\",\"link\":\"/football/nfl\",\"description\":\"NFL\",\"type\":\"LEAGUE\",\"sportCode\":\"FOOT\",\"order\":2,\"leaf\":true,\"current\":true},{\"id\":\"1\",\"link\":\"/football\",\"description\":\"Football\",\"type\":\"SPORT\",\"sportCode\":\"FOOT\",\"order\":6,\"leaf\":false,\"current\":false}],\"events\":[{\"id\":\"29514604\",\"descr",
    "by_market": {
-    "player_anytime_td": 1561,
+    "player_anytime_td": 1620,
     "player_pass_tds": 31,
-    "player_pass_interceptions": 31,
+    "player_pass_interceptions": 27,
     "player_pass_yds": 31,
-    "player_rush_yds": 83,
-    "player_receptions": 171,
-    "player_reception_yds": 174
+    "player_rush_yds": 79,
+    "player_receptions": 156,
+    "player_reception_yds": 156
    },
    "samples": [
     {
      "market": "player_anytime_td",
-     "player": "Bam Knight (ARI)",
+     "player": "Zay Flowers (BAL)",
      "line": null,
      "label": "Anytime Touchdown Scorer"
     },
     {
      "market": "player_anytime_td",
-     "player": "Tyler Allgeier (ARI)",
+     "player": "Samaje Perine (CIN)",
      "line": null,
      "label": "Anytime Touchdown Scorer"
     },
     {
      "market": "player_anytime_td",
-     "player": "Harrison Wallace III (ARI)",
+     "player": "Dohnte Meyers (CIN)",
      "line": null,
      "label": "Anytime Touchdown Scorer"
     }
@@ -52,52 +52,52 @@
    "control_game_line": true,
    "events_found": 16,
    "market_descriptions_matched": {
-    "Anytime Touchdown Scorer": 52,
+    "Anytime Touchdown Scorer": 56,
     "First Touchdown Scorer": 16,
+    "Player to Record a 10+ Yard Reception": 15,
+    "Player to Record a 15+ Yard Reception": 15,
+    "Player to Record a 20+ Yard Reception": 15,
+    "Player to Record a 30+ Yard Reception": 15,
+    "Most Passing Yards": 11,
+    "Most Rushing Yards": 11,
+    "Most Receiving Yards": 8,
     "Either Player - Anytime Touchdown Scorer": 4,
     "Either Player - First Touchdown Scorer": 4,
-    "Most Passing Yards": 4,
-    "Player to Record a 10+ Yard Reception": 4,
-    "Player to Record a 15+ Yard Reception": 4,
-    "Player to Record a 20+ Yard Reception": 4,
-    "Player to Record a 30+ Yard Reception": 4,
-    "Most Rushing Yards": 3,
-    "Total Passing Yards - Bo Nix (DEN)": 2,
-    "Total Passing Yards - Josh Allen (BUF)": 2,
-    "Total Rushing Yards - James Cook (BUF)": 2,
-    "Total Rushing Yards - Jonah Coleman (DEN)": 2,
-    "Total Rushing Yards - Josh Allen (BUF)": 2,
-    "Total Rushing Yards - RJ Harvey (DEN)": 2,
-    "Most Receiving Yards": 2,
-    "Total Receiving Yards - Courtland Sutton (DEN)": 2,
-    "Total Receiving Yards - Dalton Kincaid (BUF)": 2,
-    "Total Receiving Yards - DJ Moore (BUF)": 2,
-    "Total Receiving Yards - Evan Engram (DEN)": 2,
-    "Total Receiving Yards - Jaylen Waddle (DEN)": 2,
-    "Total Receiving Yards - Keon Coleman (BUF)": 2,
-    "Total Receiving Yards - Khalil Shakir (BUF)": 2,
-    "Total Receiving Yards - Pat Bryant (DEN)": 2,
-    "Total Receiving Yards - RJ Harvey (DEN)": 2,
-    "Total Passing Yards - Anthony Richardson (IND)": 2,
+    "Total Passing Yards - Jacoby Brissett (BAL)": 2,
     "Total Passing Yards - Joe Burrow (CIN)": 2,
-    "Total Rushing Yards - Anthony Richardson (IND)": 2,
-    "Total Rushing Yards - Jonathan Taylor (IND)": 2
+    "Total Rushing Yards - Chase Brown (CIN)": 2,
+    "Total Rushing Yards - Derrick Henry (BAL)": 2,
+    "Total Rushing Yards - Justice Hill (BAL)": 2,
+    "Total Rushing Yards - Samaje Perine (CIN)": 2,
+    "Total Receiving Yards - Chase Brown (CIN)": 2,
+    "Total Receiving Yards - Ja'Kobi Lane (BAL)": 2,
+    "Total Receiving Yards - Ja'Marr Chase (CIN)": 2,
+    "Total Receiving Yards - Justice Hill (BAL)": 2,
+    "Total Receiving Yards - Mark Andrews (BAL)": 2,
+    "Total Receiving Yards - Mike Gesicki (CIN)": 2,
+    "Total Receiving Yards - Tee Higgins (CIN)": 2,
+    "Total Receiving Yards - Zay Flowers (BAL)": 2,
+    "First Touchdown Scorer - Baltimore Ravens": 1,
+    "First Touchdown Scorer - Cincinnati Bengals": 1,
+    "Total Passing Touchdowns - Jacoby Brissett (BAL)": 1,
+    "Total Passing Touchdowns - Joe Burrow (CIN)": 1,
+    "Alternate Passing Touchdowns - Jacoby Brissett (BAL)": 1
    },
    "outcome_shape_sample": [
     {
-     "market": "Total Passing Touchdowns - Carson Beck (ARI)",
-     "outcome": "{\"id\": \"2518229590\", \"description\": \"Over\", \"status\": \"O\", \"type\": \"O\", \"competitorId\": \"29513774-16659721\", \"price\": {\"id\": \"42654863366\", \"handicap\": \"1.5\", \"american\": \"+165\", \"decimal\": \"2.650\", \"fractional\": \"33/20\"}}"
+     "market": "Total Passing Touchdowns - Jacoby Brissett (BAL)",
+     "outcome": "{\"id\": \"2522697562\", \"description\": \"Over\", \"status\": \"O\", \"type\": \"O\", \"competitorId\": \"29514604-16578453\", \"price\": {\"id\": \"42773148879\", \"handicap\": \"1.5\", \"american\": \"+125\", \"decimal\": \"2.250\", \"fractional\": \"5/4\"}}"
     },
     {
-     "market": "Total Passing Touchdowns - Spencer Rattler (NOR)",
-     "outcome": "{\"id\": \"2518239706\", \"description\": \"Over\", \"status\": \"O\", \"type\": \"O\", \"competitorId\": \"29513774-16578930\", \"price\": {\"id\": \"42663186812\", \"handicap\": \"1.5\", \"american\": \"-150\", \"decimal\": \"1.666667\", \"fractional\": \"2/3\"}}"
+     "market": "Total Passing Touchdowns - Joe Burrow (CIN)",
+     "outcome": "{\"id\": \"2522697560\", \"description\": \"Over\", \"status\": \"O\", \"type\": \"O\", \"competitorId\": \"29514604-16578417\", \"price\": {\"id\": \"42773305777\", \"handicap\": \"2.5\", \"american\": \"-125\", \"decimal\": \"1.800\", \"fractional\": \"4/5\"}}"
     },
     {
-     "market": "Total Interceptions Thrown - Carson Beck (ARI)",
-     "outcome": "{\"id\": \"2518229355\", \"description\": \"Over\", \"status\": \"O\", \"type\": \"O\", \"competitorId\": \"29513774-16659721\", \"price\": {\"id\": \"42663186707\", \"handicap\": \"0.5\", \"american\": \"-210\", \"decimal\": \"1.47619\", \"fractional\": \"10/21\"}}"
+     "market": "Alternate Passing Touchdowns - Jacoby Brissett (BAL)",
+     "outcome": "{\"id\": \"2524840954\", \"description\": \"To Record 1+ Passing Touchdowns\", \"status\": \"O\", \"type\": \"X\", \"price\": {\"id\": \"42752904456\", \"american\": \"-450\", \"decimal\": \"1.222222\", \"fractional\": \"2/9\"}}"
     }
    ],
-   "players_total": 1777
+   "players_total": 1820
   },
   "draftkings": {
    "status": 403,
@@ -128,10 +128,10 @@
   },
   "kalshi": {
    "status": 200,
-   "bytes": 7125785,
+   "bytes": 7139508,
    "raw_head": "{\"series\":[{\"additional_prohibitions\":[\"Current players, coaches, and staff of the league, association, or organization(s) governing the event. For college leagues/associations specifically, or where otherwise appropriate (as identified by the Exchange), this applies to current players/coaches/staff",
    "by_market": {
-    "player_rush_yds": 27,
+    "player_rush_yds": 31,
     "player_reception_yds": 53,
     "player_pass_yds": 28
    },
@@ -140,19 +140,19 @@
      "market": "player_rush_yds",
      "player": "Tony Pollard",
      "line": null,
-     "label": "Tony Pollard: most rushing yards in Pro Football Week 16"
+     "label": "Tony Pollard: most rushing yards in Pro Football Week 17"
+    },
+    {
+     "market": "player_rush_yds",
+     "player": "Sean Tucker",
+     "line": null,
+     "label": "Sean Tucker: most rushing yards in Pro Football Week 17"
     },
     {
      "market": "player_rush_yds",
      "player": "Christian McCaffrey",
      "line": null,
-     "label": "Christian McCaffrey: most rushing yards in Pro Football Week 16"
-    },
-    {
-     "market": "player_rush_yds",
-     "player": "Rico Dowdle",
-     "line": null,
-     "label": "Rico Dowdle: most rushing yards in Pro Football Week 16"
+     "label": "Christian McCaffrey: most rushing yards in Pro Football Week 17"
     }
    ],
    "notes": [],
@@ -238,7 +238,7 @@
      "title": "Receiving Yards Precise"
     }
    ],
-   "players_total": 108
+   "players_total": 111
   },
   "polymarket": {
    "status": 406,
@@ -263,7 +263,7 @@
   },
   "fanduel": {
    "status": 200,
-   "bytes": 1388046,
+   "bytes": 954639,
    "raw_head": "{\"layout\":{\"links\":{\"7593\":{\"id\":7593,\"linkIdentifier\":{\"options\":{\"title\":\"Play FanDuel Casino!\"},\"url\":\"https://sportsbook.fanduel.com/casino\"},\"linkType\":\"EXTERNAL\",\"target\":\"_self\",\"attachmentsDependent\":false,\"attachmentsFullyLoaded\":false}},\"coupons\":{\"3425\":{\"display\":[{\"marketLayoutTemplate\"",
    "by_market": {},
    "samples": [],
@@ -271,52 +271,49 @@
    "attachment_keys": {
     "eventTypes": 1,
     "competitions": 4,
-    "events": 36,
-    "markets": 205
+    "events": 19,
+    "markets": 124
    },
-   "events_listed": 36,
+   "events_listed": 19,
    "event_pages_read": 16,
    "event_market_types_seen": {
+    "4TH_QUARTER_WINNER": 16,
     "4TH_QUARTER_HANDICAP": 16,
-    "4TH_QUARTER_TOTAL": 16,
+    "MONEY_LINE": 16,
+    "MATCH_HANDICAP_(2-WAY)": 16,
     "4TH_QUARTER_WINNER_THREE_WAY": 16,
     "TOTAL_POINTS_(OVER/UNDER)": 16,
-    "MONEY_LINE": 16,
-    "4TH_QUARTER_WINNER": 16,
-    "MATCH_HANDICAP_(2-WAY)": 16,
-    "BOTH_TEAMS_TO_SCORE_-_QTR_4": 16
+    "BOTH_TEAMS_TO_SCORE_-_QTR_4": 16,
+    "4TH_QUARTER_TOTAL": 16
    },
    "market_types_seen_page": {
-    "REGULAR_SEASON_WINS_SGP": 32,
-    "MATCH_HANDICAP_(2-WAY)": 32,
-    "TOTAL_POINTS_(OVER/UNDER)": 32,
-    "MONEY_LINE": 32,
+    "REGULAR_SEASON_WINS_SGP": 31,
     "ANY_TIME_TOUCHDOWN_SCORER": 16,
-    "PLAYER_X_ALT_RECEIVING_YARDS_HIGH": 11,
-    "PLAYER_X_ALT_PASSING_YARDS_HIGH": 5,
-    "X+_REGULAR_SEASON_RUSHING_YARDS": 4,
-    "X+_REGULAR_SEASON_RECEIVING_YARDS": 4,
-    "MOST_REGULAR_SEASON_YARDS": 3,
-    "X+_REGULAR_SEASON_PASSING_YARDS": 3,
-    "MOST_RECEIVING_YARDS_-_SUNDAY_ONLY": 2,
-    "MOST_REGULAR_SEASON_TOUCHDOWNS": 2,
-    "BEST_RECORD_SGP": 1,
+    "MATCH_HANDICAP_(2-WAY)": 16,
+    "MONEY_LINE": 16,
+    "TOTAL_POINTS_(OVER/UNDER)": 16,
+    "PLAYER_X_ALT_RECEIVING_YARDS_HIGH": 10,
+    "PLAYER_X_ALT_PASSING_YARDS_HIGH": 6,
     "NUMBER_X_OVERALL_PICK": 1,
     "MAKE_PLAYOFFS_AFC_SGP": 1,
     "MAKE_PLAYOFFS_NFC_SGP": 1,
-    "HIGHEST_SCORING_GAME": 1,
-    "BIGGEST_BLOWOUT": 1,
-    "MATCH_SPECIALS_1": 1
+    "SUPER_BOWL_WINNER_SGP": 1,
+    "REGULAR_SEASON_MVP": 1,
+    "DEFENSIVE_PLAYER_OF_THE_YEAR": 1,
+    "OFFENSIVE_PLAYER_OF_THE_YEAR": 1,
+    "NFL_OFFENSIVE_ROOKIE_OF_THE_YEAR": 1,
+    "NFL_DEFENSIVE_ROOKIE_OF_THE_YEAR": 1,
+    "NFL_COMEBACK_PLAYER_OF_THE_YEAR": 1,
+    "COACH_OF_THE_YEAR": 1,
+    "MISS_PLAYOFFS_AFC_SGP": 1,
+    "MISS_PLAYOFFS_NFC_SGP": 1
    },
    "by_market_season": {
-    "player_anytime_td": 457,
-    "player_reception_yds": 192,
-    "player_pass_yds": 65,
-    "player_rush_yds": 182,
-    "player_pass_tds": 8,
-    "player_rush_tds": 8
+    "player_anytime_td": 440,
+    "player_pass_yds": 57,
+    "player_reception_yds": 124
    },
-   "market_shape": "{\"marketId\": \"734.203859687\", \"eventTypeId\": 6423, \"competitionId\": 12282733, \"eventId\": 36441768, \"marketName\": \"Any Time Touchdown Scorer\", \"marketTime\": \"2026-12-27T18:00:00.000Z\", \"marketType\": \"ANY_TIME_TOUCHDOWN_SCORER\", \"bspMarket\": false, \"sgmMarket\": true, \"inPlay\": false, \"numberOfRunners\": 26, \"numberOfActiveRunners\": 26, \"numberOfWinners\": 1, \"sortPriority\": -870, \"bettingType\": \"ODDS\", \"marketStatus\": \"OPEN\", \"marketLevels\": [\"AVB_EVENT\"], \"runners\": [{\"selectionId\": 48700658, \"handicap\": 0, \"runnerName\": \"Omarion Hampton\", \"sortPriority\": 1, \"result\": {}, \"runnerStatus\": \"ACTIVE\", \"logo\": \"https://assets.sportsbook.fanduel.com/images/team/nfl/los_angeles_chargers_jersey.png\", \"secondaryLogo\": \"https://assets.sportsbook.fanduel.com/images/team/nfl/los_angeles_chargers.png\", \"isPlayerSelection\": true, \"jersey\": {\"jerseyNumber\": \"8\", \"jerseyBg\": \"dark\"}, \"winRunnerOdds\": {\"ame",
+   "market_shape": "{\"marketId\": \"734.204283227\", \"eventTypeId\": 6423, \"competitionId\": 12282733, \"eventId\": 36462846, \"exchangeMarketId\": \"1.267374907\", \"marketName\": \"Any Time Touchdown Scorer\", \"marketTime\": \"2027-01-01T01:16:00.000Z\", \"marketType\": \"ANY_TIME_TOUCHDOWN_SCORER\", \"bspMarket\": false, \"sgmMarket\": true, \"inPlay\": false, \"numberOfRunners\": 28, \"numberOfActiveRunners\": 28, \"numberOfWinners\": 1, \"sortPriority\": -870, \"bettingType\": \"ODDS\", \"marketStatus\": \"OPEN\", \"marketLevels\": [\"AVB_EVENT\"], \"runners\": [{\"selectionId\": 26809165, \"handicap\": 0, \"runnerName\": \"Ja'Marr Chase\", \"sortPriority\": 1, \"result\": {}, \"runnerStatus\": \"ACTIVE\", \"logo\": \"https://assets.sportsbook.fanduel.com/images/team/nfl/cincinnati_bengals_jersey.png\", \"secondaryLogo\": \"https://assets.sportsbook.fanduel.com/images/team/nfl/cincinnati_bengals.png\", \"isPlayerSelection\": true, \"jersey\": {\"jerseyNumber\": \"1\", \"jerseyBg\": \"d",
    "players_total": 0
   },
   "caesars": {
@@ -345,98 +342,102 @@
   },
   "sleeper_picks": {
    "status": 200,
-   "bytes": 5502835,
-   "raw_head": "[{\"status\":\"active\",\"options\":[{\"status\":\"active\",\"metadata\":{},\"subject_id\":\"10218\",\"outcome\":\"over\",\"sport\":\"nfl\",\"season_type\":\"regular\",\"season\":\"2026\",\"market_type\":\"longest_reception_over_under_player_10218\",\"game_id\":\"202611626\",\"subject_type\":\"player\",\"wager_type\":\"longest_reception\",\"outcom",
+   "bytes": 6437456,
+   "raw_head": "[{\"status\":\"active\",\"options\":[{\"status\":\"active\",\"metadata\":{},\"subject_id\":\"10226\",\"outcome\":\"over\",\"season\":\"2026\",\"season_type\":\"regular\",\"sport\":\"nfl\",\"market_type\":\"longest_reception_over_under_player_10226\",\"game_id\":\"202611707\",\"subject_type\":\"player\",\"wager_type\":\"longest_reception\",\"outcom",
    "by_market": {
-    "player_reception_yds": 166,
-    "player_receptions": 174,
-    "player_rush_yds": 73,
-    "player_anytime_td": 124,
-    "player_pass_interceptions": 32,
-    "player_pass_tds": 32,
-    "player_pass_yds": 32
+    "player_reception_yds": 162,
+    "player_receptions": 161,
+    "player_anytime_td": 123,
+    "player_rush_yds": 75,
+    "player_pass_interceptions": 31,
+    "player_pass_tds": 31,
+    "player_pass_yds": 31
    },
    "samples": [
     {
      "market": "player_reception_yds",
-     "player": "10218",
-     "line": 30.5,
+     "player": "10226",
+     "line": 10.5,
      "label": "receiving_yards",
      "pos": "WR",
-     "team": "HOU",
-     "game_id": "202611626",
+     "team": "CIN",
+     "game_id": "202611707",
+     "payouts": [
+      "1.77",
+      "1.80"
+     ]
+    },
+    {
+     "market": "player_receptions",
+     "player": "10226",
+     "line": 1.5,
+     "label": "receptions",
+     "pos": "WR",
+     "team": "CIN",
+     "game_id": "202611707",
+     "payouts": [
+      "2.47",
+      "1.36"
+     ]
+    },
+    {
+     "market": "player_reception_yds",
+     "player": "13264",
+     "line": 7.5,
+     "label": "receiving_yards",
+     "pos": "WR",
+     "team": "CIN",
+     "game_id": "202611707",
      "payouts": [
       "1.78",
       "1.78"
-     ]
-    },
-    {
-     "market": "player_receptions",
-     "player": "10218",
-     "line": 3.5,
-     "label": "receptions",
-     "pos": "WR",
-     "team": "HOU",
-     "game_id": "202611626",
-     "payouts": [
-      "2.16",
-      "1.50"
-     ]
-    },
-    {
-     "market": "player_receptions",
-     "player": "11588",
-     "line": 0.5,
-     "label": "receptions",
-     "pos": "RB",
-     "team": "HOU",
-     "game_id": "202611626",
-     "payouts": [
-      "1.43",
-      "2.30"
      ]
     }
    ],
    "notes": [],
    "sports_seen": {
-    "nfl": 1523,
-    "cfb": 389,
-    "cs": 49,
-    "nba": 542,
-    "nhl": 322,
-    "clubsoccer:epl": 10
+    "nfl": 1391,
+    "nba": 1158,
+    "nhl": 309,
+    "cbb": 98,
+    "cfb": 217,
+    "clubsoccer:epl": 31,
+    "clubsoccer:laliga": 20,
+    "clubsoccer:ligue1": 2,
+    "clubsoccer:seriea": 3,
+    "cs": 81
    },
    "wager_types_nfl_gameweek": {
-    "fantasy_points": 248,
-    "receptions": 174,
-    "receiving_yards": 165,
-    "longest_reception": 143,
-    "anytime_touchdowns": 124,
-    "receiving_yards_after_catch": 75,
-    "rushing_yards": 72,
-    "receiving_targets": 54,
-    "rushing_attempts": 45,
-    "longest_rush": 39,
-    "rushing_and_receiving_yards": 36,
-    "interceptions": 32,
-    "pass_completions": 32,
-    "passing_attempts": 32,
-    "passing_touchdowns": 32,
-    "passing_yards": 32,
-    "extra_point_made": 30,
+    "fantasy_points": 226,
+    "receptions": 161,
+    "receiving_yards": 160,
+    "longest_reception": 139,
+    "anytime_touchdowns": 123,
+    "rushing_yards": 75,
+    "rushing_attempts": 51,
+    "longest_rush": 48,
+    "rushing_and_receiving_yards": 38,
+    "extra_point_made": 31,
+    "interceptions": 31,
+    "pass_completions": 31,
+    "passing_attempts": 31,
+    "passing_touchdowns": 31,
+    "passing_yards": 31,
+    "field_goal_made": 30,
     "longest_passing_completion": 30,
-    "field_goal_made": 28,
-    "kicking_points": 27,
-    "passing_and_rushing_yards": 24,
-    "sacks": 15,
-    "assists": 11,
-    "tackles": 11,
-    "tackles_and_assists": 11,
-    "first_touchdown": 1
+    "kicking_points": 29,
+    "passing_and_rushing_yards": 23,
+    "receiving_targets": 23,
+    "receiving_yards_after_catch": 16,
+    "assists": 9,
+    "tackles": 9,
+    "tackles_and_assists": 7,
+    "sacks": 5,
+    "first_touchdown": 3
    },
    "wager_types_nfl_season": {},
-   "row_shape": "{\"status\": \"active\", \"options\": [{\"status\": \"active\", \"metadata\": {}, \"subject_id\": \"10218\", \"outcome\": \"over\", \"sport\": \"nfl\", \"season_type\": \"regular\", \"season\": \"2026\", \"market_type\": \"longest_reception_over_under_player_10218\", \"game_id\": \"202611626\", \"subject_type\": \"player\", \"wager_type\": \"longest_reception\", \"outcome_type\": \"over_under\", \"line_type\": \"normal\", \"game_status\": \"pre_game\", \"line_id\": \"1441896865233666056\", \"outcome_value\": 15.5, \"payout_multiplier\": \"1.82\", \"subject_pos_rank\": \"WR3\", \"subject_position\": \"WR\", \"subject_team\": \"HOU\"}, {\"status\": \"active\", \"metadata\": {}, \"subject_id\": \"10218\", \"outcome\": \"under\", \"sport\": \"nfl\", \"season_type\": \"regular\", \"season\": \"2026\", \"market_type\": \"longest_reception_over_under_player_10218\", \"game_id\": \"202611626\", \"subject_type\": \"player\", \"wager_type\": \"longest_reception\", \"outcome_type\": \"over_under\", \"line_type\": \"normal\", \"g",
-   "players_total": 237
+   "row_shape": "{\"status\": \"active\", \"options\": [{\"status\": \"active\", \"metadata\": {}, \"subject_id\": \"10226\", \"outcome\": \"over\", \"season\": \"2026\", \"season_type\": \"regular\", \"sport\": \"nfl\", \"market_type\": \"longest_reception_over_under_player_10226\", \"game_id\": \"202611707\", \"subject_type\": \"player\", \"wager_type\": \"longest_reception\", \"outcome_type\": \"over_under\", \"line_type\": \"normal\", \"game_status\": \"pre_game\", \"line_id\": \"1444419108069203989\", \"outcome_value\": 8.5, \"payout_multiplier\": \"1.73\", \"subject_pos_rank\": \"WR3\", \"subject_position\": \"WR\", \"subject_team\": \"CIN\"}, {\"status\": \"active\", \"metadata\": {}, \"subject_id\": \"10226\", \"outcome\": \"under\", \"season\": \"2026\", \"season_type\": \"regular\", \"sport\": \"nfl\", \"market_type\": \"longest_reception_over_under_player_10226\", \"game_id\": \"202611707\", \"subject_type\": \"player\", \"wager_type\": \"longest_reception\", \"outcome_type\": \"over_under\", \"line_type\": \"normal\", \"ga",
+   "players_total": 217
   },
   "betmgm": {
    "status": 403,
@@ -454,33 +455,33 @@
  "need_table": {
   "player_pass_yds": {
    "carriers": {
-    "sleeper_picks": 32,
     "bovada": 31,
+    "sleeper_picks": 31,
     "kalshi": 28
    },
-   "best": 32
+   "best": 31
   },
   "player_pass_tds": {
    "carriers": {
-    "sleeper_picks": 32,
-    "bovada": 31
+    "bovada": 31,
+    "sleeper_picks": 31
    },
-   "best": 32
+   "best": 31
   },
   "player_pass_interceptions": {
    "carriers": {
-    "sleeper_picks": 32,
-    "bovada": 31
+    "sleeper_picks": 31,
+    "bovada": 27
    },
-   "best": 32
+   "best": 31
   },
   "player_rush_yds": {
    "carriers": {
-    "bovada": 83,
-    "sleeper_picks": 73,
-    "kalshi": 27
+    "bovada": 79,
+    "sleeper_picks": 75,
+    "kalshi": 31
    },
-   "best": 83
+   "best": 79
   },
   "player_rush_tds": {
    "carriers": {},
@@ -488,18 +489,18 @@
   },
   "player_receptions": {
    "carriers": {
-    "sleeper_picks": 174,
-    "bovada": 171
+    "sleeper_picks": 161,
+    "bovada": 156
    },
-   "best": 174
+   "best": 161
   },
   "player_reception_yds": {
    "carriers": {
-    "bovada": 174,
-    "sleeper_picks": 166,
+    "sleeper_picks": 162,
+    "bovada": 156,
     "kalshi": 53
    },
-   "best": 174
+   "best": 162
   },
   "player_reception_tds": {
    "carriers": {},
@@ -507,10 +508,10 @@
   },
   "player_anytime_td": {
    "carriers": {
-    "bovada": 1561,
-    "sleeper_picks": 124
+    "bovada": 1620,
+    "sleeper_picks": 123
    },
-   "best": 1561
+   "best": 1620
   },
   "player_rush_rec_tds": {
    "carriers": {},
