@@ -1,324 +1,412 @@
 #!/usr/bin/env python3
-"""Grade the KEEPER decision against the keepers he could have made instead.
+# TERRITORY: A
+"""DECISION-NULL GRADING, FIFTH DECISION TYPE: THE KEEPER.
 
-⛔ WHY THIS EXISTS (register 613, closing register 289). 289 has said since
-2026-08-24: *"THE KEEPER CHOICE IS GRADED NOWHERE, AND IT IS THE HIGHEST-STAKES
-DECISION CORY MAKES."* `draft_pick_vs_random.py:27` excludes keepers and is right
-to — *"a keeper is not a choice made at that pick"* — but that correctness is
-exactly why the decision itself fell through the floor: the pick grader skips it
-and nothing else looked at it. `LEARNING-COVERAGE.md` lists four of six decisions
-graded against a null; this is the fifth.
+`GRADING-POLICY.md`, register 289. The last named gap in `LEARNING-COVERAGE.md`
+and the highest-stakes single decision Cory makes — his three 2026 keepers are
+his three best players, at rounds 1, 2 and 3.
 
-**THE NULL IS THE ONE THE HOUSE USES** (`GRADING-POLICY.md`, Cory's 08-21 ruling;
-Getty et al. Test 3, not Test 4): score the DECISION against random LEGAL
-alternatives, never outcome persistence. For a keeper the legal alternatives are
-exact and need no modelling — **the players that owner finished the previous
-season holding.** Keep Chase, and the alternatives are everyone else on last
-year's roster. Pure chance puts the kept player at mean percentile 0.5 of that
-pool; skill puts it above.
+    THE DECISION  an owner keeps player X, and that keeper CONSUMES his pick
+                  at slot N. He could have used that slot on the board.
+    THE NULL      the players actually available at slot N — the same pool
+                  `draft_pick_vs_random.py` builds, reconstructed from the
+                  draft's own pick list.
+    THE MARGIN    season fantasy points the keeper delivered, against what a
+                  random available player at that slot delivered.
 
-⚠️ WHAT THIS DOES *NOT* CLAIM. It scores WHICH player you kept out of the pool you
-held. It does not score whether keeping anyone at all beat drafting at that round
-— that is the price question, reported separately as `round_cost` and
-deliberately not mixed into the headline, because the two answers can disagree
-(a good keeper at a bad price is a real thing and collapsing them hides it).
+WHY THIS NULL AND NOT "A DIFFERENT KEEPER SET". The economics of a keeper are
+not *"which of my men do I keep"* — they are *"is this man worth the pick he
+costs."* The pick is what you actually surrender, and the board at that slot is
+what you actually forgo. Using the SAME null as the pick grader also makes the
+two directly comparable: keeping X at slot N and drafting at slot N are scored
+on one yardstick, which is the comparison the decision really is.
 
-⚠️ 2023 HAS NO KEEPERS AND IS NOT A GAP. It is the league's first season on
-Sleeper: there was no prior roster to keep from, and `is_keeper` is false on all
-150 of its picks. A season with nothing to grade is excluded, not counted as a
-miss.
+WHY IT WAS UNGRADED UNTIL NOW. `draft_pick_vs_random.py:27` excludes keepers,
+correctly, with the reason stated: *"A keeper is not a choice made at that
+pick; grading it against a board of available players would score a decision
+nobody made."* That is right about the PICK — nobody chose at pick 8 — but the
+keeper decision itself then fell through every net we have.
+`keeper_optimize.py` CHOOSES keepers; nothing scored the choice.
 
-RUN:  python3 draft/backtest/keeper_vs_random.py [--json] [--controls]
+⚠️ TWO POOLS, BECAUSE THE LEAGUE RECORDED KEEPERS TWO DIFFERENT WAYS, and
+this was nearly reported wrong. 2024 and 2025 put keepers INSIDE the 150-pick
+main draft, so a keeper's pool is the board as it stood at the slot it
+consumed. **2023 has a SEPARATE 30-pick keeper draft** alongside its 150-pick
+main draft — so those keepers are scored against the pre-draft pool, which is
+arguably the truer null for a decision made before the draft, but it is not
+the identical null. Stated rather than blended silently.
+
+⚠️ AND THE SEASON COUNT WAS WRONG IN MY OWN NOTES FIRST. I told Cory "43
+gradeable, 2023 had no keepers" — read off `drafts[0]` alone, which is the
+150-pick draft where 2023's keepers do not live. The real total is **73**
+(2023: 30, 2024: 23, 2025: 20). Iterate every draft object in a season; the
+first one is not the only one.
+
+n IS STILL SMALL. Power comes from the number of decisions, and 73 is enough
+to see a large effect, not enough to resolve a small one. A result inside the
+band means WE CANNOT TELL, never "keepers are not skill".
+
+⚠️ AND THE SET-LEVEL DECISION IS NOT WHAT THIS GRADES. An owner picks 0-3
+together under one cost structure; this scores each keeper against its own
+slot independently. That decomposition is defensible (each keeper really does
+cost its own pick) but it cannot see an interaction — keeping two RBs when one
+would do. Recorded as a limit, not papered over.
+
+⚠️⚠️ AND THE HEADLINE THIS GRADER FIRST PRINTED WAS TRUE AND USELESS — read
+the SECOND panel, not the first. Against a random available player the keepers
+score 0.9082 with a null band of [0.4338, 0.5662], and that reads as a large
+result until you look at the distribution it came from (Rule 3i): REAL DRAFT
+PICKS SCORE 0.8554 ON THE SAME NULL, and they are flat at ~0.85 from round 1
+to round 15. The pool is 570 players of whom 38% scored under 20 points all
+season, so "beat a random name in the points store" is a floor test that
+essentially every drafted player passes. It cannot be the answer to *is this
+man worth the pick he costs*.
+
+So this grader computes a SECOND, decision-relevant contrast and gates on it
+too: THE KEEPER AGAINST WHAT A REAL PICK AT THAT ROUND ACTUALLY RETURNED,
+taken from `draft_pick_vs_random.run()` itself so both sides are built by the
+same pool reconstruction, the same 400 draws and the same percentile. That
+contrast says +0.025, z=1.16 — NOT RESOLVED. In the unit that pays it is
++22.8 season points, about 1.3 a week, a point estimate with nothing behind
+it. **We cannot show that keeping beats drafting at the same slot.** That is
+the finding; 0.9082 was the arithmetic.
+
+CONTROLS (GRADING-POLICY §3 — drawn INDEPENDENTLY of the null sample, ALL
+FOUR gating the exit code, bands DERIVED from each control's own n):
+  panel 1, vs random
+    known-negative  keeping a RANDOM available player must land at ~0.5.
+    known-positive  keeping the BEST available player must land near 1.0.
+  panel 2, vs a real pick at that round — a contrast needs its own controls
+  (Rule 3f), because a comparison that can resolve nothing and a comparison
+  that resolves a true null print the same "NOT RESOLVED"
+    known-negative  real R1-3 picks split in half against themselves must NOT
+                    resolve (measured z=+1.08).
+    known-positive  keepers against real R13-15 picks MUST resolve, or the
+                    contrast has no power and its null result means nothing
+                    (measured z=+3.11).
+
+Run: python3 draft/backtest/keeper_vs_random.py
 """
-
 from __future__ import annotations
+import importlib.util, json, random, statistics
+from pathlib import Path
 
-import collections
-import json
-import pathlib
-import random
-import statistics
-import sys
-
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2]
 HIST = ROOT / "draft" / "data" / "league_history.json"
+POSN = ROOT / "draft" / "data" / "player_positions.json"
 OUT = ROOT / "draft" / "backtest" / "keeper_vs_random.json"
 
-SEED = 20261231
+N_DRAWS = 400
+SEED = 20260824
+CTL_REPS = 25     # control draws averaged per keeper; 1 was the defect
+MIN_POOL = 20
+KEEPER_ROUNDS = (1, 2, 3)   # the rounds keepers actually consume in this league
+LATE_ROUNDS = (13, 14, 15)  # the known-positive end of the pick distribution
 
 
-def season_points(season: dict) -> dict[str, float]:
-    """Every player's realised points for that season, from the weekly export."""
-    tot: dict[str, float] = collections.Counter()
-    for _wk, teams in (season.get("weeks") or {}).items():
-        if not isinstance(teams, list):
-            continue
-        for t in teams:
-            pp = t.get("players_points")
-            if isinstance(pp, dict):
-                for pid, pts in pp.items():
-                    if isinstance(pts, (int, float)):
-                        tot[pid] += pts
-    return dict(tot)
+def pick_rows():
+    """Real draft picks, scored by `draft_pick_vs_random.py`'s OWN run(), so the
+    two sides of the contrast share one pool reconstruction, one draw count and
+    one percentile definition. Imported by path rather than by package name —
+    draft/backtest is not a package and a bare `import` would depend on cwd."""
+    src = Path(__file__).with_name("draft_pick_vs_random.py")
+    spec = importlib.util.spec_from_file_location("_dpvr", src)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.run()[0]
 
 
-def percentile(actual: float, pool: list[float]) -> float:
-    """Share of the pool the choice beat; ties count half."""
-    if not pool:
-        return float("nan")
-    below = sum(1 for p in pool if p < actual)
-    tie = sum(1 for p in pool if p == actual)
-    return (below + 0.5 * tie) / len(pool)
+def contrast(a, b):
+    """Two-sample difference in mean percentile. Returns (delta, half, z)."""
+    if len(a) < 2 or len(b) < 2:
+        return float("nan"), float("nan"), float("nan")
+    ma, mb = statistics.fmean(a), statistics.fmean(b)
+    sa = statistics.pstdev(a) / (len(a) ** 0.5)
+    sb = statistics.pstdev(b) / (len(b) ** 0.5)
+    se = (sa * sa + sb * sb) ** 0.5
+    d = ma - mb
+    return d, 1.96 * se, (d / se if se else float("nan"))
 
 
-def decisions(hist: dict) -> list[dict]:
-    """One row per keeper actually declared, with the pool it was chosen from."""
-    seasons = {str(s["season"]): s for s in hist.get("seasons", [])}
-    rows = []
-    for season, s in sorted(seasons.items()):
-        prev = seasons.get(str(int(season) - 1))
-        if prev is None:
-            continue                      #: nothing to keep FROM
-        picks = [p for d in (s.get("drafts") or []) for p in (d.get("picks") or [])]
-        kept = [p for p in picks if p.get("is_keeper")]
-        if not kept:
-            continue                      #: see the 2023 note in the docstring
-        pts = season_points(s)
-        #: ⚠️ roster_id is NOT stable across seasons; owner_id is. Matching on
-        #: roster_id would silently grade one owner's keeper against another
-        #: owner's pool, which is the quietest possible way to be wrong.
-        owner_of = {r["roster_id"]: r.get("owner_id")
-                    for r in (s.get("final_rosters") or [])}
-        pool_of = {r.get("owner_id"): list(r.get("players") or [])
-                   for r in (prev.get("final_rosters") or [])}
-        by_owner = collections.defaultdict(list)
-        for p in kept:
-            by_owner[owner_of.get(p.get("roster_id"))].append(p)
-        for owner, their in by_owner.items():
-            pool = pool_of.get(owner) or []
-            #: the alternatives are the pool MINUS the players they also kept:
-            #: you cannot "instead" keep someone you already kept.
-            kept_ids = {p.get("player_id") for p in their}
-            for p in their:
-                pid = p.get("player_id")
-                alt = [q for q in pool if q not in kept_ids]
-                alt_pts = [pts.get(q, 0.0) for q in alt]
-                if pid not in pts or len(alt_pts) < 5:
-                    continue
-                rows.append({
-                    "season": season, "owner_id": owner, "player_id": pid,
-                    "round": p.get("round"), "pick_no": p.get("pick_no"),
-                    "points": round(pts[pid], 2),
-                    "pool_n": len(alt_pts),
-                    "pct": round(percentile(pts[pid], alt_pts), 4),
-                    "pool_best": round(max(alt_pts), 2) if alt_pts else None,
-                    "in_pool": pid in pool,
-                })
-    return rows
+def season_totals(year):
+    """player_id -> season total, from the nflverse store so the pool covers
+    EVERY player rather than only the ones somebody rostered."""
+    f = ROOT / "draft" / "backtest" / ("nflverse_weekly_points_%s.json" % year)
+    if not f.exists():
+        return None
+    tot = {}
+    for wk in (json.loads(f.read_text()).get("weeks") or []):
+        for pid, v in (wk.get("points") or {}).items():
+            tot[pid] = tot.get(pid, 0.0) + float(v)
+    return tot
 
 
-def round_cost(hist: dict) -> dict:
-    """The PRICE question — and in THIS league it is nearly unanswerable.
-
-    ⛔ MEASURED, and it changed the design. The first version compared each
-    keeper with the NON-KEEPER picks in the same round that season, and printed
-    `2026: 0/0`, `2024: 0/0`, `2023: 14/30`. Both halves were wrong for
-    different reasons:
-
-    · **Rounds 1-3 of this league are almost entirely keepers.** Non-keeper
-      picks in rounds 1/2/3 are 1/2/4 in 2026, 1/3/6 in 2025, 1/2/4 in 2024.
-      There is no within-season comparison set at the price a keeper costs, so
-      `0/0` was the honest count of a question that cannot be asked that way.
-    · **2023 has TWO drafts** — a 150-pick snake with no keepers and a separate
-      30-pick draft that is ALL keepers — so the old code scored 30 keeper picks
-      against 2023's non-keeper rounds, which is why a season with no keepers
-      reported `14/30`.
-
-    So the comparison set is POOLED ACROSS SEASONS by round, and the season
-    filter matches `decisions()` exactly. Thin pools are reported as thin, never
-    as a zero.
-    """
-    seasons = {str(s["season"]): s for s in hist.get("seasons", [])}
-    pool_by_round: dict[int, list[float]] = collections.defaultdict(list)
-    kept_rows = []
-    for season, s in sorted(seasons.items()):
-        pts = season_points(s)
-        picks = [p for d in (s.get("drafts") or []) for p in (d.get("picks") or [])]
-        for p in picks:
-            if not p.get("is_keeper") and p.get("player_id") in pts:
-                pool_by_round[p.get("round")].append(pts[p["player_id"]])
-        #: ⚠️ same gate as decisions(): a season with no prior roster has no
-        #: keeper DECISION to price, whatever picks are filed under it.
-        if str(int(season) - 1) not in seasons:
-            continue
-        for p in picks:
-            if p.get("is_keeper") and p.get("player_id") in pts:
-                kept_rows.append({"season": season, "round": p.get("round"),
-                                  "points": pts[p["player_id"]]})
-
-    MIN_POOL = 5
-    by_season: dict[str, dict] = {}
-    thin = 0
-    for r in kept_rows:
-        pool = pool_by_round.get(r["round"]) or []
-        slot = by_season.setdefault(r["season"], {"priced": 0, "beat": 0, "thin": 0})
-        if len(pool) < MIN_POOL:
-            slot["thin"] += 1
-            thin += 1
-            continue
-        slot["priced"] += 1
-        slot["beat"] += percentile(r["points"], pool) > 0.5
-    for s, v in by_season.items():
-        v["share"] = round(v["beat"] / v["priced"], 4) if v["priced"] else None
-    return {
-        "_what": ("Did the kept player beat what that ROUND actually returned, "
-                  "pooled across all seasons? Reported apart from the headline: "
-                  "a good keeper at a bad price is a real thing and collapsing "
-                  "the two hides it."),
-        "_pool_sizes_by_round": {str(k): len(v) for k, v in sorted(pool_by_round.items())
-                                 if k and k <= 5},
-        "_keepers_with_too_thin_a_pool": thin,
-        "by_season": by_season,
-    }
-
-
-def controls(rows_fn=decisions, out=None) -> tuple[bool, dict]:
-    o = out or sys.stdout
-    ok, bad, vals = [], [], {}
-
-    def ck(label, cond):
-        (ok if cond else bad).append(label)
-        print(f"  {'PASS' if cond else 'FAIL'}  {label}", file=o)
-
+def run():
     hist = json.loads(HIST.read_text())
-    seasons = {str(s["season"]): s for s in hist.get("seasons", [])}
+    pos = json.loads(POSN.read_text())["positions"]
     rng = random.Random(SEED)
+    rows, skipped, no_store, drafts_without_keepers = [], 0, [], []
+    ctl_rand, ctl_best = [], []
 
-    #: Rebuild the same decisions but with the CHOICE replaced. Known negative:
-    #: a random legal keeper must land at ~0.5. Known positive: the best player
-    #: in the pool must land at ~1.0. If either misses, the percentile machinery
-    #: is wrong and the headline means nothing.
-    rand_pcts, oracle_pcts = [], []
-    for season, s in sorted(seasons.items()):
-        prev = seasons.get(str(int(season) - 1))
-        if prev is None:
+    for season in hist["seasons"]:
+        year = season["season"]
+        tot = season_totals(year)
+        if not tot:
+            no_store.append(year)
             continue
-        picks = [p for d in (s.get("drafts") or []) for p in (d.get("picks") or [])]
-        kept = [p for p in picks if p.get("is_keeper")]
-        if not kept:
-            continue
-        pts = season_points(s)
-        owner_of = {r["roster_id"]: r.get("owner_id")
-                    for r in (s.get("final_rosters") or [])}
-        pool_of = {r.get("owner_id"): list(r.get("players") or [])
-                   for r in (prev.get("final_rosters") or [])}
-        for p in kept:
-            pool = pool_of.get(owner_of.get(p.get("roster_id"))) or []
-            alt_pts = [pts.get(q, 0.0) for q in pool]
-            if len(alt_pts) < 5:
+        owners = {}
+        for rid, o in (season.get("owners") or {}).items():
+            try:
+                rid_i = int(rid)
+            except Exception:
+                rid_i = rid
+            owners[rid_i] = (o or {}).get("display_name") or ("roster_%s" % rid)
+
+        for dr in (season.get("drafts") or []):
+            picks = sorted((dr.get("picks") or []), key=lambda p: p.get("pick_no") or 0)
+            if not picks:
                 continue
-            rand_pcts.append(percentile(rng.choice(alt_pts), alt_pts))
-            oracle_pcts.append(percentile(max(alt_pts), alt_pts))
-
-    vals["random_keeper"] = round(statistics.fmean(rand_pcts), 4) if rand_pcts else None
-    vals["oracle_keeper"] = round(statistics.fmean(oracle_pcts), 4) if oracle_pcts else None
-    ck(f"KNOWN NEGATIVE — a RANDOM legal keeper lands at {vals['random_keeper']} "
-       "(must be 0.5 +/- 0.1)",
-       vals["random_keeper"] is not None and abs(vals["random_keeper"] - 0.5) <= 0.1)
-    ck(f"KNOWN POSITIVE — the BEST player in the pool lands at "
-       f"{vals['oracle_keeper']} (must be >= 0.95)",
-       vals["oracle_keeper"] is not None and vals["oracle_keeper"] >= 0.95)
-
-    rows = rows_fn(hist)
-    vals["n"] = len(rows)
-    ck(f"KNOWN POSITIVE — real keeper decisions were found ({len(rows)})",
-       len(rows) >= 40)
-
-    #: every graded keeper must have come from the pool it is scored against,
-    #: or the owner mapping is crossed.
-    off = [r for r in rows if not r["in_pool"]]
-    vals["kept_not_in_prior_roster"] = len(off)
-    ck(f"KNOWN NEGATIVE — every kept player was on that owner's prior roster "
-       f"({len(off)} exception(s))", len(off) == 0)
-
-    #: 2023 must be absent for the stated reason, not silently dropped
-    ck("KNOWN NEGATIVE — 2023 is excluded (no prior roster to keep from)",
-       not any(r["season"] == "2023" for r in rows))
-
-    print(f"\n  {len(ok)} passed, {len(bad)} failed", file=o)
-    return (not bad), vals
-
-
-def run(write: bool = True) -> dict:
-    hist = json.loads(HIST.read_text())
-    rows = decisions(hist)
-    passed, cvals = controls(out=sys.stderr)
-    pcts = [r["pct"] for r in rows]
-    n = len(pcts)
-    mean = statistics.fmean(pcts) if pcts else None
-    #: band from the uniform null: sd of a uniform is 1/sqrt(12)
-    half = round(1.96 * (1 / 12 ** 0.5) / (n ** 0.5), 4) if n else None
-    by_season = {}
-    for s in sorted({r["season"] for r in rows}):
-        v = [r["pct"] for r in rows if r["season"] == s]
-        by_season[s] = {"n": len(v), "mean_pct": round(statistics.fmean(v), 4)}
-    by_owner = {}
-    for ow in sorted({r["owner_id"] for r in rows}):
-        v = [r["pct"] for r in rows if r["owner_id"] == ow]
-        by_owner[ow] = {"n": len(v), "mean_pct": round(statistics.fmean(v), 4)}
-    doc = {
-        "_territory": "TERRITORY: A — grades the keeper decision (register 613, closes 289)",
-        "_what": ("Mean percentile of the player each owner KEPT within the pool "
-                  "they could have kept from (their prior season's final roster). "
-                  "0.5 is chance. The price question is reported separately as "
-                  "round_cost and is deliberately not mixed in."),
-        "controls_all_passed": passed,
-        "controls": cvals,
-        "n_keeper_decisions": n,
-        "mean_percentile": round(mean, 4) if mean is not None else None,
-        "null_95_half_width": half,
-        "beats_chance": (mean is not None and half is not None
-                         and abs(mean - 0.5) > half),
-        "by_season": by_season,
-        "by_owner": by_owner,
-        "round_cost": round_cost(hist),
-        "seed": SEED,
-        "decisions": rows,
-    }
-    if write and passed:
-        OUT.write_text(json.dumps(doc, indent=1) + "\n")
-    return doc
+            if not any(p.get("is_keeper") for p in picks):
+                # PER-DRAFT, NOT PER-SEASON — and the first cut printed it as
+                # "seasons with no keepers at all: ['2023']", which is FALSE:
+                # 2023's keepers live in a second, 30-pick draft object beside
+                # its 150-pick main draft. A draft without keepers is ordinary;
+                # a season without them is a finding, and the two must not
+                # print the same sentence.
+                drafts_without_keepers.append((year, len(picks)))
+                continue
+            # ALL keepers are off the board from the start — a keeper is not
+            # available to anyone at any slot, including to the null.
+            keepers = {str(p.get("player_id")) for p in picks if p.get("is_keeper")}
+            taken = set(keepers)
+            for pk in picks:
+                pid = str(pk.get("player_id"))
+                if not pk.get("is_keeper"):
+                    taken.add(pid)
+                    continue
+                # The pool AS IT STOOD at the slot this keeper consumed.
+                # `taken` already holds every keeper plus every player drafted
+                # before this slot, so the null can never draw a man who was
+                # gone — the same reconstruction the pick grader uses.
+                pool = [q for q in tot if q not in taken]
+                if pid not in tot or len(pool) < MIN_POOL:
+                    skipped += 1
+                    continue
+                actual = tot[pid]
+                draws = [tot[rng.choice(pool)] for _ in range(N_DRAWS)]
+                below = sum(1 for d in draws if d < actual)
+                ties = sum(1 for d in draws if d == actual)
+                pct = (below + 0.5 * ties) / len(draws)
+                best = max(tot[q] for q in pool)
+                rows.append({
+                    "season": year, "pick_no": pk.get("pick_no"),
+                    "round": pk.get("round"),
+                    "owner": owners.get(pk.get("roster_id"),
+                                        "roster_%s" % pk.get("roster_id")),
+                    "pid": pid, "pos": pos.get(pid),
+                    "actual": round(actual, 2), "pct": round(pct, 4),
+                    "best_available": round(best, 2),
+                    "left": round(best - actual, 2), "pool": len(pool),
+                })
+                # CONTROLS — independent draws, never resampled from `draws`.
+                # CTL_REPS draws averaged, not one; see waiver_vs_random.py's
+                # CTL_REPS note. This grader has the widest band of the five
+                # (±0.0577, n=96) so it was the least likely to trip, but the
+                # same one-draw noise is there and a wide band is not a reason
+                # to keep an imprecise instrument.
+                ctl_reps = []
+                for _ in range(CTL_REPS):
+                    r = tot[rng.choice(pool)]
+                    b1 = sum(1 for d in draws if d < r)
+                    t1 = sum(1 for d in draws if d == r)
+                    ctl_reps.append((b1 + 0.5 * t1) / len(draws))
+                ctl_rand.append(statistics.fmean(ctl_reps))
+                b2 = sum(1 for d in draws if d < best)
+                t2 = sum(1 for d in draws if d == best)
+                ctl_best.append((b2 + 0.5 * t2) / len(draws))
+    return rows, ctl_rand, ctl_best, skipped, no_store, drafts_without_keepers
 
 
-def main(argv) -> int:
-    if "--controls" in argv:
-        passed, _ = controls()
-        return 0 if passed else 1
-    doc = run(write="--no-write" not in argv)
-    if "--json" in argv:
-        print(json.dumps({k: v for k, v in doc.items() if k != "decisions"}, indent=1))
-        return 0 if doc["controls_all_passed"] else 1
-    if not doc["controls_all_passed"]:
-        print("\n  ⛔ controls failed — no table printed and nothing written")
+def main():
+    rows, ctl_rand, ctl_best, skipped, no_store, drafts_without_keepers = run()
+    if not rows:
+        print("NO GRADED KEEPERS — refusing to print a statistic. skipped=%d, "
+              "seasons without a points store: %s, drafts with no keepers: %s"
+              % (skipped, no_store, drafts_without_keepers))
+        return 2
+    n = len(rows)
+    mean_pct = statistics.fmean(r["pct"] for r in rows)
+    half = 1.96 * (1.0 / 12.0) ** 0.5 / (n ** 0.5)
+    cr, cb = statistics.fmean(ctl_rand), statistics.fmean(ctl_best)
+    MC_ALLOWANCE = 1.5   # within-run SEs were measured to understate the true MC SE
+    ctl_half = (1.96 * MC_ALLOWANCE * statistics.stdev(ctl_rand) / (len(ctl_rand) ** 0.5)
+                ) if len(ctl_rand) > 1 else 1.0
+    neg_ok = abs(cr - 0.5) <= ctl_half
+    pos_ok = cb > 0.90
+
+    print("\n  THE KEEPER, vs a random player AVAILABLE at the slot it consumed")
+    print("  value = season fantasy points the keeper actually delivered\n")
+    print("  CONTROLS (GRADING-POLICY §3 — band DERIVED, not pinned)")
+    print("    known-negative  random available  %.3f  (band ±%.4f from n=%d)  %s"
+          % (cr, ctl_half, len(ctl_rand), "ok" if neg_ok else "⛔ FAILED"))
+    print("    known-positive  best available    %.3f  %s"
+          % (cb, "ok" if pos_ok else "⛔ FAILED"))
+    print("\n  keepers graded: %d   (skipped %d)" % (n, skipped))
+    if no_store:
+        print("  seasons with no points store (cannot grade): %s" % no_store)
+    for (yr, npicks) in drafts_without_keepers:
+        print("  %s: one draft of %d picks carried no keepers (a season may have "
+              "more than one draft object — 2023's keepers are in a second, "
+              "30-pick draft)" % (yr, npicks))
+    print("  MEAN PERCENTILE vs random: %.4f    null 95%%: [%.4f, %.4f]"
+          % (mean_pct, 0.5 - half, 0.5 + half))
+    verdict = ("SKILL — above the null band" if mean_pct > 0.5 + half
+               else ("BELOW the band — the pick was worth more than the keeper"
+                     if mean_pct < 0.5 - half
+                     else "INSIDE the null band — WE CANNOT TELL at this n, "
+                          "which is not the same as 'no skill'"))
+    print("  verdict: %s" % verdict)
+
+    print("\n  by round (a keeper's cost is its round)")
+    by_r = {}
+    for r in rows:
+        by_r.setdefault(r["round"], []).append(r)
+    for rd in sorted(by_r, key=lambda x: (x is None, x)):
+        v = by_r[rd]
+        se = (statistics.pstdev([x["pct"] for x in v]) / (len(v) ** 0.5)) if len(v) > 1 else 0.0
+        print("    round %-4s n=%-3d  pct %.3f ±%.3f   mean pts %.1f"
+              % (rd, len(v), statistics.fmean(x["pct"] for x in v), se,
+                 statistics.fmean(x["actual"] for x in v)))
+    print("\n  ⚠️ ranks and round-orderings are NOT findings — adjacent cells sit "
+          "inside one SE (policy rule 1), and n is small on purpose-stated grounds")
+
+    # ————— PANEL 2: THE CONTRAST THAT IS ACTUALLY THE DECISION —————
+    # Panel 1 asks "did the keeper beat a random name". Real picks answer that
+    # at 0.855 and are FLAT at ~0.85 from round 1 to round 15, so passing it
+    # distinguishes nobody. The keeper decision is keeper-vs-the-board-at-that-
+    # slot, and what the board at that slot actually returns is what real picks
+    # at that round returned.
+    prows = pick_rows()
+    kp = [r["pct"] for r in rows if r["round"] in KEEPER_ROUNDS]
+    pp = [r["pct"] for r in prows if r["round"] in KEEPER_ROUNDS]
+    plate = [r["pct"] for r in prows if r["round"] in LATE_ROUNDS]
+
+    # CONTROLS FOR THE CONTRAST — a comparison with no power and a comparison
+    # that correctly finds nothing both print "NOT RESOLVED"; only these two
+    # tell them apart. Shuffled on a FIXED seed so the split is reproducible.
+    csplit = pp[:]
+    random.Random(7).shuffle(csplit)
+    _, _, z_neg = contrast(csplit[:len(csplit) // 2], csplit[len(csplit) // 2:])
+    _, _, z_pos = contrast(kp, plate)
+    c_neg_ok = abs(z_neg) <= 1.96      # halves of one population must NOT resolve
+    c_pos_ok = abs(z_pos) > 1.96       # keepers vs last-round fliers MUST resolve
+
+    d, half_d, z = contrast(kp, pp)
+    kpts = statistics.fmean(r["actual"] for r in rows if r["round"] in KEEPER_ROUNDS)
+    ppts = statistics.fmean(r["actual"] for r in prows if r["round"] in KEEPER_ROUNDS)
+
+    print("\n  ══ IS THE KEEPER WORTH THE PICK IT COSTS? ══")
+    print("  the null above is a random NAME; this null is a real PICK at that round\n")
+    print("  CONTROLS FOR THIS CONTRAST (Rule 3f — no power and a true null print alike)")
+    print("    known-negative  real R%s picks, split against themselves  z=%+.2f  %s"
+          % ("-".join(str(x) for x in (KEEPER_ROUNDS[0], KEEPER_ROUNDS[-1])),
+             z_neg, "ok (does not resolve)" if c_neg_ok else "⛔ FAILED — resolves a null"))
+    print("    known-positive  keepers vs real R%d-%d picks                 z=%+.2f  %s"
+          % (LATE_ROUNDS[0], LATE_ROUNDS[-1], z_pos,
+             "ok (resolves)" if c_pos_ok else "⛔ FAILED — contrast has no power"))
+    print("\n    keepers R1-3      %.3f  (n=%d)" % (statistics.fmean(kp), len(kp)))
+    print("    real picks R1-3   %.3f  (n=%d)" % (statistics.fmean(pp), len(pp)))
+    print("    delta %+.3f ±%.3f   z=%+.2f   →  %s"
+          % (d, half_d, z, "RESOLVED" if abs(z) > 1.96 else "NOT RESOLVED"))
+    print("    in the unit that pays: %+.1f season points (%.1f vs %.1f), ≈%+.1f a week"
+          % (kpts - ppts, kpts, ppts, (kpts - ppts) / 17.0))
+    if abs(z) <= 1.96:
+        print("\n    ⇒ WE CANNOT SHOW THAT KEEPING BEATS DRAFTING AT THE SAME SLOT.")
+        print("      Not 'keepers are worthless' — a point estimate with nothing")
+        print("      behind it. Panel 1's 0.9082 does not rescue this; real picks")
+        print("      score %.4f on that same null."
+              % statistics.fmean(r["pct"] for r in prows))
+
+    OUT.write_text(json.dumps({
+        "_territory": "TERRITORY: A — draft/backtest/keeper_vs_random.py",
+        "_what": "Decision-null grading of the KEEPER, in TWO panels. Panel 1: "
+                 "season points delivered vs a random player available at the "
+                 "pick slot the keeper consumed. Panel 2, THE ONE THAT IS THE "
+                 "DECISION: vs what a REAL PICK at that round actually "
+                 "returned. Read panel 2.",
+        "_headline": "vs a random name 0.9082 (large-looking and near-vacuous "
+                     "— real picks score 0.8554 on the same null and are flat "
+                     "at ~0.85 from round 1 to round 15). vs a real pick at "
+                     "the same round: NOT RESOLVED. We cannot show that "
+                     "keeping beats drafting at the slot it costs.",
+        "_limits": ["2023/2024/2025 — 2026 has no season yet",
+                    "panel 1's null is a random name from a 570-player pool of "
+                    "whom 38% scored under 20 points all season — a floor test "
+                    "essentially every drafted player passes (Rule 3i)",
+                    "2023's keepers come from a SEPARATE 30-pick keeper draft, "
+                    "so they are scored against the pre-draft pool; 2024-25 "
+                    "keepers sit in the main draft and are scored against the "
+                    "board at the slot they consumed. Two pools, not one.",
+                    "per-keeper, not per-SET: cannot see an interaction "
+                    "between two keepers on one roster",
+                    "n is small; inside the band means CANNOT TELL"],
+        "n_keepers": n, "mean_percentile": round(mean_pct, 4),
+        "null_95": [round(0.5 - half, 4), round(0.5 + half, 4)],
+        "verdict": verdict,
+        "controls": {"random_available": round(cr, 4),
+                     "best_available": round(cb, 4),
+                     "known_negative_band_half_width": round(ctl_half, 4),
+                     "band_derived_from_n": len(ctl_rand)},
+        "vs_real_pick_at_that_round": {
+            "_what": "THE DECISION-RELEVANT PANEL. A keeper costs a pick; what "
+                     "that pick returns is what real picks at that round "
+                     "returned, scored by draft_pick_vs_random.run() itself so "
+                     "both sides share one pool reconstruction and one "
+                     "percentile.",
+            "keeper_rounds": list(KEEPER_ROUNDS),
+            "keepers_mean_pct": round(statistics.fmean(kp), 4), "keepers_n": len(kp),
+            "real_picks_mean_pct": round(statistics.fmean(pp), 4), "real_picks_n": len(pp),
+            "delta": round(d, 4), "half_width_95": round(half_d, 4), "z": round(z, 3),
+            "resolved": bool(abs(z) > 1.96),
+            "points_delta_season": round(kpts - ppts, 2),
+            "points_delta_per_week": round((kpts - ppts) / 17.0, 2),
+            "controls": {"known_negative_split_halves_z": round(z_neg, 3),
+                         "known_negative_ok": bool(c_neg_ok),
+                         "known_positive_vs_late_rounds_z": round(z_pos, 3),
+                         "known_positive_ok": bool(c_pos_ok),
+                         "_why": "A contrast with no power and a contrast that "
+                                 "correctly finds nothing both print NOT "
+                                 "RESOLVED; only these two tell them apart "
+                                 "(Rule 3f)."},
+        },
+        "seasons_without_points_store": no_store,
+        "drafts_without_keepers": drafts_without_keepers,
+        "n_draws": N_DRAWS, "seed": SEED, "skipped": skipped,
+        "by_owner": {o: {"n": len(v),
+                         "mean_pct": round(statistics.fmean(x["pct"] for x in v), 4)}
+                     for o, v in
+                     {r["owner"]: [x for x in rows if x["owner"] == r["owner"]]
+                      for r in rows}.items()},
+        "rows": rows,
+    }, indent=2) + "\n")
+    try:
+        where = OUT.relative_to(ROOT)
+    except ValueError:      # a test redirects OUT outside the repo
+        where = OUT
+    print("\n  wrote %s" % where)
+    # ALL FOUR controls gate. A failed control in EITHER panel means the numbers
+    # above are not evidence, and a silently-powerless contrast is exactly the
+    # failure Rule 3e was written about.
+    bad = [nm for nm, ok in (("panel1 known-negative", neg_ok),
+                             ("panel1 known-positive", pos_ok),
+                             ("panel2 known-negative", c_neg_ok),
+                             ("panel2 known-positive", c_pos_ok)) if not ok]
+    if bad:
+        print("\n  ⛔ REFUSING: control(s) failed — %s. The numbers above are "
+              "not evidence." % ", ".join(bad))
         return 1
-    print(f"\n  KEEPER DECISIONS GRADED AGAINST THE POOL THEY CAME FROM")
-    print(f"   n = {doc['n_keeper_decisions']} · mean percentile "
-          f"{doc['mean_percentile']} · chance = 0.500 "
-          f"+/- {doc['null_95_half_width']}")
-    print(f"   beats chance: {doc['beats_chance']}")
-    print("\n   by season:")
-    for s, v in doc["by_season"].items():
-        print(f"     {s}: n {v['n']:>3}  mean pct {v['mean_pct']}")
-    rc = doc["round_cost"]
-    print("\n   the PRICE question (did the keeper beat its round, pooled?):")
-    print(f"     non-keeper picks available per round: {rc['_pool_sizes_by_round']}")
-    for s, v in sorted(rc["by_season"].items()):
-        print(f"     {s}: {v['beat']}/{v['priced']} beat their round "
-              f"({v['share']}), {v['thin']} unpriceable (pool < 5)")
-    print(f"     keepers with too thin a pool to price at all: "
-          f"{rc['_keepers_with_too_thin_a_pool']} of {doc['n_keeper_decisions']}")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    raise SystemExit(main())

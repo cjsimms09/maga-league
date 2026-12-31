@@ -88,6 +88,10 @@ def generate(d: dict, today: dt.date) -> dict:
         #: the only generator whose input is the league's own history
         #: rather than a list a human wrote (register 612)
         ("hypothesis", lambda: generators.hypothesis_candidates(d, today)),
+        #: checks our own numbers make macro sense; silent when clean (615)
+        ("sanity", lambda: generators.sanity_candidates(d, today)),
+        #: reads other people's published models for technique (616)
+        ("scout", lambda: generators.scout_candidates(d, today)),
         ("study", generators.study_candidates),
         ("site", lambda: generators.site_candidates(today)),
         ("data", generators.data_candidates),

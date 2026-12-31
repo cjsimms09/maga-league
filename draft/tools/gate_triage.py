@@ -51,6 +51,11 @@ ADVISORY = {
     "draft/tests/test_schedule_crosscheck.py":
         "runs the schedule comparison on fixtures it writes itself; it reads no "
         "board artifact and nothing it can say makes a player row wrong.",
+    "draft/tests/test_sanity_and_scout.py":
+        "sanity.py asks whether our own artifacts make macro sense and\n"
+        "scout.py reads other people's public repos; neither writes anything\n"
+        "the board consumes. A red here means an agent is mis-aimed or crying\n"
+        "wolf, never that a player row or a projection is wrong.",
     "draft/tests/test_hypotheses.py":
         "proposes what the loop should STUDY from the league's own history: it\n"
         "reads draft/data/league_history.json and writes nothing the board\n"

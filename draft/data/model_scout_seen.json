@@ -1,0 +1,5 @@
+{
+ "_what": "Repos the scout has already proposed, so it offers something NEW each time rather than the same top hit forever. Written by draft/agents/scout.py.",
+ "seen": {},
+ "_note": "Advisory only. The agent loop dedupes on the graph node key, not on this file -- scout.py marks a repo seen when it PROPOSES one, so a manual run used to burn the proposal without creating a node. Cleared 2026-12-31 for that reason (register 617)."
+}

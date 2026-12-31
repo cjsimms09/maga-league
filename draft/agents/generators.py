@@ -329,6 +329,183 @@ def _scoreboard_controls() -> list[tuple[bool, str]]:
     return yield_
 
 
+# ── DATA AND CALCULATION SANITY ───────────────────────────────────────────────
+
+def sanity_candidates(graph_doc: dict, today: dt.date | None = None) -> list[dict]:
+    """Raise a node only when a number stops making macro sense.
+
+    ⛔ WHY (register 616). Cory, 2026-12-31: *"we also need agents constantly
+    checking our data and calculations, we cant afford mistakes. always need to
+    ask if we are applying or calculating data correctly, does it make sense
+    from a macro, common sense point of view."*
+
+    ⚠️ IT IS SILENT WHEN THE SWEEP IS CLEAN, ON PURPOSE. `sanity.py` runs every
+    turn and reports into the GO sweep; a node is only cut when something
+    ESCALATING is found. A generator that files a node daily to prove it is
+    alive is how a channel becomes wallpaper (register 319), and the loop moves
+    one dear node a turn (register 610) -- a decorative node costs a real day of
+    experimenting.
+    """
+    today = today or dt.date.today()
+    try:
+        raw = _run([sys.executable, "draft/agents/sanity.py", "--json"])
+        doc = json.loads(raw) if raw else {}
+    except Exception:
+        return []
+    hits = doc.get("escalating") or []
+    if not hits:
+        return []
+
+    live = {str(n.get("dedupe_key") or "") for n in graph_doc.get("nodes", [])}
+    out = []
+    for h in hits[:2]:
+        key = f"sanity:{h['file']}:{h['where']}"
+        if key in live:
+            continue
+        out.append({
+            "stream": "fix",
+            "task_class": "fix",
+            "title": f"Does this number make sense? {h['kind']} in {h['file']}",
+            "dedupe_key": key,
+            "evidence": ["draft/agents/sanity.py", h["file"]],
+            "consequence": ("Either the number is corrected and the artifact "
+                            "rewritten, or the value is VERIFIED correct and "
+                            "added to sanity.VERIFIED_NOT_A_DEFECT with the "
+                            "reason it is not a defect -- in the open, where "
+                            "the next reader sees it. Silence is not an outcome."),
+            "writes": [h["file"], "draft/agents/sanity.py"],
+            "escalations": [],
+            "created_by": "sanity_candidates",
+            "prompt": f"""A MACRO SANITY CHECK FIRED. Decide whether it is a real defect.
+
+  WHERE: {h['file']} :: {h['where']}
+  KIND:  {h['kind']}
+  WHY IT WAS RAISED: {h['detail']}
+
+⚠️ THE SWEEP IS WRONG MORE OFTEN THAN THE REPO IS. On the day it was built it
+raised 4,687 questions, then 89, then 2, and EVERY ONE of those was a naming
+collision rather than a defect: `_pct` in this repo means percentage of baseline
+(`upside_pct = 238` is correct), `conversion_gap` and `d_brier` are DIFFERENCES
+that may be negative, and `{{hits: 3, mae: 1, brier: 12}}` in
+exp_analyzer_prior.json are COUNTS of crossovers per metric, not a Brier score.
+So your first job is not to fix the number.
+
+DO THIS:
+1. OPEN the artifact and read the surrounding keys. What is this quantity
+   actually measuring? A name does not tell you its domain -- that is the whole
+   lesson behind this tool.
+2. Find the code that WRITES it and read how it is computed.
+3. Then decide, and do exactly one of:
+   a. REAL DEFECT -> fix the calculation, rewrite the artifact, file a register
+      row with the before/after numbers, and check whether anything downstream
+      consumed the wrong value.
+   b. NOT A DEFECT -> add (file, where) to `VERIFIED_NOT_A_DEFECT` in
+      draft/agents/sanity.py with a comment naming what the quantity really is
+      and that you opened and read it. Do NOT widen a regex to make the noise
+      go away: an exception is recorded in the open so the next reader can
+      audit it.
+4. If it is a defect of a CLASS (every artifact written by one tool), say so --
+   one fix to the writer beats N fixes to its output.
+
+⛔ Do not change a weight, a projection or anything the board reads beyond
+   correcting the defective value itself.""",
+        })
+    return out[:1]
+
+
+# ── OPEN-SOURCE MODELS WORTH COPYING ──────────────────────────────────────────
+
+def scout_candidates(graph_doc: dict, today: dt.date | None = None) -> list[dict]:
+    """Go read somebody else's model and report what it does differently.
+
+    ⛔ WHY (register 617). Cory, 2026-12-31: *"we need to be constantly looking
+    for new models on github.. see what things these other models are doing that
+    we should copy or use.. there are tons of open source fantasy models out
+    there"*. The precedent is the best read this repo ever did -- 2026-08-19,
+    `ffanalytics/R/calc_projections.R`, which produced
+    `DUPLICATE-A-REAL-MODEL-2026-08-19.md` and changed a shipped weight. It
+    happened once, by hand. This makes it a standing stream.
+    """
+    today = today or dt.date.today()
+    try:
+        #: ⚠️ --no-write IS LOAD-BEARING (register 617). scout.py marks a repo
+        #: "seen" when it PROPOSES one, so calling it without this burned both
+        #: proposals on a manual run and the stream then offered zero forever
+        #: -- a generator silently producing nothing, which is the exact
+        #: failure register 611 exists about. Dedupe is the graph's own
+        #: dedupe_key, which a closed or refused node keeps for good.
+        raw = _run([sys.executable, "draft/agents/scout.py", "--json",
+                    "--no-write"])
+        doc = json.loads(raw) if raw else {}
+    except Exception:
+        return []
+    #: ⚠️ rule 3e — an unreachable network is a bug report, not "nothing out
+    #: there", and it must NOT silently produce zero candidates forever.
+    if not doc.get("reachable"):
+        return []
+
+    live = {str(n.get("dedupe_key") or "") for n in graph_doc.get("nodes", [])}
+    out = []
+    for r in doc.get("proposals", []):
+        key = f"scout:{r['full_name']}"
+        if key in live:
+            continue
+        out.append({
+            "stream": "study",
+            "task_class": "study",
+            "title": f"Read {r['full_name']} — what does it do that we do not?",
+            "dedupe_key": key,
+            #: ⚠️ FILES ONLY — the graph validator checks every evidence entry
+            #: exists on disk and REFUSED to write the graph when the repo URL
+            #: was listed here. The url travels in the prompt instead, which is
+            #: where the agent reads it anyway.
+            "evidence": ["draft/agents/scout.py",
+                         "DUPLICATE-A-REAL-MODEL-2026-08-19.md"],
+            "consequence": ("A short written comparison in the shape of "
+                            "DUPLICATE-A-REAL-MODEL-2026-08-19.md: what it "
+                            "does differently, what is worth copying, and what "
+                            "we already do better. Any technique worth taking "
+                            "becomes a preregistered arm with its own grade -- "
+                            "never a weight change argued from someone else's "
+                            "README."),
+            "writes": ["DEFECT-REGISTER.md"],
+            "escalations": [],
+            "created_by": "scout_candidates",
+            "prompt": f"""READ A PUBLISHED FANTASY MODEL AND REPORT WHAT IT DOES DIFFERENTLY.
+
+  REPO:     {r['full_name']}  ({r['stars']} stars, {r['language']})
+  PUSHED:   {r['pushed_at']}
+  LICENCE:  {r['license']}
+  WHAT IT SAYS IT IS: {r['description']}
+  {r['url']}
+
+THE MODEL FOR THIS WORK IS `DUPLICATE-A-REAL-MODEL-2026-08-19.md`. Read it
+first. That read of ffanalytics' calc_projections.R found the reference
+implementation uses a weighted Wilcox robust location for the centre, weighted
+Harrell-Davis percentiles for floor/ceiling, replacement at
+QB13/RB35/WR36/TE13/K8/DST3, and -- the finding that changed a shipped weight --
+that it emits rank, floor_rank and ceiling_rank as THREE SEPARATE rankings and
+never folds ceiling into value.
+
+WHAT TO PRODUCE:
+1. How does it compute a projection? Name the actual estimator, read from the
+   code, not the README.
+2. What does it do that we do NOT? Be concrete and cite file and function.
+3. What do WE do that it does not? An honest comparison runs both ways, and a
+   model with 95 stars is not automatically ahead of one built for one league's
+   exact scoring.
+4. Anything worth copying becomes a PREREGISTERED arm with a grade date -- never
+   a weight change argued from someone else's defaults. Say which of our open
+   questions it would speak to.
+
+⛔ LICENCE: it is `{r['license']}`. Copying a TECHNIQUE you have read and
+   understood is not copying CODE. If you would lift code, say so explicitly and
+   stop -- that is a decision for Cory, not for this node.
+⛔ Do not install it, do not run it, do not add a dependency. Read it.""",
+        })
+    return out[:1]
+
+
 # ── LEAGUE-SPECIFIC HYPOTHESES ────────────────────────────────────────────────
 
 def hypothesis_candidates(graph_doc: dict, today: dt.date | None = None) -> list[dict]:
