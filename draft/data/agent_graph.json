@@ -479,7 +479,7 @@
    ],
    "created_by": "fix_candidates",
    "dedupe_key": "register:28",
-   "status": "running",
+   "status": "closed",
    "model": "opus",
    "effort": "xhigh",
    "policy": {
@@ -494,8 +494,16 @@
     {
      "date": "2026-12-31",
      "session_id": "session_0191xKdNvaVbhjC68UtZiPyZ"
+    },
+    {
+     "date": "2026-12-31",
+     "outcome": "wasted",
+     "produced": "register 606, 608; row 28 amended (1e9acb9, 8287fbe); generator fix c4949c0",
+     "note": "Premise false: register 28 was closed 2026-08-18. fix_candidates() searched the whole row for a live word instead of reading the status cell; 50 of the 171 rows it could pick were closed, including F13 (row 45). Fixed on this branch at the user's request. See register 608."
     }
-   ]
+   ],
+   "outcome": "wasted",
+   "produced": "register 606, 608; row 28 amended (1e9acb9, 8287fbe); generator fix c4949c0"
   },
   {
    "id": "F13",
