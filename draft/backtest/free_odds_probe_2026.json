@@ -1,30 +1,30 @@
 {
  "_territory": "relay probe; C consumes; results are the free-odds census",
  "_ask": "Cory 2026-08-21: Explore free Vegas odds we can get",
- "captured_at": "2026-12-24T19:02:15.240685Z",
+ "captured_at": "2026-12-31T20:02:37.001316Z",
  "sources": {
   "espn": {
    "status": 200,
-   "bytes": 288640,
+   "bytes": 288495,
    "events": 16,
    "known_positive": [
     {
-     "game": "HOU @ PHI",
+     "game": "BAL @ CIN",
      "provider": "Draft Kings",
-     "spread": 6.5,
-     "total": 35.5
+     "spread": -10.5,
+     "total": 51.5
     },
     {
-     "game": "GB @ CHI",
+     "game": "WSH @ JAX",
      "provider": "Draft Kings",
-     "spread": -3.5,
-     "total": 48.5
+     "spread": -6.5,
+     "total": 43.5
     },
     {
-     "game": "BUF @ DEN",
+     "game": "KC @ LAC",
      "provider": "Draft Kings",
-     "spread": 3.0,
-     "total": 52.5
+     "spread": 7.5,
+     "total": 44.5
     }
    ],
    "games_with_lines": 16,
@@ -32,95 +32,94 @@
   },
   "bovada": {
    "status": 200,
-   "bytes": 5090631,
+   "bytes": 4493915,
    "known_positive": [
     {
-     "game": "Houston Texans @ Philadelphia Eagles",
+     "game": "Baltimore Ravens @ Cincinnati Bengals",
      "market": "Moneyline",
      "handicap": null
     },
     {
-     "game": "Houston Texans @ Philadelphia Eagles",
+     "game": "Baltimore Ravens @ Cincinnati Bengals",
      "market": "Point Spread",
-     "handicap": "-6.5"
+     "handicap": "11.0"
     },
     {
-     "game": "Houston Texans @ Philadelphia Eagles",
+     "game": "Baltimore Ravens @ Cincinnati Bengals",
      "market": "Total",
-     "handicap": "36.0"
+     "handicap": "51.5"
     }
    ],
    "markets_seen": 240,
-   "prop_mentions": 5750,
+   "prop_mentions": 5252,
    "verdict": "POSITIVE \u2014 real lines on real games"
   },
   "bovada_event_props": {
    "status": 200,
-   "bytes": 5090631,
-   "event_link": "/football/nfl/houston-texans-philadelphia-eagles-202612242015",
+   "bytes": 4493915,
+   "event_link": "/football/nfl/baltimore-ravens-cincinnati-bengals-202612312015",
    "event_status": 200,
-   "event_bytes": 446996,
-   "prop_markets": 33,
-   "anytime_td_mentions": 11,
+   "event_bytes": 385836,
+   "prop_markets": 38,
+   "anytime_td_mentions": 10,
    "known_positive": [
     {
-     "prop": "Total Passing Touchdowns - C.J. Stroud (HOU)"
+     "prop": "Total Passing Touchdowns - Jacoby Brissett (BAL)"
     },
     {
-     "prop": "Total Passing Touchdowns - Tanner McKee (PHI)"
+     "prop": "Total Passing Touchdowns - Joe Burrow (CIN)"
     },
     {
-     "prop": "Total Passing Yards - C.J. Stroud (HOU)"
+     "prop": "Total Passing Yards - Jacoby Brissett (BAL)"
     }
    ],
    "verdict": "POSITIVE \u2014 real lines on real games"
   },
   "bovada_census": {
    "status": 200,
-   "bytes": 5090631,
+   "bytes": 4493915,
    "display_groups": {
     "Game Lines": 16,
     "Alternate Lines": 16,
     "TD Scorer Props": 16,
-    "First Drive Props": 15,
+    "First Drive Props": 10,
     "Passing Props": 16,
     "Passing Yards": 16,
     "Rushing Props": 16,
     "Rushing Yards": 16,
     "Receiving Props": 16,
     "Receiving Yards": 16,
-    "Kicking Props": 4,
+    "Kicking Props": 13,
     "Touchdown Props": 16,
     "Score Props": 16,
     "Game Props": 16,
-    "Combined Yards": 16,
+    "Combined Yards": 15,
     "Correct Score": 16,
-    "Specials": 16,
-    "Squares": 6
+    "Specials": 4
    },
    "market_types": {
-    "Moneyline": 81,
-    "Point Spread": 81,
-    "Total": 81,
-    "Anytime Touchdown Scorer": 52,
-    "Spread": 47,
-    "Total Points": 47,
+    "Moneyline": 80,
+    "Point Spread": 80,
+    "Total": 80,
+    "Anytime Touchdown Scorer": 56,
+    "Winning Margin": 48,
+    "Dynamic Winning Margin": 48,
+    "Total Points Range": 48,
+    "To Win and Allow 0 Points": 48,
+    "Odd/Even Total Points": 48,
+    "Correct Score Range": 48,
     "Both teams to score 10 or more points?": 47,
-    "Winning Margin": 47,
-    "Dynamic Winning Margin": 47,
-    "Total Points Range": 47,
-    "To Win and Allow 0 Points": 47,
-    "Odd/Even Total Points": 47,
-    "Correct Score Range": 47,
-    "Total Touchdowns": 32,
+    "Spread": 32,
+    "Total Points": 32,
+    "First Scoring Play": 32,
+    "Both Teams To Score": 32,
     "Both teams to score 14 or more points?": 32,
     "Both teams to score 17 or more points?": 32,
-    "Both Teams To Score": 31,
-    "Both teams to score 7 or more points?": 31,
-    "Double Chance": 31,
+    "Both teams to score 7 or more points?": 32,
+    "Double Chance": 32,
+    "Total Touchdowns": 31,
     "First Touchdown Scorer": 16,
     "Player to Score 2 or More Touchdowns": 16,
-    "Player to Score 3 or More Touchdowns": 16,
     "First Team To Score": 16,
     "Both teams to score 13 or more points?": 16,
     "Both teams to score 21 or more points?": 16
@@ -136,7 +135,7 @@
   },
   "polymarket": {
    "status": 200,
-   "bytes": 1844906,
+   "bytes": 1844253,
    "events": 20,
    "known_positive": [
     {
