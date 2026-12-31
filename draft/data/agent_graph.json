@@ -788,7 +788,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "phone:/history/money",
-   "status": "ready",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -797,7 +797,16 @@
     "escalations_applied": [],
     "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-31",
+     "outcome": "shipped",
+     "produced": "claude/agent-s23: /history/money captured 390+1440, trapped prose and hidden desktop seasons fixed, harness asserts both; register 604",
+     "note": "0px document overflow both widths before and after; the real clipping was inside the table scroll box. Open: board cannot show 2026 payouts (row 604)."
+    }
+   ],
+   "outcome": "shipped",
+   "produced": "claude/agent-s23: /history/money captured 390+1440, trapped prose and hidden desktop seasons fixed, harness asserts both; register 604"
   },
   {
    "id": "S24",
