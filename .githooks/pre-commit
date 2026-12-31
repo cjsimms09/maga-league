@@ -12,4 +12,31 @@
 # This validates the STAGED BLOB, so the tool used is irrelevant.
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
+
+# ⛔ REFUSE A STAGED FILE THAT STILL CARRIES CONFLICT MARKERS (register 607).
+# On 2026-12-31 a resolve-and-push loop in a live session reported honestly that
+# it could not resolve the watermark, and then its own `git add -A` staged the
+# file WITH its markers and committed it. The push succeeded, so every signal
+# said the work had landed — while `next_register_id.js` threw on load and
+# file_register_row.js was dead for EVERY session and every dispatched agent.
+# The mailbox was shut for everyone and nothing said so.
+#
+# ⚠️ ANCHORED AT COLUMN 0 ON PURPOSE. `draft/tools/union_register.py` and its
+# controls contain the literal "<<<<<<< HEAD" inside string literals and
+# startswith() calls — a loose grep would block the very tool that resolves
+# these conflicts. A real marker is always at the start of its own line.
+markers=$(git diff --cached --name-only --diff-filter=ACM \
+  | while read -r f; do
+      [ -f "$f" ] || continue
+      if git show ":$f" 2>/dev/null | grep -qE '^(<<<<<<<|>>>>>>>) '; then echo "$f"; fi
+    done)
+if [ -n "$markers" ]; then
+  echo "🔴 REFUSING: these staged files still carry merge conflict markers:" >&2
+  echo "$markers" | sed 's/^/   /' >&2
+  echo "   Resolve them (draft/tools/union_register.py handles the register and" >&2
+  echo "   the watermark) and stage again. A committed marker breaks the file" >&2
+  echo "   for every reader while every push signal still says success." >&2
+  exit 1
+fi
+
 exec node "$ROOT/draft/tools/register_commit_guard.js"
