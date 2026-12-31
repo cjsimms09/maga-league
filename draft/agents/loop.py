@@ -343,7 +343,18 @@ def main(argv=None) -> int:
     if a.json:
         print(json.dumps({
             "today": today.isoformat(), "controls_passed": True,
-            "generated": tally, "ready": len(graph.ready(d)),
+            #: ⛔ `_offered_keys` IS A SET AND json.dumps CANNOT SERIALISE IT, SO
+            #: THIS WHOLE PATH CRASHED (A, 2026-12-31, register 605). The text
+            #: report below already skips `_`-prefixed keys -- whoever added
+            #: `_offered_keys` special-cased the human path and missed this one.
+            #: `--dispatch --json` is the ONLY path the daily dispatch routine
+            #: uses, so the dispatcher had never once emitted a list: the first
+            #: real dispatch turn died here with
+            #: `TypeError: Object of type set is not JSON serializable`.
+            #: The internal bookkeeping key is not part of the report either way.
+            "generated": {k: v for k, v in tally.items()
+                          if not k.startswith("_")},
+            "ready": len(graph.ready(d)),
             "dispatch": [session_call(n, d["_standing"]) for n in chosen],
             "held": held,
         }, indent=1))
