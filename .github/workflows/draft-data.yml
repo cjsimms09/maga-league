@@ -431,6 +431,30 @@ jobs:
                     "This day cannot be backfilled (exp33) and it is an input to the January 2027 source grade.")
           else:
               print(f"proj_series {today}: complete ({sorted(got)})")
+          #: ⛔ THE SECOND HALF OF THE WEEK-1 INSTRUMENT (A, 2026-12-31, register
+          #: 597). The AT CHECKOUT step prints this same count BEFORE anything in
+          #: the job can write; this prints it AFTER build.py. The pair localises
+          #: the writer of the repeating `sleeper_weekly week=1` row to a step
+          #: range, which is what three rounds of reasoning failed to do.
+          #:
+          #: What is EXCLUDED by measurement, so do not re-test it: the full test
+          #: suite (ran it, zero keys added or removed), `build.py` (its only two
+          #: append_snapshot calls pass no `week=` at all, so they write the
+          #: PRESEASON shape), `ci.yml` (it DETECTS a dirty store and refuses, it
+          #: does not commit) and `discoverability.yml` (commits the file, zero
+          #: runs since 2026-10-07).
+          #:
+          #: What is ESTABLISHED: the row lands on 84 of the 86 days in the
+          #: window, evenly across all seven weekdays, and the only two days it
+          #: is MISSING are 2026-12-01 and 2026-12-10 -- exactly the two days
+          #: GitHub never fired this workflow's cron. The two writers that can
+          #: emit the shape at all (weekly_proj_snapshot, weekly_projection_
+          #: archive) ran on 39 dates between them. So the cadence belongs to
+          #: THIS job and the mechanism is still unidentified.
+          wk1 = [r for r in rows if r.get("source") == "sleeper_weekly"
+                 and r.get("week") == 1]
+          print(f"AFTER BUILD: {len(rows)} rows, sleeper_weekly week=1: {len(wk1)}"
+                f", newest week=1 {max([r['date'] for r in wk1], default='-')}")
           PYEOF
 
       - name: Source universe drift — content-side check beside the presence check (register 444)
