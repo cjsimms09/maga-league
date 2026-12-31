@@ -757,7 +757,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "phone:/",
-   "status": "ready",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -766,7 +766,16 @@
     "escalations_applied": [],
     "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-31",
+     "outcome": "wasted",
+     "produced": "Commissioner capture of / added to draft/tests/shots-member.js; register row on the _phone_checked defect",
+     "note": "premise false: shots-member.js already captured / at 390 and 1440; _phone_checked() cannot match /. Measured clean for member and commissioner."
+    }
+   ],
+   "outcome": "wasted",
+   "produced": "Commissioner capture of / added to draft/tests/shots-member.js; register row on the _phone_checked defect"
   },
   {
    "id": "S23",
