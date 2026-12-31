@@ -836,16 +836,30 @@ _NUMBER_WORDS = re.compile(
     r"\bledger\b|\bodds\b|\bkeeper\b|proj_|MEASURED_WEIGHTS", re.I)
 
 
+def _row_is_closed(status: str, voc: dict) -> bool:
+    """True when the FIRST vocabulary word in a row's STATUS CELL is terminal.
+
+    First, not any: `OPEN — the PROSE half is closed` is open, and `RESOLVED —
+    ...; runner-up statistic open` is closed. No vocabulary word at all (`FIXED`,
+    `BUILT`) is open, the same as register_recheck_check.js.
+    """
+    m = re.search(r"\b(" + "|".join(voc["live"] + voc["terminal"]) + r")\b",
+                  status, re.I)
+    return bool(m) and m.group(1).upper() in voc["terminal"]
+
+
 def fix_candidates(today: dt.date | None = None) -> list[dict]:
     """Cory, 2026-12-30: *"We need agents that are going to fix these things
     constantly."*
 
     ⛔ AND NOTHING IN THE LOOP WAS READING THE LIST. `DEFECT-REGISTER.md` IS the
     list of what is broken — CLAUDE.md calls the GO sweep's red list "the
-    agenda" — and the first four streams all read somewhere else. Measured
-    2026-12-30: **412 live rows, 343 past their own recheck date, and 171 of
-    those name an artifact that still exists**, i.e. the evidence is not the
-    obstacle.
+    agenda" — and the first four streams all read somewhere else.
+
+    ⛔ A ROW IS OPEN OR CLOSED BY ITS STATUS CELL ONLY. This searched the whole
+    row for "open" until 2026-12-31, so 50 of the 171 rows it could pick were
+    already closed, and they sorted first: F12 was dispatched on a row closed
+    four months earlier because its prose ended "not in an open defect row".
 
     The same discipline as the study stream: a row is only emitted if the file
     it names is actually there. `register_recheck_check.js` already fails the
@@ -857,7 +871,10 @@ def fix_candidates(today: dt.date | None = None) -> list[dict]:
         return out
     today = today or dt.date.today()
 
-    LIVE = ("OPEN", "IN HAND", "WAITING")
+    #: the one shared word list (register 313). Missing file = a loud crash, not
+    #: a private fallback list that drifts.
+    voc = json.loads((ROOT / "draft" / "config" /
+                      "register_status_vocabulary.json").read_text())
     cands = []
     for line in reg.read_text().split("\n"):
         s = line.strip()
@@ -867,7 +884,7 @@ def fix_candidates(today: dt.date | None = None) -> list[dict]:
         if len(cells) < 5:
             continue
         rid, body, owner, action = cells[0], cells[1], cells[2], cells[4]
-        if not any(w in " ".join(cells).upper() for w in LIVE):
+        if _row_is_closed(cells[3], voc):
             continue
         #: the recheck date, parsed the way the guard itself parses it
         m = re.search(r"recheck\b[\s:]*[*_~`]*\s*(?:[a-z]+-)?(?:(\d{4})-)?"
