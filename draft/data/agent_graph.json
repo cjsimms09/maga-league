@@ -478,7 +478,7 @@
    ],
    "created_by": "fix_candidates",
    "dedupe_key": "register:28",
-   "status": "ready",
+   "status": "running",
    "model": "opus",
    "effort": "xhigh",
    "policy": {
@@ -489,7 +489,12 @@
     ],
     "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-31",
+     "session_id": "session_0191xKdNvaVbhjC68UtZiPyZ"
+    }
+   ]
   },
   {
    "id": "F13",
@@ -705,7 +710,7 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:D10",
-   "status": "ready",
+   "status": "running",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -714,7 +719,12 @@
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-31",
+     "session_id": "session_0191xKdNi3gQxgMoQFCMihWW"
+    }
+   ]
   },
   {
    "id": "S22",
@@ -736,7 +746,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "phone:/",
-   "status": "ready",
+   "status": "running",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -745,7 +755,12 @@
     "escalations_applied": [],
     "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-31",
+     "session_id": "session_0191xKdRDXWrTyacB6b8Hf2T"
+    }
+   ]
   },
   {
    "id": "S23",
@@ -767,7 +782,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "phone:/history/money",
-   "status": "ready",
+   "status": "running",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -776,7 +791,12 @@
     "escalations_applied": [],
     "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-31",
+     "session_id": "session_0191xKdMejEFBJaYxyftD6EG"
+    }
+   ]
   },
   {
    "id": "S24",

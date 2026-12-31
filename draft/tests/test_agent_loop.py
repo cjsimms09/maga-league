@@ -1432,3 +1432,42 @@ def test_dispatch_records_the_model_because_spend_reads_it_off_the_history():
     graph.dispatch(gd, n["id"], "session_x", now="2026-12-30T19:00:00+00:00")
     h = n["history"][-1]
     assert h["model"] == n["model"] and h["effort"] == n["effort"]
+
+
+# ── THE DISPATCH PATH MUST EMIT PARSEABLE JSON (register 601) ────────────────
+# ⛔ `--dispatch --json` is the ONLY path the daily dispatch routine uses, and it
+# crashed on its first real turn: `tally["_offered_keys"]` is a SET and
+# json.dumps cannot serialise one. The text report had always skipped
+# `_`-prefixed keys, so the human path worked and the machine path — the one
+# nothing watches — had never emitted a list. 105 tests passed throughout.
+def test_the_dispatch_json_path_actually_serialises():
+    """A loop whose dispatcher cannot speak dispatches nothing, silently."""
+    import json as _json
+    import subprocess as _sp
+    r = _sp.run([sys.executable, "draft/agents/loop.py", "--dispatch", "--json"],
+                cwd=str(ROOT), capture_output=True, text=True, timeout=600)
+    assert r.returncode == 0, (
+        f"loop.py --dispatch --json exited {r.returncode}:\n{r.stderr[-900:]}")
+    doc = _json.loads(r.stdout)          # the assertion: it must PARSE
+    for key in ("today", "controls_passed", "generated", "ready", "dispatch",
+                "held"):
+        assert key in doc, f"--json output is missing {key!r}"
+    assert isinstance(doc["dispatch"], list)
+    #: and every entry must carry exactly what create_session is handed, or the
+    #: dispatch routine fills a field in by guessing — which is the one thing
+    #: the policy table exists to stop.
+    for entry in doc["dispatch"]:
+        for field in ("title", "model", "effort", "tags", "prompt"):
+            assert field in entry, f"a dispatch entry is missing {field!r}"
+        assert entry["prompt"].strip(), "a dispatch entry carries an empty prompt"
+
+
+def test_no_internal_bookkeeping_key_reaches_the_dispatch_report():
+    """`_offered_keys` is reconcile's input, not part of the report."""
+    import datetime as _dt
+    tally = loop.generate(graph.load(), _dt.date.today())
+    assert "_offered_keys" in tally, (
+        "the orphan check reads tally['_offered_keys'] — if this key moved, "
+        "graph.orphaned_keys() is being fed an empty set and silently reports "
+        "no orphans")
+    assert isinstance(tally["_offered_keys"], set)
