@@ -28,10 +28,26 @@ name: Agent loop — execute one node
 #
 # TOKEN-CONSCIOUS, which is half of what Cory asked for:
 #   · ONE node per run. Not a queue drain.
-#   · --max-tier 2 keeps this path on cheap work. A tier 4-5 node (a study, a
-#     weight question) is NOT taken here; those stay with a live session that
-#     can give them opus and be watched. An unattended runner is one model, and
-#     the big model is never wrong, only expensive.
+#   · --max-tier 4 --prefer-dear. ⚠️ THIS WAS `--max-tier 2` UNTIL 2026-12-31
+#     AND THAT IS WHY CORY KEPT HAVING TO PROMPT (register 618). He asked for
+#     *"errors caught fixed, data found when available, things studied and
+#     graded, then decisions made on wether to use ... all without input from
+#     me"* -- and THREE of those five steps are tier 4-5 in policy.py (`fix`,
+#     `study`, `synthesis`), so they could not run on this path AT ALL. The
+#     measured consequence: the `study` stream had 6 nodes queued and had NEVER
+#     ONCE CLOSED, and the GO sweep was red about it.
+#   · Raising the cap ALONE DID NOT FIX IT, measured: at --max-tier 4 this path
+#     still emitted R30, a tier-2 review, because `chosen0[0]` is the CHEAPEST
+#     node and 11 cheap nodes sat ahead of 14 dear ones. `pick()` reserves a
+#     dear slot for the DISPATCH turn and never for this one -- register 571's
+#     starvation returning through a second door. --prefer-dear takes the
+#     dearest node the turn allows, and the pair emits S41, a study.
+#   · Tier 5 (`synthesis`) STAYS WATCHED. A study that measures is one thing; a
+#     synthesis that decides what the model concludes is another.
+#   · SPEND, measured not guessed: the window holds 100 units of a 400 ceiling,
+#     and one tier-4 node a day adds 168, landing near 268. Cheap work is not
+#     starved -- the watched dispatch turn clears four a turn, and `site` and
+#     `review` have both produced while `study` has produced nothing.
 #   · The model comes from draft/agents/policy.py via the node, never from this
 #     file and never from whoever triggered it.
 on:
@@ -49,8 +65,8 @@ on:
   workflow_dispatch:
     inputs:
       max_tier:
-        description: 'Highest tier to take (2 = cheap work only)'
-        default: '2'
+        description: 'Highest tier to take (4 = studies and fixes; 5 stays watched)'
+        default: '4'
       dry_run:
         description: 'Pick and print the node, run no agent'
         default: 'false'
@@ -89,9 +105,9 @@ jobs:
           case "${MT:-2}" in
             ''|*[!0-9]*) echo "::error title=Bad max_tier::'${MT}' is not a number"; exit 1;;
           esac
-          NODE=$(python3 draft/agents/loop.py --emit-top --max-tier "${MT:-2}" || true)
+          NODE=$(python3 draft/agents/loop.py --emit-top --prefer-dear --max-tier "${MT:-4}" || true)
           if [ -z "$NODE" ]; then
-            echo "::notice title=Nothing to run::no ready node at or below tier ${MT:-2}"
+            echo "::notice title=Nothing to run::no ready node at or below tier ${MT:-4}"
             echo "node=" >> "$GITHUB_OUTPUT"
             exit 0
           fi

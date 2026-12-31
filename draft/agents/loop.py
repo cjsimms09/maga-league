@@ -287,6 +287,10 @@ def main(argv=None) -> int:
     ap.add_argument("--max-tier", type=int, default=None,
                     help="skip nodes above this tier — an unattended runner is "
                          "ONE model, so it must not be handed an opus node")
+    ap.add_argument("--prefer-dear", action="store_true",
+                    help="take the DEAREST node this turn allows instead of the "
+                         "cheapest — for the unattended runner, which takes one "
+                         "node a day and must not spend every day on cheap work")
     a = ap.parse_args(argv)
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
 
@@ -310,7 +314,27 @@ def main(argv=None) -> int:
         if not chosen0:
             return 3
         if a.emit_top:
-            print(chosen0[0]["id"])
+            #: ⛔ WHY --prefer-dear EXISTS (register 618). Cory, 2026-12-31:
+            #: *"errors need to be caught fixed, data found when available,
+            #: things studied and graded, then decisions made on wether to use
+            #: ... all without input from me."* Measured that day: THREE of
+            #: those five steps could not run unattended at all. `pick()`
+            #: reserves a dear slot, but `chosen0[0]` is the CHEAPEST node, and
+            #: the unattended runner takes exactly one node a day -- with 11
+            #: cheap nodes queued ahead of 14 dear ones, a study would not have
+            #: been reached for eleven days, and `--max-tier 2` filtered it out
+            #: before then anyway. That is register 571's starvation returning
+            #: through a second door: the dear slot was reserved for the
+            #: DISPATCH turn and never for this path.
+            #:
+            #: Cheap work is NOT being starved by this: the watched dispatch
+            #: turn clears four a turn, and `site` and `review` have both
+            #: produced (2 shipped, 3 closed) while `study` has closed NOTHING.
+            pool = chosen0
+            if a.prefer_dear:
+                pool = sorted(chosen0, key=lambda c: -int(
+                    (c.get("policy") or {}).get("tier", 0)))
+            print(pool[0]["id"])
             return 0
         n0 = graph.by_id(d0).get(a.emit_prompt)
         if n0 is None:

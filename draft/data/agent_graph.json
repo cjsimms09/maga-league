@@ -19,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 43,
+ "next_id": 44,
  "nodes": [
   {
    "id": "S1",
@@ -757,7 +757,8 @@
    "session_id": "actions-52989001351",
    "attempts": 1,
    "outcome": "nothing",
-   "produced": "register 601"
+   "produced": "register 601",
+   "reviewed": true
   },
   {
    "id": "S22",
@@ -1477,6 +1478,34 @@
    ],
    "created_by": "scout_candidates",
    "dedupe_key": "scout:derekrbreese/fantasy-football-mcp-public",
+   "status": "ready",
+   "model": "opus",
+   "effort": "high",
+   "policy": {
+    "tier": 4,
+    "base_tier": 4,
+    "escalations_applied": [],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
+   },
+   "history": []
+  },
+  {
+   "id": "S43",
+   "stream": "study",
+   "task_class": "study",
+   "title": "Read jjti/ff \u2014 what does it do that we do not?",
+   "prompt": "READ A PUBLISHED FANTASY MODEL AND REPORT WHAT IT DOES DIFFERENTLY.\n\n  REPO:     jjti/ff  (79 stars, TypeScript)\n  PUSHED:   2026-09-11\n  LICENCE:  NONE RECORDED\n  WHAT IT SAYS IT IS: fantasy football draft assistant with projections from ESPN, CBS, and NFL\n  https://github.com/jjti/ff\n\nTHE MODEL FOR THIS WORK IS `DUPLICATE-A-REAL-MODEL-2026-08-19.md`. Read it\nfirst. That read of ffanalytics' calc_projections.R found the reference\nimplementation uses a weighted Wilcox robust location for the centre, weighted\nHarrell-Davis percentiles for floor/ceiling, replacement at\nQB13/RB35/WR36/TE13/K8/DST3, and -- the finding that changed a shipped weight --\nthat it emits rank, floor_rank and ceiling_rank as THREE SEPARATE rankings and\nnever folds ceiling into value.\n\nWHAT TO PRODUCE:\n1. How does it compute a projection? Name the actual estimator, read from the\n   code, not the README.\n2. What does it do that we do NOT? Be concrete and cite file and function.\n3. What do WE do that it does not? An honest comparison runs both ways, and a\n   model with 95 stars is not automatically ahead of one built for one league's\n   exact scoring.\n4. Anything worth copying becomes a PREREGISTERED arm with a grade date -- never\n   a weight change argued from someone else's defaults. Say which of our open\n   questions it would speak to.\n\n\u26d4 LICENCE: it is `NONE RECORDED`. Copying a TECHNIQUE you have read and\n   understood is not copying CODE. If you would lift code, say so explicitly and\n   stop -- that is a decision for Cory, not for this node.\n\u26d4 Do not install it, do not run it, do not add a dependency. Read it.",
+   "evidence": [
+    "draft/agents/scout.py",
+    "DUPLICATE-A-REAL-MODEL-2026-08-19.md"
+   ],
+   "consequence": "A short written comparison in the shape of DUPLICATE-A-REAL-MODEL-2026-08-19.md: what it does differently, what is worth copying, and what we already do better. Any technique worth taking becomes a preregistered arm with its own grade -- never a weight change argued from someone else's README.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md"
+   ],
+   "created_by": "scout_candidates",
+   "dedupe_key": "scout:jjti/ff",
    "status": "ready",
    "model": "opus",
    "effort": "high",
