@@ -19,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 41,
+ "next_id": 42,
  "nodes": [
   {
    "id": "S1",
@@ -1425,6 +1425,38 @@
     "base_tier": 2,
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
+   },
+   "history": []
+  },
+  {
+   "id": "S41",
+   "stream": "study",
+   "task_class": "study",
+   "title": "THIS league: does starter_spread predict margin? (candidate, best of K=9)",
+   "prompt": "PREREGISTERED TEST OF A CANDIDATE THE DATA PROPOSED \u2014 NOT A FINDING.\n\n`draft/agents/hypotheses.py` scanned this league's own owner-weeks and this pair\nwas the best of K=9 grain-matched (feature, outcome) pairs. It cleared a\nbest-of-K permutation bar of 0.1147 over 400 shuffles.\n\n  HYPOTHESIS: In THIS league, an owner-week's `starter_spread` is associated with `margin` (train r = 0.3635, n = 540).\n  TRAIN: seasons 2023, 2024, 2025, n = 540, r = 0.3635\n  HELD OUT FOR THIS TEST: 2026 \u2014 the scan has NEVER read it.\n  CANDIDATE ONLY \u2014 it is the best of K=9 pairs scanned, and it cleared a best-of-9 permutation bar of 0.1147 over 400 shuffles. That makes it worth ONE preregistered test on the held-out 2026 season, not a finding. Grade it there once, report the holdout r beside the train r, and expect shrinkage.\n\nWHAT TO DO, AND NOTHING MORE:\n1. Read `draft/agents/hypotheses.py` first, especially the GRAIN comment. The\n   first run of this tool proposed `waiver_position -> season_rank` at r = -0.94\n   and it was ARITHMETIC: this league's waiver order is inverse standings\n   (measured waiver_position = 11 - rank in all four seasons), and both sides\n   were season constants repeated across 18 weeks, so its \"n = 540\" was\n   pseudo-replication over 40 owner-seasons. Check your pair is not a cousin of\n   that before you spend a run on it.\n2. Compute the SAME association on the held-out season only. Report the holdout\n   r beside the train r. Expect shrinkage; a candidate that does not shrink at\n   all is more suspicious than one that halves.\n3. CONTROL FOR THE NAMED CONFOUND: total weekly points \u2014 this feature correlates with `points` at r = 0.433, so a holdout test that does not partial it out may be confirming that high-scoring weeks are high-scoring\n   Report the partial association as well as the raw one. If the association\n   vanishes once the confound is partialled out, say so plainly \u2014 that is a\n   complete and valuable result.\n4. File a PREDICTION-LEDGER row with the learning target, the skill design and\n   the consequence route (CI fails without all three), and a DEFECT-REGISTER row\n   with the numbers. A null is a finding: write `NOTHING \u2014 <reason>`, never\n   silence.\n5. Do NOT change a weight, a projection or anything the board reads. This is a\n   measurement. If it survives the holdout AND the confound, the consequence is\n   a follow-up node that proposes the change, with its own prereg.\n\n\u26d4 Refuse any fold `draft/data/blind_folds.json` says another prereg holds blind.\n\u26d4 Do not scan for more pairs and report the best one you find. The K above is\n   the number this candidate was judged against; widening the search without\n   widening K is how P3 and P4 died.",
+   "evidence": [
+    "draft/agents/hypotheses.py",
+    "draft/data/league_history.json",
+    "draft/data/blind_folds.json",
+    "BLEND-SEARCH-DESIGN.md",
+    "GRADING-POLICY.md"
+   ],
+   "consequence": "A PREDICTION-LEDGER row carrying the holdout r beside the train r (0.3635) and the partial association with the confound removed, plus a DEFECT-REGISTER row. If it survives both, a follow-up node proposes the change with its own prereg; if it does not, the row says NOTHING \u2014 <reason>, which closes the loop just as well. Grade by 2027-01-14.",
+   "needs": [],
+   "writes": [
+    "PREDICTION-LEDGER.md",
+    "DEFECT-REGISTER.md"
+   ],
+   "created_by": "hypothesis_candidates",
+   "dedupe_key": "hypothesis:starter_spread->margin",
+   "status": "ready",
+   "model": "opus",
+   "effort": "high",
+   "policy": {
+    "tier": 4,
+    "base_tier": 4,
+    "escalations_applied": [],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
    "history": []
   }

@@ -85,6 +85,9 @@ def generate(d: dict, today: dt.date) -> dict:
         #: node and only when that number has stalled, so it costs nothing on the
         #: runs where the loop is already aimed at it.
         ("scoreboard", lambda: generators.scoreboard_candidates(d, today)),
+        #: the only generator whose input is the league's own history
+        #: rather than a list a human wrote (register 612)
+        ("hypothesis", lambda: generators.hypothesis_candidates(d, today)),
         ("study", generators.study_candidates),
         ("site", lambda: generators.site_candidates(today)),
         ("data", generators.data_candidates),

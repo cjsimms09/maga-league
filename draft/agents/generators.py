@@ -329,6 +329,116 @@ def _scoreboard_controls() -> list[tuple[bool, str]]:
     return yield_
 
 
+# ── LEAGUE-SPECIFIC HYPOTHESES ────────────────────────────────────────────────
+
+def hypothesis_candidates(graph_doc: dict, today: dt.date | None = None) -> list[dict]:
+    """Propose a study the DATA suggested, not one a human wrote down.
+
+    ⛔ WHY (register 612). Cory, 2026-12-31: *"how are we going to make sure we
+    are looking for new things to study, look for correlations, look for
+    advantages in THIS league specifically?"* Measured that day: every study
+    idea in this loop came from a human-written list — `study_candidates` reads
+    the ledger backlog, `football_candidates` reads FUTURE-PROOF's twelve named
+    claims, `data_candidates` reads a registry of the five classes already in
+    use. When those drain, the loop stops experimenting. This is the only
+    generator whose input is the league's own history.
+
+    ⚠️ IT PROPOSES A PREREGISTRATION, NEVER A FINDING. `hypotheses.py` scans
+    grain-matched (feature, outcome) pairs over THIS league's owner-weeks, holds
+    the newest season out, and judges the best pair against a BEST-OF-K
+    permutation bar — the null `BLEND-SEARCH-DESIGN.md` calls *"the one this
+    program does not yet have and needs most"*. If nothing clears the bar it
+    proposes nothing, which is the right answer most days.
+    """
+    today = today or dt.date.today()
+    try:
+        raw = _run([sys.executable, "draft/agents/hypotheses.py", "--json"])
+        props = json.loads(raw) if raw else []
+    except Exception:
+        return []
+    if not props:
+        return []
+
+    live = {str(n.get("dedupe_key") or "") for n in graph_doc.get("nodes", [])}
+    out = []
+    for pr in props:
+        key = f"hypothesis:{pr['feature']}->{pr['outcome']}"
+        #: ⚠️ a closed or refused node's key STICKS, so a hypothesis that was
+        #: already graded is never re-proposed — that is the whole point of
+        #: holding the fold.
+        if key in live:
+            continue
+        grade_by = (today + dt.timedelta(days=14)).isoformat()
+        out.append({
+            "stream": "study",
+            "title": (f"THIS league: does {pr['feature']} predict "
+                      f"{pr['outcome']}? (candidate, best of K={pr['K']})"),
+            "dedupe_key": key,
+            "created_by": "hypothesis_candidates",
+            "touches": ["draft/backtest/", "PREDICTION-LEDGER.md"],
+            "prompt": f"""PREREGISTERED TEST OF A CANDIDATE THE DATA PROPOSED — NOT A FINDING.
+
+`draft/agents/hypotheses.py` scanned this league's own owner-weeks and this pair
+was the best of K={pr['K']} grain-matched (feature, outcome) pairs. It cleared a
+best-of-K permutation bar of {pr['best_of_k_bar']} over {pr['permutations'] if 'permutations' in pr else 400} shuffles.
+
+  HYPOTHESIS: {pr['hypothesis']}
+  TRAIN: seasons {', '.join(pr['train_seasons'])}, n = {pr['n']}, r = {pr['r_train']}
+  HELD OUT FOR THIS TEST: {', '.join(pr['holdout'])} — the scan has NEVER read it.
+  {pr['null']}
+
+WHAT TO DO, AND NOTHING MORE:
+1. Read `draft/agents/hypotheses.py` first, especially the GRAIN comment. The
+   first run of this tool proposed `waiver_position -> season_rank` at r = -0.94
+   and it was ARITHMETIC: this league's waiver order is inverse standings
+   (measured waiver_position = 11 - rank in all four seasons), and both sides
+   were season constants repeated across 18 weeks, so its "n = 540" was
+   pseudo-replication over 40 owner-seasons. Check your pair is not a cousin of
+   that before you spend a run on it.
+2. Compute the SAME association on the held-out season only. Report the holdout
+   r beside the train r. Expect shrinkage; a candidate that does not shrink at
+   all is more suspicious than one that halves.
+3. CONTROL FOR THE NAMED CONFOUND: {pr.get('grade_must_control_for', 'none recorded')}
+   Report the partial association as well as the raw one. If the association
+   vanishes once the confound is partialled out, say so plainly — that is a
+   complete and valuable result.
+4. File a PREDICTION-LEDGER row with the learning target, the skill design and
+   the consequence route (CI fails without all three), and a DEFECT-REGISTER row
+   with the numbers. A null is a finding: write `NOTHING — <reason>`, never
+   silence.
+5. Do NOT change a weight, a projection or anything the board reads. This is a
+   measurement. If it survives the holdout AND the confound, the consequence is
+   a follow-up node that proposes the change, with its own prereg.
+
+⛔ Refuse any fold `draft/data/blind_folds.json` says another prereg holds blind.
+⛔ Do not scan for more pairs and report the best one you find. The K above is
+   the number this candidate was judged against; widening the search without
+   widening K is how P3 and P4 died.""",
+            #: `study` is the policy table's own class for a preregistered
+            #: measurement — the loop resolves model and effort from it, never
+            #: from what the generator thinks the work deserves (register 571:
+            #: a generator that picks its own model picks the big one).
+            "task_class": "study",
+            "evidence": [
+                "draft/agents/hypotheses.py",
+                "draft/data/league_history.json",
+                "draft/data/blind_folds.json",
+                "BLEND-SEARCH-DESIGN.md",
+                "GRADING-POLICY.md",
+            ],
+            "consequence": (
+                f"A PREDICTION-LEDGER row carrying the holdout r beside the "
+                f"train r ({pr['r_train']}) and the partial association with "
+                f"the confound removed, plus a DEFECT-REGISTER row. If it "
+                f"survives both, a follow-up node proposes the change with its "
+                f"own prereg; if it does not, the row says NOTHING — <reason>, "
+                f"which closes the loop just as well. Grade by {grade_by}."),
+            "writes": ["PREDICTION-LEDGER.md", "DEFECT-REGISTER.md"],
+            "escalations": [],
+        })
+    return out[:1]
+
+
 # ── SITE ─────────────────────────────────────────────────────────────────────
 
 #: ⛔ THE TRIAGE SIGNAL WAS BROKEN AND A REVIEW NODE CAUGHT IT (R19, register
