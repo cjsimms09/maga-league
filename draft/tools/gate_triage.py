@@ -51,6 +51,11 @@ ADVISORY = {
     "draft/tests/test_schedule_crosscheck.py":
         "runs the schedule comparison on fixtures it writes itself; it reads no "
         "board artifact and nothing it can say makes a player row wrong.",
+    "draft/tests/test_absence_audit.py":
+        "audits DEFECT-REGISTER.md for live rows asserting an absence that is\n"
+        "no longer true; it reads markdown and writes nothing the board\n"
+        "consumes. A red here means a register row is mis-read, never that a\n"
+        "player row or a projection is wrong.",
     "draft/tests/test_sanity_and_scout.py":
         "sanity.py asks whether our own artifacts make macro sense and\n"
         "scout.py reads other people's public repos; neither writes anything\n"
