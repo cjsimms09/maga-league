@@ -46,8 +46,40 @@ MONTH_DAYS = 30
 #: with one dear slot is at most 7×(3×6 + 30) = 336 units a week, so a ceiling
 #: at 400 cannot be hit by the caps working correctly — only by the caps being
 #: raised or bypassed, which is the thing worth catching.
-WEEK_CEILING = 400
-MONTH_CEILING = 1500
+#: ⬆️ RAISED 2026-12-31 (register 623). Cory: *"I have tons of usage left ... with
+#: tons of tokens left based on week/month, we might as well use them in a
+#: productive way."* ⛔ **AND THE HONEST PART FIRST: NOTHING IN THIS REPO OR THIS
+#: SESSION CAN SEE HIS ACTUAL PLAN QUOTA.** There is no tool here that reports
+#: remaining account usage, so these numbers cannot be tuned to it and are not
+#: pretending to be — this module counts NODES AND THEIR TIER, never tokens, as
+#: its own docstring says. They are a throttle the loop chose for itself.
+#:
+#: What IS measured: the 7-day window held **100 units of the old 400** (11 nodes
+#: closed, 10 useful, cost-per-useful 10.0) while **14 dear nodes queued behind a
+#: one-per-turn cap** — a two-week backlog on a budget running at a quarter. The
+#: ceiling was never the binding constraint; `MAX_DEAR_PER_TURN` was.
+#:
+#: Sized to the new caps, not guessed: a dispatch turn at 2 dear + 2 cheap costs
+#: ~60, daily that is ~420; the unattended tier-4 node adds 168; ~590 a week and
+#: ~2,530 a month. The ceilings sit above that with room, and the point of a
+#: ceiling is to catch a RUNAWAY, not to ration ordinary work.
+WEEK_CEILING = 900
+MONTH_CEILING = 3600
+
+#: ⬆️ LEEWAY, added 2026-12-31 (register 623). Cory: *"yes up the usage, also
+#: allow some leeway for certain things if necessary."* A ceiling here was a
+#: CLIFF -- `loop.py` filters alarms for "⛔" and returns 2, so one unit over and
+#: the whole turn is held, including the dear node the turn exists for. That is
+#: the wrong shape for the thing it is guarding: this module's own comment says a
+#: ceiling is *"to catch a RUNAWAY, not to ration ordinary work"*, and a single
+#: tier-4 node costing 24 can tip a turn over a boundary without anything being
+#: wrong.
+#:
+#: So the band above the ceiling is LOUD BUT PASSABLE -- reported in the turn's
+#: own output where anyone reading it will see it -- and the hard stop moves to
+#: ceiling x (1 + BURST). A runaway still hits a wall; a turn that needs one more
+#: expensive node to finish a study does not.
+BURST = 0.5
 
 #: Cost per useful node above which the loop is buying nothing. One opus study
 #: that lands costs 30 and is fine; 30 cheap nodes that all come back `wasted`
@@ -113,13 +145,28 @@ def alarms(d: dict, today: dt.date) -> list[str]:
     wk = spend(d, today, WINDOW_DAYS)
     mo = spend(d, today, MONTH_DAYS)
 
-    if wk["units"] > WEEK_CEILING:
+    wk_hard = int(WEEK_CEILING * (1 + BURST))
+    if wk["units"] > wk_hard:
         out.append(
             f"⛔ WEEK CEILING: {wk['units']} units over {WINDOW_DAYS}d against a "
-            f"ceiling of {WEEK_CEILING}. The per-turn caps cannot produce this "
-            "on their own — they were raised, bypassed, or something is "
-            "dispatching outside the loop.")
-    if mo["units"] > MONTH_CEILING:
+            f"ceiling of {WEEK_CEILING} and a hard stop of {wk_hard}. The "
+            "per-turn caps cannot produce this on their own — they were raised, "
+            "bypassed, or something is dispatching outside the loop.")
+    elif wk["units"] > WEEK_CEILING:
+        #: ⚠️ not ⛔: loop.py holds the turn only on ⛔, so this is the leeway.
+        out.append(
+            f"⚠️ WEEK CEILING PASSED, inside the burst band: {wk['units']} units "
+            f"over {WINDOW_DAYS}d against a ceiling of {WEEK_CEILING} (hard stop "
+            f"{wk_hard}). The turn is NOT held. If this is where the loop now "
+            "lives rather than somewhere it visited, raise the ceiling on "
+            "purpose instead of living in the band.")
+    mo_hard = int(MONTH_CEILING * (1 + BURST))
+    if MONTH_CEILING < mo["units"] <= mo_hard:
+        out.append(
+            f"⚠️ MONTH CEILING PASSED, inside the burst band: {mo['units']} units "
+            f"over {MONTH_DAYS}d against a ceiling of {MONTH_CEILING} (hard stop "
+            f"{mo_hard}). The turn is NOT held.")
+    if mo["units"] > mo_hard:
         out.append(f"⛔ MONTH CEILING: {mo['units']} units over {MONTH_DAYS}d "
                    f"against {MONTH_CEILING}.")
 
@@ -168,14 +215,37 @@ def controls(today: dt.date | None = None) -> list[tuple[bool, str]]:
     out = [(alarms(blank, today) == [],
             "KNOWN NEGATIVE — an empty graph raises no alarm")]
 
-    #: KNOWN POSITIVE — a week of opus over the ceiling must fire
+    #: KNOWN POSITIVE — a week of opus over the HARD stop must fire.
+    #: ⚠️ DERIVED, NOT HARDCODED. This was `range(20)` — 600 units — and it
+    #: stopped firing the moment the ceiling was raised to 900 (register 623),
+    #: because a fixture pinned to a number silently stops testing the thing it
+    #: was written for. The count now follows the constants.
+    n_over = int(WEEK_CEILING * (1 + BURST) / TIER_COST[5]) + 2
     over = {"nodes": [
         {"id": f"X{i}", "policy": {"tier": 5}, "outcome": "found",
          "history": [{"event": "dispatched", "date": today.isoformat(),
                       "model": "opus"}]}
-        for i in range(20)]}
-    out.append((any("WEEK CEILING" in a for a in alarms(over, today)),
-                "KNOWN POSITIVE — 20 opus nodes in a week trips the ceiling"))
+        for i in range(n_over)]}
+    out.append((any(a.startswith("⛔") and "WEEK CEILING" in a
+                    for a in alarms(over, today)),
+                f"KNOWN POSITIVE — {n_over} opus nodes in a week trips the "
+                f"hard stop"))
+
+    #: KNOWN POSITIVE — the BURST BAND warns and does NOT hold the turn, which
+    #: is the whole point of the leeway (register 623).
+    n_band = int(WEEK_CEILING / TIER_COST[5]) + 2
+    band = {"nodes": [
+        {"id": f"B{i}", "policy": {"tier": 5}, "outcome": "found",
+         "history": [{"event": "dispatched", "date": today.isoformat(),
+                      "model": "opus"}]}
+        for i in range(n_band)]}
+    band_alarms = alarms(band, today)
+    out.append((any(a.startswith("⚠️") and "WEEK CEILING PASSED" in a
+                    for a in band_alarms)
+                and not any(a.startswith("⛔") and "WEEK CEILING" in a
+                            for a in band_alarms),
+                f"KNOWN POSITIVE — {n_band} opus nodes sits in the burst band: "
+                f"warns, does not hold the turn"))
 
     #: KNOWN POSITIVE — spend that buys nothing, under the ceiling
     waste = {"nodes": [

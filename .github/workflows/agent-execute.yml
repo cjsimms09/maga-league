@@ -150,10 +150,33 @@ jobs:
           fi
           git config user.name  "agent-loop"
           git config user.email "noreply@anthropic.com"
+          # ⛔ --allowedTools IS REQUIRED AND acceptEdits ALONE IS NOT ENOUGH
+          # (register 622, from the agent's own register 620). acceptEdits
+          # auto-accepts FILE EDITS and nothing else, and nobody is here to
+          # approve a command, so the first real tier-4 study found `python3`,
+          # `node`, `git add`, `git commit` and writing to /tmp all REFUSED. It
+          # could read, grep, sed -n, jq and edit. It got an answer anyway only
+          # because the test happened to fit in a jq query, and it then
+          # HAND-EDITED two register rows, the id watermark and the node's
+          # closure to match what the tools write -- so neither the register
+          # guards nor the ledger check ever ran.
+          #
+          # ⚠️ The obvious cause was WRONG and checking cost nothing: the log
+          # says "Ignoring 8 permissions.allow entries from
+          # .claude/settings.local.json: this workspace has not been trusted",
+          # which reads like the answer. Those 8 entries are MCP SESSION TOOLS
+          # (list_sessions, send_message, ...). Trusting the workspace would
+          # have granted NONE of what a study needs.
+          #
+          # The list is what a study node's own prompt requires -- file a
+          # register row (node), run a measurement (python3), close the node,
+          # write the outcome word -- and no more. `git push` is NOT granted:
+          # the workflow's own push step does that.
           npx -y @anthropic-ai/claude-code@latest \
             -p "$(cat /tmp/node-prompt.txt)" \
             --model "${{ steps.pick.outputs.model }}" \
             --permission-mode acceptEdits \
+            --allowedTools "Read,Edit,Write,Grep,Glob,Bash(python3:*),Bash(python3.13:*),Bash(node:*),Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(jq:*),Bash(grep:*),Bash(sed:*),Bash(ls:*),Bash(cat:*),Bash(echo:*),Bash(mkdir:*),Bash(wc:*),Bash(head:*),Bash(tail:*)" \
             || echo "::warning title=Agent exited non-zero::see the log; anything it committed is still below"
 
       - name: Close the node, from what is observable

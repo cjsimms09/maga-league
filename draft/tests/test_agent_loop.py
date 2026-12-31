@@ -952,7 +952,16 @@ def test_the_week_ceiling_cannot_be_hit_by_the_caps_working_correctly():
     week. A ceiling under that would fire on correct behaviour; one far above
     it would never fire at all."""
     from agents import budget
-    worst_week = 7 * (3 * budget.TIER_COST[2] + budget.TIER_COST[5])
+    #: ⚠️ DERIVED FROM THE CAPS, NOT HARDCODED. This read
+    #: `7 * (3 * TIER_COST[2] + TIER_COST[5])` -- one dear and three cheap a turn
+    #: -- and broke the moment MAX_DEAR_PER_TURN went 1 -> 2 (register 623). It
+    #: was right to break: that is exactly the guard working. But a formula that
+    #: restates the caps instead of reading them has to be re-derived by hand
+    #: every time they move, and the hand is what gets it wrong.
+    from agents import loop as _loop
+    worst_week = 7 * (_loop.MAX_DEAR_PER_TURN * budget.TIER_COST[5]
+                      + (_loop.MAX_PER_TURN - _loop.MAX_DEAR_PER_TURN)
+                      * budget.TIER_COST[2])
     assert worst_week < budget.WEEK_CEILING, (
         f"the caps working correctly produce {worst_week} units, over the "
         f"{budget.WEEK_CEILING} ceiling — it would fire on healthy turns")

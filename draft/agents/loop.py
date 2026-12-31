@@ -64,7 +64,13 @@ from agents import (budget, context, generators, graph, policy,  # noqa: E402
 MAX_PER_TURN = 4
 #: Separately capped, because a count cannot see that one of these is 50x the
 #: others. tier >= 4 is opus.
-MAX_DEAR_PER_TURN = 1
+#: ⬆️ 1 -> 2 on 2026-12-31 (register 623). This was THE binding constraint on
+#: everything Cory has asked for all month: 14 dear nodes (every study, every
+#: fix) queued behind a one-per-turn cap is a two-week wait, while the week's
+#: budget ran at 100 units of 400. I flagged raising it earlier in the session as
+#: a spend decision that was his to make; *"I have tons of usage left ... we
+#: might as well use them in a productive way"* is that decision.
+MAX_DEAR_PER_TURN = 2
 DEAR_TIER = 4
 
 
