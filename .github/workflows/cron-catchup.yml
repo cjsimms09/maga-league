@@ -8,15 +8,18 @@ name: Catch up a daily workflow GitHub's scheduler dropped
 # the agent loop, whose entire claim is that it runs without a human; and every
 # other daily capture on the rail.
 #
-# ⚠️ 18:11Z IS NOT AN ARBITRARY HOUR AND MOVING IT EARLIER BREAKS THE TOOL'S
-# PURPOSE. It must sit after every cron it watches (06:41 and 07:17) AND after
-# the worst LATE start actually observed — `agent-loop.yml`'s one scheduled fire
-# came at 14:40 against a 06:41 cron, eight hours late. A watcher that fires
-# before a slow run starts does not catch anything up: it replaces the schedule
-# with itself and pays twice, and `agent-execute.yml` spends real tokens per run.
-# `cron_catchup.py` refuses to dispatch before 12:00Z for that reason, so an
-# early cron here fails loudly instead of quietly double-paying.
-# It also avoids 14:00–17:00Z, the window this repo's own notes flag as queued.
+# ⚠️ 22:41Z IS MEASURED, AND IT REPLACES AN 18:11Z THAT WAS WRONG (register 600,
+# correcting 599 the same day). This repo's scheduler does not drop morning crons
+# so much as DEFER them: `draft-data.yml`'s `0 8 * * *` has started between
+# 14:48Z and 18:50Z every single day since 12-20, never once near 08:00, and
+# across all workflows the 01:00–10:00Z band holds 19 daily crons and produced
+# zero fires in that band over five days while 17:00–21:00Z saw 70. So an 18:11Z
+# watcher sat in the MIDDLE of the window where the deferred runs actually land
+# and would have dispatched work GitHub was about to run anyway — paying twice,
+# the exact failure the hour was chosen to prevent. The original 12:00Z threshold
+# came from ONE observed delay instead of the distribution.
+# 22:41Z clears the observed window (18:50Z latest) with margin, and still lands
+# on the same UTC date so an append-only daily capture keeps its day (exp33).
 #
 # ⚠️ THIS IS NOT A COMPLETE FIX AND NOBODY SHOULD WRITE ONE DOWN. This workflow's
 # cron can be dropped by the same scheduler that drops the others. Were drops
@@ -26,7 +29,7 @@ name: Catch up a daily workflow GitHub's scheduler dropped
 
 on:
   schedule:
-    - cron: '11 18 * * *'
+    - cron: '41 22 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

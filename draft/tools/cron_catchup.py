@@ -54,16 +54,32 @@ WATCHED = {
     "agent-execute.yml": "runs one node unattended",
 }
 
-#: ⛔ THE WATCHER MUST RUN AFTER EVERY CRON IT WATCHES, AND THE TOOL ENFORCES IT
-#: RATHER THAN TRUSTING THE YAML. Run at 03:45Z the dry run said "WOULD DISPATCH
-#: agent-loop.yml -- no run today", which is TRUE and USELESS: its cron is 06:41
-#: and it was not due for three hours. A watcher scheduled even slightly early
-#: does not catch up a dropped run, it REPLACES the schedule with itself and pays
-#: twice -- and `agent-execute.yml` spends real tokens per run. The watched crons
-#: are 06:41 and 07:17; the latest LATE fire actually observed was 14:40 against
-#: a 06:41 cron (eight hours), so waiting until the evening also stops the
-#: watcher racing a run GitHub is merely slow to start.
-EARLIEST_SAFE_HOUR_UTC = 12
+#: ⛔ THE WATCHER MUST RUN AFTER THE DEFERRAL WINDOW, NOT MERELY AFTER THE CRON,
+#: AND THE FIRST VERSION OF THIS CONSTANT GOT IT WRONG FROM ONE DATA POINT.
+#:
+#: ⚠️ WHAT THIS REPO'S SCHEDULER ACTUALLY DOES, MEASURED (A, 2026-12-31, register
+#: 600, correcting 599 four hours after it shipped). `draft-data.yml`'s cron is
+#: `0 8 * * *`. Every one of its scheduled runs since 2026-12-20 actually STARTED
+#: between 14:48Z and 18:50Z -- 15:39, 15:35, 15:36, 14:48, 15:14, 18:22, 18:50,
+#: 16:22, 18:25, 15:56 -- not once near 08:00. Across all 122 workflows over five
+#: days: 19 daily crons sit in the 01:00-10:00Z band and produced ZERO fires in
+#: that band, while 17:00-21:00Z holds 6 crons and saw 70 fires. The surplus is
+#: the morning's work landing in the evening.
+#:
+#: SO THE DOMINANT FAULT IS SYSTEMATIC 7-11 HOUR DEFERRAL, NOT DROPPING. Register
+#: 599 was built on the drop rate (28 of 30 days) and set this constant to 12
+#: from a SINGLE observed delay (agent-loop 06:41 -> 14:40, eight hours). A
+#: watcher at 18:11Z sits in the MIDDLE of the window where deferred runs really
+#: land, so it would dispatch a job minutes before GitHub ran it anyway and pay
+#: twice -- exactly the failure the hour was chosen to prevent. **That is rule 3i
+#: -- one value quoted without its distribution -- committed inside the fix for a
+#: reliability problem, and caught only because the 07:47Z check-in found the
+#: agent crons unfired and asked which hours actually get served.**
+#:
+#: 22 is after the observed deferral window closes (18:50Z latest) with three
+#: hours of margin, and a 22:xxZ dispatch still lands on the same UTC date, so an
+#: append-only daily capture keeps its day (exp33).
+EARLIEST_SAFE_HOUR_UTC = 22
 
 #: How long after a workflow's own cron to stop waiting for it. The watcher runs
 #: late in the morning; anything that has not fired by then is treated as
@@ -225,8 +241,9 @@ def main(argv):
         hour = dt.datetime.now(dt.timezone.utc).hour
         if hour < EARLIEST_SAFE_HOUR_UTC:
             print(f"::error::REFUSING to dispatch at {hour:02d}:xxZ — the "
-                  f"watched crons are 06:41 and 07:17 and this watcher must run "
-                  f"after them.")
+                  f"watched crons are 06:41, 07:17 and 08:00 and this repo's "
+                  f"scheduler defers them 7-11 hours, so the watcher must run "
+                  f"after that window.")
             return 1
         return 0
     if "--controls" in argv:
@@ -239,11 +256,11 @@ def main(argv):
     dry = "--dry-run" in argv or not os.environ.get("GH_TOKEN")
     hour = dt.datetime.now(dt.timezone.utc).hour
     if hour < EARLIEST_SAFE_HOUR_UTC and not dry and "--force" not in argv:
-        print(f"::error::REFUSING to dispatch at {hour:02d}:xxZ — the watched "
-              f"crons are 06:41 and 07:17 and this watcher must run after them "
-              f"(EARLIEST_SAFE_HOUR_UTC={EARLIEST_SAFE_HOUR_UTC}). A watcher "
-              f"that fires early replaces the schedule instead of catching it "
-              f"up, and pays twice.")
+        print(f"::error::REFUSING to dispatch at {hour:02d}:xxZ — this repo's "
+              f"scheduler defers morning crons 7-11 hours (measured: an 08:00Z "
+              f"cron starting 14:48-18:50Z every day since 12-20), so a watcher "
+              f"before {EARLIEST_SAFE_HOUR_UTC:02d}:00Z would dispatch work "
+              f"GitHub is about to run anyway and pay twice.")
         return 1
     rows = decide()
     if as_json:
