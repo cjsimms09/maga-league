@@ -3,7 +3,9 @@
   const MB = A.moneyBoard;
   const german = A.german;
   const flag = name => [...german].some(g => String(name).includes(g)) ? '🇩🇪' : '🇺🇸';
-  const dollars = n => '$' + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Whole dollars bare, anything with cents to two places: "$5,082.50", never "$5,082.5".
+  const dollars = n => '$' + Number(n || 0).toLocaleString('en-US',
+    { minimumFractionDigits: Number.isInteger(Number(n || 0)) ? 0 : 2, maximumFractionDigits: 2 });
 %>
 
 <div class="chron chron-wide">
@@ -13,9 +15,12 @@
   <p class="chron-sub">All-time career earnings, ranked. This is the scoreboard the league actually plays for.</p>
   <%- include('_subnav', { active: 'money' }) %>
 
-  <div class="card">
+  <div class="card mb-card">
     <h2><%- ic('money') %> Career Earnings <span class="sub">2016 → present, ten deep</span></h2>
-    <div class="body chron-scroll">
+    <%# Only the TABLE scrolls sideways. The footnote and the attribution note
+        sit outside that box: inside it, its right-edge fade cut off their words
+        and they slid off screen with the seasons. %>
+    <div class="body tight">
       <% if (!MB.rows.length) { %>
         <%# FAIL LOUD, never silent-empty. An empty earnings table reads as
             "nobody has won anything," which is worse than an error because
@@ -28,6 +33,7 @@
           "nobody earned anything." Reported rather than shown as blanks.</p>
         </div>
       <% } else { %>
+      <div class="chron-scroll">
       <table class="ledger">
         <thead><tr>
           <th class="name">#</th><th class="name">Owner</th><th>Career $</th><th class="mb-trend-h">Trend</th><th>W-L-T</th>
@@ -78,7 +84,8 @@
           <% }) %>
         </tbody>
       </table>
-      <p style="color:var(--muted); font-size:.82rem; margin:.8rem 0 0;">
+      </div>
+      <p style="color:var(--muted); font-size:.82rem; margin:.8rem 0 0; padding-bottom:0;">
         Career totals derive from each year's winnings, never the spreadsheet's own
         stale total column. Marian's 2022 line carries the asterisk — the disputed,
         shared title.</p>

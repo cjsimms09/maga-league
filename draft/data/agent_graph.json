@@ -823,7 +823,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "phone:/history/money",
-   "status": "running",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -835,9 +835,14 @@
    "history": [
     {
      "date": "2026-12-31",
+     "outcome": "shipped",
+     "produced": "claude/agent-s23: /history/money captured 390+1440, trapped prose and hidden desktop seasons fixed, harness asserts both; register 604",
+     "note": "0px document overflow both widths before and after; the real clipping was inside the table scroll box. Open: board cannot show 2026 payouts (row 604).",
      "session_id": "session_0191xKdMejEFBJaYxyftD6EG"
     }
-   ]
+   ],
+   "outcome": "shipped",
+   "produced": "claude/agent-s23: /history/money captured 390+1440, trapped prose and hidden desktop seasons fixed, harness asserts both; register 604"
   },
   {
    "id": "S24",

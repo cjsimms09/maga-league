@@ -187,6 +187,47 @@ const SEASON_START = '2026-09-10';
 
   const b = await launchChromium();
   const errs = [];
+  // THE MONEY BOARD (S23). Document-level overflow reads 0 here even when text
+  // is cut: the table scrolls inside its own box, so look inside that box.
+  async function moneyChecks(page, label) {
+    const m = await page.evaluate(() => {
+      const de = document.documentElement;
+      const box = document.querySelector('.chron-scroll');
+      const prose = [...document.querySelectorAll('.card p, .card .asterisk-note')];
+      return {
+        doc: [de.scrollWidth, de.clientWidth],
+        table: box ? [box.scrollWidth, box.clientWidth] : null,
+        rows: document.querySelectorAll('.ledger tbody tr').length,
+        prose: prose.length,
+        // prose inside a sideways scroller is faded at the edge and slides
+        // off screen with the seasons
+        trapped: prose.filter(e => e.closest('.chron-scroll')).length,
+        outside: prose.filter(e => { const r = e.getBoundingClientRect();
+          return r.left < 0 || r.right > de.clientWidth; }).length,
+      };
+    });
+    console.log(`money-${label}: document ${m.doc.join('/')} · table box ${m.table && m.table.join('/')} · ${m.rows} rows (scrollWidth/clientWidth)`);
+    if (m.rows !== 10) errs.push(`money-${label}: expected 10 owner rows, saw ${m.rows}`);
+    if (!m.table) errs.push(`money-${label}: no .chron-scroll table box`);
+    if (!m.prose) errs.push(`money-${label}: found no prose to check (selector is stale)`);
+    if (m.trapped) errs.push(`money-${label}: ${m.trapped} prose block(s) inside the sideways scroller`);
+    if (m.outside) errs.push(`money-${label}: ${m.outside} prose block(s) past the screen edge`);
+    // Desktop has the room: every season, including the live one, on screen.
+    if (label === 'desktop' && m.table && m.table[0] - m.table[1] > 1) {
+      errs.push(`money-${label}: ${m.table[0] - m.table[1]}px of seasons hidden off the right`);
+    }
+    // "Tap the number to see the seasons that built it" must land on screen.
+    await page.click('.ledger tbody tr:first-child .derive-trigger');
+    const pop = await page.evaluate(() => {
+      const p = document.querySelector('.derive-panel:not([hidden])');
+      if (!p) return null;
+      const r = p.getBoundingClientRect();
+      return r.left >= 0 && r.top >= 0 && r.right <= document.documentElement.clientWidth && r.bottom <= window.innerHeight;
+    });
+    if (pop !== true) errs.push(`money-${label}: career breakdown ${pop === null ? 'did not open' : 'opens off screen'}`);
+    await page.keyboard.press('Escape');
+  }
+
   async function shoot(viewport, label, paths, user) {
     const ctx = await b.newContext({ viewport });
     const page = await ctx.newPage();
@@ -207,6 +248,7 @@ const SEASON_START = '2026-09-10';
       const over = await page.evaluate(() =>
         document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (over > 1) errs.push(`${slug}-${label}: horizontal overflow ${over}px`);
+      if (slug === 'history-money') await moneyChecks(page, label);
       const file = path.join(OUT, `${TAG}-${slug}-${label}.png`);
       await page.screenshot({ path: file, fullPage: true });
       console.log('saved', file);
@@ -225,6 +267,7 @@ const SEASON_START = '2026-09-10';
     ['watch', '/watch?preview=1'],
     ['races', '/races'],
     ['team', '/team'],
+    ['history-money', '/history/money'],
   ];
   await shoot({ width: 390, height: 844 }, 'phone', LIVE_PAGES);
   await shoot({ width: 1440, height: 950 }, 'desktop', LIVE_PAGES);
