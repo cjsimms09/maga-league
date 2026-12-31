@@ -494,10 +494,44 @@
    * {pos: p} or null when the seat cannot be resolved to an owner (seats are
    * unassigned until Sleeper locks the order — the War Room's own stated
    * truth; an unresolved seat gets NO tilt rather than a guessed one). */
+  // Counted so "is the owner-habit layer actually ON?" is a FACT a test and the
+  // war room can read, never an assumption. Exported below.
+  var OPPONENT_NEED_DARK = { misses: 0, resolved: null };
+
+  /* Find `<base>_<season>` whatever the season is, newest first.
+   * Returns null only when the artifact genuinely carries no such table. */
+  function pickSeasonKey(artifact, base) {
+    if (!artifact) return null;
+    if (artifact[base]) { OPPONENT_NEED_DARK.resolved = base; return artifact[base]; }
+    var best = null, bestSeason = -1;
+    for (var k in artifact) {
+      if (!Object.prototype.hasOwnProperty.call(artifact, k)) continue;
+      if (k.indexOf(base + '_') !== 0) continue;
+      var season = parseInt(k.slice(base.length + 1), 10);
+      if (isFinite(season) && season > bestSeason && artifact[k]) {
+        bestSeason = season; best = artifact[k]; OPPONENT_NEED_DARK.resolved = k;
+      }
+    }
+    return best;
+  }
+
   function opponentNeedDist(artifact, ownerKey, round, roster, keys) {
-    var owners = artifact && artifact.owner_tendency_counts_2026;
-    var league = artifact && artifact.league_tendencies_2026;
-    if (!owners || !league || !ownerKey || !round) return null;
+    // ⛔ SEASON-AGNOSTIC BY FORCE (register 614). These two keys were read as
+    // the literal `owner_tendency_counts_2026` / `league_tendencies_2026`, and
+    // this function returns null when either is missing while the caller does
+    // `if (needT)` — so the moment the artifact is rebuilt for 2027 the whole
+    // owner-habit layer goes DARK WITHOUT A WORD. Not a crash, not a warning:
+    // the board quietly stops knowing how these ten owners draft, in the one
+    // week of the year that matters, which is register 319's shape — a failure
+    // indistinguishable from success. Cory, 2026-12-31: *"we also need agents
+    // constantly checking our data and calculations, we cant afford mistakes."*
+    // So the season is RESOLVED, and a miss is COUNTED where a test can read it.
+    var owners = pickSeasonKey(artifact, 'owner_tendency_counts');
+    var league = pickSeasonKey(artifact, 'league_tendencies');
+    if (!owners || !league || !ownerKey || !round) {
+      if (artifact) OPPONENT_NEED_DARK.misses++;
+      return null;
+    }
     var floor = artifact.cond_floor || 5;
     var bucket = round <= 3 ? 'early' : (round <= 9 ? 'mid' : 'late');
     var ob = owners[ownerKey] && owners[ownerKey][bucket];
@@ -1887,6 +1921,8 @@
     // context is not being threaded and every survival number is on the wrong
     // scale, which is exactly how this defect survived until 2026-08-14.
     liveIndexOf, SCALE,
+    // register 614: proof the owner-habit layer resolved, not an assumption
+    pickSeasonKey, OPPONENT_NEED_DARK,
   };
   global.DraftSurvival = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

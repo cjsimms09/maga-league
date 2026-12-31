@@ -243,3 +243,45 @@ def test_engine_mirror_matches_survival_js():
     assert ONM.DRIFT_MAX_OFFSET == cfg("DRIFT_MAX_OFFSET")
     assert ONM.DRIFT_MAX_SD_SCALE == cfg("DRIFT_MAX_SD_SCALE")
     assert ONM.DRIFT_EXPECTED_MAD == cfg("DRIFT_EXPECTED_MAD")
+
+
+def test_the_owner_habit_layer_survives_a_new_season(tmp_path):
+    """register 614 — the layer must not go dark the moment we roll to 2027.
+
+    `opponentNeedDist` read the LITERAL key `owner_tendency_counts_2026`, returns
+    null when it is missing, and its caller does `if (needT)`. So a 2027 rebuild
+    would have silently switched the entire owner-habit tilt off: no crash, no
+    warning, the board just stops knowing how these ten owners draft, in the one
+    week of the year that matters. That is register 319's shape -- a failure
+    indistinguishable from success -- and it would have landed on draft day.
+    """
+    import subprocess
+    root = Path(__file__).resolve().parents[2]
+    art = json.loads((root / "draft" / "data" / "opponent_need_2026.json").read_text())
+    probe = tmp_path / "probe.js"
+    probe.write_text(
+        "const S=require(%r);\n"
+        "const art=%s;\n"
+        "const mk=(y)=>{const a=JSON.parse(JSON.stringify(art));\n"
+        " a['owner_tendency_counts_'+y]=a.owner_tendency_counts_2026;\n"
+        " if(y!=='2026') delete a.owner_tendency_counts_2026; return a;};\n"
+        "const out={};\n"
+        "for (const y of ['2026','2027','2031'])"
+        " out[y]=!!S.pickSeasonKey(mk(y),'owner_tendency_counts');\n"
+        "out.none=S.pickSeasonKey({a:1},'owner_tendency_counts');\n"
+        "out.nullArt=S.pickSeasonKey(null,'owner_tendency_counts');\n"
+        "console.log(JSON.stringify(out));\n"
+        % (str(root / "public" / "js" / "draft" / "survival.js"),
+           json.dumps(art))
+    )
+    res = subprocess.run(["node", str(probe)], capture_output=True, text=True,
+                         timeout=120)
+    assert res.returncode == 0, res.stderr[-400:]
+    got = json.loads(res.stdout.strip().splitlines()[-1])
+    #: KNOWN POSITIVE — a future season resolves
+    for y in ("2026", "2027", "2031"):
+        assert got[y] is True, f"the owner-habit layer goes dark in {y}"
+    #: KNOWN NEGATIVE — a genuinely absent table still reads as absent, so the
+    #: resolver cannot be passing by matching anything at all.
+    assert got["none"] is None
+    assert got["nullArt"] is None
