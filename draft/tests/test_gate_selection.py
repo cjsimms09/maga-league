@@ -419,11 +419,42 @@ def test_the_workflow_gate_deselects_repo_parity_and_the_advisory_step_does_not(
         "would pass vacuously — either the marker is gone (then remove it from "
         "the expression above) or collection is broken")
     gate_at = steps.index(gate)
-    later = "\n".join(str(st.get("run") or "") for st in steps[gate_at + 1:])
+    later_steps = steps[gate_at + 1:]
+    later = "\n".join(str(st.get("run") or "") for st in later_steps)
+
+    # ── SATISFIED THE STRONGER WAY SINCE 2026-12-31 (register 595) ───────────
+    # This used to require every post_chain FILE to be named in a later step,
+    # because the post-chain check WAS a hand-written list of five assertions.
+    # It is now a second acceptance gate that runs the whole suite against the
+    # board actually being committed, selecting `not repo_parity` — which
+    # INCLUDES post_chain, since that marker means "only true after the chain"
+    # and the shipped board is the only place those invariants can hold.
+    #
+    # So the property is unchanged — nothing leaves the gate without being run
+    # somewhere else — and it is now met by running everything rather than by
+    # remembering to name four files. Naming is still accepted, so a future
+    # hand-named re-run does not fail this.
+    #
+    # ⚠️ THE ESCAPE HATCH IS NARROW ON PURPOSE: a later suite run only counts
+    # if its marker expression does NOT deselect post_chain. A step that runs
+    # `pytest draft/tests -m "not repo_parity and not post_chain"` again would
+    # re-create exactly the hole this guards.
+    def _reruns_whole_suite(run_text):
+        for line in run_text.splitlines():
+            if "pytest" not in line or "draft/tests" not in line:
+                continue
+            m = re.search(r'-m\s+"([^"]*)"', line)
+            if m and "post_chain" not in m.group(1):
+                return True
+        return False
+
+    by_suite = any(_reruns_whole_suite(str(st.get("run") or ""))
+                   for st in later_steps)
     unrerun = sorted(f for f in post_chain_files if f not in later)
-    assert not unrerun, (
+    assert by_suite or not unrerun, (
         "these files are deselected from the gate as post_chain and are NOT "
-        "re-run by any later step — they are simply not running: %s" % unrerun)
+        "re-run by any later step — they are simply not running: %s. No later "
+        "step re-runs the suite with post_chain selected either." % unrerun)
     advisory = [s for s in steps
                 if "Run acceptance tests" in (s.get("name") or "")]
     assert len(advisory) == 1

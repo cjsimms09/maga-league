@@ -1229,15 +1229,81 @@ jobs:
           else:
               print("band check: no flat bands inside ADP<=200")
           PY
-          python3 -m pytest -q -m post_chain \
-            draft/tests/test_attach_draftsharks_ranking.py \
-            draft/tests/test_band_is_player_specific.py \
-            draft/tests/test_source_bands.py \
-            draft/tests/test_alt_source_rankings.py
-          # Not marked post_chain (the file has unmarked tests that must keep
-          # running in the pre-chain gate), so it is named explicitly.
-          python3 -m pytest -q \
-            "draft/tests/test_provenance_census.py::test_every_player_Cory_can_actually_draft_carries_a_real_band"
+          # ⛔ THE FIVE HAND-PICKED ASSERTIONS THAT USED TO RUN HERE ARE GONE,
+          # REPLACED BY A REAL GATE IN THE STEP BELOW. They were:
+          #   -m post_chain over test_attach_draftsharks_ranking,
+          #   test_band_is_player_specific, test_source_bands,
+          #   test_alt_source_rankings, plus one named test in
+          #   test_provenance_census.
+          # Four tests carry the `post_chain` marker in the whole repo. So the
+          # PRE-chain gate graded this board with ~5,700 tests and the
+          # POST-chain board — the one Cory actually drafts from — was graded
+          # with five. Every one of those five still runs below; it is now a
+          # SUBSET of the suite rather than the whole of the post-chain check.
+          # Register 595.
+
+      - name: Acceptance gate on the SHIPPED board — the gate above graded a different artifact
+        # ⛔ WHY THIS EXISTS, AND WHY THE GATE ABOVE WAS NOT ENOUGH (register 595).
+        #
+        # The step named "Acceptance gate on the FRESH board — nothing untested
+        # is published" runs ~5,700 tests against the board THE BUILDER
+        # produced. The step directly above this one then runs fourteen tools
+        # that rewrite projections, ranks and VORP. The commit step below
+        # publishes THAT board. So for as long as both steps have existed, the
+        # sentence "nothing untested is published" has been false: the gate
+        # graded artifact A and Cory drafts from artifact B.
+        #
+        # Register 593 found it the honest way round — not by reading this file,
+        # but by measuring the board that had just published and discovering 75
+        # rows on it that the activity filter exists to remove. Register 594
+        # fixed that ONE invariant. This step is the reason there does not have
+        # to be a register row per invariant: the board that ships is now graded
+        # by the same suite that graded the board that did not.
+        #
+        # SELECTION — `not repo_parity` ONLY, deliberately WIDER than the gate
+        # above's `not repo_parity and not post_chain`:
+        #   · `repo_parity` stays deselected for the same reason it is
+        #     deselected above — those tests compare a committed artifact
+        #     against a regeneration from inputs this very run rewrote, so they
+        #     fail BY CONSTRUCTION on any fresh build, and they are checked in
+        #     CI's own separate repo-parity step instead.
+        #   · `post_chain` is deliberately INCLUDED here. That marker means
+        #     "asserts an invariant that only EXISTS after the post-processing
+        #     chain" — this step is the only place in the repo where those
+        #     tests can be true, and the gate above is the only place they
+        #     cannot. Deselecting them here would be exactly backwards.
+        #
+        # THE 2026-08-20 OBSTACLE IS NOT AN OBSTACLE TO *THIS*. Running the
+        # chain BEFORE the gate was tried that day and refused the next build
+        # with 18 blocking failures, because the gate's suite was suddenly
+        # handed a post-processed board when some of its tests pin raw-build
+        # values. That is an argument against REORDERING, which this does not
+        # do: the pre-chain gate still grades the builder's board on the
+        # builder's terms, and this grades the shipped board on its own.
+        #
+        # gate_triage runs for the same reason it runs above (register 55,
+        # Cory's call 2026-08-19): a suite failure is not automatically a BOARD
+        # failure, and only tests declared ADVISORY may fail without stopping
+        # the publish. A blocking failure exits 1, which skips the commit step
+        # below — the previously published board stays live, and the rescue
+        # step still fires because it is `if: always()`.
+        if: github.event.inputs.snapshot != 'true'
+        run: |
+          set -o pipefail
+          echo "== the board ACTUALLY BEING COMMITTED must pass the suite that reads it"
+          echo "   (repo-parity pins deselected; post_chain INCLUDED — this is the only place they can hold)"
+          if ! python -m pytest draft/tests -q -m "not repo_parity" 2>&1 | tee /tmp/shipped_gate_output.txt; then
+            echo "== suite failed on the SHIPPED board — triaging: the BOARD, or the repo's own tooling?"
+            if python3 draft/tools/gate_triage.py /tmp/shipped_gate_output.txt; then
+              echo "::warning::Shipped board published with ADVISORY failures — repo hygiene, not the board."
+            else
+              echo "*** REFUSING TO PUBLISH: the board passed the pre-chain gate and then the"
+              echo "    post-processing chain broke it. That is the chain's fault, not the"
+              echo "    builder's — look at the fourteen tools in the step above, in order."
+              echo "    The previously published board is untouched and still live."
+              exit 1
+            fi
+          fi
 
       - name: Commit the artifact if it changed
         # ⚠️ `draft/config/keepers.json` ADDED 2026-08-14 — it was REGENERATED EVERY

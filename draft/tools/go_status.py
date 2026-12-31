@@ -429,6 +429,41 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"   ⚠ sweep did not complete ({type(e).__name__}) — NOT a clean result")
 
+    # ── DOES THE GATE GRADE THE ARTIFACT THAT ACTUALLY SHIPS? ────────────
+    # Registers 593-596. A workflow can validate one artifact and publish a
+    # different one: gate, then a step that rewrites what the gate just graded,
+    # then the commit. draft-data.yml carried it for months behind a step
+    # literally named "nothing untested is published", and
+    # fp-expert-ranks-capture.yml carried it on a file the war room fetches.
+    # Both are fixed; this is here so the THIRD one is found by the sweep
+    # instead of by somebody measuring a published board months later.
+    #
+    # Report-only on purpose (see the tool's own header): the shape is detected
+    # heuristically, the first attempt at detecting it got the known case wrong
+    # twice, and a flaky red is how CI came to sit unread for three months.
+    print("\n── PUBLISH GATES: IS THE GRADED ARTIFACT THE SHIPPED ONE? ───")
+    sweep = subprocess.run([sys.executable, "draft/tools/publish_gate_sweep.py", "--json"],
+                           capture_output=True, text=True)
+    try:
+        hits = json.loads(sweep.stdout)
+    except (ValueError, json.JSONDecodeError):
+        hits = None
+    if hits is None:
+        print("   \u26a0\ufe0f  publish_gate_sweep did not report — run it directly")
+    else:
+        bad = [h for h in hits if not h.get("known_ok")]
+        print(f"   {len(hits)} workflow(s) match the gate/rewrite/commit shape, "
+              f"{len(bad)} without a recorded reason")
+        for h in bad:
+            print(f"   \U0001f534 {h.get('workflow')} [{h.get('job')}]: gate "
+                  f"{h.get('gate')!r} then {h.get('mutation')!r} then "
+                  f"{h.get('commit')!r}")
+            red.append(f"{h.get('workflow')} validates one artifact and publishes "
+                       f"another (publish_gate_sweep) — add a gate after the last "
+                       f"rewrite, or record why it is safe")
+        if not bad:
+            print("   \u2705 every match has a recorded reason")
+
     print("\n── VERDICT ─────────────────────────────────────────────────")
     if red:
         print(f" 🔴 {len(red)} item(s) need action — this list IS the agenda:")

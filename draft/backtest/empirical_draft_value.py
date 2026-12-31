@@ -65,7 +65,16 @@ STARTER_RANK = {"RB": 24, "WR": 26, "QB": 10, "TE": 10}
 #   replacement IS the STARTER_RANK-th man's projection. Updating one
 #   without the other would leave this study comparing a level taken at
 #   rank 24 against a cliff measured at rank 21.
-BOARD_REPLACEMENT_2026 = {"RB": 181.10, "WR": 170.30, "QB": 350.80, "TE": 141.70}
+# ⚠️ QB RE-DERIVED 2026-12-31 (A): 350.80 -> 347.80, read off the published
+#   board's own `replacement.replacement_points` block, which is what
+#   test_board_replacement_constants_match_the_shipped_board compares to and
+#   whose docstring names re-derivation as the response to its red. RB, WR
+#   and TE were already exact; QB alone had drifted 3.0 points.
+#   STARTER_RANK is UNCHANGED and was checked rather than assumed: the board
+#   still reports QB 10 / TE 10 / RB 24 / WR 26, so the pair that must move
+#   together did not move — this is a level shift at the same rank, not a
+#   reallocation of starting seats.
+BOARD_REPLACEMENT_2026 = {"RB": 181.10, "WR": 170.30, "QB": 347.80, "TE": 141.70}
 # ^ RE-DERIVED 2026-08-27 from the published board (register 378), and this
 #   time the cause is not the market. Previous values
 #   {RB 168.60, WR 170.10, QB 350.80, TE 141.70} were the 08-20 board.

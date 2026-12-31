@@ -8,13 +8,12 @@ any line of it, and the register remains the record.**
 > actually happened is `draft/audit/draft_autopsy_2026-08-23.md`.
 
 Cory, twice this week: *"too much finding and not enough fixing and following
-up."* The register has **255 open rows** (re-verified 2026-08-23 by A,
-`register_recheck_check.js` run directly against the post-merge register; 189
-was true on 08-20 and is not now). **The count keeps moving because the
-register keeps working** — the guard refuses a stale write-up, which has now
-forced this line four times in five days (51 → 97 → 121/130 → 189 → 255).
-**Do not quote it without re-running `register_recheck_check.js`.** Most are
-owned by A.
+up."* The register has **341 open rows** of 648 (re-measured 2026-12-31 with the
+guard's own parser, `test_a_draft_day_decisions._register_rows()`; 255 was true
+on 08-23). **Do not quote the count without re-measuring it** — it has moved five
+times (51 → 97 → 121/130 → 189 → 255 → 341), and on 2026-12-31 the stale 255 put
+the drift one row over tolerance and, because `gate_triage` treats this file as
+BLOCKING, refused the nightly board publish. Most rows are owned by A.
 
 So every open row was put to a single question — **can this change a number on
 Cory's screen on 22 August?** — and the answer is *no* for most of them. What

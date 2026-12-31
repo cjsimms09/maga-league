@@ -87,6 +87,33 @@ jobs:
       - name: Re-derive expert_spread_2026.json from the fresh capture
         run: python3 draft/tools/rederive_expert_spread.py
 
+      - name: The RE-DERIVED artifact must pass the tests that read it
+        # ⛔ THE SAME DEFECT AS REGISTER 593/595, IN A WAR-ROOM FILE. Found by a
+        # sweep of all 121 workflows for the pattern "a gate runs, a later step
+        # rewrites the artifact, the rewritten artifact is committed".
+        #
+        # This job's only check was "The store for THIS season must exist" —
+        # a `test -s` on draft/backtest/fp_expert_ranks_2026.json, the CAPTURE.
+        # The step above then re-derives a DIFFERENT file,
+        # public/expert_spread_2026.json, and the commit step below publishes
+        # it. Nothing validated the file that actually ships.
+        #
+        # IT IS NOT A SIDE ARTIFACT: public/js/draft/app.js:8115 fetches
+        # /expert_spread_2026.json for the war room's expert-disagreement
+        # badge, and draft_day_consistency.js:122 lists it `draft_critical:
+        # true`. So a bad re-derive reaches a card Cory reads while drafting.
+        #
+        # The check was not missing, only unwired:
+        # test_expert_spread_crosswalk.py reads `public/expert_spread_2026.json`
+        # by path (line 32) and is the file's own guard. Running it here costs
+        # about a second, and `pytest` is already installed by the parser-proof
+        # step above.
+        run: |
+          set -o pipefail
+          python3 -m pytest draft/tests/test_expert_spread_crosswalk.py \
+                            draft/tests/test_expert_spread_ceiling_grading.py -q \
+            || { echo "::error::the re-derived expert spread fails its own tests — NOT committing it; the previously published file stays live"; exit 1; }
+
       - name: Commit the store
         # ⚠️ `git status --porcelain --cached` IS NOT VALID — `--cached` is a
         # `git diff` flag, not a `git status` one. Found by dispatching for
