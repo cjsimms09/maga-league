@@ -19,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 33,
+ "next_id": 34,
  "nodes": [
   {
    "id": "S1",
@@ -1101,6 +1101,40 @@
     "base_tier": 2,
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
+   },
+   "history": []
+  },
+  {
+   "id": "S33",
+   "stream": "study",
+   "task_class": "study",
+   "title": "The scoreboard has not moved in 129d \u2014 vary the SELECTION RULE, the one lever never tested",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nTHE NUMBER THIS LOOP EXISTS TO MOVE HAS NOT MOVED IN 129 DAYS. The shipped engine finishes 7.8 of 10 on 30 seat-years and lands top-3 in 0.1 of seats against a 0.3 chance rate \u2014 BELOW LUCK.\n\n\u26d4 DO NOT TOUCH THE WEIGHTS. That question is CLOSED and re-opening it is the single most common waste in this repo: six configurations were measured across 30 seat-years (`seat_rank_by_arm_lab.json`, register 317) and EVERY paired CI spans zero \u2014 shipped 7.80, need1 7.13, slot-aware 7.00, auto 7.73, and two arms inert on 30/30 seats. A seventh weight vector is not an experiment, it is a re-run.\n\nWHAT HAS NEVER BEEN VARIED IS THE RULE THAT CONSUMES THE SCORE. Every arm in that lab scores players the same way and then takes the argmax at each pick. The repo already holds a DIFFERENT rule that nobody has raced against it: `draft/tools/draft_plan.js`, two equations with exact seat assignment, which on Cory's real twelve picks is the only arm of five that draws a second TE and a backup QB. It has a grade; it has never been put through the seat replay.\n\nRUN IT THROUGH THE SAME HARNESS, not a new one. `seat_rank_by_arm_lab.py` is the instrument and its five controls are what license the comparison \u2014 including the one that matters most: the shipped arm recomputed there must reproduce the committed replay PER SEAT, so the harness is the same one and not a second that agrees by luck. Report the result PAIRED against shipped on the same 30 seat-years, with a sign test beside the t \u2014 a rank is ORDINAL and the t treats 10th\u21929th and 2nd\u21921st as one quantity.\n\n\u26a0\ufe0f EVERY RECORDED ARM CARRIES THE SUPERSEDED `ceiling: 0.45` WHILE THE SHIPPED CONSTANT IS 0.0 (`engine.js:826`), so no artifact on disk describes the exact live config. Read the constant; do not quote a weight from prose.\n\n2023 is a BLIND FOLD for another lane's prereg (`draft/data/blind_folds.json`) \u2014 the harness refuses it at the door. Do not route around that.\n\nPreregister the claim in PREDICTION-LEDGER.md BEFORE you read the result, with its LEARNING TARGET, SKILL DESIGN, CONSEQUENCE ROUTE and the artifact it will be graded from. If the rule does not win, say so plainly and put the number on WHAT-STUCK.md \u2014 a null that is measured and written down is the point of this loop, not a failure of it.",
+   "evidence": [
+    "draft/backtest/seat_rank_by_arm_lab.json",
+    "draft/agents/scoreboard.py",
+    "draft/tools/draft_plan.js",
+    "DEFECT-REGISTER.md"
+   ],
+   "consequence": "A selection rule that beats the shipped rule on mean seat rank across the same 30 seat-years, paired, with a CI that does NOT span zero \u2192 it is the first thing in 129 days with a claim on the engine. It does not \u2192 the rule is exonerated WITH A NUMBER on WHAT-STUCK.md and the lever moves to projections, which already has arms queued.",
+   "needs": [],
+   "writes": [
+    "draft/backtest/",
+    "PREDICTION-LEDGER.md",
+    "WHAT-STUCK.md"
+   ],
+   "created_by": "scoreboard_candidates",
+   "dedupe_key": "selection_rule",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
    "history": []
   }

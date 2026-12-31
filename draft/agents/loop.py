@@ -80,6 +80,11 @@ def generate(d: dict, today: dt.date) -> dict:
     #: most expensive mistake this file could make, and it was in the first run.
     #: Caught by reading the output instead of the exit code.
     batches = [
+        #: SCOREBOARD RUNS FIRST, because it is the only generator accountable to
+        #: the number the loop exists to move (register 598). It emits at most one
+        #: node and only when that number has stalled, so it costs nothing on the
+        #: runs where the loop is already aimed at it.
+        ("scoreboard", lambda: generators.scoreboard_candidates(d, today)),
         ("study", generators.study_candidates),
         ("site", lambda: generators.site_candidates(today)),
         ("data", generators.data_candidates),

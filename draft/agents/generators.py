@@ -168,6 +168,167 @@ def study_candidates() -> list[dict]:
     return out
 
 
+# ── SCOREBOARD ───────────────────────────────────────────────────────────────
+
+#: ⛔ THE LOOP HAD A SCOREBOARD AND THE GENERATORS NEVER READ IT (A, 2026-12-31,
+#: register 598). `scoreboard.py` knows the one number the whole loop exists to
+#: move -- the shipped engine finishes 7.80 of 10 on 30 seat-years, top-3 in 10%
+#: of seats against a 30% chance rate -- and it knows what the next lever is,
+#: because it carries the finding verbatim: *"every paired CI spans zero across
+#: 30 seat-years (register 317); six configurations land in the same place, so
+#: reweighting is a closed question -- top-3 needs better projections or a
+#: different selection rule."*
+#:
+#: `generators.py` imported `graph` and never `scoreboard`. So the module that
+#: decides WHAT WORK EXISTS could not see the number, and the queue drifted off
+#: it: measured the day this was written, 12 of 19 ready nodes were site/review
+#: and the number had not moved in 129 days. That is not a lazy loop -- it shipped
+#: three things and found six in its first two days -- it is a loop pointed
+#: somewhere other than the scoreboard.
+#:
+#: ⚠️ IT EMITS AT MOST ONE NODE, AND ONLY WHEN THE QUEUE HOLDS NOTHING AIMED AT
+#: THE LEVER. A generator that fires on "the number has not moved" every single
+#: run would emit one opus study a day forever, which is exactly the failure the
+#: 08-19 meta-node bug produced (three spurious opus nodes on the first run, the
+#: most expensive mistake this file can make). The number moving is RARE by
+#: nature: a seat-rank re-measurement is a month of work, not a daily chore.
+STALL_DAYS = 30
+
+#: ⚠️ THIS LIST HELD `axis:` FOR TEN MINUTES AND THAT WOULD HAVE SHIPPED A
+#: GENERATOR THAT NEVER FIRES. The real queue holds `axis:efficiency` and
+#: `axis:opponent`, so silencing on a live projection-axis node meant the
+#: SELECTION RULE -- the half of the lever that has never been tried at all --
+#: waited behind two studies that are each a month of work. Caught by running it
+#: against the real graph instead of only against the controls, which is the same
+#: "installed inert" failure as the publish-gate sweep the same night.
+#:
+#: It does not need `axis:` anyway: `graph.offer` ALREADY makes a key stick once
+#: its node is closed or refused (a finding, a refusal and a wasted premise all
+#: stop re-emission -- the comment there records the D8/D16 double-pay bug this
+#: prevented). So this generator may be permissive; the graph is what stops the
+#: loop buying the same study twice.
+_LEVER_KEYS = ("selection_rule",)
+
+
+def scoreboard_candidates(graph_doc: dict, today: dt.date | None = None) -> list[dict]:
+    """One node aimed at the scoreboard's own named lever, when it has stalled."""
+    today = today or dt.date.today()
+    try:
+        from . import scoreboard
+        s = scoreboard.read(today)
+    except Exception:                                          # noqa: BLE001
+        return []
+    if not s.get("available"):
+        return []
+    #: ⚠️ rule 3e: an unverified lab is not evidence of anything. The scoreboard
+    #: reports its own controls; a run that did not pass them is not read.
+    if not s.get("controls_all_passed"):
+        return []
+    days = s.get("days_since_scoreboard_moved")
+    if days is None or days < STALL_DAYS:
+        return []
+    #: already aimed at the lever? then the loop is not off target and this
+    #: generator must stay silent, whatever the number says.
+    live = [n for n in (graph_doc.get("nodes") or []) if n.get("status") == "ready"]
+    if any(str(n.get("dedupe_key", "")).startswith(_LEVER_KEYS) for n in live):
+        return []
+
+    rank = s.get("shipped_mean_rank")
+    top3 = s.get("shipped_top3_rate")
+    chance = s.get("top3_chance_rate")
+    return [{
+        "stream": "study", "task_class": "study",
+        "escalations": ["touches_a_number"],
+        "title": (f"The scoreboard has not moved in {days}d — vary the SELECTION "
+                  f"RULE, the one lever never tested"),
+        "dedupe_key": "selection_rule",
+        "evidence": ["draft/backtest/seat_rank_by_arm_lab.json",
+                     "draft/agents/scoreboard.py",
+                     "draft/tools/draft_plan.js",
+                     "DEFECT-REGISTER.md"],
+        "consequence": (
+            "A selection rule that beats the shipped rule on mean seat rank "
+            "across the same 30 seat-years, paired, with a CI that does NOT span "
+            "zero → it is the first thing in 129 days with a claim on the engine. "
+            "It does not → the rule is exonerated WITH A NUMBER on WHAT-STUCK.md "
+            "and the lever moves to projections, which already has arms queued."),
+        "writes": ["draft/backtest/", "PREDICTION-LEDGER.md", "WHAT-STUCK.md"],
+        "prompt": (
+            f"{PREAMBLE}\n"
+            f"THE NUMBER THIS LOOP EXISTS TO MOVE HAS NOT MOVED IN {days} DAYS. "
+            f"The shipped engine finishes {rank} of 10 on 30 seat-years and lands "
+            f"top-3 in {top3} of seats against a {chance} chance rate — BELOW "
+            f"LUCK.\n\n"
+            "⛔ DO NOT TOUCH THE WEIGHTS. That question is CLOSED and re-opening "
+            "it is the single most common waste in this repo: six configurations "
+            "were measured across 30 seat-years (`seat_rank_by_arm_lab.json`, "
+            "register 317) and EVERY paired CI spans zero — shipped 7.80, need1 "
+            "7.13, slot-aware 7.00, auto 7.73, and two arms inert on 30/30 seats. "
+            "A seventh weight vector is not an experiment, it is a re-run.\n\n"
+            "WHAT HAS NEVER BEEN VARIED IS THE RULE THAT CONSUMES THE SCORE. "
+            "Every arm in that lab scores players the same way and then takes the "
+            "argmax at each pick. The repo already holds a DIFFERENT rule that "
+            "nobody has raced against it: `draft/tools/draft_plan.js`, two "
+            "equations with exact seat assignment, which on Cory's real twelve "
+            "picks is the only arm of five that draws a second TE and a backup QB. "
+            "It has a grade; it has never been put through the seat replay.\n\n"
+            "RUN IT THROUGH THE SAME HARNESS, not a new one. "
+            "`seat_rank_by_arm_lab.py` is the instrument and its five controls "
+            "are what license the comparison — including the one that matters "
+            "most: the shipped arm recomputed there must reproduce the committed "
+            "replay PER SEAT, so the harness is the same one and not a second "
+            "that agrees by luck. Report the result PAIRED against shipped on the "
+            "same 30 seat-years, with a sign test beside the t — a rank is "
+            "ORDINAL and the t treats 10th→9th and 2nd→1st as one quantity.\n\n"
+            "⚠️ EVERY RECORDED ARM CARRIES THE SUPERSEDED `ceiling: 0.45` WHILE "
+            "THE SHIPPED CONSTANT IS 0.0 (`engine.js:826`), so no artifact on "
+            "disk describes the exact live config. Read the constant; do not "
+            "quote a weight from prose.\n\n"
+            "2023 is a BLIND FOLD for another lane's prereg "
+            "(`draft/data/blind_folds.json`) — the harness refuses it at the "
+            "door. Do not route around that.\n\n"
+            "Preregister the claim in PREDICTION-LEDGER.md BEFORE you read the "
+            "result, with its LEARNING TARGET, SKILL DESIGN, CONSEQUENCE ROUTE "
+            "and the artifact it will be graded from. If the rule does not win, "
+            "say so plainly and put the number on WHAT-STUCK.md — a null that is "
+            "measured and written down is the point of this loop, not a failure "
+            "of it."),
+    }]
+
+
+def _scoreboard_controls() -> list[tuple[bool, str]]:
+    """Rule 3e/3f: a generator that has never emitted has not been tested."""
+    base = {"nodes": []}
+    stale = scoreboard_candidates(base, dt.date.today())
+    yield_ = [
+        (len(stale) == 1,
+         f"KNOWN POSITIVE — a stalled scoreboard and an empty queue emits 1 "
+         f"node (got {len(stale)})"),
+    ]
+    #: KNOWN NEGATIVE ① — a node already aimed at the lever silences it.
+    aimed = {"nodes": [{"status": "ready", "dedupe_key": "selection_rule"}]}
+    yield_.append((scoreboard_candidates(aimed) == [],
+                   "KNOWN NEGATIVE — a live selection_rule node silences it"))
+    #: KNOWN NEGATIVE ② — a live projection-axis node must NOT silence it: the
+    #: two halves of the lever are different experiments, and the real queue
+    #: holds both axis nodes, so this is the case that decides whether the
+    #: generator ever fires in production.
+    axis = {"nodes": [{"status": "ready", "dedupe_key": "axis:efficiency"}]}
+    yield_.append((len(scoreboard_candidates(axis)) == 1,
+                   "KNOWN NEGATIVE — a live projection-axis node does NOT "
+                   "silence it (this is the case that reds if the generator "
+                   "is wired inert)"))
+    #: AND THE REAL GRAPH, not a synthetic one — the check that caught the
+    #: inert wiring.
+    try:
+        real = json.loads((ROOT / "draft" / "data" / "agent_graph.json").read_text())
+        yield_.append((len(scoreboard_candidates(real)) == 1,
+                       "KNOWN POSITIVE — fires against the REAL 19-node queue"))
+    except Exception:                                          # noqa: BLE001
+        yield_.append((False, "could not read the real graph"))
+    return yield_
+
+
 # ── SITE ─────────────────────────────────────────────────────────────────────
 
 #: ⛔ THE TRIAGE SIGNAL WAS BROKEN AND A REVIEW NODE CAUGHT IT (R19, register
