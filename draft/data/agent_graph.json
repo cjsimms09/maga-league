@@ -19,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 37,
+ "next_id": 41,
  "nodes": [
   {
    "id": "S1",
@@ -1296,6 +1296,135 @@
      "touches_a_number"
     ],
     "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
+   },
+   "history": []
+  },
+  {
+   "id": "S37",
+   "stream": "site",
+   "task_class": "surface",
+   "title": "/history/records has never been checked on a phone \u2014 never looked at on a phone",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nTHE DESIGN AGENT'S JOB, IN CORY'S OWN WORDS (2026-12-30): \"desgin agents job is to ensure a fun, clean, professional website for league members at all times. should not be too busy, easy to use and understand and fun for the league. it has ability to change everything from theme, to design overhauls when needed to improve fun, clean, professional site\"\n\nYOU ARE JUDGED ON THE FIVE THINGS HE NAMED: fun \u00b7 clean \u00b7 professional \u00b7 NOT TOO BUSY \u00b7 easy to use and understand. You MAY change the theme and you MAY do a real overhaul \u2014 he said so explicitly. A timid margin patch when the page is genuinely cluttered is not doing the job.\n\n\u26a0\ufe0f 'NOT TOO BUSY' IS THE ONE THAT CONSTRAINS THE OTHERS. Adding a badge, a sparkline and a tooltip makes a page look designed and harder to read. If your change adds elements, say what you REMOVED.\n\n\u26d4 TWO LIMITS, NEITHER A STYLE OPINION:\n  \u2460 THE WAR ROOM IS NOT THE MEMBER SITE. His charter says 'for league members'. Member pages \u2014 history, standings, money, matchup \u2014 are yours. The draft board and in-season decision surfaces are governed by LEARNING-CONSTITUTION: changing the ORDERING, DEFAULTS or SALIENCE of a decision surface carries a Tier and is Cory's call, not yours. Making those pages prettier is allowed; moving what the eye lands on first is not. If your change would, build it and FILE THE TIER DECISION instead of shipping it.\n  \u2461 MEMBERS GET RESULTS, NEVER TOOLS (A24, ACCESS-RULE.md \u2014 Cory, 2026-09-02: 'Keep everything private form other owners.. trust wire'). A redesign that surfaces a commissioner instrument to members breaks a standing ruling however clean it looks.\n\n\u26a0\ufe0f AND HE HAS BEEN SHOWN A FIX THAT WAS NOT ONE. After the first attempt at the phone layout he replied: \"You didn't really fix the cut off margins..\" \u2014 so a capture that records a problem and leaves it has moved nothing. Measure, change, then measure again and quote both numbers.\n\nTHIS NODE: **/history/records HAS NEVER BEEN LOOKED AT ON A PHONE.** Measured: the repo's screenshot harnesses assert zero horizontal overflow and zero console errors at phone 390, and they cover 15 of 47 page routes. This is one of the 32 they do not \u2014 and it is never looked at on a phone.\n\nCORY'S ASK, IN HIS WORDS: *\"improve iphone design (too much overflow currently)\"*, then after one attempt: *\"You didn't really fix the cut off margins..\"* \u2014 he has raised this twice. He also asked that it be *\"very obvious to everyone that all money was paid out to right people\"*.\n\n\u26a0\ufe0f DO NOT WRITE A NEW HARNESS. `draft/tests/shots-member.js` already boots the REAL app on a temp store, seeds a mid-season Sunday through the documents the app actually reads with no module stubbed, captures phone FIRST, and asserts both properties. Copy that pattern and point it at this route. A second harness that seeds differently would disagree with the first and neither would be trustworthy.\n\n\u26a0\ufe0f AND LAUNCH CHROMIUM VIA `require('./rehearsal-browser').launchChromium` \u2014 NEVER a hardcoded executablePath. `rehearsal_browser_portability.test.js` guards exactly that and will fail you.\n\nTHEN FIX WHAT YOU FIND. A capture that records overflow and leaves it there has moved nothing \u2014 he has already been shown one of those. If the page renders clean at both widths, say so WITH the measured scrollWidth against clientWidth, because 'looks fine' is indistinguishable from not looking.\n\n\u26a0\ufe0f IF THE PAGE NEEDS SEASON DATA YOU CANNOT SEED, that is a real finding \u2014 write it down so the next node does not spend its budget discovering the same wall.",
+   "evidence": [
+    "draft/tests/shots-member.js",
+    "dev-server.js"
+   ],
+   "consequence": "/history/records captured at phone 390 and desktop 1440 with zero horizontal overflow and zero console errors asserted, and whatever that surfaced FIXED \u2014 or a written finding that the page cannot be seeded without the whole season fixture, which is a real answer and tells the next node not to try.",
+   "needs": [],
+   "writes": [
+    "draft/tests/",
+    "views/",
+    "public/",
+    "src/routes/"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "phone:/history/records",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
+   },
+   "history": []
+  },
+  {
+   "id": "F38",
+   "stream": "fix",
+   "task_class": "fix",
+   "title": "Register 88 \u2014 126d past its recheck, evidence on disk",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDEFECT-REGISTER ROW 88 IS 126 DAYS PAST ITS OWN RECHECK DATE and every artifact it names is on disk, so the evidence is not what is stopping it.\n\nOWNER AS RECORDED: A\nNEXT ACTION AS RECORDED: **A: apply the two field additions to the producers** (`replay_all_seats.py`, `replay_seats_grade.py`) so a regeneration keeps them \u2014 exact JSON is in the proposed doc, and the guard turns live the moment they land. **SEND BACK is a complete answer on the WORDING of `_answers`**, which is the part I would expect you to change since you own both producers; the shape is what matters, not my phrasing\n\nTHE ROW ITSELF:\n\ud83d\udfe0 **THE HEADLINE EDGE NUMBER IN `CLAUDE.md` IS THE PROXY'S BEST-CASE ARM, AND THE SHIPPED ENGINE'S OWN REPLAY \u2014 WHICH SAYS SOMETHING MUCH WORSE \u2014 HAS BEEN SITTING UNQUOTED FOR DAYS.** Four files carry the tool as *\"roughly a wash with Cory (\u22129.4)\"*. That is `replay_league_table.json`: `own_v6_nomarket` projections with the **proxy's** own selection rule, on the **realistic** arm \u2014 the arm that artifact's own honesty note calls *\"the tool's best case and not the headline.\"* **`engine_seat_replay.json` runs the real `engine.js` at `MEASURED_WEIGHTS` through the same fixed-opponents counterfactual and reports `beats_n_of_10_pooled` = 0 on BOTH arms, median owner delta \u2212174.43, Cory \u2212188.35 on the preregistered primary.** **VERIFIED RATHER THAN READ (rule 3f):** the graded store's `git_head` (`b62b906d`) differs from its input choices file's (`1f74a747`), so it looked stale \u2014 I re-ran `replay_seats_grade.py` against the current choices and **every pooled figure reproduced to the decimal**; only two provenance strings moved. **This is register 80's shape on the project's most-read sentence: a committed diagnostic whose existence was mistaken for the check having been done.** \u26a1 **ANSWERED 2026-08-22 (D) \u2014 the guard is BUILT AND WIRED; the two field additions are PROPOSED and are A's to apply.** `draft/tests/test_artifact_questions.py` **7/7**, running inside the existing `pytest draf\n\n\u26a0\ufe0f VERIFY THE ROW'S PREMISE BEFORE WORKING IT. This is the repo's most expensive repeated mistake: five of six premises handed to one lane on 08-17 were wrong, and not one was a measurement error \u2014 they were sentences nobody had checked against the code or the filesystem. A single false claim appeared in three files and cost a graded fold. **If the premise is false, that IS the finding**: say so, correct the row, and stop. Do not build the fix for a defect that is not there.\n\nIF THE PREMISE HOLDS: fix it, prove the fix with a known-positive (revert your change and watch the guard fail), and close the row with a terminal word and the sha.\n\nIF IT CANNOT BE CLOSED TODAY: give it a NEW recheck date with the reason, and say what would unblock it. A 'no' is only finished with a measurement, an unblock condition, an owner and a date.\n\n\u26d4 NO ROUTING. Cory, 2026-10-07: 'Don't route from here on out. Fix yourselves.' 'Routed to D' is not an outcome, it is a deferral, and register 504 measured what deferral costs \u2014 twenty-two days waiting on a human who never came, with the answer in the CI log the whole time.",
+   "evidence": [
+    "CLAUDE.md",
+    "draft/tests/test_artifact_questions.py",
+    "draft/audit/proposed/register88_artifact_question_contract.md",
+    "CLAUDE.md",
+    "DEFECT-REGISTER.md"
+   ],
+   "consequence": "Row 88 closes with a terminal word (CLOSED / RESOLVED / RULED / WITHDRAWN / SUPERSEDED / RETRACTED) and the sha, or it gets a NEW recheck date WITH A REASON. \u26a0\ufe0f `FIXED`, `BUILT`, `GRADED` and `MEASURED` are deliberately NOT terminal \u2014 they claim the work is done without closing the row, and a fixed defect can still owe a test or a follow-up.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md",
+    "draft/",
+    "src/",
+    "views/"
+   ],
+   "created_by": "fix_candidates",
+   "dedupe_key": "register:88",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
+   },
+   "history": []
+  },
+  {
+   "id": "F39",
+   "stream": "fix",
+   "task_class": "fix",
+   "title": "Register 220 \u2014 114d past its recheck, evidence on disk",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDEFECT-REGISTER ROW 220 IS 114 DAYS PAST ITS OWN RECHECK DATE and every artifact it names is on disk, so the evidence is not what is stopping it.\n\nOWNER AS RECORDED: A\nNEXT ACTION AS RECORDED: **A: one call, and it is much smaller than this row first claimed.** The instrument, metric and bar are all correct \u2014 **nothing needs rebuilding, and my earlier recommendation to repoint `winner_at()` is WITHDRAWN.** What is open is only this: **the 3-of-4 bar is cleared 11.2%\u201331.8% of the time by an arm with no edge whatsoever**, depending on how correlated our four positions are. `REC:` do NOT c\n\nTHE ROW ITSELF:\n\u26a0\ufe0f\u26a0\ufe0f **THIS ROW'S HEADLINE CLAIM WAS FALSE AND IS WITHDRAWN BY ITS OWN AUTHOR, SAME DAY \u2014 I FILED THE PREMISE-NOT-CHECKED FAILURE I KEEP FILING ON OTHERS.** As published (08-21, D) this row said *the 2027 program's headline goal is graded on a metric it does not name, by a bar nobody can currently clear*. **Both halves are wrong, and the reason is that I checked the WRONG INSTRUMENT.** I read `sleeper_vs_fp_grade.py` \u2014 a **2025 season retrospective on Spearman** \u2014 and treated it as the 09-15 grader. **The actual instrument is `weekly_own_grade.py::cory_bar_startsit()`, and it is correct:** it computes the frozen pairwise start/sit metric and the exact 3-of-4 bar from `start_sit_metric.py`, *imported not copied*, against `WEEKLY-LAB-FREEZE-2026.md \u00a71` \u2014 a freeze committed 2026-08-18, before any 2026 outcome existed. **The program is correctly instrumented. Withdrawn: (1) the metric mismatch, (2) the unreachable bar, (4) the blends** \u2014 (2) and (4) are true OF THE 2025 Spearman retrospective and say nothing about the goal, and (4) cannot apply at all because `meets_cory_bar` compares ours against the two providers only. **Caught by testing my own RECOMMENDATION before A acted on it** \u2014 I had told A to *point `winner_at()` at `start_sit_metric.py`*, and checking whether that fix would actually separate is what found the metric already wired somewhere else. **The recommendation woul\n\n\u26a0\ufe0f VERIFY THE ROW'S PREMISE BEFORE WORKING IT. This is the repo's most expensive repeated mistake: five of six premises handed to one lane on 08-17 were wrong, and not one was a measurement error \u2014 they were sentences nobody had checked against the code or the filesystem. A single false claim appeared in three files and cost a graded fold. **If the premise is false, that IS the finding**: say so, correct the row, and stop. Do not build the fix for a defect that is not there.\n\nIF THE PREMISE HOLDS: fix it, prove the fix with a known-positive (revert your change and watch the guard fail), and close the row with a terminal word and the sha.\n\nIF IT CANNOT BE CLOSED TODAY: give it a NEW recheck date with the reason, and say what would unblock it. A 'no' is only finished with a measurement, an unblock condition, an owner and a date.\n\n\u26d4 NO ROUTING. Cory, 2026-10-07: 'Don't route from here on out. Fix yourselves.' 'Routed to D' is not an outcome, it is a deferral, and register 504 measured what deferral costs \u2014 twenty-two days waiting on a human who never came, with the answer in the CI log the whole time.",
+   "evidence": [
+    "GRADING-POLICY.md",
+    "DEFECT-REGISTER.md"
+   ],
+   "consequence": "Row 220 closes with a terminal word (CLOSED / RESOLVED / RULED / WITHDRAWN / SUPERSEDED / RETRACTED) and the sha, or it gets a NEW recheck date WITH A REASON. \u26a0\ufe0f `FIXED`, `BUILT`, `GRADED` and `MEASURED` are deliberately NOT terminal \u2014 they claim the work is done without closing the row, and a fixed defect can still owe a test or a follow-up.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md",
+    "draft/",
+    "src/",
+    "views/"
+   ],
+   "created_by": "fix_candidates",
+   "dedupe_key": "register:220",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
+   },
+   "history": []
+  },
+  {
+   "id": "R40",
+   "stream": "review",
+   "task_class": "probe",
+   "title": "Re-check S23's central claim \u2014 nobody has",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nRE-CHECK WORK NODE S23. ANOTHER AGENT DID THIS WORK, REPORTED IT, AND CLOSED ITS OWN NODE. Nobody has verified it.\n\nWHAT IT CLAIMED: /history/money has never been checked on a phone \u2014 a money page \u2014 he asked for payouts to be obvious to everyone\nWHAT IT SAYS IT PRODUCED: claude/agent-s23: /history/money captured 390+1440, trapped prose and hidden desktop seasons fixed, harness asserts both; register 604\nITS OWN NOTE: 0px document overflow both widths before and after; the real clipping was inside the table scroll box. Open: board cannot show 2026 payouts (row 604).\n\n\u26a0\ufe0f YOU ARE NOT HERE TO AGREE. This repo has NINE confident wrong probes from a single evening on record \u2014 not one crashed, every one printed clean plausible output, and every one was headed for a register row. A missing `year` argument that exempted every row and printed OK. A name collision that reported a known defect absent. `ctx.starters` where the code reads `ctx.league.starters`. Three were caught only by running the probe against a case whose answer was already known, and ONE was caught by luck.\n\nDO THIS:\n1. Find the ONE number or claim the finding rests on. If you cannot name it in a sentence, that is the finding: a report with no central claim cannot be right or wrong.\n2. Re-derive it YOURSELF, by a different route if one exists. Do not re-run their script and report that it agrees with itself.\n3. Check the PREMISE, not just the arithmetic. Five of six premises handed to one lane were wrong and not one was a measurement error \u2014 they were sentences nobody had checked against the code or the filesystem.\n4. Look at the DISTRIBUTION behind any single value (Rule 3i). An extreme, a count or an absence quoted without its population is the most common wrong finding here.\n\nTHEN, ONE OF TWO THINGS:\n  \u00b7 CONFIRMED \u2014 say what you independently got, AND what would have changed your mind. 'I agree' without that is applause.\n  \u00b7 OVERTURNED \u2014 say what is wrong, then run:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();graph.correct(d,'S23','wasted','review','<why>',today='<YYYY-MM-DD>');graph.save(d)\"\n    and commit the graph. THAT is what penalises the generator that produced it; a review that cannot change the record changes nothing.\n\n\u26a0\ufe0f AND IF YOU FIND NOTHING, SAY WHAT YOU CHECKED. A review that reports 'looks fine' is indistinguishable from one that did not look, which is Rule 3e pointed at you.\n\nEITHER WAY, MARK THE ORIGINAL AS REVIEWED so the next turn moves down the queue instead of re-checking this one:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();[n.__setitem__('reviewed',True) for n in d['nodes'] if n['id']=='S23'];graph.save(d)\"",
+   "evidence": [
+    "draft/tests/shots-member.js",
+    "dev-server.js"
+   ],
+   "consequence": "Either S23's claim CONFIRMED with the independent number you got, or OVERTURNED \u2014 in which case run `graph.correct` to set its outcome to `wasted` with your reason, which is what penalises the generator that emitted it. A review that cannot change the record is commentary.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md",
+    "draft/data/agent_graph.json"
+   ],
+   "created_by": "review_candidates",
+   "dedupe_key": "review:S23",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
    "history": []
   }

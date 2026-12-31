@@ -530,6 +530,39 @@ def low_yield_signals(d: dict) -> list[dict]:
     return sorted(out, key=lambda r: -r["waste_rate"])
 
 
+#: ⭐ WHAT THE LOOP IS FOR, IN ORDER (Cory, 2026-12-31, verbatim: *"is loop also
+#: working on testing projections and looking for edge? that is almost more
+#: important"*). Tier 1 change: this reorders a decision surface.
+#:
+#: ⛔ WHY IT EXISTS. Within a tier this used to sort by node ID, so the dear
+#: queue ran F · P · R · S — alphabetical. The dear slot moves ONE node a turn,
+#: and the four `study` nodes sat at positions 8, 9, 10 and 11 of eleven BECAUSE
+#: THEIR IDS BEGIN WITH "S". Grading P347 (115 days overdue) was eight turns
+#: away and the scoreboard lever eleven, behind three overdue-register-row
+#: chases and two reviews of other agents' claims. Measured, not inferred: the
+#: `study` stream had 4 nodes ready and 0 ever closed, while `site` had closed 5.
+#: The caps were never the bottleneck — the alphabet was.
+STREAM_PRIORITY = {
+    #: does the model get better? This is the whole point of the loop.
+    "study": 0, "football": 0,
+    #: a result already graded TRUE that never shipped — edge we have paid for
+    #: and not collected, which is cheaper than edge we have not found yet.
+    "promote": 1,
+    #: what the model learns from
+    "data": 2,
+    #: verifying another agent's claim: protects the findings, finds none
+    "review": 3,
+    #: bookkeeping and surfaces. Real work, and it has already waited months —
+    #: another week costs less than another week without a graded projection.
+    "fix": 4, "site": 4,
+}
+
+
+def stream_rank(stream: str | None) -> int:
+    """Lower runs first. An unknown stream sorts with the bookkeeping."""
+    return STREAM_PRIORITY.get(stream or "", 4)
+
+
 def ready(d: dict) -> list[dict]:
     """Nodes whose dependencies are all finished, cheapest first.
 
@@ -537,12 +570,16 @@ def ready(d: dict) -> list[dict]:
     always look more interesting than a cheap one, and running it first is how
     a budget disappears before the sweeps that would have told you the dear
     node was pointless.
+
+    ⚠️ AND WITHIN A TIER, BY WHAT THE WORK IS — never by id. See STREAM_PRIORITY.
     """
     done = {n["id"] for n in d["nodes"] if n["status"] in ("graded", "closed")}
     out = [n for n in d["nodes"]
            if n["status"] == "ready"
            or (n["status"] == "blocked" and all(x in done for x in n["needs"]))]
-    return sorted(out, key=lambda n: (n["policy"]["tier"], n["id"]))
+    return sorted(out, key=lambda n: (n["policy"]["tier"],
+                                      stream_rank(n.get("stream")),
+                                      n["id"]))
 
 
 def main() -> int:

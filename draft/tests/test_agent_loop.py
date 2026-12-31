@@ -1636,3 +1636,44 @@ def test_the_branch_closure_net_reads_the_branch_graph():
     assert ready, "no ready node to test against; the graph is drained"
     assert reconcile._closed_on_a_branch(ready[0]) is False, (
         f"{ready[0]} is ready everywhere, so no branch closes it")
+
+
+# ── THE DEAR SLOT GOES TO EDGE WORK, NOT TO THE ALPHABET (Cory, 2026-12-31) ───
+# ⛔ Within a tier, ready() used to sort by node ID. The dear slot moves ONE node
+# a turn, so the dear queue ran F · P · R · S alphabetically and the four `study`
+# nodes sat at positions 8-11 of eleven BECAUSE THEIR IDS BEGIN WITH "S".
+# Measured when Cory asked whether the loop was testing projections at all: the
+# `study` stream had 4 ready and 0 EVER CLOSED, while `site` had closed 5.
+# Grading P347 (115 days overdue) was eight turns away, behind three
+# overdue-register-row chases and two reviews of other agents' claims.
+def test_the_dear_slot_prefers_edge_work_over_bookkeeping():
+    from agents import graph, loop
+
+    d = graph.load()
+    dear = [n for n in graph.ready(d) if n["policy"]["tier"] >= loop.DEAR_TIER]
+    if not dear:
+        import pytest
+        pytest.skip("no dear work queued")
+
+    #: the node that actually gets the slot must be edge work, not bookkeeping
+    first = dear[0]
+    assert graph.stream_rank(first.get("stream")) <= 1, (
+        f"the dear slot would go to [{first['id']}] ({first.get('stream')}): "
+        "the one expensive slot a turn belongs to work that makes the model "
+        "better, not to chasing a register row")
+
+    #: and the queue must be ordered by what the work IS, never by id
+    ranks = [graph.stream_rank(n.get("stream")) for n in dear]
+    assert ranks == sorted(ranks), (
+        "dear queue is out of stream-priority order: %s" %
+        [(n["id"], n.get("stream")) for n in dear])
+
+    #: KNOWN NEGATIVE — sorting by id alone must put a study node AFTER the
+    #: bookkeeping, or the defect this guards is no longer reachable and the
+    #: test proves nothing.
+    by_id = sorted(dear, key=lambda n: n["id"])
+    streams_by_id = [n.get("stream") for n in by_id]
+    if "study" in streams_by_id and {"fix", "review"} & set(streams_by_id):
+        assert streams_by_id.index("study") > 0, (
+            "id-order no longer starves study; re-check that this guard still "
+            "describes a real failure mode")

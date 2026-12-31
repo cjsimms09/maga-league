@@ -51,6 +51,11 @@ ADVISORY = {
     "draft/tests/test_schedule_crosscheck.py":
         "runs the schedule comparison on fixtures it writes itself; it reads no "
         "board artifact and nothing it can say makes a player row wrong.",
+    "draft/tests/test_starvation.py":
+        "the agent loop's own work queue, not artifact contents: it reads\n"
+        "draft/data/agent_graph.json and reports which streams have produced.\n"
+        "A red here means the loop is mis-prioritised, never that a player row\n"
+        "is wrong.",
     "draft/tests/test_cron_catchup.py":
         "workflow scheduling, not artifact contents: it reads cron expressions and\n"
         "permissions out of .github/workflows and runs the catch-up watcher's own\n"

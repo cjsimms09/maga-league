@@ -449,6 +449,38 @@ def main():
     # Report-only on purpose (see the tool's own header): the shape is detected
     # heuristically, the first attempt at detecting it got the known case wrong
     # twice, and a flaky red is how CI came to sit unread for three months.
+    #: ⭐ IS THE LOOP ACTUALLY EXPERIMENTING? (register 611, Cory 2026-12-31:
+    #: "is loop also working on testing projections and looking for edge? that
+    #: is almost more important"). The answer that day was no — `study` had 4
+    #: nodes ready and 0 ever closed — and the failure had been NAMED on the
+    #: loop's first day in register 571 ("cheap work starved the experiments to
+    #: zero"). A fix was applied to the cap and nothing verified it worked, so
+    #: the same starvation returned through the sort key and the row naming it
+    #: sat unread. This section exists so the next recurrence is on the agenda
+    #: instead of waiting for Cory to ask.
+    print("\n── IS THE LOOP EXPERIMENTING, OR ONLY BUSY? ─────────────────")
+    starve = subprocess.run([sys.executable, "draft/agents/starvation.py", "--json"],
+                            capture_output=True, text=True)
+    try:
+        sm = json.loads(starve.stdout)
+    except (ValueError, json.JSONDecodeError):
+        sm = None
+    if sm is None:
+        print("   \u26a0\ufe0f  starvation did not report — run it directly")
+        red.append("the loop's own experiment check did not report "
+                   "(draft/agents/starvation.py) — a silent watcher is "
+                   "indistinguishable from a healthy loop")
+    else:
+        for s, r in sorted(sm.get("streams", {}).items()):
+            print(f"   {s:<11} ready {r['ready']:>2}  closed {r['closed']:>2}  "
+                  f"produced {r['useful']:>2}  last {r['last_closed'] or 'never'}")
+        for x in sm.get("starved", []):
+            print(f"   \U0001f534 {x['stream']}: {x['why']}")
+            red.append(f"the `{x['stream']}` stream is starved — {x['why']}; the "
+                       "loop is not doing the first thing Cory asked it for")
+        for x in sm.get("noted", []):
+            print(f"   (noted) {x['stream']}: {x['why']}")
+
     print("\n── PUBLISH GATES: IS THE GRADED ARTIFACT THE SHIPPED ONE? ───")
     sweep = subprocess.run([sys.executable, "draft/tools/publish_gate_sweep.py", "--json"],
                            capture_output=True, text=True)
