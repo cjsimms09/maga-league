@@ -344,7 +344,7 @@ def main(argv=None) -> int:
         print(json.dumps({
             "today": today.isoformat(), "controls_passed": True,
             #: ⛔ `_offered_keys` IS A SET AND json.dumps CANNOT SERIALISE IT, SO
-            #: THIS WHOLE PATH CRASHED (A, 2026-12-31, register 601). The text
+            #: THIS WHOLE PATH CRASHED (A, 2026-12-31, register 603). The text
             #: report below already skips `_`-prefixed keys -- whoever added
             #: `_offered_keys` special-cased the human path and missed this one.
             #: `--dispatch --json` is the ONLY path the daily dispatch routine

@@ -1434,7 +1434,7 @@ def test_dispatch_records_the_model_because_spend_reads_it_off_the_history():
     assert h["model"] == n["model"] and h["effort"] == n["effort"]
 
 
-# ── THE DISPATCH PATH MUST EMIT PARSEABLE JSON (register 601) ────────────────
+# ── THE DISPATCH PATH MUST EMIT PARSEABLE JSON (register 603) ────────────────
 # ⛔ `--dispatch --json` is the ONLY path the daily dispatch routine uses, and it
 # crashed on its first real turn: `tally["_offered_keys"]` is a SET and
 # json.dumps cannot serialise one. The text report had always skipped

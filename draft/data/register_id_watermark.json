@@ -1,5 +1,5 @@
 {
- "next_numeric_id": 602,
+ "next_numeric_id": 604,
  "history": [
   {
    "id": 47,
@@ -1954,6 +1954,15 @@
   },
   {
    "id": 601,
+   "claimed_at": "2026-12-31",
+   "note": "R21 review of D10; claimed by hand"
+  },
+  {
+   "id": 602,
+   "claimed_at": "2026-12-31"
+  },
+  {
+   "id": 603,
    "claimed_at": "2026-12-31"
   }
  ]

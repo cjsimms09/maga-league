@@ -403,7 +403,8 @@
     }
    ],
    "outcome": "found",
-   "produced": "register 574"
+   "produced": "register 574",
+   "reviewed": true
   },
   {
    "id": "F11",
@@ -710,7 +711,7 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:D10",
-   "status": "running",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -722,9 +723,24 @@
    "history": [
     {
      "date": "2026-12-31",
-     "session_id": "session_0191xKdNi3gQxgMoQFCMihWW"
+     "at": "2026-12-31T15:17:49+00:00",
+     "event": "dispatched",
+     "session_id": "actions-52989001351",
+     "attempt": 1,
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    {
+     "date": "2026-12-31",
+     "outcome": "nothing",
+     "produced": "register 601",
+     "note": "D10 confirmed: the 12-27 SGO snapshot shows the two week-17 Saturday games the old schedule printed as Sunday. nflverse totals not re-derived (network blocked)."
     }
-   ]
+   ],
+   "session_id": "actions-52989001351",
+   "attempts": 1,
+   "outcome": "nothing",
+   "produced": "register 601"
   },
   {
    "id": "S22",
