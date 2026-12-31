@@ -171,6 +171,43 @@ ok('CONTROL — the terminal words really do close, so this is not just stricter
     a.open.map(r => r.status).join(' · '));
 });
 
+/* Verbatim status cells from the live register, 2026-12-31 (register 608). */
+const LEADS_OPEN = [
+  '🟡 OPEN — the PROSE half is closed, the MECHANISM half is not.',              // 88
+  '🟡 OPEN — headline claim WITHDRAWN by its author; one measured finding survives', // 220
+  '🟠 OPEN — their fix verified and kept, mine withdrawn',                       // 490
+];
+const LEADS_CLOSED = [
+  '✅ RESOLVED — best-of-K gates; runner-up statistic open',                     // 544
+  '✅ CLOSED — compulsory, proven on the real repo, and its own fail-open fixed', // 390
+];
+
+ok('KNOWN POSITIVE — a status that LEADS with OPEN is open, whatever it says '
+  + 'later, and is chased when its date passes', () => {
+  const md = ['| # | what | owner | status | next action |'].concat(
+    LEADS_OPEN.map((s, i) => `| r${i} | a thing | A | ${s} | recheck 08-01 |`)).join('\n');
+  assert.strictEqual(R.audit(md, '2026-08-18').overdue.length, LEADS_OPEN.length);
+});
+
+ok('KNOWN NEGATIVE — a status that LEADS with a terminal word is closed even '
+  + 'when it mentions something open', () => {
+  LEADS_CLOSED.forEach(s => assert.ok(R.isClosed({ status: s }), s));
+});
+
+ok('stale_row_sweep.py reads every live row the same way this check does', () => {
+  const { execFileSync } = require('child_process');
+  const root = require('path').join(__dirname, '..', '..');
+  const cells = R.rows(require('fs').readFileSync(
+    require('path').join(root, 'DEFECT-REGISTER.md'), 'utf8')).map(r => r.status);
+  const py = JSON.parse(execFileSync('python3', ['-c',
+    'import sys,json;sys.path.insert(0,"draft/tools");import stale_row_sweep as s;'
+    + 'print(json.dumps([s.is_closed(x) for x in json.load(sys.stdin)]))'],
+  { cwd: root, input: JSON.stringify(cells), encoding: 'utf8' }));
+  const differ = cells.filter((c, i) => R.isClosed({ status: c }) !== py[i]);
+  assert.ok(cells.length > 300, 'read only ' + cells.length + ' rows');
+  assert.deepStrictEqual(differ, [], 'the two tools disagree on these statuses');
+});
+
 ok('CONTROL — a progress report is NOT terminal, and stays chaseable', () => {
   const md = ['| # | what | owner | status | next action |'].concat(
     ['OPEN', '🔴 OPEN', 'WAITING', 'IN HAND', '**ANSWERED**', '**MITIGATED**']
