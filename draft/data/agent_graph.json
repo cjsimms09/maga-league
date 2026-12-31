@@ -479,7 +479,7 @@
    ],
    "created_by": "fix_candidates",
    "dedupe_key": "register:28",
-   "status": "ready",
+   "status": "closed",
    "model": "opus",
    "effort": "xhigh",
    "policy": {
@@ -490,7 +490,16 @@
     ],
     "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-31",
+     "outcome": "wasted",
+     "produced": "register 605, 606; row 28 amended (1e9acb9)",
+     "note": "Premise false: register 28 was closed 2026-08-18. fix_candidates() searches the whole row for a live word instead of reading the status cell; 50 of the 171 rows it selects are closed, including F13 (row 45). See register 605."
+    }
+   ],
+   "outcome": "wasted",
+   "produced": "register 605, 606; row 28 amended (1e9acb9)"
   },
   {
    "id": "F13",
