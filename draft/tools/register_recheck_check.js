@@ -136,8 +136,15 @@ const TERMINAL = (() => {
   return new RegExp('\\b(' + words.join('|') + ')\\b', 'i');
 })();
 
+/* THE FIRST STATUS WORD DECIDES, NOT ANY WORD (register 608, 2026-12-31).
+ * `OPEN — the PROSE half is closed, the MECHANISM half is not` contains a
+ * terminal word and is open. Matching the word anywhere read rows like that as
+ * closed, so they were never chased. The reverse holds too: `RESOLVED — ...;
+ * runner-up statistic open` is closed. stale_row_sweep.py and
+ * generators.py `_row_is_closed` apply the same rule. */
 function isClosed(r) {
-  return TERMINAL.test(r.status);
+  const at = re => { const m = re && re.exec(r.status); return m ? m.index : Infinity; };
+  return at(TERMINAL) < at(LIVE);
 }
 
 /* ── "FIXED" IS NOT "CLOSED", AND THE BACKLOG COULD NOT SHOW THE DIFFERENCE ──
