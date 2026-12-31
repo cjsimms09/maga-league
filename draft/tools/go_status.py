@@ -63,6 +63,14 @@ WATCHED = [
     ("weekly-grade.yml",          "Tuesday component grades + tool-vs-random"),
     ("weekly-projection-archive.yml", "the 2027-gradeable weekly archive (Thu)"),
     ("kalshi-capture.yml",        "daily Kalshi ladders"),
+    #: ⛔ WHO WATCHES THE WATCHER (A, 2026-12-31, register 599). cron-catchup.yml
+    #: re-fires a daily workflow GitHub's scheduler dropped -- measured at ~7% of
+    #: days, one in fourteen. Its own cron is dropped by the same scheduler, and
+    #: a dropped WATCHER is invisible by construction: everything it protects
+    #: keeps looking fine until the day something is actually missed. Listing it
+    #: here is the only reason a silent watcher becomes a red line instead of a
+    #: discovery months later.
+    ("cron-catchup.yml",          "re-fires a daily workflow the scheduler dropped (18:11Z)"),
 ]
 
 
