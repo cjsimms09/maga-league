@@ -12,6 +12,19 @@ looking scheduled. These tests tie the two numbers together so that edit reds.
 
 from __future__ import annotations
 
+#: ⚠️ I SHIPPED THIS FILE WITHOUT A GATE SCOPE and the full suite caught it,
+#: not me. The declaration is required so that a red here is TRIAGED instead of
+#: quietly withholding the board — register 55, a suite failure is not a board
+#: failure — which is exactly the failure the missing line invites.
+GATE_SCOPE = "advisory"
+GATE_SCOPE_REASON = (
+    "workflow scheduling, not artifact contents: it reads cron expressions and "
+    "permissions out of .github/workflows and runs the watcher's own controls. "
+    "It touches no board artifact and nothing it can say makes a player row "
+    "wrong — a red here means the catch-up watcher is mistimed, never that the "
+    "board is."
+)
+
 import pathlib
 import re
 import sys

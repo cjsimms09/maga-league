@@ -1543,3 +1543,66 @@ def test_no_internal_bookkeeping_key_reaches_the_dispatch_report():
         "graph.orphaned_keys() is being fed an empty set and silently reports "
         "no orphans")
     assert isinstance(tally["_offered_keys"], set)
+
+
+# ── A DISPATCHED NODE MUST CARRY THE STAMP reconcile READS (register 609) ─────
+# ⛔ THE DAY THE LOOP FIRST DISPATCHED LIVE SESSIONS, ALL FOUR WERE RECORDED IN A
+# SHAPE NOTHING DOWNSTREAM COULD READ. The dispatch routine's own instructions
+# said to "append {date, session_id} to its history", so that is what was
+# written -- by hand, instead of calling graph.dispatch(), which exists to stamp
+# `at`, `event: dispatched`, `attempt` and the model. Three consequences, each
+# measured on the real modules, none of which raised anything:
+#   · reconcile.stale_running() finds `at` by looking for event == "dispatched".
+#     With no such entry a node is "stale by definition", so a node dispatched
+#     ONE MINUTE ago reads as abandoned and the next loop re-dispatches it. That
+#     is the double-pay this bookkeeping exists to prevent.
+#   · `attempts` never increments, so MAX_ATTEMPTS cannot cap the retrying.
+#   · budget.spend() reads the model off the history entry: the turn's four
+#     sessions reported nodes 0, units 0, by_model {} -- the loop could not say
+#     what it had spent, which is the one question Cory asked it to answer.
+# The branch guard missed it too: _closed_on_a_branch() greps for the commit
+# subject "<id>: close node", and S23's real commit was titled for its fix.
+def test_a_dispatched_node_is_legible_to_reconcile_and_the_budget():
+    """Every dispatch in the graph must be readable by the tools that act on it."""
+    import datetime as dt
+    from agents import graph, reconcile
+
+    #: the three nodes this session hand-marked on 2026-12-31 before the
+    #: instruction was fixed. FROZEN, not forgiven: all three are closed, so
+    #: retro-stamping them would invent timestamps for finished work and buy
+    #: nothing. The point of the list is that a FOURTH one reds.
+    KNOWN_HANDWRITTEN = {"F12", "S22", "S23"}
+
+    d = graph.load()
+    bad = []
+    for n in d.get("nodes", []):
+        touched = n.get("session_id") or any(
+            h.get("session_id") for h in (n.get("history") or []))
+        if not touched or n["id"] in KNOWN_HANDWRITTEN:
+            continue
+        if not any(h.get("event") == "dispatched"
+                   for h in (n.get("history") or [])):
+            bad.append(n["id"])
+    assert not bad, (
+        "these nodes record a session but no {event: dispatched} entry at all, "
+        "so they are invisible to BOTH reconcile.stale_running and "
+        "budget.spend: %s\n"
+        "Dispatch through graph.dispatch(), never by hand -- it stamps `at`, "
+        "`event`, `attempt` and the model, and each of those four has a "
+        "consumer." % bad)
+
+    #: and the frozen three must stay frozen: if one is re-dispatched it has to
+    #: come back through graph.dispatch(), so the list may shrink, never grow.
+    assert KNOWN_HANDWRITTEN <= {n["id"] for n in d.get("nodes", [])}, (
+        "a frozen node id vanished from the graph; re-check the list")
+
+    #: KNOWN NEGATIVE -- the check must actually fire on the shape that caused
+    #: this. A guard that has only ever seen a clean graph has not been tested.
+    now = dt.datetime.now(dt.timezone.utc)
+    handwritten = {"nodes": [{"id": "ZZ", "status": "running",
+                              "history": [{"date": now.date().isoformat(),
+                                           "session_id": "session_zz"}]}]}
+    assert [x["id"] for x in reconcile.stale_running(
+        handwritten, now.isoformat(timespec="seconds"))] == ["ZZ"], (
+        "a hand-written dispatch entry should read as stale immediately; if it "
+        "no longer does, stale_running changed and this guard is moot")
