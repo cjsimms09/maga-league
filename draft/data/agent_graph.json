@@ -526,7 +526,7 @@
    ],
    "created_by": "fix_candidates",
    "dedupe_key": "register:45",
-   "status": "ready",
+   "status": "closed",
    "model": "opus",
    "effort": "xhigh",
    "policy": {
@@ -537,7 +537,16 @@
     ],
     "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-31",
+     "outcome": "wasted",
+     "produced": "register 608",
+     "note": "Premise false: register 45 was closed 2026-08-19. Queued by fix_candidates() before c4949c0 taught it to read the status cell. Closed unrun, at the user's request."
+    }
+   ],
+   "outcome": "wasted",
+   "produced": "register 608"
   },
   {
    "id": "P14",
