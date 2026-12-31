@@ -1019,6 +1019,23 @@ def test_THE_PHONE_COVERAGE_PROBE_HAS_A_KNOWN_POSITIVE():
     assert len(checked & set(generators._page_routes())) < len(generators._page_routes())
 
 
+def test_the_phone_probe_sees_the_root_and_query_string_paths(tmp_path, monkeypatch):
+    """Register 603: it could match neither, so a node was emitted to go and
+    check `/`, which shots-member.js had been capturing all along."""
+    checked = generators._phone_checked()
+    assert "/" in checked and "/watch" in checked
+
+    tests = tmp_path / "draft" / "tests"
+    tests.mkdir(parents=True)
+    harness = tests / "shots-x.js"
+    monkeypatch.setattr(generators, "ROOT", tmp_path)
+
+    harness.write_text("const a = url.split('/'); path.join(a, '/');")
+    assert "/" not in generators._phone_checked(), "a separator is not a visit"
+    harness.write_text("const P = [['home', '/'], ['w', '/watch?preview=1']];")
+    assert generators._phone_checked() == {"/", "/watch"}
+
+
 def test_the_site_stream_puts_his_stated_priorities_first():
     """"/" because it is the first thing he sees; the money pages because of
     "very obvious to everyone that all money was paid out to right people"."""
