@@ -1,0 +1,75 @@
+name: Catch up a daily workflow GitHub's scheduler dropped
+
+# ⛔ WHY THIS EXISTS, MEASURED (register 599). GitHub drops free-tier scheduled
+# runs. In December 2026 `draft-data.yml` fired on 28 of 30 days — the misses
+# were 12-01 and 12-10, each confirmed against neighbouring days — so a daily
+# cron loses roughly one day in fourteen. Three things pay that tax: the board's
+# append-only daily capture, which CANNOT be backfilled (exp33, register 590);
+# the agent loop, whose entire claim is that it runs without a human; and every
+# other daily capture on the rail.
+#
+# ⚠️ 18:11Z IS NOT AN ARBITRARY HOUR AND MOVING IT EARLIER BREAKS THE TOOL'S
+# PURPOSE. It must sit after every cron it watches (06:41 and 07:17) AND after
+# the worst LATE start actually observed — `agent-loop.yml`'s one scheduled fire
+# came at 14:40 against a 06:41 cron, eight hours late. A watcher that fires
+# before a slow run starts does not catch anything up: it replaces the schedule
+# with itself and pays twice, and `agent-execute.yml` spends real tokens per run.
+# `cron_catchup.py` refuses to dispatch before 12:00Z for that reason, so an
+# early cron here fails loudly instead of quietly double-paying.
+# It also avoids 14:00–17:00Z, the window this repo's own notes flag as queued.
+#
+# ⚠️ THIS IS NOT A COMPLETE FIX AND NOBODY SHOULD WRITE ONE DOWN. This workflow's
+# cron can be dropped by the same scheduler that drops the others. Were drops
+# independent, the pair would miss ~0.5% of days instead of 7% — but they are
+# NOT independent: a GitHub incident drops everything at once. What this removes
+# is the ordinary day-to-day tax, not a bad afternoon at GitHub.
+
+on:
+  schedule:
+    - cron: '11 18 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Decide and report, dispatch nothing'
+        required: false
+        default: false
+        type: boolean
+
+# `actions: write` is what lets this dispatch another workflow. `contents: read`
+# because it writes nothing to the repo — deliberately: a watcher that commits
+# is a watcher that can conflict with the very jobs it is nudging.
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: cron-catchup
+  cancel-in-progress: false
+
+jobs:
+  catchup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Decide, and dispatch only what the scheduler actually dropped
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          # The tool runs its own seven controls first and dispatches NOTHING if
+          # any of them fail — it spends money when it says yes, so a broken
+          # probe must not be able to say yes. Two of those controls earned
+          # their place: an unknown API answer must not read as "no run today"
+          # (it did, and would have dispatched every morning while reporting a
+          # clean catch-up), and the clock guard above must refuse an early run.
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python3 draft/tools/cron_catchup.py --dry-run
+          else
+            python3 draft/tools/cron_catchup.py
+          fi
