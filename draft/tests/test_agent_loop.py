@@ -532,14 +532,57 @@ def test_football_is_capped_and_priced_as_a_study():
 # ── the fix stream: the register, which nothing else reads ───────────────────
 
 def test_THE_FIX_SIGNAL_CAN_ACTUALLY_FIRE():
-    """412 live register rows, 343 overdue, 171 naming an artifact that exists.
-    A zero here means the signal cannot see the repo's own list of what is
+    """A zero here means the signal cannot see the repo's own list of what is
     broken."""
     got = generators.fix_candidates(dt.date(2026, 12, 30))
     assert got, (
         "the fix stream emits nothing while DEFECT-REGISTER carries overdue "
         "rows whose evidence is on disk — check the recheck-date parse against "
         "register_recheck_check.js's own pattern before accepting this zero")
+
+
+def _fix_emits(tmp_path, monkeypatch, status: str) -> bool:
+    """Does an overdue row with this status cell get dispatched? The body says
+    "open" in prose, which is what used to make every row look live."""
+    (tmp_path / "draft" / "config").mkdir(parents=True, exist_ok=True)
+    voc = "draft/config/register_status_vocabulary.json"
+    (tmp_path / voc).write_text((ROOT / voc).read_text())
+    (tmp_path / "evidence.json").write_text("{}")
+    (tmp_path / "DEFECT-REGISTER.md").write_text(
+        "| 7 | see `evidence.json`; it does not belong in an open defect row "
+        f"| **A** | {status} | do it. recheck 08-19 |\n")
+    monkeypatch.setattr(generators, "ROOT", tmp_path)
+    return bool(generators.fix_candidates(dt.date(2026, 12, 30)))
+
+
+@pytest.mark.parametrize("status", [
+    "✅ CLOSED 08-18",                                          # row 28
+    "✅ **CLOSED 08-19 (A) — the answer was already in this cell**",  # row 45
+    "✅ RESOLVED — best-of-K gates; runner-up statistic open",   # row 544
+])
+def test_KNOWN_NEGATIVE_a_closed_row_is_never_dispatched(
+        tmp_path, monkeypatch, status):
+    """F12 and F13 were both dispatched on rows closed in August."""
+    assert not _fix_emits(tmp_path, monkeypatch, status)
+
+
+@pytest.mark.parametrize("status", [
+    "🟠 OPEN",
+    "🟡 OPEN — the PROSE half is closed, the MECHANISM half is not",  # row 88
+    "🔴 ⏳ WAITING ON CORY (A14)",                               # row 76
+    "✅ BUILT",            # row 50 — work claimed, row never closed
+    "🔴 REOPENED 09-04 (E) — fix exists, unmerged",             # row 466
+])
+def test_KNOWN_POSITIVE_a_row_that_is_not_closed_still_is(
+        tmp_path, monkeypatch, status):
+    assert _fix_emits(tmp_path, monkeypatch, status)
+
+
+def test_the_live_register_no_longer_offers_a_closed_row():
+    """Row 45 is closed and was the generator's second pick on 2026-12-31."""
+    keys = [c["dedupe_key"] for c in
+            generators.fix_candidates(dt.date(2026, 12, 31))]
+    assert "register:45" not in keys, keys
 
 
 def test_a_fix_node_only_fires_on_a_row_whose_evidence_exists():
