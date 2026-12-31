@@ -229,6 +229,11 @@ const SEASON_START = '2026-09-10';
   await shoot({ width: 390, height: 844 }, 'phone', LIVE_PAGES);
   await shoot({ width: 1440, height: 950 }, 'desktop', LIVE_PAGES);
 
+  // Cory reads `/` as the commissioner, whose nav and home differ from a
+  // member's; the passes above only ever saw David's.
+  await shoot({ width: 390, height: 844 }, 'phone', [['home-commish', '/']], 'cory');
+  await shoot({ width: 1440, height: 950 }, 'desktop', [['home-commish', '/']], 'cory');
+
   // The pre-kick world: same week, no scores yet — the odds line + preview
   // strips live here. Only the two surfaces that change are captured.
   await store.set('sleeper-cache', bundleDoc(8, WEEK8.map(() => 0)));

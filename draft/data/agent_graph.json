@@ -19,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 34,
+ "next_id": 37,
  "nodes": [
   {
    "id": "S1",
@@ -762,7 +762,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "phone:/",
-   "status": "running",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -775,8 +775,16 @@
     {
      "date": "2026-12-31",
      "session_id": "session_0191xKdRDXWrTyacB6b8Hf2T"
+    },
+    {
+     "date": "2026-12-31",
+     "outcome": "wasted",
+     "produced": "Commissioner capture of / added to draft/tests/shots-member.js; register 603 on the _phone_checked defect",
+     "note": "premise false: shots-member.js already captured / at 390 and 1440; _phone_checked() could not match /. Measured clean for member and commissioner."
     }
-   ]
+   ],
+   "outcome": "wasted",
+   "produced": "Commissioner capture of / added to draft/tests/shots-member.js; register 603 on the _phone_checked defect"
   },
   {
    "id": "S23",
@@ -1171,6 +1179,101 @@
      "touches_a_number"
     ],
     "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
+   },
+   "history": []
+  },
+  {
+   "id": "S34",
+   "stream": "site",
+   "task_class": "surface",
+   "title": "/keepers has never been checked on a phone \u2014 never looked at on a phone",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nTHE DESIGN AGENT'S JOB, IN CORY'S OWN WORDS (2026-12-30): \"desgin agents job is to ensure a fun, clean, professional website for league members at all times. should not be too busy, easy to use and understand and fun for the league. it has ability to change everything from theme, to design overhauls when needed to improve fun, clean, professional site\"\n\nYOU ARE JUDGED ON THE FIVE THINGS HE NAMED: fun \u00b7 clean \u00b7 professional \u00b7 NOT TOO BUSY \u00b7 easy to use and understand. You MAY change the theme and you MAY do a real overhaul \u2014 he said so explicitly. A timid margin patch when the page is genuinely cluttered is not doing the job.\n\n\u26a0\ufe0f 'NOT TOO BUSY' IS THE ONE THAT CONSTRAINS THE OTHERS. Adding a badge, a sparkline and a tooltip makes a page look designed and harder to read. If your change adds elements, say what you REMOVED.\n\n\u26d4 TWO LIMITS, NEITHER A STYLE OPINION:\n  \u2460 THE WAR ROOM IS NOT THE MEMBER SITE. His charter says 'for league members'. Member pages \u2014 history, standings, money, matchup \u2014 are yours. The draft board and in-season decision surfaces are governed by LEARNING-CONSTITUTION: changing the ORDERING, DEFAULTS or SALIENCE of a decision surface carries a Tier and is Cory's call, not yours. Making those pages prettier is allowed; moving what the eye lands on first is not. If your change would, build it and FILE THE TIER DECISION instead of shipping it.\n  \u2461 MEMBERS GET RESULTS, NEVER TOOLS (A24, ACCESS-RULE.md \u2014 Cory, 2026-09-02: 'Keep everything private form other owners.. trust wire'). A redesign that surfaces a commissioner instrument to members breaks a standing ruling however clean it looks.\n\n\u26a0\ufe0f AND HE HAS BEEN SHOWN A FIX THAT WAS NOT ONE. After the first attempt at the phone layout he replied: \"You didn't really fix the cut off margins..\" \u2014 so a capture that records a problem and leaves it has moved nothing. Measure, change, then measure again and quote both numbers.\n\nTHIS NODE: **/keepers HAS NEVER BEEN LOOKED AT ON A PHONE.** Measured: the repo's screenshot harnesses assert zero horizontal overflow and zero console errors at phone 390, and they cover 14 of 47 page routes. This is one of the 33 they do not \u2014 and it is never looked at on a phone.\n\nCORY'S ASK, IN HIS WORDS: *\"improve iphone design (too much overflow currently)\"*, then after one attempt: *\"You didn't really fix the cut off margins..\"* \u2014 he has raised this twice. He also asked that it be *\"very obvious to everyone that all money was paid out to right people\"*.\n\n\u26a0\ufe0f DO NOT WRITE A NEW HARNESS. `draft/tests/shots-member.js` already boots the REAL app on a temp store, seeds a mid-season Sunday through the documents the app actually reads with no module stubbed, captures phone FIRST, and asserts both properties. Copy that pattern and point it at this route. A second harness that seeds differently would disagree with the first and neither would be trustworthy.\n\n\u26a0\ufe0f AND LAUNCH CHROMIUM VIA `require('./rehearsal-browser').launchChromium` \u2014 NEVER a hardcoded executablePath. `rehearsal_browser_portability.test.js` guards exactly that and will fail you.\n\nTHEN FIX WHAT YOU FIND. A capture that records overflow and leaves it there has moved nothing \u2014 he has already been shown one of those. If the page renders clean at both widths, say so WITH the measured scrollWidth against clientWidth, because 'looks fine' is indistinguishable from not looking.\n\n\u26a0\ufe0f IF THE PAGE NEEDS SEASON DATA YOU CANNOT SEED, that is a real finding \u2014 write it down so the next node does not spend its budget discovering the same wall.",
+   "evidence": [
+    "draft/tests/shots-member.js",
+    "dev-server.js"
+   ],
+   "consequence": "/keepers captured at phone 390 and desktop 1440 with zero horizontal overflow and zero console errors asserted, and whatever that surfaced FIXED \u2014 or a written finding that the page cannot be seeded without the whole season fixture, which is a real answer and tells the next node not to try.",
+   "needs": [],
+   "writes": [
+    "draft/tests/",
+    "views/",
+    "public/",
+    "src/routes/"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "phone:/keepers",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
+   },
+   "history": []
+  },
+  {
+   "id": "S35",
+   "stream": "site",
+   "task_class": "surface",
+   "title": "/records has never been checked on a phone \u2014 never looked at on a phone",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nTHE DESIGN AGENT'S JOB, IN CORY'S OWN WORDS (2026-12-30): \"desgin agents job is to ensure a fun, clean, professional website for league members at all times. should not be too busy, easy to use and understand and fun for the league. it has ability to change everything from theme, to design overhauls when needed to improve fun, clean, professional site\"\n\nYOU ARE JUDGED ON THE FIVE THINGS HE NAMED: fun \u00b7 clean \u00b7 professional \u00b7 NOT TOO BUSY \u00b7 easy to use and understand. You MAY change the theme and you MAY do a real overhaul \u2014 he said so explicitly. A timid margin patch when the page is genuinely cluttered is not doing the job.\n\n\u26a0\ufe0f 'NOT TOO BUSY' IS THE ONE THAT CONSTRAINS THE OTHERS. Adding a badge, a sparkline and a tooltip makes a page look designed and harder to read. If your change adds elements, say what you REMOVED.\n\n\u26d4 TWO LIMITS, NEITHER A STYLE OPINION:\n  \u2460 THE WAR ROOM IS NOT THE MEMBER SITE. His charter says 'for league members'. Member pages \u2014 history, standings, money, matchup \u2014 are yours. The draft board and in-season decision surfaces are governed by LEARNING-CONSTITUTION: changing the ORDERING, DEFAULTS or SALIENCE of a decision surface carries a Tier and is Cory's call, not yours. Making those pages prettier is allowed; moving what the eye lands on first is not. If your change would, build it and FILE THE TIER DECISION instead of shipping it.\n  \u2461 MEMBERS GET RESULTS, NEVER TOOLS (A24, ACCESS-RULE.md \u2014 Cory, 2026-09-02: 'Keep everything private form other owners.. trust wire'). A redesign that surfaces a commissioner instrument to members breaks a standing ruling however clean it looks.\n\n\u26a0\ufe0f AND HE HAS BEEN SHOWN A FIX THAT WAS NOT ONE. After the first attempt at the phone layout he replied: \"You didn't really fix the cut off margins..\" \u2014 so a capture that records a problem and leaves it has moved nothing. Measure, change, then measure again and quote both numbers.\n\nTHIS NODE: **/records HAS NEVER BEEN LOOKED AT ON A PHONE.** Measured: the repo's screenshot harnesses assert zero horizontal overflow and zero console errors at phone 390, and they cover 14 of 47 page routes. This is one of the 33 they do not \u2014 and it is never looked at on a phone.\n\nCORY'S ASK, IN HIS WORDS: *\"improve iphone design (too much overflow currently)\"*, then after one attempt: *\"You didn't really fix the cut off margins..\"* \u2014 he has raised this twice. He also asked that it be *\"very obvious to everyone that all money was paid out to right people\"*.\n\n\u26a0\ufe0f DO NOT WRITE A NEW HARNESS. `draft/tests/shots-member.js` already boots the REAL app on a temp store, seeds a mid-season Sunday through the documents the app actually reads with no module stubbed, captures phone FIRST, and asserts both properties. Copy that pattern and point it at this route. A second harness that seeds differently would disagree with the first and neither would be trustworthy.\n\n\u26a0\ufe0f AND LAUNCH CHROMIUM VIA `require('./rehearsal-browser').launchChromium` \u2014 NEVER a hardcoded executablePath. `rehearsal_browser_portability.test.js` guards exactly that and will fail you.\n\nTHEN FIX WHAT YOU FIND. A capture that records overflow and leaves it there has moved nothing \u2014 he has already been shown one of those. If the page renders clean at both widths, say so WITH the measured scrollWidth against clientWidth, because 'looks fine' is indistinguishable from not looking.\n\n\u26a0\ufe0f IF THE PAGE NEEDS SEASON DATA YOU CANNOT SEED, that is a real finding \u2014 write it down so the next node does not spend its budget discovering the same wall.",
+   "evidence": [
+    "draft/tests/shots-member.js",
+    "dev-server.js"
+   ],
+   "consequence": "/records captured at phone 390 and desktop 1440 with zero horizontal overflow and zero console errors asserted, and whatever that surfaced FIXED \u2014 or a written finding that the page cannot be seeded without the whole season fixture, which is a real answer and tells the next node not to try.",
+   "needs": [],
+   "writes": [
+    "draft/tests/",
+    "views/",
+    "public/",
+    "src/routes/"
+   ],
+   "created_by": "site_candidates",
+   "dedupe_key": "phone:/records",
+   "status": "ready",
+   "model": "sonnet",
+   "effort": "medium",
+   "policy": {
+    "tier": 2,
+    "base_tier": 2,
+    "escalations_applied": [],
+    "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
+   },
+   "history": []
+  },
+  {
+   "id": "F36",
+   "stream": "fix",
+   "task_class": "fix",
+   "title": "Register 73 \u2014 130d past its recheck, evidence on disk",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nDEFECT-REGISTER ROW 73 IS 130 DAYS PAST ITS OWN RECHECK DATE and every artifact it names is on disk, so the evidence is not what is stopping it.\n\nOWNER AS RECORDED: A\nNEXT ACTION AS RECORDED: \u2705 **CLOSED 2026-08-28 \u2014 THE ARM COMPARISON THIS ROW EXISTS TO INFORM IS SETTLED, AND THE DEFECT IT FOUND WAS FIXED ON THE SURFACE THAT MATTERS.** Cory ruled A13 on 2026-08-20 (`need: 1.0` shipped, slot-aware not), so ranking the arms by un-fieldable weeks no longer decides anything. \u2b50 **RE-MEASURED TODAY on the 08-26 board: the shipped configuration has ONE un-fieldable skill week (week 11, QB), d\n\nTHE ROW ITSELF:\n\ud83d\udd34 \u26a0\ufe0f **NUMBERS SUPERSEDED SAME DAY \u2014 see register 74: these were measured on the pre-blend 00:54Z board. On the published 05:11Z board it is shipped 2 (wk7 QB, wk10 TE), slot-aware 1, need=1.0 2, Auto 1 \u2014 NO arm is at zero. The defect class reproduces on both boards and slot-aware beats shipped on both; the arm RANKING does not survive a rebuild.** ORIGINAL ROW: **REGISTER 59'S UN-FIELDABLE WEEK 11 REPRODUCES \u2014 AND THERE ARE TWO MORE WEEKS NOBODY HAD FOUND.** `draft/tools/fieldability_probe.js`, on the live board with real byes and a bipartite matcher (greedy strands dedicated slots; five controls including two greedy traps). **Un-fieldable SKILL weeks, K/DEF excluded because a one-kicker roster is un-fieldable in its own kicker's bye by construction and you stream that: shipped 3 \u2014 week 6 (QB+WR), week 11 (WR), week 13 (TE). slot-aware 0. need=1.0 1. auto 1.** A slot nobody can fill is a zero on the scoreboard, which is the cheapest kind of point to stop losing. **This also answers prereg condition 3 for `VONA_SLOT_AWARE`, which I had marked NOT MEASURABLE \u2014 I had written a condition against the seat replay, whose `optimal` estimand CONSTRUCTS a legal lineup every week and therefore can never report one.**\n\n\u26a0\ufe0f VERIFY THE ROW'S PREMISE BEFORE WORKING IT. This is the repo's most expensive repeated mistake: five of six premises handed to one lane on 08-17 were wrong, and not one was a measurement error \u2014 they were sentences nobody had checked against the code or the filesystem. A single false claim appeared in three files and cost a graded fold. **If the premise is false, that IS the finding**: say so, correct the row, and stop. Do not build the fix for a defect that is not there.\n\nIF THE PREMISE HOLDS: fix it, prove the fix with a known-positive (revert your change and watch the guard fail), and close the row with a terminal word and the sha.\n\nIF IT CANNOT BE CLOSED TODAY: give it a NEW recheck date with the reason, and say what would unblock it. A 'no' is only finished with a measurement, an unblock condition, an owner and a date.\n\n\u26d4 NO ROUTING. Cory, 2026-10-07: 'Don't route from here on out. Fix yourselves.' 'Routed to D' is not an outcome, it is a deferral, and register 504 measured what deferral costs \u2014 twenty-two days waiting on a human who never came, with the answer in the CI log the whole time.",
+   "evidence": [
+    "draft/tools/fieldability_probe.js",
+    "DEFECT-REGISTER.md"
+   ],
+   "consequence": "Row 73 closes with a terminal word (CLOSED / RESOLVED / RULED / WITHDRAWN / SUPERSEDED / RETRACTED) and the sha, or it gets a NEW recheck date WITH A REASON. \u26a0\ufe0f `FIXED`, `BUILT`, `GRADED` and `MEASURED` are deliberately NOT terminal \u2014 they claim the work is done without closing the row, and a fixed defect can still owe a test or a follow-up.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md",
+    "draft/",
+    "src/",
+    "views/"
+   ],
+   "created_by": "fix_candidates",
+   "dedupe_key": "register:73",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
    },
    "history": []
   }
