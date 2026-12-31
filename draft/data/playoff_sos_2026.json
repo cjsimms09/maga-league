@@ -4,7 +4,7 @@
  "provenance": {
   "method": "For each 2025 player-week in the component store, fantasy points under the league's own scoring table (public/draft_data.json league.scoring) are credited AGAINST that week's opponent defense, derived from the vegas store's complete 2025 pairings (272 games; the component store carries team but not opponent). Per-game = total / games the defense actually played. A team's playoff softness at a position = mean of its 2026 week-15/16/17 opponents' per-game allowed; rank 1 = softest, ties broken by team code A-Z. Team codes normalized through adp.TEAM_ALIASES (board vocabulary, LA->LAR).",
   "sources": {
-   "board": "public/draft_data.json (built_at 2026-12-30T22:39:15Z)",
+   "board": "public/draft_data.json (built_at 2026-12-31T00:47:08Z)",
    "components": "draft/backtest/component_stats_2025.json (fetched 2026-08-18)",
    "pairings": "draft/backtest/vegas_lines_2021_2026.json (fetched 2026-12-29)",
    "schedule": "draft/data/playoff_sched_2026.json (fetched 2026-08-16)"
@@ -28,8 +28,8 @@
     17
    ]
   },
-  "players_ranked": 572,
-  "players_absent": 91
+  "players_ranked": 573,
+  "players_absent": 90
  },
  "defense_allowed_2025": {
   "ARI": {
@@ -11756,6 +11756,23 @@
    "avg_allowed_per_game": 22.93,
    "softness_rank": 28
   },
+  "13904": {
+   "name": "Jacob De Jesus",
+   "position": "WR",
+   "team": "SEA",
+   "opponents": {
+    "15": "PHI",
+    "16": "LAR",
+    "17": "CAR"
+   },
+   "opp_allowed_per_game": {
+    "15": 21.51,
+    "16": 25.65,
+    "17": 21.64
+   },
+   "avg_allowed_per_game": 22.93,
+   "softness_rank": 28
+  },
   "13962": {
    "name": "Cameron Dorner",
    "position": "WR",
@@ -13566,12 +13583,6 @@
   },
   "13776": {
    "name": "Hank Beatty",
-   "position": "WR",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
-  "13904": {
-   "name": "Jacob De Jesus",
    "position": "WR",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
