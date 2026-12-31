@@ -1500,15 +1500,27 @@ def test_dispatch_records_the_model_because_spend_reads_it_off_the_history():
 # json.dumps cannot serialise one. The text report had always skipped
 # `_`-prefixed keys, so the human path worked and the machine path — the one
 # nothing watches — had never emitted a list. 105 tests passed throughout.
-def test_the_dispatch_json_path_actually_serialises():
-    """A loop whose dispatcher cannot speak dispatches nothing, silently."""
-    import json as _json
-    import subprocess as _sp
-    r = _sp.run([sys.executable, "draft/agents/loop.py", "--dispatch", "--json"],
-                cwd=str(ROOT), capture_output=True, text=True, timeout=600)
-    assert r.returncode == 0, (
-        f"loop.py --dispatch --json exited {r.returncode}:\n{r.stderr[-900:]}")
-    doc = _json.loads(r.stdout)          # the assertion: it must PARSE
+def test_the_dispatch_json_path_actually_serialises(
+        tmp_path, monkeypatch, capsys):
+    """A loop whose dispatcher cannot speak dispatches nothing, silently.
+
+    ⚠️ THIS COMMAND SAVES THE GRAPH, so it runs on a TEMPORARY graph. Aimed at the
+    live file it added a node to agent_graph.json whenever the generators had new
+    work, which CI refuses (register 489). Not `--dry-run`: that skips the save,
+    and this is the only test that covers it.
+    """
+    live = graph.STORE
+    before = live.read_bytes()
+    temp = tmp_path / "agent_graph.json"
+    #: an EMPTY graph, so there is always new work to write and the check below
+    #: cannot pass merely because the live queue happened to be full
+    temp.write_text(json.dumps(graph._blank()))
+    monkeypatch.setattr(graph, "STORE", temp)
+    assert loop.main(["--dispatch", "--json"]) == 0
+    doc = json.loads(capsys.readouterr().out)    # the assertion: it must PARSE
+    assert json.loads(temp.read_text())["nodes"], "the turn saved no nodes"
+    assert live.read_bytes() == before, "the test wrote to the LIVE graph"
+    assert doc["dispatch"], "an empty graph should always have work to dispatch"
     for key in ("today", "controls_passed", "generated", "ready", "dispatch",
                 "held"):
         assert key in doc, f"--json output is missing {key!r}"
