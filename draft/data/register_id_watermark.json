@@ -1,9 +1,5 @@
 {
-<<<<<<< HEAD
- "next_numeric_id": 606,
-=======
  "next_numeric_id": 607,
->>>>>>> origin/main
  "history": [
   {
    "id": 47,
@@ -1976,13 +1972,10 @@
   {
    "id": 605,
    "claimed_at": "2026-12-31"
-<<<<<<< HEAD
-=======
   },
   {
    "id": 606,
    "claimed_at": "2026-12-31"
->>>>>>> origin/main
   }
  ]
 }
