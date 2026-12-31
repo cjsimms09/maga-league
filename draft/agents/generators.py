@@ -487,8 +487,13 @@ def _phone_checked() -> set[str]:
     """
     out: set[str] = set()
     for f in (ROOT / "draft" / "tests").glob("shots-*.js"):
-        out |= set(re.findall(r"""'(/[a-z][a-z0-9/_-]*)'""",
-                              f.read_text(errors="replace")))
+        src = f.read_text(errors="replace")
+        #: A query string is the same page: `/watch?preview=1` covers `/watch`.
+        out |= set(re.findall(r"""'(/[a-z][a-z0-9/_-]*)(?:\?[^'\s]*)?'""", src))
+        #: `/` counts only as a `['slug', '/']` list entry -- a bare '/' is
+        #: also what `split('/')` looks like (register 603).
+        if re.search(r"""\[\s*'[\w-]+'\s*,\s*'/(?:\?[^'\s]*)?'\s*\]""", src):
+            out.add("/")
     return out
 
 
@@ -536,6 +541,7 @@ def site_candidates(today: dt.date | None = None) -> list[dict]:
     precisely his complaint — and they cover **11 of 52 page routes.** The other
     **37 have never been looked at on a phone at all**, including `/` and
     `/history/money`.
+    (Wrong about `/`: the probe could not match it. Register 603.)
 
     So the signal is now: a page route no phone-width harness visits. Ordered by
     what he said matters, not alphabetically.
@@ -543,7 +549,9 @@ def site_candidates(today: dt.date | None = None) -> list[dict]:
     today = today or dt.date.today()
     out: list[dict] = []
     checked = _phone_checked()
-    never = [p for p in _page_routes() if p not in checked]
+    routes = _page_routes()
+    never = [p for p in routes if p not in checked]
+    total, covered = len(routes), len(routes) - len(never)
     rank = {p: i for i, p in enumerate(_SITE_PRIORITY)}
     never.sort(key=lambda p: (rank.get(p, 99), p))
 
@@ -574,8 +582,8 @@ def site_candidates(today: dt.date | None = None) -> list[dict]:
                 f"{DESIGN_CHARTER}\n\n"
                 f"THIS NODE: **{path} HAS NEVER BEEN LOOKED AT ON A PHONE.** Measured: the "
                 "repo's screenshot harnesses assert zero horizontal overflow and "
-                "zero console errors at phone 390, and they cover 11 of 52 page "
-                f"routes. This is one of the 37 they do not — and it is {why}.\n\n"
+                f"zero console errors at phone 390, and they cover {covered} of {total} page "
+                f"routes. This is one of the {len(never)} they do not — and it is {why}.\n\n"
                 "CORY'S ASK, IN HIS WORDS: *\"improve iphone design (too much "
                 "overflow currently)\"*, then after one attempt: *\"You didn't "
                 "really fix the cut off margins..\"* — he has raised this twice. "
