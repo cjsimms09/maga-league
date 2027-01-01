@@ -130,6 +130,32 @@ until it's graded.** **Do:** nothing. If you want to see what it's working on,
 the daily run posts a summary in Actions, and it opens an issue if a stream goes
 quiet. *(register 571, AGENT-LOOP.md)*
 
+### The daily "scheduled workflows are failing" email — all eight fixed
+
+**Tested:** you said *"I get alert everyday that it never works"*, so all eight
+failing jobs behind issue #22 were opened up one at a time. **Found:** not one of
+them was a broken capture. **Every single one was the alarm itself, or a sentence
+nobody had re-checked.** The projection archive was reported 52 days stale while
+it was writing fine — the monitor picked its "newest" file by timestamp-on-disk,
+which in a fresh checkout is the same for every file, so it was reading whichever
+one the clone happened to hand it. The prediction-ledger check said the ledger
+"lives in a Netlify blob store and cannot be read from here"; the file is 634 KB
+in the repo root and another tool has been reading it all along — that one had
+been escalating daily since September. The ADP probe accused our own capture of
+failing every day, without ever looking at our capture: it was a conclusion typed
+in October, and the "~22 missing days" in the alert was a literal in the text, not
+a count. Two more jobs were alarms about things you deliberately killed. One was
+asking for a study, every day, forever, because the number of banked weeks only
+grows. **Changed for you:** all eight pass now, each alarm measures both sides of
+what it claims, and the monitor closes its own issue when nothing is red instead
+of opening one and going silent for four months. The one study that was genuinely
+being asked for is now queued as work (S44) rather than shouted about — and if
+that work disappears, the alarm comes back. The correlation study that had NEVER
+published once in its life now publishes. **Do:** nothing. The daily email should
+stop within a day, once each job's next scheduled run replaces its last failed
+one. If it doesn't stop, that is a new defect and worth telling me.
+*(registers 631-638)*
+
 ## ❌ DID NOT STICK — stop expecting these
 
 ### 6. The Vegas game-total tilt adds almost nothing on top of the prior
