@@ -570,7 +570,7 @@
    ],
    "created_by": "promote_candidates",
    "dedupe_key": "promote:P317",
-   "status": "ready",
+   "status": "closed",
    "model": "opus",
    "effort": "xhigh",
    "policy": {
@@ -581,7 +581,16 @@
     ],
     "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2027-01-01",
+     "outcome": "shipped",
+     "produced": "draft/audit/promotion_paired_statistic_2026-08-21.py (recovered + corrected), draft/tests/test_promotion_paired_statistic.py (13/13), register 624, CORY-ASKS.md decision, PREDICTION-LEDGER.md P317 consequence cell",
+     "note": "P317 checked before building, per step 2: the code it cites was NEVER merged to main -- stranded on claude/data-stewardship-setup-bo5h9j for four months -- and when recovered it did not reproduce its own graded numbers because K_ARMS was a dead constant and the --alpha CLI default was uncorrected. Row right, code wrong. Corrected to alpha=0.05/4, reproduces 0.047/0.953 against the stated 0.045/0.955. The report-only fix is Tier 2 and shipped; ADOPTING the statistic into the live promotion rule is Tier 0/1 and is filed in CORY-ASKS.md with a shadow-run default."
+    }
+   ],
+   "outcome": "shipped",
+   "produced": "draft/audit/promotion_paired_statistic_2026-08-21.py (recovered + corrected), draft/tests/test_promotion_paired_statistic.py (13/13), register 624, CORY-ASKS.md decision, PREDICTION-LEDGER.md P317 consequence cell"
   },
   {
    "id": "F18",

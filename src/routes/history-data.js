@@ -571,7 +571,18 @@ function buildChiefsHomers(seasons, board) {
   })).sort((a, b) => b.kc - a.kc || b.share - a.share);
 
   // ranking + the honest verdict about Bates specifically
-  rows.forEach((r, i) => { r.rank = i + 1; });
+  // ⛔ COMPETITION RANK ON kc, NOT THE SORT POSITION (register 625). This was
+  // `r.rank = i + 1` -- the index in a list sorted by `kc` then `share` --
+  // while `leaders` just below is the set TIED on `kc` alone. The two
+  // disagreed the moment anyone tied at the top with a lower share: Bates
+  // drafted two more Chiefs in 2026, tied for the league lead on KC picks,
+  // and came out a `leaders` member AND `batesRank === 2` -- so the verdict
+  // said he "does lead the league" while the rank beside it said second.
+  // chiefs_homer caught it on main as `stated=2 derived=1`.
+  //
+  // Tied owners now share a rank and the next rank skips (1,1,3), which is
+  // what "the Nth-biggest Chiefs drafter" means in the sentence this feeds.
+  rows.forEach((r) => { r.rank = rows.filter(o => o.kc > r.kc).length + 1; });
   const batesRow = rows.find(r => r.owner === 'Bates') || null;
   const leaders = rows.filter(r => r.kc === rows[0].kc);   // ties at the top
   const batesRank = batesRow ? batesRow.rank : null;

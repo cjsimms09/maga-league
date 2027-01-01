@@ -21,6 +21,60 @@ it does what Cory asked · `CORY` = waiting on Cory, nobody else can move it.
 
 ---
 
+## 🔵 WAITING ON CORY — 2027-01-01 (A) — should the promotion test change before the 2027 season?
+
+**Filed from agent-loop node P14, register 624. This is Tier 0/1 under
+`LEARNING-CONSTITUTION.md` — it changes the ordering and defaults of a decision
+surface — so it is explicitly not A's to ship. Silence is consent to the DEFAULT.**
+
+**ASK.** When the loop asks *"is this challenger better than what we run?"*, it
+compares the two arms' weekly MAE **series** behind a best-of-K gate. Should it
+instead compare them **per player, paired, week by week**?
+
+**EVIDENCE (measured, not argued).** P317 was graded **TRUE** on 2026-08-21 and
+re-verified today on the same simulation — 300 seasons × 17 weeks × 250
+players/week, ρ=0.60, α=0.0125 (Bonferroni over the 4 arms looked at), 4/4
+controls and 13/13 tests:
+
+| | shipped rule + best-of-K gate | paired per-player test |
+|---|---|---|
+| fires on a **skill-free** arm (false alarm) | 0.179 | **0.047** |
+| fires on a **real −15%** improvement | 0.227 | **1.000** |
+| separation | 0.048 | **0.953** |
+
+**The number that matters is 0.227.** The rule we run today detects a genuine
+15% improvement **roughly once in four tries** — so the loop can study all it
+likes and still be unable to *see* an edge it found. That is the
+*"then decisions made on whether to use"* step, and it is the step that is broken.
+
+**⚠️ THE HONEST LIMITS.** ① This is a **simulation**, not this league's real
+weeks — it shows the statistic is capable of separating, not that our challengers
+are good. ② The reason it wins is mechanical and worth knowing: challenger arms
+are variants of one model, so most of a week's error is **shared**; pairing
+subtracts it, while comparing series leaves it in as noise. **The more alike two
+arms are, the more pairing wins** — the opposite of the intuition. ③ Its code
+**sat unmerged on a branch for four months** and did not reproduce its own graded
+numbers until corrected today (register 624) — the claim is sound, its custody
+was not.
+
+**⏱️ WHY NOW AND NOT MID-SEASON.** P317's own route said *ship before week 1*,
+because after a graded week any threshold change is a post-result move
+`no_fit_guard` forbids. **The 2026 season is finished (playoffs ended week 16),
+so right now is the only clean window** — adopting this in, say, October 2027
+would not be allowed.
+
+**RECOMMENDATION (A).** Adopt it, but in **shadow** first.
+
+**DEFAULT if you say nothing — A will do this and nothing else:** run the paired
+statistic **beside** the live rule every week of 2027, write **both** verdicts to
+the grades file, and **promote on neither** without a further ruling from you.
+That is register 470's already-proven pattern, it changes no number you draft or
+start on, and it produces the one thing this table cannot: the two rules
+disagreeing (or not) **on real weeks**. If you want it to actually govern
+promotion instead, say so and A will ship that.
+
+---
+
 ## CORY RULED 2026-08-21 — one toggle for everything, roster builder cut, THE PICK simplified to top VONA (⑦/⑧ DELIVERED, ⑨ HOLD for A)
 
 Cory, later the same night: *"A is wiring more sources. Plus both audits are done with good info."* — the wait condition on ⑦/⑧ (E's and relay's audits) is satisfied; both delivered below, pushed to `claude/warroom-shell-rebuild-0817` (`e261392e`), flagged to A for a merge-readiness look same as the earlier three fixes. ⑨ stays held — that one was never gated on the audits, it was flagged directly to A because it touches `verdict.js`, and A has not yet answered the scoping question.

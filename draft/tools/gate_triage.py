@@ -51,6 +51,12 @@ ADVISORY = {
     "draft/tests/test_schedule_crosscheck.py":
         "runs the schedule comparison on fixtures it writes itself; it reads no "
         "board artifact and nothing it can say makes a player row wrong.",
+    "draft/tests/test_promotion_paired_statistic.py":
+        "a simulation study of which STATISTIC separates a real challenger from\n"
+        "noise when promoting an arm. It is report-only -- it promotes nothing\n"
+        "and changes no weight -- and it reads no board artifact. A red here\n"
+        "means the study no longer reproduces the numbers P317 was graded on,\n"
+        "never that a player row or a projection is wrong.",
     "draft/tests/test_absence_audit.py":
         "audits DEFECT-REGISTER.md for live rows asserting an absence that is\n"
         "no longer true; it reads markdown and writes nothing the board\n"

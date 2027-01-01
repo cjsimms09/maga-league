@@ -444,3 +444,49 @@ def test_the_rankers_RE_RUN_after_the_prune_because_a_rank_is_about_a_population
         assert after, (
             f"{tool} does not re-run after the prune, so the board ships "
             f"per-pool columns computed over 75 rows it no longer carries")
+
+
+#: ── register 625: the prune must renumber pos_rank, not only the overall ranks
+def test_densify_restamps_pos_rank_within_position_by_proj_mean():
+    """The prune removed rows and restamped pool_rank/overall_rank but left
+    pos_rank -- a DENSE rank within position -- with the chain's pre-prune
+    numbering. Harmless while the pruned board was discarded; the moment register
+    594 made it the board that SHIPS, the 12-31 nightly published kickers that
+    skipped pos_rank 25 and ran one high from there down."""
+    import sys, pathlib
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
+    import prune_post_chain as PP
+    rows = [
+        {"player_id": "1", "position": "K", "proj_mean": 120.0, "pos_rank": 1,
+         "vorp": 1.0},
+        {"player_id": "2", "position": "K", "proj_mean": 100.0, "pos_rank": 3,
+         "vorp": 0.5},   # the row between them was pruned; 3 must become 2
+        {"player_id": "3", "position": "WR", "proj_mean": 200.0, "pos_rank": 7,
+         "vorp": 9.0},
+    ]
+    PP.densify(rows)
+    got = {r["player_id"]: r["pos_rank"] for r in rows}
+    assert got == {"1": 1, "2": 2, "3": 1}, got
+
+
+def test_pos_rank_is_proj_mean_order_NOT_the_vorp_order_used_for_pool_rank():
+    """The two ranks are different orderings. Stamping the overall (onesie,-vorp)
+    key into pos_rank would turn barbell_policy green while making the board
+    wrong, which is worse than the defect it replaced."""
+    import sys, pathlib
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
+    import prune_post_chain as PP
+    #: proj_mean and vorp deliberately disagree on the order
+    rows = [
+        {"player_id": "hi_proj_low_vorp", "position": "RB", "proj_mean": 300.0,
+         "vorp": 1.0, "pos_rank": 99},
+        {"player_id": "lo_proj_high_vorp", "position": "RB", "proj_mean": 100.0,
+         "vorp": 50.0, "pos_rank": 99},
+    ]
+    PP.densify(rows)
+    by_id = {r["player_id"]: r for r in rows}
+    assert by_id["hi_proj_low_vorp"]["pos_rank"] == 1, (
+        "pos_rank followed vorp, not proj_mean")
+    assert by_id["lo_proj_high_vorp"]["pos_rank"] == 2
+    #: and the overall rank DOES follow vorp, so the two are provably distinct
+    assert by_id["lo_proj_high_vorp"]["pool_rank"] == 1

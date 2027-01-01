@@ -97,10 +97,33 @@ def _rank_key(p):
 
 
 def densify(players):
-    """Restamp pool_rank/overall_rank as a dense 1..N. Mutates and returns."""
+    """Restamp pool_rank/overall_rank as a dense 1..N. Mutates and returns.
+
+    ⛔ AND pos_rank TOO, SINCE 2027-01-01 (register 625). This restamped only the
+    two OVERALL ranks, and `pos_rank` -- a dense rank WITHIN position -- kept
+    whatever the chain stamped before the prune removed rows. It went unnoticed
+    for as long as the pruned board was thrown away; the moment register 594 made
+    the pruned board the board that SHIPS, the 12-31 nightly published a board
+    whose kickers skipped pos_rank 25 and ran one high from there down, and
+    `barbell_policy` went red on main.
+
+    ⚠️ pos_rank IS NOT THE SAME ORDERING AS pool_rank AND MUST NOT REUSE
+    `_rank_key`. The overall ranks sort by (onesie, -vorp); `pos_rank` is
+    proj_mean DESCENDING within position, because that is the ordering the
+    calibration's bands were fitted on and the ordering `barbell_policy` derives
+    its check from. Stamping vorp order into pos_rank would turn a red test green
+    while making the board wrong, which is worse than the defect.
+    """
     for i, p in enumerate(sorted(players, key=_rank_key), 1):
         p["pool_rank"] = i
         p["overall_rank"] = i
+    by_pos = {}
+    for p in players:
+        by_pos.setdefault(p.get("position"), []).append(p)
+    for rows in by_pos.values():
+        for i, p in enumerate(
+                sorted(rows, key=lambda q: -(float(q.get("proj_mean") or 0))), 1):
+            p["pos_rank"] = i
     return players
 
 
