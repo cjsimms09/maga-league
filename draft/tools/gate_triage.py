@@ -87,6 +87,11 @@ ADVISORY = {
         "CI checkout configuration, not artifact contents: it reads fetch-depth\n"
         "out of .github/workflows and nothing else. A thin checkout makes the\n"
         "SUITE unrunnable; it cannot make a player row wrong. Register 637.",
+    "draft/tests/test_house_rules_and_hand_held_agree.py":
+        "league rule bookkeeping: it compares league_config.house_rules against\n"
+        "sleeper_settings_registry._hand_held and reads no player data. A red here\n"
+        "means a league rule is hard to find, never that a board row is wrong.\n"
+        "Register 560.",
     "draft/tests/test_cron_catchup.py":
         "workflow scheduling, not artifact contents: it reads cron expressions and\n"
         "permissions out of .github/workflows and runs the catch-up watcher's own\n"
