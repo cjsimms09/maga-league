@@ -140,6 +140,34 @@ def append_snapshot(series, date, source, proj_by_id, top_n=TOP_N, max_snaps=MAX
     """
     trimmed = {str(pid): round(float(p), 2)
                for pid, p in sorted(proj_by_id.items(), key=lambda kv: -kv[1])[:top_n]}
+
+    #: ⛔ A FROZEN WEEK RE-CAPTURED IS A COPY, NOT A CAPTURE (register 629).
+    #: `sleeper_weekly week=1` grew to 84 dated rows (2026-10-07..2026-12-31) all
+    #: sharing ONE payload -- one a day, into a store that is append-only and
+    #: cannot be repaired (exp33). A weekly provider OVERWRITES in place, which is
+    #: the whole reason this snapshot exists; once that week has been played the
+    #: number stops moving, so every later read returns the same bytes and every
+    #: append adds a date and no information.
+    #:
+    #: Fixed HERE, at the one chokepoint every writer passes through, and not in a
+    #: caller: THREE ROUNDS OF REASONING plus a purpose-built AT CHECKOUT/AFTER
+    #: BUILD bisection failed to name which writer was responsible (the AFTER BUILD
+    #: pair measured 84 -> 84 within the job, and the 12-31 row was already present
+    #: at 00:32Z checkout), because the nightly crosses midnight and the rescue path
+    #: commits the capture even when the board gate refuses. A guard at the append
+    #: is correct whichever caller it is, and needs no writer identified.
+    #:
+    #: NARROW BY CONSTRUCTION: only rows carrying an explicit `week`, and only when
+    #: the payload EXACTLY equals the newest row already stored for that same
+    #: (source, week). The preseason shape (`week=None`) is untouched, and a weekly
+    #: refresh that actually moved a number still appends -- which is what keeps
+    #: this from hiding a real capture.
+    if week is not None:
+        same_key = [s for s in (series or [])
+                    if s.get("source") == source and s.get("week") == week]
+        if same_key and (same_key[-1].get("proj") or {}) == trimmed:
+            return list(series or [])
+
     kept = [s for s in (series or [])
             if not (s.get("date") == date and s.get("source") == source
                     and s.get("week") == week)]

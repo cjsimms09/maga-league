@@ -106,6 +106,23 @@ def ran_today(workflow, today, runs_json=None):
     if runs_json is None:
         r = _gh(["api", f"repos/{REPO}/actions/workflows/{workflow}/runs?per_page=30",
                  "--jq", "[.workflow_runs[]|{created_at,conclusion,event}]"])
+        #: ⛔ A NON-ZERO EXIT IS AN UNKNOWN, AND THIS DID NOT CHECK ONE
+        #: (register 629). `gh` failing writes its error to STDERR and leaves
+        #: stdout EMPTY, so `r.stdout or "[]"` parsed to `[]` -- a perfectly valid
+        #: empty list, which sails past the is-it-a-list-of-dicts guard below and
+        #: reads as "no run today". MEASURED with a `gh` that fails every
+        #: workflow read: all three watched workflows came back
+        #: `ran=False dispatch=True` -- it would have DISPATCHED all three,
+        #: `agent-execute.yml` included, which spends opus.
+        #:
+        #: That is the exact direction this function's own docstring forbids --
+        #: *"an unknown read must never become 'no run today', because that
+        #: direction SPENDS MONEY"* -- and the guard written for it only ever
+        #: covered the SHAPE of a successful response, never a failed call.
+        #: Found because a control added for something else was passing when it
+        #: had to fail (rule 3f).
+        if r.returncode != 0:
+            return None, []          # unknown: the call itself failed
         try:
             runs_json = json.loads(r.stdout or "[]")
         except ValueError:
@@ -208,6 +225,26 @@ def controls(out=None):
     ck("KNOWN NEGATIVE — a malformed run row is an unknown too",
        all(not x["dispatch"] for x in d))
 
+    #: KNOWN NEGATIVE — A FAILED `gh` CALL IS AN UNKNOWN, NOT AN EMPTY DAY
+    #: (register 629). The controls above all inject a RESPONSE, so none of them
+    #: could see what happens when the CALL ITSELF fails: `gh` writes to stderr
+    #: and leaves stdout empty, `r.stdout or "[]"` parsed to a valid empty list,
+    #: and all three workflows came back `dispatch=True`. This patches the real
+    #: transport rather than the response, which is the only way to reach that
+    #: branch, and requires the unknown AND that nothing is dispatched -- the
+    #: direction the docstring says spends money.
+    import subprocess as _sp
+    _real = globals()["_gh"]
+    try:
+        globals()["_gh"] = lambda args, check=False: _sp.CompletedProcess(
+            args, 1, stdout="", stderr="gh: could not connect")
+        d = decide(day)
+        ck("KNOWN NEGATIVE — a FAILED gh call is an unknown and dispatches "
+           "NOTHING (it used to dispatch all three)",
+           bool(d) and all(x["ran"] is None and not x["dispatch"] for x in d))
+    finally:
+        globals()["_gh"] = _real
+
     #: KNOWN POSITIVE — the clock guard must refuse an early live run. Exercised
     #: through main() so it tests the wiring, not just the constant.
     import io, contextlib
@@ -222,9 +259,36 @@ def controls(out=None):
        (rc == 1 and "REFUSING to dispatch" in buf.getvalue()) if early else True)
 
     #: AND THE REAL REPO, to show the decision is live and not a fixture.
-    live = decide()
-    ck(f"LIVE — read all {len(WATCHED)} watched workflows without error",
-       all(x["ran"] is not None for x in live))
+    #:
+    #: ⛔ AN UNREACHABLE API IS NOT A BROKEN TOOL (register 629). This read
+    #: `all(x["ran"] is not None)` and FAILED THE WHOLE CONTROL SET whenever `gh`
+    #: was missing or unauthenticated -- which it is in the CI job that runs this
+    #: -- so a network condition failed a logic control. That is not cosmetic:
+    #: `test_cron_catchup` is one of the three tests the nightly acceptance gate
+    #: checks, so **every night `gh` was unusable, the waiver/wire rebuild refused
+    #: to publish and Cory got the alert in the morning** (issue #41, register
+    #: 553). It also reads as exactly the failure it is supposed to detect.
+    #:
+    #: The discriminator is a reachability probe, which is itself a known-positive
+    #: for the transport: if the API cannot be reached AT ALL, this arm is NOT
+    #: EXERCISABLE and says so -- the same shape the clock control above already
+    #: uses. If the API IS reachable and a WATCHED workflow still cannot be read,
+    #: that is a real failure and still fails, because it means a watched
+    #: workflow was renamed, deleted or hidden.
+    reachable = _gh(["api", f"repos/{REPO}", "--jq", ".full_name"])
+    api_ok = (reachable.returncode == 0
+              and REPO.split("/")[-1] in (reachable.stdout or ""))
+    if not api_ok:
+        why = (reachable.stderr or reachable.stdout or "no output").strip()[:120]
+        ck(f"LIVE — read all {len(WATCHED)} watched workflows "
+           f"(NOT EXERCISABLE: the GitHub API is unreachable from here — {why})",
+           True)
+    else:
+        live = decide()
+        unread = [x["workflow"] for x in live if x["ran"] is None]
+        ck(f"LIVE — read all {len(WATCHED)} watched workflows without error"
+           + (f" — UNREAD: {unread}" if unread else ""),
+           not unread)
 
     print(f"\n  {len(ok)} passed, {len(fail)} failed", file=out)
     return not fail

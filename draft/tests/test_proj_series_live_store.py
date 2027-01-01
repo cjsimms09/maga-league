@@ -219,8 +219,21 @@ def test_the_store_is_append_only_in_practice_not_only_in_docstring():
 # The pin is the measured count on 2026-12-30. Lower it if the cause is found
 # and the writer stopped; raising it is an admission and belongs in the
 # register, because growth means the defect is still live.
+#: ⛔ PINNED AT THE COUNT THE WRITER WAS STOPPED AT (A, 2027-01-01, register 629).
+#: 84 is not an allowance, it is a scar: the store is append-only and cannot be
+#: repaired (exp33), so the 84 rows already written stay. What changed is that no
+#: 85th can be written -- `proj_series.append_snapshot` now refuses a row carrying
+#: an explicit `week` whose payload exactly equals the newest row already stored
+#: for that same (source, week), which is the one chokepoint every writer passes.
+#:
+#: SO THIS NUMBER MUST NOT BE RAISED AGAIN. It was 83 and the only reason it is 84
+#: is that the guard landed a day late. If a later session finds this test red with
+#: 85, the guard has been bypassed or a NEW writer has appeared -- the fix is to
+#: find that, not to bump the pin. Three rounds of reasoning and a purpose-built
+#: bisection failed to name the writer; the count growing again is the signal that
+#: the mechanism-independent fix stopped being mechanism-independent.
 KNOWN_RE_RECORDING = {
-    "sleeper_weekly week=1": 83,
+    "sleeper_weekly week=1": 84,
 }
 
 
