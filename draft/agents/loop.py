@@ -221,7 +221,17 @@ def session_call(n: dict, standing: list[str]) -> dict:
         "title": f"[{n['id']}] {n['title'][:70]}",
         "model": n["model"],
         "effort": n["effort"],
-        "tags": ["agent-loop", n["stream"], n["task_class"]],
+        #: DE-DUPLICATED, and that is not cosmetic: the session API REFUSES a
+        #: duplicate tag outright ("values must be unique"), so every node whose
+        #: stream equals its task class was UN-SPAWNABLE by a session. That is
+        #: all 8 ready `study/study` and `fix/fix` nodes -- the two streams Cory
+        #: asked for by name ("things studied and graded", "errors caught
+        #: fixed"). It never surfaced because the only path that could run them,
+        #: the unattended runner, uses --emit-top/--emit-prompt and carries no
+        #: tags, and it was capped at tier 2 -- below both classes -- until
+        #: 2026-12-31. Two independent blocks on the same two streams.
+        #: Register 640.
+        "tags": list(dict.fromkeys(["agent-loop", n["stream"], n["task_class"]])),
         "prompt": (
             n["prompt"]
             + scope

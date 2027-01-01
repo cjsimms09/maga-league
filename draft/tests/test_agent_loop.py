@@ -1736,3 +1736,47 @@ def test_add_ACCEPTS_a_bare_existing_path():
                       evidence=["draft/data/proj_series.json"],
                       consequence="c", created_by="ctl", dedupe_key="ctl_636_ok")
     assert how == "added" and node["id"]          # not saved: `d` is a fresh load
+
+
+def test_session_call_tags_are_UNIQUE_because_the_API_refuses_duplicates():
+    """Register 640. The session API rejects a duplicate tag outright, so a node
+    whose stream equals its task class could not be spawned by a session at all.
+    That was all 8 ready study/study and fix/fix nodes -- the two streams Cory
+    asked for by name. KNOWN POSITIVE: the pre-fix expression really did repeat."""
+    from agents import loop as L
+    n = {"id": "S99", "stream": "study", "task_class": "study", "title": "t",
+         "model": "opus", "effort": "high", "prompt": "p", "evidence": [],
+         "consequence": "c", "writes": []}
+    call = L.session_call(n, [])
+    assert len(call["tags"]) == len(set(call["tags"])), call["tags"]
+    assert "study" in call["tags"]
+    #: the shape the bug had, so this control fails if someone restores it
+    naive = ["agent-loop", n["stream"], n["task_class"]]
+    assert len(naive) != len(set(naive)), "known positive no longer reproduces the bug"
+
+
+def test_session_call_tags_KEEP_BOTH_when_stream_and_class_DIFFER():
+    """KNOWN NEGATIVE: de-duplicating must not collapse a node that legitimately
+    carries two different labels -- R30 (review/probe) spawned fine and must keep
+    doing so."""
+    from agents import loop as L
+    n = {"id": "R99", "stream": "review", "task_class": "probe", "title": "t",
+         "model": "sonnet", "effort": "medium", "prompt": "p", "evidence": [],
+         "consequence": "c", "writes": []}
+    call = L.session_call(n, [])
+    assert call["tags"] == ["agent-loop", "review", "probe"], call["tags"]
+
+
+def test_EVERY_ready_node_in_the_LIVE_graph_would_spawn():
+    """The defect was found by a refusal in production, not by a test, because
+    nothing checked the live graph's own nodes against the API's rule."""
+    from agents import loop as L, graph
+    d = graph.load()
+    bad = []
+    for n in d["nodes"]:
+        if n.get("status") != "ready":
+            continue
+        tags = L.session_call(n, [])["tags"]
+        if len(tags) != len(set(tags)):
+            bad.append((n["id"], tags))
+    assert not bad, f"these ready nodes cannot be spawned by a session: {bad}"

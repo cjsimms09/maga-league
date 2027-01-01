@@ -19,7 +19,7 @@
   "2023 is a BLIND FOLD for the props_weekly arm (draft/data/blind_folds.json). Do not read it.",
   "DO NOT BACKFILL a pre-kickoff artifact after the games are played (exp33). An absent week is lost, not recoverable."
  ],
- "next_id": 45,
+ "next_id": 47,
  "nodes": [
   {
    "id": "S1",
@@ -874,7 +874,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "phone:/bank",
-   "status": "ready",
+   "status": "running",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -883,7 +883,19 @@
     "escalations_applied": [],
     "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2027-01-01",
+     "at": "2027-01-01T14:38:40+00:00",
+     "event": "dispatched",
+     "session_id": "session_0191xKdQnrTP2wSt1AQiXYkw",
+     "attempt": 1,
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   ],
+   "session_id": "session_0191xKdQnrTP2wSt1AQiXYkw",
+   "attempts": 1
   },
   {
    "id": "R25",
@@ -1111,7 +1123,7 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:D9",
-   "status": "ready",
+   "status": "running",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -1120,7 +1132,19 @@
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2027-01-01",
+     "at": "2027-01-01T14:38:40+00:00",
+     "event": "dispatched",
+     "session_id": "session_0191xKdQ8sCcnF3ion7LsVwa",
+     "attempt": 1,
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   ],
+   "session_id": "session_0191xKdQ8sCcnF3ion7LsVwa",
+   "attempts": 1
   },
   {
    "id": "R31",
@@ -1507,7 +1531,7 @@
    ],
    "created_by": "scout_candidates",
    "dedupe_key": "scout:derekrbreese/fantasy-football-mcp-public",
-   "status": "ready",
+   "status": "running",
    "model": "opus",
    "effort": "high",
    "policy": {
@@ -1516,7 +1540,19 @@
     "escalations_applied": [],
     "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2027-01-01",
+     "at": "2027-01-01T14:38:40+00:00",
+     "event": "dispatched",
+     "session_id": "session_0191xKdP4gQVZceuYRdnQ4hb",
+     "attempt": 1,
+     "model": "opus",
+     "effort": "high"
+    }
+   ],
+   "session_id": "session_0191xKdP4gQVZceuYRdnQ4hb",
+   "attempts": 1
   },
   {
    "id": "S43",
@@ -1535,7 +1571,7 @@
    ],
    "created_by": "scout_candidates",
    "dedupe_key": "scout:jjti/ff",
-   "status": "ready",
+   "status": "running",
    "model": "opus",
    "effort": "high",
    "policy": {
@@ -1544,7 +1580,19 @@
     "escalations_applied": [],
     "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2027-01-01",
+     "at": "2027-01-01T14:38:40+00:00",
+     "event": "dispatched",
+     "session_id": "session_0191xKdNKkEd797gjy6bhk2a",
+     "attempt": 1,
+     "model": "opus",
+     "effort": "high"
+    }
+   ],
+   "session_id": "session_0191xKdNKkEd797gjy6bhk2a",
+   "attempts": 1
   },
   {
    "id": "S44",
@@ -1569,6 +1617,74 @@
     "tier": 4,
     "base_tier": 4,
     "escalations_applied": [],
+    "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
+   },
+   "history": []
+  },
+  {
+   "id": "P45",
+   "stream": "promote",
+   "task_class": "fix",
+   "title": "P5 graded TRUE and nothing shipped \u2014 build the change it names",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nPREDICTION P5 IS GRADED **TRUE** AND NOTHING SHIPPED FROM IT. Its own row names a consequence route and no part of this repo records that route being executed.\n\nTHIS IS THE PROJECT'S LARGEST MEASURED FAILURE AND YOU ARE FIXING ONE INSTANCE OF IT: 45 ledger rows are graded TRUE and only 11 record a consequence executed. Finding is not improving.\n\n1. READ P5's row in full, and WHAT-STUCK.md. Say exactly what its route promised, in one sentence.\n2. CHECK WHETHER IT ALREADY SHIPPED UNDER ANOTHER NAME before building anything. This repo has retracted 'never been graded' and 'does not exist' claims five times for want of a grep (Rule 3i). If it shipped, the defect is the ROW, not the code: fix the row, cite the commit, and stop.\n3. IF IT GENUINELY DID NOT SHIP: build the change, and prove it on THE SAME EVIDENCE THAT GRADED THE ROW TRUE \u2014 not a new test that happens to agree.\n4. STATE ITS TIER from LEARNING-CONSTITUTION.md. \u26d4 If the change alters a number, or the ordering, defaults or salience of a decision surface, it is Tier 0 or 1 and **IT IS NOT YOURS TO SHIP**. Build it, prove it, and file the decision in CORY-ASKS.md with an ASK, the EVIDENCE, a RECOMMENDATION and a DEFAULT, so silence is consent and nobody idles. An unreviewed edit to the board Cory drafts on is not improvement.\n5. IF THE ROUTE IS NO LONGER WORTH EXECUTING, say so IN THE ROW with the measurement that makes it not worth it. That is a real answer and this repo keeps failing to write it down.\n\n\u26a0\ufe0f READ `WHAT-STUCK.md`'s 'DID NOT STICK' SECTION FIRST. Six things have been tested and lost \u2014 ceiling-on-everyone, pace, weather on top of player lines, the one-knob season ceiling. If this route points at one of those, the answer is already measured and you are about to re-buy it.",
+   "evidence": [
+    "PREDICTION-LEDGER.md",
+    "LEARNING-CONSTITUTION.md",
+    "GRADING-POLICY.md",
+    "WHAT-STUCK.md"
+   ],
+   "consequence": "Either the change P5's route names, SHIPPED with its Tier stated and its proof on the same evidence that graded the row TRUE \u2014 or a written finding that the route is no longer worth executing, in the row itself. Both are answers. Leaving a TRUE row with no executed consequence is the one thing that is not.",
+   "needs": [],
+   "writes": [
+    "PREDICTION-LEDGER.md",
+    "DEFECT-REGISTER.md",
+    "CORY-ASKS.md",
+    "WHAT-STUCK.md"
+   ],
+   "created_by": "promote_candidates",
+   "dedupe_key": "promote:P5",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
+    "why": "it changes a number Cory acts on. The proving is the expensive half and it is not optional."
+   },
+   "history": []
+  },
+  {
+   "id": "R46",
+   "stream": "review",
+   "task_class": "study",
+   "title": "Re-check P14's central claim \u2014 nobody has",
+   "prompt": "You are one node of a self-sustaining loop in cjsimms09/maga-league. The work below was generated from the repo's own state \u2014 nobody typed it. Do EXACTLY this node and stop; do not widen the scope.\n\nRE-CHECK WORK NODE P14. ANOTHER AGENT DID THIS WORK, REPORTED IT, AND CLOSED ITS OWN NODE. Nobody has verified it.\n\nWHAT IT CLAIMED: P317 graded TRUE and nothing shipped \u2014 build the change it names\nWHAT IT SAYS IT PRODUCED: draft/audit/promotion_paired_statistic_2026-08-21.py (recovered + corrected), draft/tests/test_promotion_paired_statistic.py (13/13), register 624, CORY-ASKS.md decision, PREDICTION-LEDGER.md P317 consequence cell\nITS OWN NOTE: P317 checked before building, per step 2: the code it cites was NEVER merged to main -- stranded on claude/data-stewardship-setup-bo5h9j for four months -- and when recovered it did not reproduce its own graded numbers because K_ARMS was a dead constant and the --alpha CLI default was uncorrected. Row right, code wrong. Corrected to alpha=0.05/4, reproduces 0.047/0.953 against the stated 0.045/0.9\n\n\u26a0\ufe0f YOU ARE NOT HERE TO AGREE. This repo has NINE confident wrong probes from a single evening on record \u2014 not one crashed, every one printed clean plausible output, and every one was headed for a register row. A missing `year` argument that exempted every row and printed OK. A name collision that reported a known defect absent. `ctx.starters` where the code reads `ctx.league.starters`. Three were caught only by running the probe against a case whose answer was already known, and ONE was caught by luck.\n\nDO THIS:\n1. Find the ONE number or claim the finding rests on. If you cannot name it in a sentence, that is the finding: a report with no central claim cannot be right or wrong.\n2. Re-derive it YOURSELF, by a different route if one exists. Do not re-run their script and report that it agrees with itself.\n3. Check the PREMISE, not just the arithmetic. Five of six premises handed to one lane were wrong and not one was a measurement error \u2014 they were sentences nobody had checked against the code or the filesystem.\n4. Look at the DISTRIBUTION behind any single value (Rule 3i). An extreme, a count or an absence quoted without its population is the most common wrong finding here.\n\nTHEN, ONE OF TWO THINGS:\n  \u00b7 CONFIRMED \u2014 say what you independently got, AND what would have changed your mind. 'I agree' without that is applause.\n  \u00b7 OVERTURNED \u2014 say what is wrong, then run:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();graph.correct(d,'P14','wasted','review','<why>',today='<YYYY-MM-DD>');graph.save(d)\"\n    and commit the graph. THAT is what penalises the generator that produced it; a review that cannot change the record changes nothing.\n\n\u26a0\ufe0f AND IF YOU FIND NOTHING, SAY WHAT YOU CHECKED. A review that reports 'looks fine' is indistinguishable from one that did not look, which is Rule 3e pointed at you.\n\nEITHER WAY, MARK THE ORIGINAL AS REVIEWED so the next turn moves down the queue instead of re-checking this one:\n      python3 -c \"import sys;sys.path.insert(0,'draft');from agents import graph;d=graph.load();[n.__setitem__('reviewed',True) for n in d['nodes'] if n['id']=='P14'];graph.save(d)\"",
+   "evidence": [
+    "PREDICTION-LEDGER.md",
+    "LEARNING-CONSTITUTION.md",
+    "GRADING-POLICY.md",
+    "WHAT-STUCK.md"
+   ],
+   "consequence": "Either P14's claim CONFIRMED with the independent number you got, or OVERTURNED \u2014 in which case run `graph.correct` to set its outcome to `wasted` with your reason, which is what penalises the generator that emitted it. A review that cannot change the record is commentary.",
+   "needs": [],
+   "writes": [
+    "DEFECT-REGISTER.md",
+    "draft/data/agent_graph.json"
+   ],
+   "created_by": "review_candidates",
+   "dedupe_key": "review:P14",
+   "status": "ready",
+   "model": "opus",
+   "effort": "xhigh",
+   "policy": {
+    "tier": 5,
+    "base_tier": 4,
+    "escalations_applied": [
+     "touches_a_number"
+    ],
     "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
    "history": []
