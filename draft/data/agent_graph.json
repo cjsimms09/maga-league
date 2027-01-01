@@ -1571,7 +1571,7 @@
    ],
    "created_by": "scout_candidates",
    "dedupe_key": "scout:jjti/ff",
-   "status": "running",
+   "status": "closed",
    "model": "opus",
    "effort": "high",
    "policy": {
@@ -1589,10 +1589,18 @@
      "attempt": 1,
      "model": "opus",
      "effort": "high"
+    },
+    {
+     "date": "2027-01-01",
+     "outcome": "found",
+     "produced": "DEFECT-REGISTER row 643: comparison of jjti/ff, arm gate_window preregistered (grade by 2027-02-15), third baseline named for register 104",
+     "note": "Premise partly wrong: PARKED.md and RESOURCES.md show this repo was read by hand on 2026-08-14 and 08-15, and scout.py ALWAYS_SKIP does not list it. Counted found because the aggregation code, pick rule and history had not been read, and three of our sentences about it were false. Arm not run."
     }
    ],
    "session_id": "session_0191xKdNKkEd797gjy6bhk2a",
-   "attempts": 1
+   "attempts": 1,
+   "outcome": "found",
+   "produced": "DEFECT-REGISTER row 643: comparison of jjti/ff, arm gate_window preregistered (grade by 2027-02-15), third baseline named for register 104"
   },
   {
    "id": "S44",
