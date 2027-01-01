@@ -58,6 +58,30 @@ def _latest_series_entry(list_field: str, date_field: str):
     return extract
 
 
+def _newest_in_mapping(map_field: str, date_field: str):
+    """Extractor factory for the grades_<season>.json shape (register 633).
+
+    ⛔ `_flat_field("graded_at")` WAS POINTED AT A FIELD THIS STORE HAS NEVER HAD,
+    so the health check reported `weekly_own_grades: extract_timestamp returned
+    None, unparseable` -- NO_TIMESTAMP, which is this tool's "I could not look",
+    and it failed the run. VERIFIED against the real committed file before writing
+    this (rule 3f): there is no top-level `graded_at`; freshness lives one level
+    down, in `weeks`, a DICT of 16 week entries each carrying its own `graded_at`.
+
+    ⚠️ The MAX is taken over the values, never the newest KEY. The keys are
+    strings, so `sorted(weeks)[-1]` is "9" rather than "16" -- which would have
+    reported a mid-season grade as the newest one and read perfectly plausibly.
+    """
+    def extract(doc):
+        m = (doc or {}).get(map_field)
+        if not isinstance(m, dict):
+            return None
+        stamps = [v.get(date_field) for v in m.values()
+                  if isinstance(v, dict) and v.get(date_field)]
+        return max(stamps) if stamps else None
+    return extract
+
+
 def _no_timestamp_control_only(doc):
     """For a store with no timestamp field at all -- freshness is
     approximated by whether its own Rule 3e control is present and
@@ -118,7 +142,7 @@ MANIFEST = {
     "weekly_own_grades": {
         "workflow": "own-weekly-grade.yml",
         "glob": "draft/data/weekly_own/grades_*.json",
-        "extract_timestamp": _flat_field("graded_at"),
+        "extract_timestamp": _newest_in_mapping("weeks", "graded_at"),
         "cadence_days": 7,
         # Correctly absent until week 1 is played and graded (first grade
         # ~09-15). Same reasoning as fp_expert_ranks_weekly: MISSING must not

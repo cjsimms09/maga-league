@@ -123,3 +123,51 @@ def test_run_against_the_real_committed_stores_does_not_crash():
     names = {r["name"] for r in doc["results"]}
     assert names == set(CCH.MANIFEST)
     assert "checked_at" in doc
+
+
+# ── weekly_own_grades' TIMESTAMP IS ONE LEVEL DOWN (register 633) ───────────
+#
+# `_flat_field("graded_at")` was pointed at a field grades_<season>.json has
+# never carried, so the check reported NO_TIMESTAMP -- its own "I could not
+# look" -- and failed the run. Freshness lives in `weeks`, a dict of week
+# entries each carrying its own `graded_at`.
+
+def test_the_newest_grade_is_read_from_the_week_entries():
+    from capture_cron_health import _newest_in_mapping
+    doc = {"weeks": {"1": {"graded_at": "2026-09-15T00:00:00Z"},
+                     "16": {"graded_at": "2026-12-29T00:00:00Z"}}}
+    assert _newest_in_mapping("weeks", "graded_at")(doc) == "2026-12-29T00:00:00Z"
+
+
+def test_the_MAX_is_over_values_not_the_newest_STRING_KEY():
+    """The trap: sorted(weeks)[-1] is "9", not "16".
+
+    Taking the newest KEY would report a mid-season grade as the freshest and
+    read perfectly plausibly -- the shape rule 3i is about.
+    """
+    from capture_cron_health import _newest_in_mapping
+    doc = {"weeks": {"9":  {"graded_at": "2026-11-03T00:00:00Z"},
+                     "16": {"graded_at": "2026-12-29T00:00:00Z"}}}
+    got = _newest_in_mapping("weeks", "graded_at")(doc)
+    assert got == "2026-12-29T00:00:00Z", \
+        f"read {got} — that is week 9, which sorts last as a STRING"
+
+
+def test_a_missing_or_wrong_shaped_mapping_returns_None_not_a_crash():
+    from capture_cron_health import _newest_in_mapping
+    ex = _newest_in_mapping("weeks", "graded_at")
+    assert ex({}) is None
+    assert ex({"weeks": []}) is None
+    assert ex({"weeks": {"1": {}}}) is None
+    assert ex(None) is None
+
+
+def test_the_LIVE_store_now_yields_a_timestamp():
+    """Rule 3e: the unit controls above pass on a fixture either way."""
+    import json, pathlib
+    from capture_cron_health import _newest_in_mapping
+    f = pathlib.Path(__file__).resolve().parents[1] / "data" / "weekly_own" / "grades_2026.json"
+    if not f.exists():
+        return
+    got = _newest_in_mapping("weeks", "graded_at")(json.loads(f.read_text()))
+    assert got, "the committed grades store still yields no timestamp"
