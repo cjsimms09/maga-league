@@ -28,6 +28,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        # ⚠️ fetch-depth: 0 BECAUSE THIS JOB RUNS THE WHOLE SUITE (register 637).
+        # ci.yml:88 already carries the full diagnosis, from 2026-08-17: at the
+        # default depth of 1 the runner has ONE commit and no parents, and
+        # test_core_needs_no_reviewer.py shells out to `--base HEAD~1`, which
+        # cannot resolve. That fix landed in ci.yml and was never applied here,
+        # so self-audit has been red on it ever since -- plus three
+        # test_agent_loop.py arms that read git history rather than mtimes.
+        # FIVE failures, none of which reproduce locally, because a developer's
+        # clone has every commit.
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
       - uses: actions/setup-python@v5

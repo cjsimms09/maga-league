@@ -94,6 +94,13 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        # ⚠️ fetch-depth: 0 — this job runs the suite as a DIRECTORY, and at the
+        # default depth of 1 several arms that read git history cannot resolve
+        # HEAD~1 (ci.yml:88 carries the diagnosis). Register 637. It is the last
+        # of the five such workflows to get this, and the one where a failure
+        # would land ON DRAFT NIGHT.
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
 

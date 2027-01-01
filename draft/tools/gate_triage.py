@@ -83,6 +83,10 @@ ADVISORY = {
         "The study writes covariance.json and COVARIANCE.md and touches no field\n"
         "on the player board. A red here means the correlation study would read a\n"
         "changed population, never that a player row is wrong. Register 632.",
+    "draft/tests/test_workflow_checkout_depth.py":
+        "CI checkout configuration, not artifact contents: it reads fetch-depth\n"
+        "out of .github/workflows and nothing else. A thin checkout makes the\n"
+        "SUITE unrunnable; it cannot make a player row wrong. Register 637.",
     "draft/tests/test_cron_catchup.py":
         "workflow scheduling, not artifact contents: it reads cron expressions and\n"
         "permissions out of .github/workflows and runs the catch-up watcher's own\n"
