@@ -1,0 +1,62 @@
+{
+  "measured_at_seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "scoring": {
+    "pass_td": 6.0,
+    "rec": 0.5,
+    "source": "draft/config/league_config.json (OUR scoring, not nflverse defaults)"
+  },
+  "min_shared_weeks": 6,
+  "results": [
+    {
+      "pair_type": "same_team_qb_to_catcher",
+      "n_pairs": 1851,
+      "mean_rho": 0.1761,
+      "median_rho": 0.2092,
+      "p10": -0.3452,
+      "p90": 0.6515,
+      "note": "the classic stack \u2014 exp 6's modelled rho becomes measured here"
+    },
+    {
+      "pair_type": "same_team_catcher_to_catcher",
+      "n_pairs": 6593,
+      "mean_rho": -0.0013,
+      "median_rho": -0.0294,
+      "p10": -0.4362,
+      "p90": 0.4832,
+      "note": "the cannibalisation question: do team-mates split one pie?"
+    },
+    {
+      "pair_type": "same_game_opposing",
+      "n_pairs": 0,
+      "note": "no qualifying pairs"
+    },
+    {
+      "pair_type": "unrelated_baseline",
+      "n_pairs": 278262,
+      "mean_rho": 0.0011,
+      "median_rho": -0.0168,
+      "p10": -0.4476,
+      "p90": 0.4837,
+      "note": "THE BASELINE. Without it a rho is a number, not a finding."
+    }
+  ],
+  "exp6_rho_check": {
+    "modelled_rho_exp6": 0.35,
+    "measured_mean_rho": 0.1761,
+    "baseline_mean_rho": 0.0011,
+    "excess_over_baseline": 0.175,
+    "reading": "MODEL OVERSTATED the stack"
+  },
+  "limitations": [
+    "A PLAYER-vs-OPPOSING-DST arm (spec \u00a71) is NOT measured: nflverse weekly data does not carry team-defence scoring in the same table, so it needs a separate DST source. Named rather than approximated.",
+    "SAME-BYE (spec \u00a71's degenerate perfect correlation to zero) is not measured because it is not an empirical question \u2014 a bye is a structural zero, already handled by the bye term.",
+    "Pair classification uses end-of-season team; the SAME-GAME arm uses per-week team so its join is correct for mid-season movers, but the same-team arms attribute a mover to his final club.",
+    "Correlation of weekly POINTS is not the same as correlation of the quantity a portfolio cares about (weekly-high capture). This measures the input; pricing it is step 2."
+  ]
+}

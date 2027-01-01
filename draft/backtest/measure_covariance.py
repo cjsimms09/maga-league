@@ -75,42 +75,116 @@ def fetch_schedules(seasons):
     explicitly (§1: "players in the same game (positive via game script/pace)"),
     so the join is done rather than the arm dropped.
     """
-    import nfl_data_py as nfl
+    #: ⛔ DERIVED FROM THE WEEKLY FRAMES, NOT FETCHED (register 632). This called
+    #: `nfl_data_py.import_schedules`, which downloads
+    #: `http://www.habitatring.com/games.csv` -- PLAIN HTTP, one third-party
+    #: domain, and a second network dependency for data the weekly asset already
+    #: carries. The live `stats_player_week` frame has `opponent_team` populated on
+    #: EVERY row (measured on 2024: 0 nulls in 5,579), so the same-game join comes
+    #: from the same rows being scored, which is both one fewer source and
+    #: self-consistent by construction -- a player's opponent can no longer
+    #: disagree with the row his points came from.
+    #:
+    #: `seasons` is now the frames from `fetch`. The REG filter stays, applied to
+    #: `season_type` rather than `game_type`, which is the same predicate on the
+    #: same games.
     opp = {}
-    for s in seasons:
-        try:
-            sched = nfl.import_schedules([s])
-        except Exception as e:                      # noqa: BLE001
+    for s, df in seasons:
+        if "opponent_team" not in df.columns:
             raise SystemExit(
-                f"could not fetch schedules for {s}: {type(e).__name__} {e}. "
-                "The same-game arm needs this join; refusing to silently drop it."
-            ) from e
-        for row in sched.to_dict("records"):
-            if row.get("game_type") not in (None, "REG"):
+                f"{s}: the weekly frame carries no `opponent_team`, so the "
+                "same-game arm has no join. Refusing to silently drop it.")
+        for row in df.to_dict("records"):
+            if row.get("season_type") not in (None, "REG"):
                 continue
-            wk, home, away = row.get("week"), row.get("home_team"), row.get("away_team")
-            if not (wk and home and away):
+            wk, team, against = (row.get("week"), row.get("recent_team"),
+                                 row.get("opponent_team"))
+            if not (wk and team and against):
                 continue
-            opp.setdefault((s, wk), {})[home] = away
-            opp[(s, wk)][away] = home
+            opp.setdefault((s, wk), {})[team] = against
+            opp[(s, wk)][against] = team
     return opp
+
+
+#: nflverse RENAMED THIS RELEASE ASSET AND `nfl_data_py` NEVER FOLLOWED
+#: (register 632). The package asks for
+#: `releases/download/player_stats/player_stats_{year}.parquet`, which serves 200
+#: through 2024 and **404 from 2025 onward** -- so this study has refused to run,
+#: loudly and correctly, since the 2025 season landed. MEASURED: 2024 OK with
+#: 5,597 rows, 2025 and 2026 both `HTTPError 404`. Upgrading does not help:
+#: 0.3.3, the newest published version, still carries the retired path (checked by
+#: downloading its sdist and grepping). The live asset is below and serves 200 for
+#: every season 2021-2026.
+NFLVERSE_WEEKLY = ("https://github.com/nflverse/nflverse-data/releases/download/"
+                   "stats_player/stats_player_week_{0}.parquet")
+
+#: ⚠️ THE NEW ASSET IS NOT A DROP-IN, and swapping the URL alone would have
+#: changed the study rather than repaired it. On 2024 it carries 18,961 rows and
+#: 150 columns against the old 5,597 and 53 -- it includes defensive players --
+#: and five columns are gone. Two of them are ones this study reads. The extra
+#: rows are harmless because `build_series` already keeps only `{QB} | CATCHERS`,
+#: but the renames are not, so the frame is normalised back to the schema every
+#: reader downstream already expects.
+_RENAMES = {"team": "recent_team", "passing_interceptions": "interceptions"}
 
 
 def fetch(seasons):
     try:
-        import nfl_data_py as nfl
+        import pandas as pd
     except ImportError as e:                        # pragma: no cover
-        raise SystemExit(f"nfl_data_py unavailable: {e}. This script runs in CI.") from e
+        raise SystemExit(f"pandas unavailable: {e}. This script runs in CI.") from e
     frames = []
     for s in seasons:
         try:
-            df = nfl.import_weekly_data([s])
+            df = pd.read_parquet(NFLVERSE_WEEKLY.format(s))
         except Exception as e:                      # noqa: BLE001
             # LOUD. A partial study reported as a full one is the failure mode.
             raise SystemExit(
                 f"could not fetch weekly data for {s}: {type(e).__name__} {e}. "
                 "Refusing to report a correlation study on a partial sample."
             ) from e
+        df = df.rename(columns={k: v for k, v in _RENAMES.items()
+                                if k in df.columns and v not in df.columns})
+
+        #: ⚠️ AND THE POPULATION HAD TO BE MATCHED TOO, OR THIS WOULD HAVE BEEN A
+        #: SILENT METHODOLOGY CHANGE DRESSED AS A REPAIR (register 632). The new
+        #: asset carries a row for every ROSTERED player-week; the old one carried
+        #: only weeks with play-by-play involvement. MEASURED on 2024 before this
+        #: filter: 181 of 525 shared players had a DIFFERENT weekly series, every
+        #: difference an added 0.0 for a week the player did not feature in --
+        #: Trey Palmer gained weeks 2, 14, 15, 17 and 18 at zero. For a CORRELATION
+        #: study a did-not-play recorded as 0.0 is a different statistical object
+        #: from an absent week, so those zeros would have moved every number this
+        #: file publishes while the diff looked like a URL change.
+        #:
+        #: Involvement is the discriminator the old asset effectively used: a row
+        #: survives if the player threw, carried or was targeted. After it, 2024
+        #: reads 5,579 rows against the old 5,597 and 560 players against 559.
+        inv = [c for c in ("attempts", "carries", "targets") if c in df.columns]
+        if len(inv) < 3:
+            raise SystemExit(
+                f"{s}: cannot identify involvement columns (found {inv}) — "
+                "refusing rather than scoring every rostered player-week as a "
+                "real zero, which would change the study without changing a "
+                "number anyone is looking at.")
+        df = df[df[inv].fillna(0).abs().sum(axis=1) > 0]
+
+        #: ⚠️ A RESIDUAL 14 OF 522 SHARED SERIES STILL DISAGREE, AND THE NEW ASSET
+        #: IS THE ONE TO BELIEVE. No duplicate (player, week) rows exist, so these
+        #: are UPSTREAM REVISIONS: the retired asset is frozen at whatever nflverse
+        #: last computed before the rename, the live one is maintained. Recorded
+        #: rather than reconciled -- e.g. Zach Charbonnet 2024 week 18, 5.9 then,
+        #: 9.1 now.
+        missing = [c for c in ("recent_team", "position", "week", "season_type",
+                               "player_display_name") if c not in df.columns]
+        if missing:
+            #: Rule 3e: a frame that is merely SHORT of a column reads downstream
+            #: as a population of None, which is a clean, plausible, wrong study.
+            raise SystemExit(
+                f"{s}: the weekly frame is missing {missing} after normalisation "
+                "— the upstream schema moved again. Refusing to report a "
+                "correlation study on columns this script cannot see."
+            )
         frames.append((s, df))
     return frames
 
@@ -185,7 +259,7 @@ def main() -> int:
 
     frames = fetch(SEASONS)
     series, teams, team_week = build_series(frames, sc)
-    opp = fetch_schedules(SEASONS)
+    opp = fetch_schedules(frames)
     if not series:
         raise SystemExit("no player-weeks built — refusing to report an empty study")
 
@@ -299,6 +373,19 @@ def main() -> int:
     print(f"wrote {OUT.name} + {REPORT.name}")
     for r in results:
         print(f"  {r['pair_type']:32s} n={r.get('n_pairs')} mean_rho={r.get('mean_rho')}")
+    #: Rule 3e, applied to our own output: an arm the spec REQUIRES, reporting
+    #: zero pairs, is a bug report until it has been shown it can return a
+    #: positive. A WARNING rather than a non-zero exit -- the other three arms are
+    #: sound and measured, and a red run is exactly how this study stayed
+    #: invisible for months (register 631).
+    dead = [r for r in results if not r.get("n_pairs")]
+    if dead:
+        print("::warning::ARM(S) REPORTING ZERO PAIRS: "
+              + ", ".join(r["pair_type"] for r in dead)
+              + f". `same_game_opposing` is UNSATISFIABLE BY CONSTRUCTION — it "
+                f"requires two OPPOSING players to have met in >= {MIN_WEEKS} "
+                "weeks and opponents meet at most twice a season. It needs a "
+                "design ruling, not a threshold nudge (register 632).")
     return 0
 
 
