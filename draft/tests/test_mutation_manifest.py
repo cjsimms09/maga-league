@@ -306,3 +306,46 @@ def test_EVERY_RECORDED_must_fail_STILL_COLLECTS():
         "these recorded must_fail names are not collected by their own test paths, "
         "so the kills filed against them cannot be re-verified and would report "
         "SURVIVED if re-run: %s" % stale)
+
+
+# ── THE GATE NEEDS THE DEPENDENCIES ITS TESTS NEED (register 638) ───────────
+#
+# mutation-manifest.yml installed `pytest pyyaml` only. Both projection_error
+# mutations run draft/tests/test_projection_error.py, which imports pandas
+# inside a test, so that file was red BEFORE any mutation and the gate correctly
+# refused both with INVALID_BASELINE -- 275 killed of 277, all_killed false,
+# every day, while a local run said 277 of 277.
+
+def test_the_workflow_installs_the_requirements_its_own_targets_need():
+    """The test paths live in the MANIFEST, not in the workflow, so no sweep over
+    the YAML could ever have found this. Asserted here, where the manifest is."""
+    import pathlib
+    wf = (pathlib.Path(__file__).resolve().parents[2]
+          / ".github" / "workflows" / "mutation-manifest.yml").read_text()
+    assert "draft/requirements.txt" in wf, (
+        "mutation-manifest.yml does not install draft/requirements.txt. Its "
+        "targets come from mutation_manifest.json and some of them import pandas, "
+        "so a thin install makes the gate report INVALID_BASELINE rather than a "
+        "real verdict — which reads as a coverage hole that does not exist."
+    )
+
+
+def test_EVERY_manifest_test_file_exists_and_names_what_it_imports():
+    """Known positive for the check above: the manifest really does point at a
+    file that needs a heavy dependency, so the requirement is not hypothetical."""
+    import json, pathlib, re
+    root = pathlib.Path(__file__).resolve().parents[2]
+    man = json.loads((root / "draft" / "backtest" / "mutation_manifest.json").read_text())
+    heavy_users, missing = [], []
+    for mod in (man.get("modules") or {}).values():
+        for rel in (mod or {}).get("tests") or []:
+            p = root / rel
+            if not p.exists():
+                missing.append(rel); continue
+            if re.search(r"\bimport (pandas|numpy|scipy)\b", p.read_text()):
+                heavy_users.append(rel)
+    assert not missing, f"manifest points at test files that do not exist: {missing}"
+    assert heavy_users, (
+        "no manifest test file imports pandas/numpy any more — the requirement "
+        "above may be obsolete; re-read register 638 before relaxing it"
+    )

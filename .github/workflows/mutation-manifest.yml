@@ -38,7 +38,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install --quiet pytest pyyaml
+      # ⛔ THIS READ `pip install --quiet pytest pyyaml` AND IT MADE THE GATE
+      # UNABLE TO MEASURE TWO OF ITS OWN MUTATIONS (register 638). Both
+      # projection_error mutations run draft/tests/test_projection_error.py,
+      # which imports pandas inside a test at line 727. Without pandas that file
+      # is red BEFORE any mutation is applied, so the gate correctly refused both
+      # with INVALID_BASELINE -- "the suite was already red; its own failure is
+      # credited to the mutation" -- and reported 275 killed of 277 with
+      # all_killed false, every day, while a local run reported 277 of 277.
+      #
+      # self-audit.yml:55 carries this exact lesson already ("THIS LINE READ
+      # `pip install pytest -q` AND THE AUDIT HAD NEVER..."), and ci.yml:162
+      # installs the requirements file. Third workflow, same defect.
+      - run: pip install -r draft/requirements.txt pytest pyyaml --quiet
 
       # THE LOGIC IS IN THE MODULE, NOT HERE. external-adp-capture.yml carries
       # that lesson in capitals: a condition written inline in YAML shipped two
