@@ -1457,12 +1457,30 @@ def promote_candidates() -> list[dict]:
         if len(cells) < 2:
             continue
         pid = cells[0]
-        #: the row must NAME a change, or there is nothing to promote. A TRUE
-        #: finding whose route is "record it and move on" is already finished.
-        if not re.search(r"→\s*(ship|file|enter|the arm|promote|re-?base|becomes)",
-                         cells[1], re.I):
-            continue
+        #: ⛔ THE ROUTE VERB WAS A HARD FILTER AND IT DROPPED THE ENTIRE BACKLOG
+        #: (register 627). It required `TRUE → (ship|file|enter|the arm|promote|
+        #: re-base|becomes)` in the BODY cell, and measured against the real
+        #: ledger that matched **0 of 65** rows graded TRUE with no consequence
+        #: recorded. P317 -- the only promote node this stream has ever produced
+        #: -- matched because its row happens to read "TRUE → ship call to A",
+        #: and once it was executed the stream went silent with 65 rows waiting.
+        #:
+        #: ⚠️ AND WIDENING THE VERB LIST WOULD NOT HAVE FIXED IT. Of those 65,
+        #: **55 carry no `TRUE →` arrow in the body cell at all** and the other 10
+        #: use ten different words (register, this, ADP, proposed, confirm, ...).
+        #: The premise -- that a promotable row announces itself in one phrase --
+        #: is false for 85% of the population, so no pattern recovers them.
+        #:
+        #: A TRUE row with nothing recorded as executed IS the signal. Whether its
+        #: route is still worth running is a judgement the NODE makes: step 5 of
+        #: the prompt already says to write "no longer worth executing" into the
+        #: row, with the measurement, and calls that a real answer. Deciding it
+        #: here, with a regex, is how 65 findings became invisible.
+        named_route = bool(re.search(
+            r"(→|->|=>)\s*(ship|file|enter|the arm|promote|re-?base|becomes)",
+            cells[1], re.I))
         out.append({
+            "_named_route": named_route,
             "stream": "promote", "task_class": "fix",
             "escalations": ["touches_a_number"],
             "title": f"{pid} graded TRUE and nothing shipped — build the change it names",
@@ -1512,9 +1530,21 @@ def promote_candidates() -> list[dict]:
                 "If this route points at one of those, the answer is already "
                 "measured and you are about to re-buy it."),
         })
-    #: HARD CAP AT ONE. These are opus/xhigh and they ship code Cory drafts on;
-    #: a backlog of 34 must drain one a day with a human reading each, not four
-    #: in a morning.
+    #: RANKED, THEN HARD-CAPPED AT ONE (register 627). These are opus/xhigh and
+    #: they ship code Cory drafts on, so the backlog drains one a day with a human
+    #: reading each, not four in a morning. The cap is unchanged; what changed is
+    #: that there is now a queue BEHIND it instead of a regex that emptied it.
+    #:
+    #: Rows that NAME their route go first -- they are the cheapest to act on,
+    #: because the row already says what was promised -- and within each group the
+    #: OLDEST debt goes first, since a finding that has sat longest is the one the
+    #: loop has most clearly failed to close.
+    def _pnum(c):
+        m = re.search(r"\d+", c.get("title", "") or "")
+        return int(m.group()) if m else 10 ** 9
+    out.sort(key=lambda c: (not c.get("_named_route"), _pnum(c)))
+    for c in out:
+        c.pop("_named_route", None)
     return out[:1]
 
 

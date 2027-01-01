@@ -6,7 +6,17 @@ broken in the way that matters. A test that only checks the script runs would
 have passed on the first version of A's sibling probe, which had its
 known-positive arm secretly WORSE than the champion.
 """
+
 from __future__ import annotations
+
+GATE_SCOPE = "advisory"
+GATE_SCOPE_REASON = (
+    "a simulation study of which STATISTIC separates a real challenger arm "
+    "from noise when promoting one. It is report-only: it promotes nothing, "
+    "changes no weight, and reads no board artifact. A red here means the "
+    "study no longer reproduces the numbers P317 was graded on, never that "
+    "a player row or a projection is wrong."
+)
 
 import importlib.util
 import random
