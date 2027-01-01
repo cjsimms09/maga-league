@@ -1430,7 +1430,7 @@ table.ledger tr.is-settled td:nth-child(2) { text-decoration: line-through; text
      action you have to scroll sideways to reach is an action you skip. */
   table.ledger .btn-label { display: none; }
   table.ledger .ldate { font-size: .7rem; }
-  table.ledger th, table.ledger td { padding-left: .5rem; padding-right: .5rem; }
+  table.ledger th, table.ledger td { padding-left: .4rem; padding-right: .4rem; }
   /* One field per line on a phone. !important because several fields carry an
      inline flex basis for desktop layout, and inline styles beat a stylesheet
      rule — without it two fields share a 340px row and their labels wrap into
@@ -1691,6 +1691,8 @@ table.ledger .btn.ghost:hover { color: var(--gold-bright); border-color: var(--g
    the full text lives on the bet card above (and in the title attribute). */
 .sb-ledger td.litem { min-width: 11rem; }
 .sb-ledger .num { white-space: nowrap; }
+/* 11rem for the bet's name pushed Running (the total) off a 390px screen. */
+@media (max-width: 560px) { .sb-ledger td.litem { min-width: 7.5rem; } }
 .clamp2 {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   overflow: hidden; font-size: .85rem; line-height: 1.35;
@@ -1821,7 +1823,7 @@ table .num.zero { color: var(--muted); font-weight: 400; }
 /* ---------- who owes who ---------- */
 .owe-row {
   display: flex; gap: .6rem; align-items: center; flex-wrap: wrap;
-  padding: .55rem .2rem; border-bottom: 1px solid var(--line);
+  padding: .55rem var(--gut); border-bottom: 1px solid var(--line);
 }
 .owe-row:last-child { border-bottom: none; }
 .owe-main { flex: 1 1 200px; min-width: 0; }
@@ -1830,6 +1832,8 @@ table .num.zero { color: var(--muted); font-weight: 400; }
 .owe-row.in .owe-amt { color: var(--green); }
 .owe-row.out .owe-amt { color: var(--red-bright, #ff6b7a); }
 .owe-actions { display: flex; gap: .3rem; flex-wrap: wrap; }
+/* The card body is `tight`; the footnote under the rows needs the gutter too. */
+#unpaid .body.tight > p { padding-left: var(--gut) !important; padding-right: var(--gut) !important; }
 
 /* Side bets inside the league-money ledger card. Under a hard rule, with their
    own total, so nobody reads them as part of the league balance above. */
@@ -1848,17 +1852,29 @@ table .num.zero { color: var(--muted); font-weight: 400; }
 /* ---------- pay directory ---------- */
 .pay-row {
   display: flex; gap: .6rem; align-items: center; flex-wrap: wrap;
-  padding: .45rem .2rem; border-bottom: 1px solid var(--line);
+  padding: .45rem var(--gut); border-bottom: 1px solid var(--line);
 }
+/* The card body is `tight`, so anything in it that is not a row needs the
+   gutter itself, or it sits on the card edge. */
+#pay-directory .body.tight > p { padding: 0 var(--gut); }
 .pay-row:last-of-type { border-bottom: none; }
 .pay-row > b { flex: 0 0 5.5rem; color: var(--ink); font-size: .85rem; }
-.pay-handles { display: flex; gap: .3rem; flex-wrap: wrap; flex: 1 1 auto; }
+.pay-handles { display: flex; gap: .3rem; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
 .pay-chip {
   border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: var(--muted);
   border-radius: 999px; padding: .28rem .6rem; font-size: .74rem; cursor: pointer;
   min-height: 34px; font-family: inherit;
+  /* A long email is one unbreakable word. Without these two the chip grows
+     past the card and the end of the address is cut off on a phone. */
+  max-width: 100%; overflow-wrap: anywhere;
 }
 .pay-chip code { color: var(--ink); font-size: .76rem; }
+/* Email and phone were the two contact fields with no input styling. */
+.entry-form input[type=email], .entry-form input[type=tel] {
+  padding: .55rem .7rem; font: inherit; font-size: .92rem;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: rgba(255, 255, 255, .045); color: var(--ink);
+}
 .pay-chip:hover, .pay-chip:focus-visible { border-color: var(--gold); color: var(--navy); }
 .pay-chip.copied { border-color: #4ade80; color: var(--green); }
 
@@ -2305,6 +2321,13 @@ details.sa-preview[open] > summary { border-bottom: 1px solid var(--line); }
 }
 .rule-row select { flex: 1 1 auto; min-width: 0; font-size: .8rem; padding: .35rem .5rem; min-height: 38px; }
 .rule-row .rule-del { flex: 0 0 auto; }
+/* On a phone the rule IS the bet and has to be readable: the dropdown takes a
+   full line of its own, "then" and the remove button sit above it. */
+@media (max-width: 560px) {
+  .rule-row { flex-wrap: wrap; justify-content: space-between; margin-bottom: .6rem; }
+  .rule-then { text-align: left; }
+  .rule-row select { order: 3; flex-basis: 100%; padding-left: .35rem; padding-right: .2rem; }
+}
 .ok-count { color: var(--green); font-weight: 700; }
 
 /* ---------- people have money on you ---------- */

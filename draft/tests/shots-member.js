@@ -30,6 +30,7 @@ process.env.DRAFT_DATA_PATH = path.join(SCRATCH, 'draft_data.json');
 const store = require(path.join(ROOT, 'src', 'store')); store.initFiles();
 const data = require(path.join(ROOT, 'src', 'data'));
 const SB = require(path.join(ROOT, 'src', 'sidebets'));
+const L = require(path.join(ROOT, 'src', 'ledger'));
 const PE = require(path.join(ROOT, 'src', 'routes', 'pickem'));
 const { hashPassword } = require(path.join(ROOT, 'src', 'auth'));
 const { createApp } = require(path.join(ROOT, 'server-app'));
@@ -180,6 +181,50 @@ const SEASON_START = '2026-09-10';
     await SB.accept(b.id, opp.id, opp.name);
   }
 
+  // ── the books `/bank` reads (S24) ─────────────────────────────────────────
+  // On top of the seeded season ledger: payouts already made (The Receipts),
+  // prizes still owed both ways, one owner's "I paid this" claim, the
+  // commissioner's own unpaid share, a carried balance, long descriptions and
+  // long contact strings — the widest things a real row can hold.
+  {
+    const year = Number(SEASON);
+    for (const e of await L.allEntries()) {
+      if ([david.id, rich.id].includes(e.owner_id) && e.type === 'buy_in') {
+        await L.setSettled(e.id, true, 'Venmo', cory.name);
+      }
+    }
+    for (const [o, w] of [[michael, 1], [sam, 2], [dylan, 3], [marian, 4]]) {
+      const e = await L.addEntry({ owner_id: o.id, year, type: 'weekly', week: w, amount: 100,
+        desc: `Week ${w} High Point — ${o.name}'s Team (171.90 pts)` });
+      if (w < 3) await L.setSettled(e.id, true, '', cory.name);
+    }
+    await L.addEntry({ owner_id: cory.id, year, type: 'weekly', week: 5, amount: 100,
+      desc: 'Week 5 High Point' });
+    await L.addEntry({ owner_id: david.id, year, type: 'carryover', amount: 1375,
+      desc: 'Carried over from 2025 — championship and weekly highs not yet collected' });
+    await store.set(`settlement-claims:${year}`, {
+      [String(michael.id)]: { direction: 'owes_hub', amount: 300, claimed_at: new Date().toISOString() },
+    });
+    const all = await store.get('owners');
+    for (const o of all) {
+      if ([cory.id, david.id, michael.id].includes(o.id)) {
+        o.venmo = `${o.name}-Fantasy-Football-2026`;
+        o.email = `${o.name.toLowerCase()}.fantasyfootball.league@longmailprovider.example`;
+        o.phone = '(555) 123-4567';
+        o.paypal = `paypal.me/${o.name.toLowerCase()}fantasyfootball`;
+      }
+    }
+    await store.set('owners', all);
+  }
+
+  // A settled bet too, so the side-bet ledger's money columns hold figures.
+  {
+    const b = await SB.propose({ proposer_id: david.id, party_ids: [michael.id], stake: 1250,
+      terms: 'Whoever finishes higher in the 2026 regular season standings', kind: 'custom' });
+    await SB.accept(b.id, michael.id, michael.name);
+    await SB.settle(b.id, [david.id], cory.id, cory.name);
+  }
+
   // ── boot the real app, drive the real browser ─────────────────────────────
   const server = createApp().listen(0);
   await new Promise(r => server.once('listening', r));
@@ -228,6 +273,82 @@ const SEASON_START = '2026-09-10';
     await page.keyboard.press('Escape');
   }
 
+  // LEAGUE FINANCES (S24). Most of this page is folded shut and its tables sit
+  // in scroll boxes, so a document-width check alone sees neither. Open every
+  // fold, then look for content that is cut, hidden off a box, or on its edge.
+  async function bankChecks(page, label) {
+    const m = await page.evaluate(() => {
+      document.querySelectorAll('details.card, .card details').forEach(d => { d.open = true; });
+      const de = document.documentElement;
+      const name = e => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className
+        ? '.' + e.className.trim().split(/\s+/).join('.') : '');
+      const cut = [], boxes = [], edge = [];
+      for (const e of document.querySelectorAll('main *, .wrap *, .card *')) {
+        const cs = getComputedStyle(e), r = e.getBoundingClientRect();
+        if (!r.width || !r.height || cs.visibility === 'hidden') continue;
+        if (/auto|scroll/.test(cs.overflowX) && e.scrollWidth - e.clientWidth > 1
+            && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) {
+          boxes.push(`${name(e)} > ${e.firstElementChild ? name(e.firstElementChild) : '?'} ${e.scrollWidth}/${e.clientWidth}`);
+        }
+        // A <select> clips its chosen option silently — no box ever scrolls.
+        if (e.tagName === 'SELECT' && e.selectedOptions[0]) {
+          const g = document.createElement('canvas').getContext('2d');
+          g.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+          // What is showing now. The two longest pool rules cannot fit a phone
+          // line; the slip under the form reads them back, asserted below.
+          const need = g.measureText(e.selectedOptions[0].textContent.trim()).width;
+          // ~20px of the control belongs to the drop-down arrow.
+          const have = e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 20;
+          if (need > have + 1) cut.push(`${name(e)} "${e.selectedOptions[0].textContent.trim()}" by ${Math.round(need - have)}px`);
+          continue;
+        }
+        const text = [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
+        if (!text.length) continue;
+        const range = document.createRange(); range.selectNodeContents(text[0]);
+        const t = [...text].reduce((acc, n) => {
+          range.selectNodeContents(n);
+          const b = range.getBoundingClientRect();
+          return { left: Math.min(acc.left, b.left), right: Math.max(acc.right, b.right) };
+        }, { left: Infinity, right: -Infinity });
+        const what = `${name(e)} "${e.textContent.trim().slice(0, 40)}"`;
+        let lo = 0, hi = de.clientWidth;
+        for (let p = e; p && p !== document.body; p = p.parentElement) {
+          if (getComputedStyle(p).overflowX !== 'visible') {
+            const b = p.getBoundingClientRect(); lo = Math.max(lo, b.left); hi = Math.min(hi, b.right);
+          }
+        }
+        if (t.left < lo - 1 || t.right > hi + 1) cut.push(`${what} by ${Math.round(Math.max(lo - t.left, t.right - hi))}px`);
+        const card = e.closest('.card');
+        if (card) {
+          const c = card.getBoundingClientRect();
+          const gap = Math.min(t.left - c.left, c.right - t.right);
+          if (gap < 6) edge.push(`${what} ${Math.round(gap)}px`);
+        }
+      }
+      return { doc: [de.scrollWidth, de.clientWidth], cut, boxes, edge,
+               cards: document.querySelectorAll('.card').length };
+    });
+    console.log(`${label}: document ${m.doc.join('/')} (scrollWidth/clientWidth) · ${m.cards} cards`
+      + ` · ${m.cut.length} cut · ${m.boxes.length} sideways boxes · ${m.edge.length} on a card edge`);
+    const slip = await page.evaluate(() => {
+      const s = document.querySelector('#rule-rows select');
+      if (!s) return null;
+      const before = s.value;
+      const longest = [...s.options].sort((a, b) => b.text.length - a.text.length)[0];
+      s.value = longest.value;
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+      const ok = document.getElementById('slip').textContent.includes(longest.text);
+      s.value = before;
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+      return ok;
+    });
+    if (label.includes('sidebets') && slip !== true) errs.push(`${label}: the slip does not read back the longest pool rule (${slip})`);
+    for (const k of ['cut', 'boxes', 'edge']) {
+      for (const x of m[k]) errs.push(`${label}: ${k}: ${x}`);
+    }
+    if (!m.cards) errs.push(`${label}: no cards on the page (selector is stale or the page did not render)`);
+  }
+
   async function shoot(viewport, label, paths, user) {
     const ctx = await b.newContext({ viewport });
     const page = await ctx.newPage();
@@ -249,6 +370,7 @@ const SEASON_START = '2026-09-10';
         document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (over > 1) errs.push(`${slug}-${label}: horizontal overflow ${over}px`);
       if (slug === 'history-money') await moneyChecks(page, label);
+      if (slug.startsWith('bank')) await bankChecks(page, `${slug}-${label}`);
       const file = path.join(OUT, `${TAG}-${slug}-${label}.png`);
       await page.screenshot({ path: file, fullPage: true });
       console.log('saved', file);
@@ -276,6 +398,16 @@ const SEASON_START = '2026-09-10';
   // member's; the passes above only ever saw David's.
   await shoot({ width: 390, height: 844 }, 'phone', [['home-commish', '/']], 'cory');
   await shoot({ width: 1440, height: 950 }, 'desktop', [['home-commish', '/']], 'cory');
+
+  // League Finances, as a member and as the commissioner (who gets the extra
+  // buttons and the record-a-payment form).
+  const BANK = [['bank', '/bank'], ['bank-sidebets', '/bank?section=sidebets']];
+  const BANK_C = [['bank-commish', '/bank'], ['bank-commish-owner', `/bank?owner=${david.id}`],
+    ['bank-commish-sidebets', '/bank?section=sidebets']];
+  for (const [vp, label] of [[{ width: 390, height: 844 }, 'phone'], [{ width: 1440, height: 950 }, 'desktop']]) {
+    await shoot(vp, label, BANK);
+    await shoot(vp, label, BANK_C, 'cory');
+  }
 
   // The pre-kick world: same week, no scores yet — the odds line + preview
   // strips live here. Only the two surfaces that change are captured.
