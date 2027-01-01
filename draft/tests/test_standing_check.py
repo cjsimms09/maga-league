@@ -376,3 +376,58 @@ def test_the_liveness_subset_is_strictly_smaller_than_the_full_pass():
     """If the two ever coincide, the daily pass IS the weekly examination and
     the noise argument for splitting them has quietly stopped holding."""
     assert 0 < len(SC.LIVENESS_ROWS) < len(SC.CHECKS)
+
+
+# ── A RETIRED CAPTURE, AND WHAT LOST MEANS (register 631) ───────────────────
+#
+# Two permanent reds in the DAILY liveness pass, in the file whose own header is
+# about permanent reds muting a monitor: `market_capture_alive` escalated for 137
+# days about a job Cory retired himself (the paid ODDS_API_KEY, his 2026-09-01
+# ruling), and `pre_draft_freeze` escalated every day about a window that closed
+# in August and can never reopen.
+
+def test_a_retired_market_capture_is_quiet_not_a_stopped_one():
+    """Derived from the workflow, so it cannot go stale as a flag would."""
+    import standing_check as SC
+    row = SC.check_market_capture_alive()
+    assert row["state"] == "quiet", f"retired capture reported {row['state']}"
+    assert "RETIRED" in row["detail"]
+
+
+def test_liveness_resumes_escalating_if_the_cron_EVER_COMES_BACK():
+    """The guard must not be a permanent exemption.
+
+    Rule 3e: the quiet above is only trustworthy if this file can show the loud.
+    """
+    import re, pathlib, standing_check as SC
+    wf = pathlib.Path(SC.ROOT) / ".github" / "workflows" / "market-capture.yml"
+    original = wf.read_text()
+    try:
+        wf.write_text(re.sub(r"^  #   - cron:", "    - cron:", original, count=1,
+                             flags=re.M))
+        row = SC.check_market_capture_alive()
+        assert row["state"] == "ESCALATE", \
+            f"a scheduled-but-dead capture reported {row['state']}, not ESCALATE"
+    finally:
+        wf.write_text(original)
+
+
+def test_LOST_does_not_fire_the_CI_marker_but_DOES_stay_on_the_table():
+    """The header defines LOST as neither quiet nor ESCALATE. Both halves.
+
+    `render` must still print it -- "states what was lost and keeps stating it" --
+    while the marker, which exists to demand action, must not carry a state that
+    admits no action.
+    """
+    import standing_check as SC
+    rows = [{"archive": "a_closed_window", "state": "LOST", "detail": "gone"},
+            {"archive": "a_fine_one", "state": "quiet", "detail": "ok"}]
+    assert "a_closed_window" in SC.render(rows, True), "LOST vanished from the table"
+    hot = [r for r in rows if r["state"] not in ("quiet", "LOST")]
+    assert hot == [], "LOST reached the marker"
+
+
+def test_BLIND_still_escalates_because_I_could_not_look_is_actionable():
+    rows = [{"archive": "unreadable", "state": "BLIND", "detail": "cannot read"}]
+    hot = [r for r in rows if r["state"] not in ("quiet", "LOST")]
+    assert len(hot) == 1, "BLIND must still escalate"

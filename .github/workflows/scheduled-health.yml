@@ -130,21 +130,90 @@ jobs:
             echo 'ENDOFBODY'
           } >> "$GITHUB_OUTPUT"
 
-      - name: Tell someone (one open issue at a time)
+      - name: Tell someone (one open issue at a time, kept CURRENT)
         if: steps.scan.outputs.failing != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          #: ⛔ THE BODY COMES THROUGH THE ENVIRONMENT, NEVER `${{ }}` IN THE SCRIPT
+          #: (register 631). It used to be interpolated straight into
+          #: `--body "${{ steps.scan.outputs.body }}"`, and Actions substitutes
+          #: `${{ }}` TEXTUALLY into the shell, so the body's own backticks became
+          #: COMMAND SUBSTITUTION. Every `- `name` — failure` line executed the
+          #: workflow name as a command, which printed nothing, so issue #22 read
+          #: `-  — failure` twelve times and named not one workflow. The same
+          #: stripping hit the prose: "workflows that carry a ." and "exactly how
+          #: stayed broken for five days". It is also the shape of a shell
+          #: injection -- content decides what runs -- which is why the fix is the
+          #: environment plus `--body-file`, not escaping.
+          BODY: ${{ steps.scan.outputs.body }}
+        run: |
+          set -euo pipefail
+          TITLE="Scheduled workflows are failing"
+          printf '%s' "$BODY" > /tmp/sh-body.md
+          EXISTING="$(gh issue list --state open --search "$TITLE in:title" \
+                        --json number --jq '.[0].number' 2>/dev/null || echo '')"
+          if [ -z "$EXISTING" ]; then
+            gh issue create --title "$TITLE" --body-file /tmp/sh-body.md \
+              --repo "$GITHUB_REPOSITORY"
+            exit 0
+          fi
+
+          #: ⛔ ONE OPEN ISSUE AT A TIME IS RIGHT; LEAVING IT FROZEN IS NOT
+          #: (register 631). This branch used to `exit 0` on an already-open issue,
+          #: so the anti-spam rule became an anti-information rule: #22 was opened
+          #: 2026-08-25 and still showed THAT MORNING'S list four months later,
+          #: while the real set had changed from 12 workflows to 8. A monitor that
+          #: runs daily, finds the reds, and then says nothing is register 319's
+          #: own failure -- a notice indistinguishable from no notice.
+          #:
+          #: So: the BODY is refreshed every run (silent, no email), and a COMMENT
+          #: is posted ONLY when the SET of failing workflows changes, because that
+          #: is the part that is news and the part worth an inbox.
+          gh issue view "$EXISTING" --json body --jq .body > /tmp/sh-old.md 2>/dev/null \
+            || : > /tmp/sh-old.md
+          grep -oE '^- `[^`]+`' /tmp/sh-old.md  | sort -u > /tmp/sh-old.list || : > /tmp/sh-old.list
+          grep -oE '^- `[^`]+`' /tmp/sh-body.md | sort -u > /tmp/sh-new.list || : > /tmp/sh-new.list
+          gh issue edit "$EXISTING" --body-file /tmp/sh-body.md --repo "$GITHUB_REPOSITORY"
+          echo "issue #$EXISTING refreshed with today's list."
+          if cmp -s /tmp/sh-old.list /tmp/sh-new.list; then
+            echo "the failing set is unchanged — body updated, no comment (that is"
+            echo "the anti-spam rule doing its job, on a body that is now current)."
+          else
+            {
+              echo "**The set of failing scheduled workflows changed.**"
+              echo
+              echo "Now failing:"
+              cat /tmp/sh-new.list
+              echo
+              echo "Previously listed:"
+              if [ -s /tmp/sh-old.list ]; then cat /tmp/sh-old.list; else echo "_(none recorded)_"; fi
+              echo
+              echo "The issue body above has been refreshed; it is the current list."
+            } > /tmp/sh-comment.md
+            gh issue comment "$EXISTING" --body-file /tmp/sh-comment.md \
+              --repo "$GITHUB_REPOSITORY"
+            echo "the failing set CHANGED — comment posted."
+          fi
+
+      - name: Close the issue when nothing is red any more
+        if: steps.scan.outputs.failing == '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          #: ⛔ NOTHING EVER CLOSED THIS ISSUE (register 631). The body said "close
+          #: this issue when the list is dealt with", which is a human step in a
+          #: loop that is meant to need none -- and the step above is guarded on
+          #: `failing != '0'`, so on the day everything goes green NOTHING RUNS and
+          #: the issue stays open with a list of workflows that are all fine.
           TITLE="Scheduled workflows are failing"
           EXISTING="$(gh issue list --state open --search "$TITLE in:title" \
                         --json number --jq '.[0].number' 2>/dev/null || echo '')"
-          if [ -n "$EXISTING" ]; then
-            echo "issue #$EXISTING is already open — not opening a second one."
-            echo "A daily job that files a fresh issue every morning teaches its"
-            echo "reader to filter it, which is the failure this workflow exists to fix."
+          if [ -z "$EXISTING" ]; then
+            echo "nothing red, no open issue — nothing to do."
             exit 0
           fi
-          gh issue create --title "$TITLE" \
-            --body "${{ steps.scan.outputs.body }}" \
-            --repo "$GITHUB_REPOSITORY"
+          gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body \
+            "Every scheduled workflow passed its most recent **scheduled** run, so this closes automatically. It reopens as a new issue the next time one is red."
+          gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY"
+          echo "issue #$EXISTING closed — nothing is red."

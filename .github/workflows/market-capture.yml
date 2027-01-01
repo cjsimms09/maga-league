@@ -28,19 +28,31 @@ on:
         description: 'only capture odds for games within N days'
         required: false
         default: '14'
-  schedule:
-    # DAILY. The argument is asymmetry, not need: a daily series resamples to
-    # weekly for any analysis, and a weekly series can never be refined to daily
-    # afterwards. Signal C's resolution is bounded by sampling frequency, and the
-    # cost is ~10% of a day's allowance, so the finer default is the cheap side of
-    # an irreversible choice.
-    #
-    # FIXED TIME, not event-driven. A fixed clock gives clean, comparable
-    # timestamps for measuring movement; event-driven capture only ever sees the
-    # moves you went looking for, which is a sampling bias dressed as efficiency.
-    # 13:00 UTC is pre-US-morning, before most line moves and after overnight ones
-    # settle.
-    - cron: '0 13 * * *' 
+  # ⛔ SCHEDULE REMOVED 2027-01-01 — CORY'S STANDING RULING OF 2026-09-01, applied
+  # here 122 days late (register 631). Verbatim: "We don't need odds api
+  # remember!! ... We get free props from bovada, ball don't lie, etc!! Why can
+  # this never get fixed." This workflow reads `secrets.ODDS_API_KEY`. The key was
+  # never renewed, so every daily fire since has died on **HTTP 401** -- measured
+  # on run 53032789131: `CaptureFailure: HTTP 401 after 1 attempt(s)`, and
+  # `standing-check` has been escalating `market_capture_alive: last successful
+  # capture 137.2d ago (bar 3d) -- the daily job has stopped` every single day.
+  #
+  # SO THE REPO HAS BEEN ALARMING, DAILY, FOR FOUR AND A HALF MONTHS, ABOUT THE
+  # LOSS OF A CAPTURE CORY DELIBERATELY KILLED. `weekly-props-fetch.yml` was given
+  # exactly this treatment under exactly this ruling on 09-01 and this file was
+  # missed -- which is the banner's own complaint, that a ruling is written in
+  # CLAUDE.md, closed, or it is not a ruling.
+  #
+  # The key is never renewed and this must never spend on a timer again.
+  # Dispatch-only. The free-source path is the props arm (Underdog, Bovada).
+  #
+  # THE ORIGINAL ARGUMENT FOR THE DAILY CRON, KEPT AS HISTORY because it is sound
+  # and would apply again to a FREE source: a daily series resamples to weekly for
+  # any analysis, and a weekly series can never be refined to daily afterwards, so
+  # the finer default was the cheap side of an irreversible choice; and a fixed
+  # 13:00 UTC clock gives comparable timestamps, where event-driven capture only
+  # ever sees the moves you went looking for.
+  #   - cron: '0 13 * * *'
 
 permissions:
   contents: write

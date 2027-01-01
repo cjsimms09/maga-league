@@ -53,6 +53,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import pathlib
 import sys
 from datetime import datetime, timezone
@@ -331,6 +332,27 @@ def check_market_capture_alive():
     gone red every single day on a finding nobody needs to act on today, which
     is precisely how a monitor gets muted and then ignored.
     """
+    #: ⛔ A CAPTURE THAT WAS DELIBERATELY RETIRED HAS NOT "STOPPED" (register 631).
+    #: This escalated EVERY DAY FOR 137 DAYS -- "last successful capture 137.2d ago
+    #: (bar 3d) -- the daily job has stopped and the window is unrecoverable" --
+    #: about a job Cory killed himself. `market-capture.yml` reads the paid
+    #: `ODDS_API_KEY` and his standing ruling of 2026-09-01 is "We don't need odds
+    #: api remember!!"; the key was never renewed, so every fire died on HTTP 401.
+    #: A permanent red is a muted monitor, which is the exact failure this
+    #: function's own docstring was written to avoid, arriving through the door it
+    #: was not watching.
+    #:
+    #: DERIVED FROM THE WORKFLOW, NOT A FLAG: if `market-capture.yml` carries no
+    #: ACTIVE cron, the capture is retired by design and its age is not news. The
+    #: day anyone gives it a schedule again -- against a FREE source, per the same
+    #: ruling -- liveness resumes escalating on its own, with nothing to remember.
+    wf = ROOT / ".github" / "workflows" / "market-capture.yml"
+    if wf.exists() and not re.search(r"^\s*-\s*cron:", wf.read_text(), re.M):
+        return _row("market_capture_alive", "quiet",
+                    "RETIRED — market-capture.yml has no active cron; the paid "
+                    "ODDS_API_KEY is never renewed (Cory, 2026-09-01). Not a "
+                    "stopped capture; give it a free-source cron and this resumes.")
+
     health = ROOT / "draft" / "market_snapshots" / "capture_health.json"
     if not health.exists():
         return _row("market_capture_alive", "BLIND",
@@ -781,7 +803,21 @@ if __name__ == "__main__":
             sys.exit(1)
         rows = [by_name[n] for n in LIVENESS_ROWS]
     print(render(rows, verbose))
-    hot = [r for r in rows if r["state"] != "quiet"]
+    #: ⛔ `LOST` IS NOT AN ESCALATION, AND THIS FILE SAYS SO ITSELF (register 631).
+    #: The state table at the top defines LOST as *"NOT quiet (that reads as
+    #: healthy and erases the record) and NOT ESCALATE (nothing can clear it)"* --
+    #: and then every LOST row landed in this marker, which the workflow turns into
+    #: `exit 1` plus `::error::a perishable daily capture has stopped`. So
+    #: `pre_draft_freeze`, a window that closed in AUGUST and can never reopen,
+    #: failed the daily run EVERY DAY, under a message that is not true of it.
+    #:
+    #: A permanent red is a muted monitor (registers 300, 319) -- the failure this
+    #: file's own header is about. The marker exists to DEMAND ACTION and LOST
+    #: admits none by definition, so it leaves the MARKER and stays in `render`
+    #: above (line ~772, deliberately not changed), which is exactly what "states
+    #: what was lost and keeps stating it" asks for. BLIND still escalates: "I
+    #: could not look" is actionable and the header is emphatic about it.
+    hot = [r for r in rows if r["state"] not in ("quiet", "LOST")]
     if hot:
         # The marker CI greps for. Silence otherwise, deliberately.
         print("::standing-check-escalate::" + json.dumps(hot))
