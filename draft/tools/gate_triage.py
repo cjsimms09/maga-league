@@ -77,6 +77,12 @@ ADVISORY = {
         "draft/data/agent_graph.json and reports which streams have produced.\n"
         "A red here means the loop is mis-prioritised, never that a player row\n"
         "is wrong.",
+    "draft/tests/test_covariance_source_move.py":
+        "a learning study's data source, not artifact contents: it exercises\n"
+        "measure_covariance's schema normalisation on a synthetic frame, offline.\n"
+        "The study writes covariance.json and COVARIANCE.md and touches no field\n"
+        "on the player board. A red here means the correlation study would read a\n"
+        "changed population, never that a player row is wrong. Register 632.",
     "draft/tests/test_cron_catchup.py":
         "workflow scheduling, not artifact contents: it reads cron expressions and\n"
         "permissions out of .github/workflows and runs the catch-up watcher's own\n"

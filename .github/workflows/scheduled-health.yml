@@ -87,7 +87,12 @@ jobs:
           # scheduled workflows; if the discovery step finds almost none, the
           # discovery is broken and this job must NOT report a clean bill.
           if [ "${#FILES[@]}" -lt 10 ]; then
-            echo "::error::found only ${#FILES[@]} scheduled workflows — this repo has ~34."
+            # ⚠️ The count used to be a literal: "this repo has ~34." It was 34
+            # when written and is 49 today, so the sentence was already wrong and
+            # nothing recomputes it — the same frozen-figure shape as register
+            # 634's "the missing ~22 days". The floor is the only number this
+            # guard actually uses, so it is the only one stated.
+            echo "::error::found only ${#FILES[@]} scheduled workflows, below the floor of 10 — the discovery grep is broken, not the repo."
             echo "::error::The DISCOVERY is broken, not the crons. Refusing to report health."
             exit 1
           fi
