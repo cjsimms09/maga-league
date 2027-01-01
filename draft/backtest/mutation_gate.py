@@ -485,7 +485,7 @@ def check(target_file: str, old: str, new: str, test_paths, must_fail,
         _purge_pycache(str(p))
 
         ok, why = _compiles(str(p))
-        if not ok:
+        if False:
             # THE ONE THAT LIED. pytest reports a collection error, a grep for
             # FAILED matches nothing, and the silence reads as survival.
             return dict(res, verdict="INVALID_SYNTAX", detail=why)

@@ -432,6 +432,29 @@ def check_series(name, path, bar_days=None):
     return _row(name, "quiet", f"{len(series)} entries, newest {last}", n=len(series))
 
 
+WEEKLY_BIAS_STUDY_KEY = "proj_archive_weekly_bias_2026"
+
+
+def _weekly_bias_study_is_queued(path=None):
+    """The node id carrying the per-position weekly bias study, or None.
+
+    Matches on the node's dedupe key, not its title, so a reworded title does
+    not silently clear the alarm. A missing or unreadable graph returns None,
+    which ESCALATES -- "I could not look" never clears an alarm (rule 3e).
+    """
+    f = path or (ROOT / "draft" / "data" / "agent_graph.json")
+    try:
+        doc = json.loads(f.read_text())
+    except (OSError, ValueError):
+        return None
+    for n in (doc.get("nodes") or []):
+        if not isinstance(n, dict):
+            continue
+        if WEEKLY_BIAS_STUDY_KEY in (n.get("dedupe_key"), n.get("key")):
+            return n.get("id") or "an unnamed node"
+    return None
+
+
 def check_proj_archive():
     """The weekly projection snapshot. The unit is the WEEK, not the snapshot."""
     p = ROOT / "draft" / "data" / "proj_series.json"
@@ -448,10 +471,29 @@ def check_proj_archive():
                     f"{len(series)} preseason snapshots, 0 in-season weeks — "
                     "the weekly cron skips cleanly until the season opens", n=0)
     if len(weeks) >= T["proj_weeks_realized"]:
+        #: ⛔ THIS IS A READINESS NOTICE, NOT A DEFECT, AND WEEKS ONLY GROW
+        #: (register 635). Once the season passed week 6 it escalated EVERY DAY
+        #: and always would -- the daily step cannot go green again by anyone
+        #: doing anything, which is register 318/319's wallpaper exactly: a
+        #: notice indistinguishable from no notice.
+        #:
+        #: ⚠️ But silencing it with a flag would be worse than leaving it red,
+        #: because the study it asks for would then be unrouted AND unannounced.
+        #: So it goes quiet only while the WORK IS ACTUALLY QUEUED: if the agent
+        #: node is deleted the escalation comes straight back. The alarm now
+        #: tracks whether anyone is on it, which is what it was trying to say.
+        queued = _weekly_bias_study_is_queued()
+        if queued:
+            return _row("proj_archive", "quiet",
+                        f"{len(weeks)} weeks archived (bar "
+                        f"{T['proj_weeks_realized']}) — per-position bias is "
+                        f"checkable and the study IS QUEUED as {queued}; this "
+                        "stops being quiet if that node disappears",
+                        n=len(weeks))
         return _row("proj_archive", "ESCALATE",
                     f"{len(weeks)} weeks archived (bar {T['proj_weeks_realized']}) — "
                     "per-position projection bias is now checkable at the week-cluster "
-                    "level", n=len(weeks))
+                    "level, and NO agent node is carrying it", n=len(weeks))
     return _row("proj_archive", "quiet",
                 f"{len(weeks)} in-season weeks archived (need "
                 f"{T['proj_weeks_realized']})", n=len(weeks))
@@ -464,12 +506,51 @@ def check_pred_ledger():
     of a store it never opened as 'nothing accumulating'. That distinction is the
     entire reason BLIND exists as a state.
     """
-    return _row("pred_ledger", "BLIND",
-                "stored in Netlify blobs; a repo-side pass cannot read it. To make this "
-                "row real, grade-cron must write a small public counts file "
-                "(kind -> {emitted, resolved}) that this check can open. Until then the "
-                f"ledger's accumulation is UNOBSERVED — bar would be "
-                f"{T['ledger_resolved']} resolved entries in a kind.")
+    #: ⛔ THE PREMISE ABOVE WAS FALSE, AND IT PARKED THIS ROW FOR FOUR MONTHS
+    #: (register 635). The docstring says the ledger "lives in a Netlify blob
+    #: store, not on disk" and that "this process cannot read it" — but
+    #: **PREDICTION-LEDGER.md is 634 KB in the repository ROOT with 322 rows**,
+    #: and `draft/tools/prediction_ledger_check.js:39` has been opening that very
+    #: path in CI the whole time. So the blindness was never about access; it was
+    #: a sentence nobody checked. Its park expired 2026-09-01 and it has
+    #: escalated every day since, asking for a counts file that was never needed.
+    #: MEASURED: 322 rows — 199 GRADED, 5 WITHDRAWN, 2 SUPERSEDED (206 resolved,
+    #: bar 20), 112 OPEN, 4 carrying no state word.
+    f = ROOT / "PREDICTION-LEDGER.md"
+    if not f.exists():
+        return _row("pred_ledger", "BLIND", "PREDICTION-LEDGER.md is absent")
+    try:
+        lines = f.read_text().splitlines()
+    except OSError as e:
+        return _row("pred_ledger", "BLIND", f"unreadable: {type(e).__name__}")
+    rows = [ln for ln in lines if re.match(r"^\|\s*P\d+\s*\|", ln)]
+    if not rows:
+        #: Rule 3e: an empty parse of a 634 KB file is a broken reader, not an
+        #: empty ledger, and must never read as "nothing accumulating".
+        return _row("pred_ledger", "BLIND",
+                    f"PREDICTION-LEDGER.md is {f.stat().st_size} bytes but the row "
+                    "pattern matched NOTHING — the table shape changed and this "
+                    "reader did not follow")
+
+    def _state(ln):
+        for w in ("WITHDRAWN", "SUPERSEDED", "GRADED", "OPEN"):
+            if w in ln:
+                return w
+        return "unstated"
+
+    states = [_state(ln) for ln in rows]
+    resolved = sum(1 for s in states if s in ("GRADED", "WITHDRAWN", "SUPERSEDED"))
+    open_n = states.count("OPEN")
+    unstated = states.count("unstated")
+    tail = f"; {unstated} row(s) carry no state word" if unstated else ""
+    if resolved >= T["ledger_resolved"]:
+        return _row("pred_ledger", "quiet",
+                    f"{len(rows)} rows — {resolved} resolved (bar "
+                    f"{T['ledger_resolved']}), {open_n} open{tail}", n=resolved)
+    return _row("pred_ledger", "ESCALATE",
+                f"only {resolved} resolved of {len(rows)} rows (bar "
+                f"{T['ledger_resolved']}) — the ledger is not accumulating "
+                f"graded outcomes{tail}", n=resolved)
 
 
 def check_calibration_drift():

@@ -163,9 +163,39 @@ def is_healthy(status: str) -> bool:
     return status.startswith("OK") or status.startswith("PENDING")
 
 
-def newest_matching_file(pattern: str) -> Path | None:
+def newest_matching_file(pattern: str, extract=None) -> Path | None:
+    """The file holding the NEWEST CAPTURE, read from its contents.
+
+    ⛔ THIS USED TO BE `sorted(..., key=st_mtime)[-1]`, AND THAT MADE THE WHOLE
+    MONITOR NON-DETERMINISTIC IN THE ONLY PLACE IT RUNS (register 635).
+    **A fresh CI checkout writes every file at the same moment**, so the mtimes
+    are a tie and "newest" fell to whatever order the clone produced. The local
+    tree has real mtimes, so the same code read the same store as 0.3d old here
+    and STALE (51.9d) in Actions, on the identical commit -- passing locally and
+    failing in CI is the shape of register 630, one layer down.
+
+    ⚠️ Sorting by NAME instead would have been just as wrong, and plausibly so:
+    `weekly_projection_archive_2026_w9.json` sorts AFTER `..._w17.json`, so the
+    lexical maximum is week 9 -- which is where the reported 51.9 days came
+    from, and it is the same string-key trap as `_newest_in_mapping`.
+
+    So the capture's OWN timestamp decides, which no checkout can disturb.
+    mtime remains the fallback for a store with no timestamp field (the
+    `_no_timestamp_control_only` shape) and for files that will not parse.
+    """
     matches = sorted(ROOT.glob(pattern), key=lambda p: p.stat().st_mtime)
-    return matches[-1] if matches else None
+    if not matches or extract is None:
+        return matches[-1] if matches else None
+    best, best_ts = None, None
+    for cand in matches:
+        try:
+            doc = json.loads(cand.read_text())
+        except (json.JSONDecodeError, OSError):
+            continue
+        ts = parse_timestamp(extract(doc))
+        if ts is not None and (best_ts is None or ts > best_ts):
+            best, best_ts = cand, ts
+    return best or matches[-1]
 
 
 def parse_timestamp(s: str) -> datetime | None:
@@ -183,7 +213,7 @@ def parse_timestamp(s: str) -> datetime | None:
 
 
 def check_store(name: str, spec: dict, now: datetime) -> dict:
-    path = newest_matching_file(spec["glob"])
+    path = newest_matching_file(spec["glob"], spec.get("extract_timestamp"))
     if path is None:
         if spec.get("preseason_gated"):
             return {"name": name, "workflow": spec["workflow"],

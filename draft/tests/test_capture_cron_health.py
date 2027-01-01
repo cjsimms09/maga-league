@@ -171,3 +171,56 @@ def test_the_LIVE_store_now_yields_a_timestamp():
         return
     got = _newest_in_mapping("weeks", "graded_at")(json.loads(f.read_text()))
     assert got, "the committed grades store still yields no timestamp"
+
+
+# ── THE NEWEST CAPTURE IS READ FROM CONTENTS, NOT mtime (register 635) ──────
+#
+# `sorted(..., key=st_mtime)[-1]` made this monitor non-deterministic in the
+# only place it runs: a fresh CI checkout writes every file at the same moment,
+# so "newest" fell to clone order. The identical commit read weekly_projection_
+# archive as 0.3d old locally and STALE (51.9d) in Actions.
+
+def test_KNOWN_POSITIVE_tied_mtimes_still_find_the_newest_CAPTURE(tmp_path, monkeypatch):
+    """Reproduces the CI condition exactly: every file stamped the same second."""
+    import json as _json, os, time
+    from capture_cron_health import newest_matching_file
+    import capture_cron_health as H
+    d = tmp_path / "draft" / "data" / "arc"
+    d.mkdir(parents=True)
+    # w9 sorts AFTER w17 lexically, which is the other way to get this wrong.
+    for nm, ts in (("arc_2026_w17.json", "2026-12-31T22:00:00Z"),
+                   ("arc_2026_w5.json",  "2026-10-05T22:00:00Z"),
+                   ("arc_2026_w9.json",  "2026-11-03T22:00:00Z")):
+        (d / nm).write_text(_json.dumps({"captured_at": ts}))
+    stamp = time.time()
+    for f in d.iterdir():
+        os.utime(f, (stamp, stamp))
+    monkeypatch.setattr(H, "ROOT", tmp_path)
+    got = newest_matching_file("draft/data/arc/arc_*.json",
+                               H._flat_field("captured_at"))
+    assert got.name == "arc_2026_w17.json", (
+        f"picked {got.name} — with mtimes tied the selection fell back to order, "
+        "which is the defect; w9 is the lexical trap and w5 is neither")
+
+
+def test_without_an_extractor_it_still_falls_back_to_mtime(tmp_path, monkeypatch):
+    """The no-timestamp-field stores have nothing else to go on."""
+    import capture_cron_health as H
+    from capture_cron_health import newest_matching_file
+    import os, time
+    d = tmp_path / "draft" / "data" / "arc"; d.mkdir(parents=True)
+    (d / "a.json").write_text("{}"); (d / "b.json").write_text("{}")
+    os.utime(d / "a.json", (time.time() - 5000, time.time() - 5000))
+    monkeypatch.setattr(H, "ROOT", tmp_path)
+    assert newest_matching_file("draft/data/arc/*.json").name == "b.json"
+
+
+def test_unparseable_files_do_not_hide_a_readable_newest(tmp_path, monkeypatch):
+    import json as _json, capture_cron_health as H
+    from capture_cron_health import newest_matching_file
+    d = tmp_path / "draft" / "data" / "arc"; d.mkdir(parents=True)
+    (d / "broken.json").write_text("{not json")
+    (d / "good.json").write_text(_json.dumps({"captured_at": "2026-12-31T00:00:00Z"}))
+    monkeypatch.setattr(H, "ROOT", tmp_path)
+    got = newest_matching_file("draft/data/arc/*.json", H._flat_field("captured_at"))
+    assert got.name == "good.json"

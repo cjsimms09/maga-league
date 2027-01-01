@@ -431,3 +431,60 @@ def test_BLIND_still_escalates_because_I_could_not_look_is_actionable():
     rows = [{"archive": "unreadable", "state": "BLIND", "detail": "cannot read"}]
     hot = [r for r in rows if r["state"] not in ("quiet", "LOST")]
     assert len(hot) == 1, "BLIND must still escalate"
+
+
+# ── A READINESS NOTICE IS NOT A DEFECT, AND THE LEDGER IS ON DISK (register 635)
+
+def test_the_weekly_bias_readiness_is_quiet_ONLY_WHILE_THE_WORK_IS_QUEUED(monkeypatch):
+    """Weeks only grow, so this escalated every day and always would. It goes
+    quiet because a node is carrying the study — not because it was muted."""
+    import standing_check as S
+    monkeypatch.setattr(S, "_weekly_bias_study_is_queued", lambda *a, **k: "S44")
+    assert S.check_proj_archive()["state"] == "quiet"
+    monkeypatch.setattr(S, "_weekly_bias_study_is_queued", lambda *a, **k: None)
+    r = S.check_proj_archive()
+    assert r["state"] == "ESCALATE", (
+        "deleting the node did not bring the escalation back — the alarm is muted, "
+        "not tracking whether anyone is on it")
+    assert "NO agent node" in r["detail"]
+
+
+def test_an_unreadable_graph_ESCALATES_rather_than_clearing(tmp_path):
+    """Rule 3e, in the direction that matters: I could not look never clears."""
+    import standing_check as S
+    assert S._weekly_bias_study_is_queued(tmp_path / "nope.json") is None
+    bad = tmp_path / "bad.json"; bad.write_text("{not json")
+    assert S._weekly_bias_study_is_queued(bad) is None
+
+
+def test_the_study_is_matched_on_its_KEY_not_its_TITLE(tmp_path):
+    import json as _json
+    import standing_check as S
+    f = tmp_path / "g.json"
+    f.write_text(_json.dumps({"nodes": [
+        {"id": "S99", "title": "something else entirely",
+         "dedupe_key": S.WEEKLY_BIAS_STUDY_KEY}]}))
+    assert S._weekly_bias_study_is_queued(f) == "S99", \
+        "a reworded title must not be able to silence this alarm"
+
+
+def test_the_prediction_ledger_is_READ_not_declared_unreadable():
+    """The docstring said it lives in Netlify blobs and a repo-side pass cannot
+    read it. PREDICTION-LEDGER.md is 634 KB in the repo root and CI has been
+    parsing it all along; the park expired 2026-09-01 and it escalated for four
+    months on a sentence nobody checked."""
+    import standing_check as S
+    r = S.check_pred_ledger()
+    assert r["state"] != "BLIND", f"still blind about a file on disk: {r['detail']}"
+    assert r["state"] == "quiet", r
+    assert "resolved" in r["detail"]
+
+
+def test_an_EMPTY_PARSE_of_a_big_ledger_is_BLIND_not_quiet(tmp_path, monkeypatch):
+    """Rule 3e: a reader that matches nothing in a 634 KB file is broken, and
+    must never report the silence as 'nothing accumulating'."""
+    import standing_check as S
+    (tmp_path / "PREDICTION-LEDGER.md").write_text("# not a table\n" + ("x" * 5000))
+    monkeypatch.setattr(S, "ROOT", tmp_path)
+    r = S.check_pred_ledger()
+    assert r["state"] == "BLIND" and "matched NOTHING" in r["detail"], r
