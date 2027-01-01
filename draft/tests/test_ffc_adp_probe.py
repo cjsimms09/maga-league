@@ -50,10 +50,53 @@ def _arms(control_n, live_n, *, access_fail=False, variant_n=None):
 
 
 def test_controls_populated_and_2026_populated_means_OUR_CAPTURE_BROKE():
-    v = P.verdict(_arms(BIG, BIG))
+    """⚠️ NOW TWO-SIDED, AND THE GAP IS INJECTED (register 634).
+
+    This used to assert that a healthy FFC alone proves OUR capture broke. That
+    conclusion was frozen from 2026-10-07, when ~22 days really were missing, and
+    was asserted daily for months while the capture ran fine. The accusation now
+    needs BOTH halves, so the test states the gap rather than reading the live
+    series -- a control that reads it passes or fails by the clock.
+    """
+    v = P.verdict(_arms(BIG, BIG), capture_gap_days=9)
     assert v["verdict"] == "SOURCE_FINE__OUR_CAPTURE_BROKE", v
     assert "capture" in v["next"].lower()
     assert "floor stays" in v["next"] or "stays as it is" in v["next"]
+
+
+def test_a_HEALTHY_source_and_a_CURRENT_capture_is_not_a_failure():
+    """The state the old split could not express — and the live one today."""
+    v = P.verdict(_arms(BIG, BIG), capture_gap_days=1)
+    assert v["verdict"] == "SOURCE_FINE__CAPTURE_CURRENT", v
+    assert "HISTORICAL" in v["why"]
+
+
+def test_an_UNREADABLE_series_never_CLEARS_our_own_side(monkeypatch):
+    """Rule 3e: a probe that cannot see our side must not absolve our side.
+
+    Exercises the REAL path -- `_capture_gap_days` returning None because the
+    store is missing or corrupt -- rather than passing a sentinel, since `None`
+    as an argument means "go and measure it".
+    """
+    monkeypatch.setattr(P, "_capture_gap_days", lambda *a, **k: None)
+    v = P.verdict(_arms(BIG, BIG))
+    assert v["verdict"] == "SOURCE_FINE__OUR_CAPTURE_BROKE", v
+    assert "unreadable" in v["why"]
+
+
+def test_the_gap_reader_returns_None_on_a_missing_or_corrupt_store(tmp_path):
+    assert P._capture_gap_days(tmp_path / "nope.json") is None
+    bad = tmp_path / "bad.json"; bad.write_text("{not json")
+    assert P._capture_gap_days(bad) is None
+    empty = tmp_path / "empty.json"; empty.write_text('{"series": []}')
+    assert P._capture_gap_days(empty) is None
+
+
+def test_the_gap_bar_is_wide_enough_for_one_dropped_cron_and_no_more():
+    assert 2 < P.CAPTURE_GAP_BAR <= 4, (
+        f"CAPTURE_GAP_BAR is {P.CAPTURE_GAP_BAR}: below 2 a single missed cron "
+        "cries capture failure, above 4 a stopped daily job reads as current"
+    )
 
 
 def test_controls_populated_and_2026_empty_means_THE_SOURCE_ENDED():
@@ -110,7 +153,14 @@ def test_a_populated_CAPTURE_format_outvotes_thin_variants():
     """The other direction, so the fix is not simply 'always winding down': if
     the format we fetch is healthy, a thin variant elsewhere must not drag the
     verdict down."""
-    v = P.verdict(_arms(BIG, BIG, variant_n=3))
+    #: The gap is injected (register 634) and the assertion is on the PROPERTY
+    #: this test is about -- the healthy capture arm wins -- rather than on one
+    #: verdict string. Which SOURCE_FINE__* it lands on is the capture-liveness
+    #: question, which is a different test's job.
+    v = P.verdict(_arms(BIG, BIG, variant_n=3), capture_gap_days=9)
+    assert v["verdict"].startswith("SOURCE_FINE__"), (
+        f"got {v['verdict']} — a thin variant dragged down a healthy capture "
+        "format, which is the defect this test exists for")
     assert v["verdict"] == "SOURCE_FINE__OUR_CAPTURE_BROKE", v
 
 

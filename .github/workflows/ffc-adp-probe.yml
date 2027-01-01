@@ -66,6 +66,15 @@ jobs:
             PROBE_OR_ACCESS_BROKEN)
               echo "::error::The probe could not see its own known-positive controls, so this run says NOTHING about FFC (rule 3e). Read the arm shapes in the artifact: either access is refused here too, or the endpoint changed."
               exit 1 ;;
+            SOURCE_FINE__CAPTURE_CURRENT)
+              # ⛔ ADDED 2027-01-01 (register 634). The BROKE branch below asked only
+              # whether FFC is healthy and then CONCLUDED our capture had failed -- a
+              # premise frozen on 2026-10-07, when ~22 days really were missing, and
+              # asserted daily ever since. The series is now read: 132 dated entries
+              # through 2026-12-31, 2 missing days in the last 30. Both sides work, so
+              # this is not a failure and must not be red.
+              echo "::notice::FFC is healthy, our capture is current, and the probe proved itself on 2024/2025. The days this probe was built for are HISTORICAL and exp33 forbids backfilling them. Do not re-raise register 538 from this run."
+              exit 0 ;;
             SOURCE_FINE__OUR_CAPTURE_BROKE)
               echo "::error::FFC still publishes, so the missing ~22 days are OUR capture failing. Fix external-adp-capture.yml; the board gate was right and the 150 floor stays. Register 538."
               exit 1 ;;

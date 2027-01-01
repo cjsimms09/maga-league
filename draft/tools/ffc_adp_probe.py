@@ -93,6 +93,39 @@ ARMS = [
 #: captured day still had 154, so a populated answer is unambiguous.
 POPULATED = 100
 
+#: How many days our OWN series may lag before this probe blames our capture
+#: (register 634). external-adp-capture runs daily and `capture_cron_health`
+#: calls the same store stale after 2 days; 3 gives one dropped cron of slack
+#: without hiding a stopped job.
+CAPTURE_GAP_BAR = 3.0
+
+
+def _capture_gap_days(path=None):
+    """Age in days of the newest entry in external_adp_series.json, or None.
+
+    None means UNREADABLE, never "fine": a probe that cannot see our own side
+    must not clear our own side (rule 3e).
+    """
+    import datetime as _dt
+    import json as _json
+    import pathlib as _pl
+    f = _pl.Path(path) if path else (
+        _pl.Path(__file__).resolve().parents[1] / "data" / "external_adp_series.json")
+    try:
+        doc = _json.loads(f.read_text())
+    except (OSError, ValueError):
+        return None
+    dates = [r.get("observed_at") or r.get("date")
+             for r in (doc.get("series") or []) if isinstance(r, dict)]
+    dates = sorted(d for d in dates if d)
+    if not dates:
+        return None
+    try:
+        newest = _dt.date.fromisoformat(str(dates[-1])[:10])
+    except ValueError:
+        return None
+    return (_dt.datetime.now(_dt.timezone.utc).date() - newest).days
+
 
 def fetch(url: str, timeout: int = 45) -> dict:
     """Status, size and SHAPE — never a bare boolean.
@@ -143,7 +176,7 @@ def fetch(url: str, timeout: int = 45) -> dict:
     return out
 
 
-def verdict(results: dict) -> dict:
+def verdict(results: dict, capture_gap_days=None) -> dict:
     """⚠️ CORRECTED 2026-10-07, SAME DAY, AFTER ITS FIRST REAL RUN.
 
     The first version asked "is ANY 2026 arm populated" and so returned
@@ -206,11 +239,42 @@ def verdict(results: dict) -> dict:
         }
 
     if cap_n >= POPULATED:
+        #: ⛔ "SO THE MISSING DAYS ARE A CAPTURE FAILURE" WAS A FROZEN PREMISE, NOT
+        #: A MEASUREMENT (register 634). This branch asked only whether FFC is
+        #: healthy and then CONCLUDED our capture is broken -- true on 2026-10-07,
+        #: when ~22 days really were missing (register 538), and asserted every day
+        #: since without re-checking. MEASURED on the committed series today: 132
+        #: dated entries from 2026-08-11 to 2026-12-31, **2 missing days in the
+        #: last 30** (12-07, 12-09), and `capture_cron_health` reads it 1.2d old,
+        #: OK. The capture is not broken, and this workflow has been red daily on
+        #: a sentence rather than a reading. The "~22 days" in the workflow's own
+        #: error string is likewise a hardcoded literal from that date.
+        #:
+        #: So the liveness of OUR side is now an input. FFC healthy + our capture
+        #: current is its own verdict, and the accusing one needs both halves.
+        #: INJECTABLE so a test is not time-dependent. A control that reads the
+        #: live series passes or fails according to when it runs, which is exactly
+        #: the defect register 630 was about one layer up.
+        gap = (_capture_gap_days() if capture_gap_days is None
+               else capture_gap_days)
+        if gap is not None and gap <= CAPTURE_GAP_BAR:
+            return {
+                "verdict": "SOURCE_FINE__CAPTURE_CURRENT",
+                "why": (f"controls populated ({controls}), the capture's own format "
+                        f"returns {cap_n} players, AND our series is {gap:.1f}d old "
+                        f"(bar {CAPTURE_GAP_BAR}d) — both sides are working. The "
+                        "missing days this probe was built for are HISTORICAL and "
+                        "exp33 forbids backfilling them."),
+                "next": "Nothing. Do not re-raise register 538 ③ from this run.",
+            }
         return {
             "verdict": "SOURCE_FINE__OUR_CAPTURE_BROKE",
             "why": (f"controls populated ({controls}) AND the capture's own "
                     f"format returns {cap_n} players — FFC still serves what we "
-                    "ask for, so the missing days are a capture failure."),
+                    "ask for, and our series is "
+                    + ("unreadable" if gap is None else f"{gap:.1f}d old (bar "
+                       f"{CAPTURE_GAP_BAR}d)")
+                    + ", so the capture is the failing side."),
             "next": ("Fix the capture. The board gate was RIGHT to hold and the "
                      "150 floor stays as it is. Register 538 ③."),
         }
