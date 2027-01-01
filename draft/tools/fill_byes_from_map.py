@@ -58,8 +58,37 @@ BYES = ROOT / "src" / "nfl_byes.json"
 NOT_A_TEAM = {"FA", "", None}
 
 
+#: The month the NFL season LABEL rolls over. A season labelled N runs from
+#: September N to January N+1, and the new league year opens in March, so a board
+#: built in January or February still describes the PREVIOUS season.
+SEASON_LABEL_ROLLS_MONTH = 3
+
+
 def season_of(board: dict) -> str:
-    return str(int((board.get("built_at") or "2026")[:4]))
+    """The season this board describes, which is NOT its calendar year.
+
+    ⛔ THIS TOOK THE BARE YEAR AND BROKE AT MIDNIGHT ON NEW YEAR (register 630).
+    `built_at[:4]` on a board built 2027-01-01 returns "2027", there is no 2027
+    bye map -- correctly, the 2027 schedule is not published until spring -- so
+    `fill` returned `no_map_for_season` and filled nothing, and the acceptance
+    gate refused to publish the fresh board. MEASURED in run 53074812052:
+    `AssertionError: no bye map for season 2027`, six tests, the rule-3e CONTROL
+    among them. The suite passes locally against the COMMITTED board, which is
+    stamped 2026-12-31 -- so this was invisible everywhere except a fresh build.
+
+    Rolling in MARCH rather than September, which is the rule the league-history
+    validator uses (`validate_league_history.SEASON_LABEL_ROLLS_MONTH = 9`): that
+    one classifies a SEASON's data, which starts in September, while this one
+    classifies a BOARD, and boards are built from the spring onward for a draft
+    in August. A September roll here would label the whole 2026 preseason -- the
+    08-22 draft board included -- as 2025.
+    """
+    stamp = str(board.get("built_at") or "2026")
+    year = int(stamp[:4])
+    month = int(stamp[5:7]) if len(stamp) >= 7 and stamp[5:7].isdigit() else None
+    if month is not None and month < SEASON_LABEL_ROLLS_MONTH:
+        return str(year - 1)
+    return str(year)
 
 
 def fill(board: dict, byes: dict) -> dict:

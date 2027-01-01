@@ -145,3 +145,46 @@ def test_THE_BACKFILL_RUNS_BEFORE_THE_ACCEPTANCE_GATE():
         f"the bye backfill runs only at step(s) {fills}, all AFTER the acceptance "
         f"gate at {gate[0]} — the gate would judge a board the backfill never "
         "touched, which is the exact defect this assertion was written for")
+
+
+# ── THE SEASON LABEL VS THE CALENDAR YEAR (register 630) ────────────────────
+#
+# `season_of` took `built_at[:4]`, so at midnight on New Year every fresh board
+# claimed season 2027, no 2027 bye map exists (correctly -- the schedule is not
+# published until spring), `fill` returned `no_map_for_season` and the acceptance
+# gate refused to publish. Six tests in THIS file went red in run 53074812052,
+# the rule-3e CONTROL among them, while the file passed locally against the
+# COMMITTED board -- which is why it was invisible until a real build.
+#
+# These controls are dated rather than relative: a test that derives "today" the
+# same way the code does cannot catch the code being wrong about today.
+
+def test_a_board_built_in_JANUARY_describes_the_PREVIOUS_season():
+    """The exact failure: 2027-01-01 is still the 2026 season."""
+    assert FB.season_of({"built_at": "2027-01-01T02:18:00Z"}) == "2026"
+    assert FB.season_of({"built_at": "2027-02-28T00:00:00Z"}) == "2026"
+
+
+def test_a_board_built_from_MARCH_onward_describes_THAT_season():
+    """The new league year opens in March; the roll must not be later."""
+    assert FB.season_of({"built_at": "2027-03-01T00:00:00Z"}) == "2027"
+
+
+def test_the_DRAFT_DAY_board_is_not_mislabelled_by_the_roll():
+    """A September roll would have called the 2026 draft board 2025.
+
+    This is the control that chooses the roll MONTH, not just its existence:
+    boards are built from spring onward for an August draft, so the rule that
+    classifies a SEASON's data (September) is the wrong rule for a BOARD.
+    """
+    assert FB.season_of({"built_at": "2026-08-22T00:00:00Z"}) == "2026"
+    assert FB.season_of({"built_at": "2026-09-10T00:00:00Z"}) == "2026"
+
+
+def test_a_board_built_TODAY_still_finds_its_bye_map():
+    """End to end, against the real map and the real board."""
+    fresh = dict(BOARD)
+    fresh["built_at"] = "2027-01-01T02:18:00Z"
+    rep = FB.fill(fresh, BYES)
+    assert not rep.get("no_map_for_season"), "a fresh board found no bye map"
+    assert rep["map_teams"] == 32, f"found {rep['map_teams']} teams, not 32"
