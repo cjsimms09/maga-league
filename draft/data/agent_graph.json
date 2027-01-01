@@ -874,7 +874,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "phone:/bank",
-   "status": "ready",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -883,7 +883,16 @@
     "escalations_applied": [],
     "why": "site work that moves no number. Wrong is visible immediately, which is the cheapest kind of wrong."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2027-01-01",
+     "outcome": "shipped",
+     "produced": "register 641; claude/agent-s24 (public/css/style.css, draft/tests/shots-member.js)",
+     "note": "/bank read 390/390 and was still cut off inside cards and scroll boxes; fixed on the branch, not yet merged"
+    }
+   ],
+   "outcome": "shipped",
+   "produced": "register 641; claude/agent-s24 (public/css/style.css, draft/tests/shots-member.js)"
   },
   {
    "id": "R25",
