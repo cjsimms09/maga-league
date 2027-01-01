@@ -60,6 +60,11 @@ STORE = ROOT / "draft" / "data" / "league_history.json"
 TEAMS = 10
 WEEKS = 18
 MIN_SEASONS = 4
+#: The month the SEASON LABEL rolls forward. September: an NFL season labelled
+#: N runs from September N into January N+1, so from January to August the season
+#: in progress still carries the previous year's label. Register 626.
+SEASON_LABEL_ROLLS_MONTH = 9
+
 MIN_ROSTERED = 130          # measured 151/155/155/154; a floor, not a pin
 MAX_ROSTERED = 200
 
@@ -140,10 +145,25 @@ def validate(store: dict, today: str | None = None) -> list[str]:
                        f"[{MIN_ROSTERED}, {MAX_ROSTERED}]")
 
     # THE ONE THAT MAKES EVERY GRADER HISTORICAL IF IT SLIPS.
+    #
+    # ⛔ THE SEASON YEAR IS NOT THE CALENDAR YEAR (register 626). This read
+    # `.year` straight off the clock, and **at 00:00 UTC on 2027-01-01 it refused
+    # the store outright** -- "the CURRENT season 2027 is absent (have
+    # ['2023','2024','2025','2026'])" -- because an NFL season labelled 2026 runs
+    # into January 2027 and there IS no 2027 season yet. That refusal is not
+    # cosmetic: `league-history-export.yml` validates before it commits, so the
+    # capture FAILED on its first run of the year and the 2026 playoff result --
+    # which decides 2027 draft spots 1-4 -- could never land.
+    #
+    # Sleeper's own `state.season` behaves the way this now does: the label rolls
+    # forward when the new season starts, not when the calendar does.
     if stamp and years:
         try:
-            current = str((datetime.fromisoformat(today.replace("Z", "+00:00")) if today
-                           else datetime.now(timezone.utc)).year)
+            now = (datetime.fromisoformat(today.replace("Z", "+00:00")) if today
+                   else datetime.now(timezone.utc))
+            # before the opener, the season in progress is still last year's label
+            current = str(now.year if now.month >= SEASON_LABEL_ROLLS_MONTH
+                          else now.year - 1)
             if current not in years:
                 bad.append(f"the CURRENT season {current} is absent (have {sorted(years)}) "
                            "— every decision grader would run green on history alone, "
@@ -210,6 +230,26 @@ def _self_check() -> int:
     # AND THE OTHER DIRECTION: the untouched store must still be sound, or the
     # arms above could be passing because everything fails.
     print(f"  {'PASS' if not base else 'FAIL'}  accepts the real store unmodified")
+
+    # ── THE SEASON-LABEL BOUNDARY (register 626) ────────────────────────────
+    # This check refused the whole store at 00:00 on 2027-01-01 and took the
+    # history capture down with it. Both sides of the boundary, on the real
+    # store, plus the staleness it actually exists to catch.
+    newest = max(int(s.get("season")) for s in (good.get("seasons") or []))
+    for label, when, want_ok in (
+        (f"in JANUARY, the season in progress is still {newest}",
+         f"{newest + 1}-01-01T00:00:00Z", True),
+        (f"in AUGUST, before the opener, still {newest}",
+         f"{newest + 1}-08-31T00:00:00Z", True),
+        (f"in OCTOBER, the label has rolled and a {newest}-only store IS stale",
+         f"{newest + 1}-10-01T00:00:00Z", False),
+    ):
+        got = validate(good, today=when)
+        stale = [b for b in got if "CURRENT season" in b]
+        ok = (not stale) if want_ok else bool(stale)
+        print(f"  {'PASS' if ok else 'FAIL'}  {label}")
+        if not ok:
+            print(f"        got: {stale or '[]'}")
     return 0 if ok else 1
 
 

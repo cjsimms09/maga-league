@@ -32,7 +32,18 @@ const ck = (n, c, d) => { c ? (pass++, console.log('PASS  ' + n))
 // ── KNOWN-POSITIVE: real seasons produce real, non-empty cells for all six ──
 {
   const { errorRows, seasons, byeExclusions } = WEP.buildErrorRows();
-  ck('all three real seasons are present', JSON.stringify(seasons) === JSON.stringify(['2023', '2024', '2025']), seasons);
+  // ⛔ A SUPERSET, NOT AN EXACT LIST (register 626). This pinned
+  // `['2023','2024','2025']` and went red when 2026's realized stats joined the
+  // store -- the data GROWING, which is the outcome this instrument exists for.
+  // An exact list means every future season breaks a passing test, which is the
+  // staleness trap this repo has now hit on four separate pins.
+  const KNOWN = ['2023', '2024', '2025'];
+  ck('every known historical season is present',
+    KNOWN.every(y => seasons.includes(y)),
+    { want_at_least: KNOWN, got: seasons });
+  ck('seasons come back sorted and without duplicates',
+    JSON.stringify(seasons) === JSON.stringify([...new Set(seasons)].sort()),
+    seasons);
   ck('real bye exclusions exist for 2023 and 2024 (the years with committed bye data)',
     byeExclusions['2023'] > 0 && byeExclusions['2024'] > 0, byeExclusions);
   const byPos = WEP.summarizeByPosition(errorRows);

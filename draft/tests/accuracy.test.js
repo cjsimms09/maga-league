@@ -103,7 +103,17 @@ const ck = (n, c, d) => { c ? (pass++, console.log('PASS ' + n)) : (fail++, cons
   }
 
   // with a calibration doc written (as A would), the page populates
-  const season = String(new Date().getUTCFullYear());
+  // ⛔ THE SEASON IS THE LEAGUE'S, NOT THE CALENDAR'S (register 626). This was
+  // `String(new Date().getUTCFullYear())`, so the fixture was written under the
+  // calendar year while the route reads
+  // `H.currentSeason(world.seasons).year` -- the LEAGUE's current season. The two
+  // agreed for as long as the season and the year did, and diverged at 00:00 on
+  // 2027-01-01: the doc landed at `calibration:2027`, the page looked for 2026,
+  // and "populated page shows a graded miss" failed on an empty page.
+  const HH = require(path.join(ROOT, 'src', 'helpers'));
+  const world = await HH.loadWorld();
+  const season = String((HH.currentSeason(world.seasons) || {}).year
+    || new Date().getUTCFullYear());
   await store.set(`calibration:${season}`, {
     generated_at: '2026-10-01T12:00:00Z', week: 4, n_forecasts: 10, n_resolved: 6, n_graded: 6, n_pending: 4, n_disqualified: 0,
     probability: { n: 6, brier: 0.19, reliability: [{ predicted_mid: 0.75, n: 6, observed_rate: 0.67 }] },

@@ -27,8 +27,21 @@ const years = LO.defaultSeasons(history);
 
 // ── 1. the bracket assumption is pinned to the data ─────────────────────────
 ck('every completed season ran a top-4, 1v4/2v3 bracket (the model\'s shape)', () => {
-  assert(years.length >= 3, `expected >=3 completed seasons, got ${years.length}`);
-  for (const y of years) {
+  // ⛔ "COMPLETED" MUST MEAN COMPLETED (register 626). This iterated every season
+  // `defaultSeasons` returns -- which rightly includes the LIVE one, because the
+  // odds model is about the season in progress -- and then demanded a decided
+  // final from each. It passed all season and went red once 2026 stopped being
+  // active: 2026's status is `post_season`, its winners bracket is four rows with
+  // `w: null` on every one, and the assertion reported "2026: no decided final"
+  // as though the bracket were malformed rather than simply not finished yet.
+  // The shape assumption is about HISTORY, so it is checked against history.
+  const done = years.filter(y => {
+    const s = LO.seasonOf(history, y);
+    return String(s && s.status) === 'complete';
+  });
+  assert(done.length >= 3,
+    `expected >=3 completed seasons, got ${done.length} of ${years.length}`);
+  for (const y of done) {
     const season = LO.seasonOf(history, y);
     const pw = Number(season.settings.playoff_week_start);
     // Seeds from regular-season results, the same (wins, pf) order the model uses.

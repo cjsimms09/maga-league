@@ -150,9 +150,24 @@ function defaultSeasonStart(at = new Date()) {
   return `${at.getUTCFullYear()}-${CFG.SEASON_START_MONTHDAY}`;
 }
 
-/** Kickoff of a given NFL week: week 1's Thursday plus seven days per week. */
-function kickoffOf(week, seasonStart) {
-  const base = new Date(`${seasonStart || defaultSeasonStart()}T12:00:00Z`);
+/**
+ * Kickoff of a given NFL week: week 1's Thursday plus seven days per week.
+ *
+ * ⛔ `at` IS THE THIRD ARGUMENT AND IT MUST REACH defaultSeasonStart (register
+ * 626). This read `defaultSeasonStart()` with no argument, so when no
+ * seasonStart was configured the season year came from the REAL today and
+ * nothing could simulate a date. **It went red on `main` at 00:22 UTC on
+ * 2027-01-01 — the minute the year rolled over — returning 2027-09-11 for week 1
+ * of a 2026 season**, and three suites (`betlogic`, `accuracy`,
+ * `weekly_error_by_position`) with it.
+ *
+ * This is the SAME defect `acceptDeadline` records twenty lines down in its own
+ * words — *"`at` MUST REACH defaultSeasonStart, OR PASSING IT ONLY
+ * HALF-SIMULATES THE DATE"* — fixed there and never fixed here, because this
+ * function could not be passed a date at all.
+ */
+function kickoffOf(week, seasonStart, at = new Date()) {
+  const base = new Date(`${seasonStart || defaultSeasonStart(at)}T12:00:00Z`);
   const day = new Date(base.getTime() + (Math.max(1, Number(week) || 1) - 1) * 7 * 86400000);
   const off = etOffsetMinutes(day);
   const et = new Date(day.getTime() - off * 60000);
@@ -203,7 +218,7 @@ function acceptDeadline(bet, ctx = {}, at = new Date()) {
     // bet offered in September is still a bet on a week that has not happened,
     // and both of you know exactly as much about week 17 as each other.
     const wk = Math.min(...weeks);
-    const kick = kickoffOf(wk, start);
+    const kick = kickoffOf(wk, start, at);
     const offered = bet.created_at ? new Date(bet.created_at) : null;
     if (offered && offered > kick) {
       // Offered once the week is already in play. Allowed — you are both
@@ -227,7 +242,7 @@ function acceptDeadline(bet, ctx = {}, at = new Date()) {
     // by then the table has stopped being a question.
     if (bet.format === 'pool'
         || (bet.conditions || []).some(c => c.when === 'season' || c.test === 'finishes')) {
-      const po = kickoffOf(playoffWeek, start);
+      const po = kickoffOf(playoffWeek, start, at);
       if (!deadline || po < deadline) {
         deadline = po;
         why = `the playoffs start (week ${playoffWeek})`;
@@ -267,7 +282,7 @@ function matchupWindow(matchup, at = new Date(), ctx = {}) {
   // the two anyScore gates). Week 1's real kickoff wins the max; from week 1
   // on, the weekly Thursday is always the later instant and behavior is
   // unchanged.
-  const week1 = kickoffOf(1, ctx.seasonStart);
+  const week1 = kickoffOf(1, ctx.seasonStart, at);
   const weekly = weekLockAt(at);
   const locks_at = weekly > week1 ? weekly : week1;
   // Preseason fantasy points are artifacts, not games started — the exact

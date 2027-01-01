@@ -486,17 +486,30 @@ console.log('\n--- nobody can accept a bet after it has started ---');
   ok('by kickoff, not by a day count', /week 2 kicks off/.test(d.reason), d.reason);
 }
 {
+  // ⛔ PASS THE DATE. These called `kickoffOf(week)` with no season and no `at`,
+  // so they leaned on `defaultSeasonStart()` reading the REAL today -- which is
+  // correct behaviour for that default and a trap for a test pinning 2026. They
+  // passed all season and went red at 00:22 UTC on 2027-01-01, the minute the
+  // year rolled over, asserting 2026 against a freshly-2027 default (register
+  // 626). A test that only holds during one calendar year is not a test.
+  const IN_2026 = new Date('2026-10-01T00:00:00Z');
   eq('week 1 kickoff is the season opener',
-    B.kickoffOf(1).toISOString(), '2026-09-11T00:15:00.000Z');
+    B.kickoffOf(1, null, IN_2026).toISOString(), '2026-09-11T00:15:00.000Z');
   eq('and week 14 is still 8:15pm ET in December',
-    B.kickoffOf(14).toISOString(), '2026-12-11T01:15:00.000Z');
+    B.kickoffOf(14, null, IN_2026).toISOString(), '2026-12-11T01:15:00.000Z');
+  // and the default itself still tracks the year it is asked about, which is the
+  // behaviour the drift above was a symptom of, not a bug in its own right
+  eq('the default season start follows the date it is given',
+    B.kickoffOf(1, null, new Date('2027-10-01T00:00:00Z')).toISOString(),
+    '2027-09-11T00:15:00.000Z');
 }
 
 console.log('\n--- betting on a week already in play ---');
 {
   const C = w => cond({ test: 'outscores', subject_id: 1, target_id: 3, week: w });
   const KICK2 = '2026-09-18T00:15:00.000Z';
-  eq('week 2 kicks off Thursday night', B.kickoffOf(2).toISOString(), KICK2);
+  eq('week 2 kicks off Thursday night',
+    B.kickoffOf(2, null, new Date('2026-10-01T00:00:00Z')).toISOString(), KICK2);
 
   // Offered before kickoff: dies at kickoff, as before.
   const pre = { created_at: '2026-09-16T00:00:00Z', conditions: [C(2)] };
