@@ -1,9 +1,8 @@
 # Weekly self-audit (E-1)
 
-_Latest: **RED**_ — 2027-01-01T06:52Z
+_Latest: **AMBER**_ — 2027-01-01T07:22Z
 
 ```
-2027-01-01T06:52Z — self-audit: RED — tests RED · deploy none (blobs) · amber:1 hard:1
+2027-01-01T07:22Z — self-audit: AMBER — tests green · deploy none (blobs) · amber:1 hard:0
   AMBER: live /api/health unreachable or no commit
-  HARD:  test suite red
 ```
