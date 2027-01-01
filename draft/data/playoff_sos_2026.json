@@ -4,7 +4,7 @@
  "provenance": {
   "method": "For each 2025 player-week in the component store, fantasy points under the league's own scoring table (public/draft_data.json league.scoring) are credited AGAINST that week's opponent defense, derived from the vegas store's complete 2025 pairings (272 games; the component store carries team but not opponent). Per-game = total / games the defense actually played. A team's playoff softness at a position = mean of its 2026 week-15/16/17 opponents' per-game allowed; rank 1 = softest, ties broken by team code A-Z. Team codes normalized through adp.TEAM_ALIASES (board vocabulary, LA->LAR).",
   "sources": {
-   "board": "public/draft_data.json (built_at 2026-12-31T00:47:08Z)",
+   "board": "public/draft_data.json (built_at 2027-01-01T03:07:12Z)",
    "components": "draft/backtest/component_stats_2025.json (fetched 2026-08-18)",
    "pairings": "draft/backtest/vegas_lines_2021_2026.json (fetched 2026-12-29)",
    "schedule": "draft/data/playoff_sched_2026.json (fetched 2026-08-16)"
@@ -9801,6 +9801,23 @@
    "avg_allowed_per_game": 23.67,
    "softness_rank": 26
   },
+  "13898": {
+   "name": "Corey Rucker",
+   "position": "WR",
+   "team": "PHI",
+   "opponents": {
+    "15": "SEA",
+    "16": "HOU",
+    "17": "SF"
+   },
+   "opp_allowed_per_game": {
+    "15": 20.94,
+    "16": 20.94,
+    "17": 25.89
+   },
+   "avg_allowed_per_game": 22.59,
+   "softness_rank": 31
+  },
   "13554": {
    "name": "CJ Williams",
    "position": "WR",
@@ -11229,23 +11246,6 @@
    "avg_allowed_per_game": 26.84,
    "softness_rank": 7
   },
-  "13356": {
-   "name": "Trebor Pe\u00f1a",
-   "position": "WR",
-   "team": "JAX",
-   "opponents": {
-    "15": "HOU",
-    "16": "DAL",
-    "17": "WAS"
-   },
-   "opp_allowed_per_game": {
-    "15": 20.94,
-    "16": 33.25,
-    "17": 28.85
-   },
-   "avg_allowed_per_game": 27.68,
-   "softness_rank": 5
-  },
   "13336": {
    "name": "Dane Key",
    "position": "WR",
@@ -11742,19 +11742,19 @@
   "13313": {
    "name": "Emmanuel Henderson Jr.",
    "position": "WR",
-   "team": "SEA",
+   "team": "PHI",
    "opponents": {
-    "15": "PHI",
-    "16": "LAR",
-    "17": "CAR"
+    "15": "SEA",
+    "16": "HOU",
+    "17": "SF"
    },
    "opp_allowed_per_game": {
-    "15": 21.51,
-    "16": 25.65,
-    "17": 21.64
+    "15": 20.94,
+    "16": 20.94,
+    "17": 25.89
    },
-   "avg_allowed_per_game": 22.93,
-   "softness_rank": 28
+   "avg_allowed_per_game": 22.59,
+   "softness_rank": 31
   },
   "13904": {
    "name": "Jacob De Jesus",
@@ -13329,12 +13329,6 @@
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
   },
-  "13898": {
-   "name": "Corey Rucker",
-   "position": "WR",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
   "12532": {
    "name": "Ja'Corey Brooks",
    "position": "WR",
@@ -13511,6 +13505,12 @@
   },
   "11921": {
    "name": "Xavier Weaver",
+   "position": "WR",
+   "team": "FA",
+   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
+  },
+  "13356": {
+   "name": "Trebor Pe\u00f1a",
    "position": "WR",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"

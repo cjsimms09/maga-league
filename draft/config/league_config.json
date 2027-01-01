@@ -85,7 +85,7 @@
       "source": "Master sheet rules tab, confirmed. Corroborated by Cory's 2024 8.2-point tiebreak miss."
     }
   },
-  "imported_at": "2026-12-31T00:45:54Z",
+  "imported_at": "2027-01-01T03:06:03Z",
   "keepers": {
     "cost_model": "top_picks_flat",
     "count": 3,
@@ -523,6 +523,7 @@
     {
       "display_name": "Richard2121",
       "players": [
+        "11603",
         "11620",
         "3294",
         "4037",
@@ -536,8 +537,7 @@
         "8137",
         "9509",
         "BUF",
-        "CHI",
-        "HOU"
+        "CHI"
       ],
       "roster_id": 8,
       "team_name": "Goodbye Dave ",
