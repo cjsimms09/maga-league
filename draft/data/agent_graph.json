@@ -1507,7 +1507,7 @@
    ],
    "created_by": "scout_candidates",
    "dedupe_key": "scout:derekrbreese/fantasy-football-mcp-public",
-   "status": "ready",
+   "status": "closed",
    "model": "opus",
    "effort": "high",
    "policy": {
@@ -1516,7 +1516,16 @@
     "escalations_applied": [],
     "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2027-01-01",
+     "outcome": "found",
+     "produced": "DEFECT-REGISTER 642",
+     "note": "Read only. Its live estimator falls back to a hand-set tier table; nothing in it is worth copying. One input, Sleeper trending adds, is captured here daily and ungraded: preregistered as an arm in row 642, grade by 2027-02-14, ledger row still to be filed by A."
+    }
+   ],
+   "outcome": "found",
+   "produced": "DEFECT-REGISTER 642"
   },
   {
    "id": "S43",
