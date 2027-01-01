@@ -197,8 +197,18 @@ def test_a_blocked_node_becomes_ready_only_when_its_deps_finish():
 
 
 def test_validate_refuses_a_node_whose_evidence_is_imaginary():
+    """⚠️ APPENDS DIRECTLY INSTEAD OF THROUGH add() (register 636 ③).
+
+    add() now refuses imaginary evidence at the door, so routing this through it
+    would test the new guard and stop testing validate() -- and validate()'s
+    check still earns its place: add() can only see the evidence AS IT IS FILED,
+    while a file can be deleted, renamed or moved long afterwards, and a graph
+    can be hand-edited. These are two different checks on the same rule, and the
+    second one is the only one that ever sees the later state.
+    """
     gd = graph._blank()
-    _node(gd, title="ghost", evidence=["draft/data/no_such_file_xyz.json"])
+    node, _ = _node(gd, title="ghost")
+    node["evidence"] = ["draft/data/no_such_file_xyz.json"]
     assert any("does not exist" in x for x in graph.validate(gd))
 
 
@@ -1686,3 +1696,43 @@ def test_the_dear_slot_prefers_edge_work_over_bookkeeping():
         assert streams_by_id.index("study") > 0, (
             "id-order no longer starves study; re-check that this guard still "
             "describes a real failure mode")
+
+
+# ── add() REFUSES EVIDENCE THAT IS NOT A REAL PATH (register 636 ③) ─────────
+#
+# validate() has always required evidence paths to exist, but add() did not
+# check, so a caller could append a node that makes the WHOLE graph invalid and
+# find out only when somebody ran this file. Filing S44 did exactly that.
+
+def test_add_REFUSES_a_path_with_prose_after_it():
+    """The exact string that slipped through: a real path plus an explanation."""
+    import pytest
+    from draft.agents import graph as G
+    d = G.load()
+    with pytest.raises(ValueError, match="paths that exist"):
+        G.add(d, stream="study", task_class="study", title="ctl",
+              prompt="x" * 200,
+              evidence=["draft/data/proj_series.json — 16 in-season weeks banked"],
+              consequence="c", created_by="ctl", dedupe_key="ctl_636_prose")
+
+
+def test_add_REFUSES_a_path_with_a_line_number():
+    import pytest
+    from draft.agents import graph as G
+    d = G.load()
+    with pytest.raises(ValueError, match="paths that exist"):
+        G.add(d, stream="study", task_class="study", title="ctl",
+              prompt="x" * 200,
+              evidence=["draft/backtest/standing_check.py:450"],
+              consequence="c", created_by="ctl", dedupe_key="ctl_636_lineno")
+
+
+def test_add_ACCEPTS_a_bare_existing_path():
+    """Known negative, so the guard is not simply refusing everything."""
+    from draft.agents import graph as G
+    d = G.load()
+    node, how = G.add(d, stream="study", task_class="study", title="ctl",
+                      prompt="x" * 200,
+                      evidence=["draft/data/proj_series.json"],
+                      consequence="c", created_by="ctl", dedupe_key="ctl_636_ok")
+    assert how == "added" and node["id"]          # not saved: `d` is a fresh load

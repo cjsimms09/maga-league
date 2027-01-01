@@ -1553,9 +1553,9 @@
    "title": "Per-position weekly projection bias, now that 16 weeks are banked",
    "prompt": "draft/data/proj_series.json now holds 16 in-season weeks, past the bar of 6 that standing_check.check_proj_archive has been escalating on daily since the season passed week 6. The readiness notice was never the work. Do the work.\n\nMEASURE per-position projection bias at the week level: for each position (QB, RB, WR, TE, K, DST) and each source in proj_series, the signed error against realized points on THIS league's scoring, pooled across the banked weeks. Report the bias, its spread, and n per cell. A bias that does not clear its own spread is a zero and is kept as knowledge, not as a correction.\n\nCONSTRAINTS. Read draft/data/blind_folds.json and refuse any fold another lane holds blind. Do not backfill any pre-kickoff artifact (exp33). If a per-position correction looks warranted, that changes a number Cory drafts and starts on -- so it is a tiered change under LEARNING-CONSTITUTION.md and goes to CORY-ASKS.md with ASK / EVIDENCE / RECOMMENDATION / DEFAULT, not into the board.\n\nFILE a PREDICTION-LEDGER row with a learning target, skill design and consequence route, and a register row. Cite them.",
    "evidence": [
-    "draft/data/proj_series.json \u2014 16 in-season weeks banked",
-    "draft/backtest/standing_check.py:450 \u2014 the readiness escalation",
-    "register 635"
+    "draft/data/proj_series.json",
+    "draft/backtest/standing_check.py",
+    "DEFECT-REGISTER.md"
    ],
    "consequence": "A graded per-position bias table, and either a tiered ask for a correction or a recorded zero. Clears the daily proj_archive escalation at its source.",
    "needs": [],

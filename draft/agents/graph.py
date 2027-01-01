@@ -286,6 +286,24 @@ def add(d: dict, *, stream: str, task_class: str, title: str, prompt: str,
         "history": [],
     }
     d["nodes"].append(node)
+    #: ⛔ REFUSE AT THE DOOR, NOT AT THE NEXT TEST RUN (register 636 ③).
+    #: `evidence` must be paths that EXIST -- `validate()` has always said so --
+    #: but `add()` did not check, so a caller could append a node that makes the
+    #: WHOLE graph invalid and learn about it only when somebody ran
+    #: test_agent_loop. That is what happened filing S44: the entries read
+    #: "draft/data/proj_series.json — 16 in-season weeks banked", a real path
+    #: with prose after it, and "draft/backtest/standing_check.py:450", a path
+    #: with a line number. Both are perfectly natural to write and neither is a
+    #: file. An unattended generator doing this breaks the graph for every
+    #: stream until a human notices, so the failure belongs here, named, loudly.
+    missing = [e for e in (node.get("evidence") or []) if not (ROOT / e).exists()]
+    if missing:
+        raise ValueError(
+            f"{node['id']}: evidence must be paths that exist, and these are not: "
+            f"{missing}. A line number or a note after the path makes it a "
+            "different string — put the explanation in `prompt`, the bare path here."
+        )
+
     return node, "added"
 
 
