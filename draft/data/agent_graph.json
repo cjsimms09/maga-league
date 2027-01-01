@@ -356,7 +356,8 @@
     }
    ],
    "outcome": "shipped",
-   "produced": "claude/agent-d9: Sleeper weekly off_snp registered as snaps_usage fallback, draft/tools/snap_crosscheck.py; register 579"
+   "produced": "claude/agent-d9: Sleeper weekly off_snp registered as snaps_usage fallback, draft/tools/snap_crosscheck.py; register 579",
+   "reviewed": true
   },
   {
    "id": "D10",
@@ -1111,7 +1112,7 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:D9",
-   "status": "ready",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -1120,7 +1121,16 @@
     "escalations_applied": [],
     "why": "it must ship a known-positive AND a known-negative or its null is a bug report (Rule 3e). Writing the controls is the work."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2027-01-01",
+     "outcome": "found",
+     "produced": "register 640: D9 CONFIRMED; fetch_week omits the 0-snap rows the primary writes",
+     "note": "Per-week figures summed from D9 Actions log (5240/5240 exact). Not a fresh Sleeper fetch: sandbox blocks api.sleeper.app. D9 verdict unchanged."
+    }
+   ],
+   "outcome": "found",
+   "produced": "register 640: D9 CONFIRMED; fetch_week omits the 0-snap rows the primary writes"
   },
   {
    "id": "R31",
