@@ -79,3 +79,42 @@ def test_the_cross_reference_says_WHERE_not_just_THAT():
     see = str(hr.get("_see_also") or "")
     assert "sleeper_settings_registry.json" in see, \
         "the pointer does not name the file it points at"
+
+
+def test_the_two_A28_rules_are_RECORDED_and_cannot_regress_to_NOT_RECORDED():
+    """Both sat as "ask Cory" for eleven days and were answered with a DEFAULT on
+    2027-01-02 instead (register 649). The failure this guards is the one the repo
+    keeps hitting: a rule gets recorded, the prose or the config drifts back to an
+    absence, and the next session re-asks a question already answered (register 5h).
+    """
+    hr = json.loads(CFG.read_text())["house_rules"]
+    tie = hr["playoff_structure"]["in_playoff_game_tie"]
+    assert "NOT RECORDED" not in tie.upper(), "the playoff-tie rule regressed to an absence"
+    assert "total points" in tie.lower(), "the tie rule must name the currency it breaks on"
+    choose = hr["draft_slot_selection"]["choose_among"]
+    assert "5-10" in choose, "the six choose among spots 5-10"
+    #: both are DERIVED, not Cory's words — a reader must be able to see that and override it
+    for field in (tie, choose):
+        assert "DERIVED" in field or "derived" in field, (
+            "a rule nobody ruled must SAY it was derived, or a later session will "
+            "quote it back to Cory as his own")
+
+
+def test_no_A28_style_rule_is_left_saying_ASK_CORY_without_a_default():
+    """Cory's 2027-01-02 instruction was to stop deferring decisions to him. A
+    house rule whose whole content is "ask Cory" is the deferral in stored form.
+    """
+    hr = json.loads(CFG.read_text())["house_rules"]
+    offenders = []
+
+    def walk(node, path):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                walk(v, f"{path}.{k}")
+        elif isinstance(node, str) and "ask cory" in node.lower():
+            if "DEFAULT" not in node and "DERIVED" not in node:
+                offenders.append(path)
+
+    walk(hr, "house_rules")
+    assert not offenders, (
+        "these house rules defer to Cory with no default to act on: " + ", ".join(offenders))
