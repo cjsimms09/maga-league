@@ -1860,3 +1860,56 @@ def test_a_BUG_in_the_claim_reader_CRASHES_instead_of_reporting_no_claims(monkey
     monkeypatch.setattr(R.subprocess, "run", boom)
     with pytest.raises(NameError):
         R._commit_claims()
+
+
+#: ── a node with no write scope cannot run unattended (register 647) ──────────
+def test_validate_REFUSES_a_ready_node_with_no_write_scope():
+    """KNOWN POSITIVE. agent-execute.yml refuses an assembled prompt that carries
+    no write scope and the RUN FAILS. S44 was filed with writes=[] -- the only
+    ready node of 22 without one -- and it broke the 2027-01-01 15:49Z run, which
+    was the known-positive the tier-4 unattended change had been waiting for.
+    The runner's guard was right; nothing said so when the node was authored."""
+    gd = graph._blank()
+    node, _ = graph.add(gd, stream="study", task_class="study", title="t",
+                        prompt="p " * 80, evidence=["DEFECT-REGISTER.md"],
+                        consequence="c", created_by="ctl", writes=["draft/data/"])
+    node["writes"] = []
+    node["status"] = "ready"
+    assert any("write scope" in x for x in graph.validate(gd)), graph.validate(gd)
+
+
+def test_validate_ACCEPTS_a_ready_node_that_declares_one():
+    """KNOWN NEGATIVE: the guard must not refuse well-formed work."""
+    gd = graph._blank()
+    node, how = graph.add(gd, stream="study", task_class="study", title="t",
+                          prompt="p " * 80, evidence=["DEFECT-REGISTER.md"],
+                          consequence="c", created_by="ctl", writes=["draft/data/"])
+    node["status"] = "ready"
+    assert how == "added" and node["writes"] == ["draft/data/"]
+    assert not [x for x in graph.validate(gd) if "write scope" in x]
+
+
+def test_EVERY_generator_supplies_a_write_scope():
+    """The guard is only safe if no generator relies on omitting it. Measured at
+    the time it shipped: 12 candidates across 8 generators, 0 without a scope."""
+    import inspect
+    from agents import generators as G
+    d = graph.load()
+    scopeless = []
+    for nm in ("study_candidates", "fix_candidates", "data_candidates",
+               "sanity_candidates", "scout_candidates", "hypothesis_candidates",
+               "scoreboard_candidates", "site_candidates"):
+        fn = getattr(G, nm)
+        args = [d] if "graph_doc" in inspect.signature(fn).parameters else []
+        for c in fn(*args):
+            if not (c.get("writes") or []):
+                scopeless.append((nm, c.get("title", "?")[:40]))
+    assert not scopeless, f"these would now be refused by graph.add: {scopeless}"
+
+
+def test_EVERY_ready_node_in_the_LIVE_graph_can_assemble_a_prompt():
+    """S44 sat ready-and-unrunnable for a day and only a failed workflow said so."""
+    d = graph.load()
+    bad = [n["id"] for n in d["nodes"]
+           if n.get("status") == "ready" and not (n.get("writes") or [])]
+    assert not bad, f"these ready nodes have no write scope and will fail the runner: {bad}"

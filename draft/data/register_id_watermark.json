@@ -1,5 +1,5 @@
 {
- "next_numeric_id": 647,
+ "next_numeric_id": 648,
  "history": [
   {
    "id": 47,
@@ -2131,6 +2131,10 @@
   },
   {
    "id": 646,
+   "claimed_at": "2027-01-02"
+  },
+  {
+   "id": 647,
    "claimed_at": "2027-01-02"
   }
  ]

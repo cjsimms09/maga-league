@@ -201,6 +201,20 @@ def validate(d: dict) -> list[str]:
             bad.append(f"{nid}: prompt is {len(str(n['prompt']))} chars. A "
                        "prompt too short to state the evidence and the "
                        "consequence makes the agent invent both.")
+        #: ⚠️ NO WRITE SCOPE => THE UNATTENDED RUN FAILS, not degrades.
+        #: agent-execute.yml refuses the assembled prompt outright ("the prompt
+        #: reached the agent without its write-scope"). S44 was filed with
+        #: writes=[] on 2027-01-01 -- the only ready node of 22 without one --
+        #: and it broke the 15:49Z run, which was the known-positive the tier-4
+        #: unattended change had been waiting for. The runner was right; the
+        #: node was malformed and nothing said so for a day. Checked HERE and
+        #: not in add(), because 38 tests build partial nodes through add() on
+        #: purpose, and validate() is what the live graph is asserted against.
+        #: Register 647.
+        if n.get("status") in ("ready", "running") and not (n.get("writes") or []):
+            bad.append(f"{nid}: names no write scope — agent-execute.yml "
+                       "refuses a prompt without one and the run fails. "
+                       "Name the paths this work may change.")
         if not n.get("evidence"):
             bad.append(f"{nid}: names no evidence — a node whose agent has to "
                        "guess where to look is how the ledger's 59 "

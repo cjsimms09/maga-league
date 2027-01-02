@@ -1639,7 +1639,12 @@
    ],
    "consequence": "A graded per-position bias table, and either a tiered ask for a correction or a recorded zero. Clears the daily proj_archive escalation at its source.",
    "needs": [],
-   "writes": [],
+   "writes": [
+    "draft/backtest/",
+    "draft/data/",
+    "PREDICTION-LEDGER.md",
+    "DEFECT-REGISTER.md"
+   ],
    "created_by": "A (register 635)",
    "dedupe_key": "proj_archive_weekly_bias_2026",
    "status": "ready",
@@ -1651,7 +1656,14 @@
     "escalations_applied": [],
     "why": "a graded comparison against a constructed null, paired, with a CI. Every cheap version of this in the repo's history produced a null it had not earned."
    },
-   "history": []
+   "history": [
+    {
+     "date": "2027-01-02",
+     "at": "2027-01-02T02:00:00+00:00",
+     "event": "repaired",
+     "note": "write scope added by A. It was [] -- the only ready node without one -- and it FAILED the 2027-01-01 15:49Z unattended run at 'the prompt reached the agent without its write-scope', which was the known-positive the tier-4 change needed. The guard was right; the node was malformed. Register 647."
+    }
+   ]
   },
   {
    "id": "P45",
