@@ -2251,6 +2251,18 @@
     "departures_tie_truncated": [],
     "departures_real_still_priced": [],
     "entrants": []
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-02",
+    "n_before": 519,
+    "n_after": 519,
+    "n_entrants": 0,
+    "n_departures": 0,
+    "departures_real": [],
+    "departures_tie_truncated": [],
+    "departures_real_still_priced": [],
+    "entrants": []
    }
   ],
   "sleeper": [
@@ -6118,6 +6130,18 @@
    {
     "from": "2026-12-31",
     "to": "2027-01-01",
+    "n_before": 700,
+    "n_after": 700,
+    "n_entrants": 0,
+    "n_departures": 0,
+    "departures_real": [],
+    "departures_tie_truncated": [],
+    "departures_real_still_priced": [],
+    "entrants": []
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-02",
     "n_before": 700,
     "n_after": 700,
     "n_entrants": 0,

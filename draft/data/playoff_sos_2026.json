@@ -4,7 +4,7 @@
  "provenance": {
   "method": "For each 2025 player-week in the component store, fantasy points under the league's own scoring table (public/draft_data.json league.scoring) are credited AGAINST that week's opponent defense, derived from the vegas store's complete 2025 pairings (272 games; the component store carries team but not opponent). Per-game = total / games the defense actually played. A team's playoff softness at a position = mean of its 2026 week-15/16/17 opponents' per-game allowed; rank 1 = softest, ties broken by team code A-Z. Team codes normalized through adp.TEAM_ALIASES (board vocabulary, LA->LAR).",
   "sources": {
-   "board": "public/draft_data.json (built_at 2027-01-01T03:07:12Z)",
+   "board": "public/draft_data.json (built_at 2027-01-02T15:33:11Z)",
    "components": "draft/backtest/component_stats_2025.json (fetched 2026-08-18)",
    "pairings": "draft/backtest/vegas_lines_2021_2026.json (fetched 2026-12-29)",
    "schedule": "draft/data/playoff_sched_2026.json (fetched 2026-08-16)"
@@ -28,8 +28,8 @@
     17
    ]
   },
-  "players_ranked": 573,
-  "players_absent": 90
+  "players_ranked": 574,
+  "players_absent": 89
  },
  "defense_allowed_2025": {
   "ARI": {
@@ -11246,6 +11246,23 @@
    "avg_allowed_per_game": 26.84,
    "softness_rank": 7
   },
+  "13356": {
+   "name": "Trebor Pe\u00f1a",
+   "position": "WR",
+   "team": "KC",
+   "opponents": {
+    "15": "NE",
+    "16": "SF",
+    "17": "LAC"
+   },
+   "opp_allowed_per_game": {
+    "15": 23.9,
+    "16": 25.89,
+    "17": 21.83
+   },
+   "avg_allowed_per_game": 23.87,
+   "softness_rank": 25
+  },
   "13336": {
    "name": "Dane Key",
    "position": "WR",
@@ -13505,12 +13522,6 @@
   },
   "11921": {
    "name": "Xavier Weaver",
-   "position": "WR",
-   "team": "FA",
-   "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"
-  },
-  "13356": {
-   "name": "Trebor Pe\u00f1a",
    "position": "WR",
    "team": "FA",
    "reason": "no NFL team on the board (free agent or unmapped) \u2014 no playoff schedule exists for this player; absent, not zeroed"

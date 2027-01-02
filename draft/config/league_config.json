@@ -58,16 +58,17 @@
     }
   ],
   "house_rules": {
+    "_see_also": "draft/config/sleeper_settings_registry.json::_hand_held holds the OTHER facts Sleeper does not hold \u2014 buy_in, payout_split, keeper_cost_model, weekly_high_prize, my_draft_position, pre_2023_career_records \u2014 each with its reason. TWO REGISTRIES OF ONE THING IS HOW REGISTER 560 HAPPENED: CLAUDE.md tells every session a league rule belongs HERE, so a session looking for the buy-in or the payout split finds nothing here and re-derives it. Neither file is wrong; the gap was that nothing connected them. test_house_rules_and_hand_held_agree.py now fails if a hand-held fact is in neither place, or if the two disagree about one they share. Register 560.",
     "_what": "League rules Sleeper does NOT hold. Recorded 2026-12-22 because Cory had to state each of them more than once: 'record these things to memory, you should already know this and need to be remembering these things.' Every session reads league_config; nothing here may be re-derived from standings or guessed from a single data point again.",
     "draft_slot_selection": {
+      "choose_among": "DERIVED FROM CORY'S OWN SENTENCE, NOT SEPARATELY RULED. SPOTS 5-10 ONLY. The six non-playoff owners choose among spots 5 through 10; the playoff four take 1-4 by playoff result. Cory's own words carry this: 'You need to lock in draft selecion spots for spots 10-5. 1-4 is decided by playoffs' (2026-12-22) -- spots 1-4 being DECIDED by playoffs means they are already assigned, so there is nothing left for the six to choose from but 5-10, and playoff_teams=4 makes the two sets partition all ten exactly. Corroborated by the one data point the repo holds: Cory finished 7th of 10 in 2025 and drafted slot 8 in 2026, which is what worst-chooses-first among six choosing over 5-10 gives. Previously filed as an open detail for Cory; promoted to recorded on 2027-01-02 under his instruction to stop deferring, since it is a reading of his own sentence rather than a new rule. One word from him overrides it. recheck 2027-01-20",
       "corroboration": "Cory finished 7th of 10 in 2025 and drafted from slot 8 in 2026 (league_config.my_draft_slot). Under worst-chooses-first among the six non-playoff teams that is exactly slot 8. ONE data point \u2014 the repo records no owner->slot map for any past draft, which is why this needed his ruling.",
       "cory_ruling_verbatim": "Worst record gets first CHOICE of their draft spot, and so on",
       "plain": "The six teams that MISS the playoffs CHOOSE their draft spot, in order of worst record first. It is a SELECTION ORDER, not a fixed mapping from finish to spot.",
       "playoff_four": "The four playoff teams' spots are decided by playoff results, not by this order.",
       "rule": "worst_record_chooses_first",
       "ruled_on": "2026-12-22",
-      "ties": "Same record -> the team with FEWER total points chooses earlier, i.e. plain reverse of the standings rank, since PF is the standings tiebreaker above.",
-      "choose_among": "DERIVED FROM CORY'S OWN SENTENCE, NOT SEPARATELY RULED. SPOTS 5-10 ONLY. The six non-playoff owners choose among spots 5 through 10; the playoff four take 1-4 by playoff result. Cory's own words carry this: 'You need to lock in draft selecion spots for spots 10-5. 1-4 is decided by playoffs' (2026-12-22) -- spots 1-4 being DECIDED by playoffs means they are already assigned, so there is nothing left for the six to choose from but 5-10, and playoff_teams=4 makes the two sets partition all ten exactly. Corroborated by the one data point the repo holds: Cory finished 7th of 10 in 2025 and drafted slot 8 in 2026, which is what worst-chooses-first among six choosing over 5-10 gives. Previously filed as an open detail for Cory; promoted to recorded on 2027-01-02 under his instruction to stop deferring, since it is a reading of his own sentence rather than a new rule. One word from him overrides it. recheck 2027-01-20"
+      "ties": "Same record -> the team with FEWER total points chooses earlier, i.e. plain reverse of the standings rank, since PF is the standings tiebreaker above."
     },
     "playoff_structure": {
       "in_playoff_game_tie": "DERIVED, NOT RULED BY CORY \u2014 and marked so on purpose. DEFAULT: the team with the higher SEASON total points-for advances. REASONING: total points is the only tiebreaker this league has ever named (house_rules.standings_tiebreaker, Cory's own house rule, the one he lost 2024 by 8.2 points on), so applying the same currency to a bracket tie invents no new principle and is consistent with every tiebreak the league already runs. Sleeper holds nothing here (sleeper_settings_registry._hand_held). WHY A DEFAULT INSTEAD OF AN ASK: this sat as 'ask Cory before it matters' from 2026-12-22, and on 2027-01-02 Cory's instruction was to stop deferring decisions to him and fix things -- so the repo now has an answer no session has to re-derive, and one word from him overrides it. \u26a0\ufe0f IT COULD MATTER NOW: the 2026 final (roster 8 Richard2121 vs roster 3 cashworth) is still undecided. A24 2026-12-22 / A28 2027-01-01, defaulted 2027-01-02. recheck 2027-01-20",
@@ -83,10 +84,9 @@
       "plain": "Standings ties break on TOTAL POINTS (points for). Wins first, then PF.",
       "rule": "total_points",
       "source": "Master sheet rules tab, confirmed. Corroborated by Cory's 2024 8.2-point tiebreak miss."
-    },
-    "_see_also": "draft/config/sleeper_settings_registry.json::_hand_held holds the OTHER facts Sleeper does not hold \u2014 buy_in, payout_split, keeper_cost_model, weekly_high_prize, my_draft_position, pre_2023_career_records \u2014 each with its reason. TWO REGISTRIES OF ONE THING IS HOW REGISTER 560 HAPPENED: CLAUDE.md tells every session a league rule belongs HERE, so a session looking for the buy-in or the payout split finds nothing here and re-derives it. Neither file is wrong; the gap was that nothing connected them. test_house_rules_and_hand_held_agree.py now fails if a hand-held fact is in neither place, or if the two disagree about one they share. Register 560."
+    }
   },
-  "imported_at": "2027-01-01T03:06:03Z",
+  "imported_at": "2027-01-02T15:31:56Z",
   "keepers": {
     "cost_model": "top_picks_flat",
     "count": 3,
