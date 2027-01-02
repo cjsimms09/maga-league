@@ -1,0 +1,19 @@
+{
+ "_what": "Projection axes already past their committed date with no live arm, on the baseline date. STANDING DEBT: reported every run, never red. Register 649.",
+ "_why": "projection_breadth.js failed on any overdue axis and there were 5, every date in September. A gate that cannot go green is read by nobody: ci.yml on main had been red for 114 days (register 639).",
+ "_rules": [
+  "This list may only SHRINK. Shipping an arm on an axis removes it automatically.",
+  "Do NOT add an axis here to silence a fresh deadline \u2014 that is the one thing the ratchet exists to stop.",
+  "\u26a0\ufe0f BASELINING IS NOT AN EXCUSE, AND `props` IS THE PROOF: register 463 measured the props-implied number beating the live champion at ALL FOUR positions in the 2025 backtest, replicated on 2024 (register 471), and IN-SEASON-EDGE-PLAN-2026.md ranks it first to ship. The fetchers, the converter and props_second_opinion all exist; what does not exist is an ARM in weekly_own_projection.DEFAULT_ARMS, which is what this gate measures. It is the highest-value open item in the repo, not debt."
+ ],
+ "baseline_date": "2027-01-02",
+ "count": 6,
+ "ids": [
+  "efficiency",
+  "kalshi",
+  "opponent",
+  "props",
+  "residual",
+  "usage"
+ ]
+}

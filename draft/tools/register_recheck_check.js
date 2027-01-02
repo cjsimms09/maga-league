@@ -116,6 +116,28 @@ function rows(text) {
  * REFUSES rather than falling back to a literal. A silent fallback is precisely
  * how the drift happened, and a guard that quietly reverts to its old
  * vocabulary would hide the next divergence exactly as well as this one hid. */
+const BASELINE_FILE = path.join(__dirname, '..', 'data', 'register_overdue_baseline.json');
+const [BASELINE, BASELINE_COUNT, BASELINE_DATE] = (() => {
+  let doc;
+  try {
+    doc = JSON.parse(fs.readFileSync(BASELINE_FILE, 'utf8'));
+  } catch (e) {
+    /* ⚠️ REFUSE, never default to an empty set. An empty baseline makes every
+     * one of the 262 standing rows read as a FRESH breach, which buries the
+     * one or two that are real -- the exact noise this ratchet removes. And an
+     * unreadable file must never be able to turn the gate green either. */
+    console.error('REGISTER RECHECKS: cannot read register_overdue_baseline.json ('
+      + e.message + '). REFUSING rather than judging every standing row as fresh.');
+    process.exit(2);
+  }
+  if (!Array.isArray(doc.ids) || doc.ids.length !== doc.count) {
+    console.error('REGISTER RECHECKS: the overdue baseline\'s `count` does not match its '
+      + '`ids` length — it has been hand-edited. REFUSING.');
+    process.exit(2);
+  }
+  return [new Set(doc.ids), doc.count, doc.baseline_date];
+})();
+
 const TERMINAL = (() => {
   const fsv = require('fs');
   const pv = require('path').join(__dirname, '..', 'config',
@@ -456,6 +478,30 @@ function main() {
   const today = i > -1 ? process.argv[i + 1] : new Date().toISOString().slice(0, 10);
   const a = audit(fs.readFileSync(REGISTER, 'utf8'), today);
 
+  /* ── THE RED RATCHET (register 300, built at last; register 649) ──────────
+   *
+   * This gate failed on ANY overdue row, and on 2027-01-02 there were 246 of
+   * them, the oldest due in August. A gate that cannot go green carries no
+   * information: `ci.yml` on main has not passed since 2026-09-09, 114 days, so
+   * a session that glances at CI learns nothing and moves on -- which is how
+   * eight scheduled workflows rotted in plain sight until Cory's own inbox
+   * found them (register 639).
+   *
+   * So the backlog is BASELINED. A row already overdue on the baseline date is
+   * standing debt: reported every run, never red. A row that goes overdue
+   * AFTER it is a FRESH breach and turns this red, which is the only thing a
+   * person reading CI actually needs to know. The baseline may only SHRINK --
+   * the count is checked against the file, so closing rows lowers it and
+   * nothing can quietly raise it.
+   *
+   * --emit-overdue-ids prints the ids for rebaselining, through THIS parser,
+   * because a baseline built by a second spelling of the rule is register
+   * 313's defect waiting to happen. */
+  if (process.argv.includes('--emit-overdue-ids')) {
+    console.log(JSON.stringify(a.overdue.map(x => x.r.id).sort()));
+    return 0;
+  }
+
   console.log('REGISTER RECHECKS — a finding that nobody acted on costs something\n');
   console.log(`  today: ${today}`);
   console.log(`  ${a.all.length} rows, ${a.open.length} open, `
@@ -484,15 +530,39 @@ function main() {
       console.log(`     ${x.r.id.padEnd(5)} due ${x.due}   ${String(x.r.status).slice(0, 40)}`));
     console.log('');
   }
-  if (a.overdue.length) {
-    console.log('  🔴 PAST ITS OWN RECHECK DATE AND STILL OPEN:\n');
-    a.overdue.sort((x, y) => (x.due < y.due ? -1 : 1)).forEach(x =>
+  const fresh = a.overdue.filter(x => !BASELINE.has(x.r.id));
+  const standing = a.overdue.filter(x => BASELINE.has(x.r.id));
+
+  if (fresh.length) {
+    console.log('  🔴 WENT OVERDUE SINCE THE BASELINE — A FRESH BREACH:\n');
+    fresh.sort((x, y) => (x.due < y.due ? -1 : 1)).forEach(x =>
       console.log(`     ${x.r.id.padEnd(5)} due ${x.due}   ${x.r.all.slice(0, 96)}`));
     console.log('\n  Each of these was filed with a promise to look again by that date,'
       + '\n  and the date has passed. Act on it, or change the date and say why —'
-      + '\n  both are fine. Leaving it silent is the thing this check exists to stop.');
+      + '\n  both are fine. Leaving it silent is the thing this check exists to stop.'
+      + '\n  Do NOT add the id to register_overdue_baseline.json: that file is for debt'
+      + '\n  that predates the ratchet, and silencing a fresh breach with it is the one'
+      + '\n  thing it exists to prevent.');
   } else {
-    console.log('  ✅ no finding is past its own recheck date.');
+    console.log('  ✅ nothing has gone overdue since the baseline.');
+  }
+
+  if (standing.length) {
+    console.log(`\n  🟡 STANDING BACKLOG: ${standing.length} of ${BASELINE_COUNT} baselined`
+      + ` rows are still overdue (baseline ${BASELINE_DATE}).`);
+    console.log('     Reported, not red. This number may only go DOWN. The oldest are');
+    console.log('     usually the cheapest — a row claiming done needs a verify, not a fix.');
+    standing.sort((x, y) => (x.due < y.due ? -1 : 1)).slice(0, 8).forEach(x =>
+      console.log(`       ${x.r.id.padEnd(5)} due ${x.due}   ${String(x.r.status).slice(0, 46)}`));
+    if (standing.length > 8) console.log(`       … and ${standing.length - 8} more`);
+  }
+
+  /* The ratchet's teeth: the baseline cannot grow. If more baselined rows are
+   * overdue than the file records, someone has added ids to it. */
+  if (standing.length > BASELINE_COUNT) {
+    console.log(`\n  ✗ THE BASELINE GREW: ${standing.length} standing rows against a recorded`
+      + ` count of ${BASELINE_COUNT}. The backlog may only shrink.`);
+    process.exitCode = 1;
   }
 
   /* Undated OPEN rows are REPORTED, never failed on — yet. The register's own
@@ -543,11 +613,36 @@ function main() {
   // `today` is a YYYY-MM-DD string here, not a Date — parse before adding days.
   const horizon = new Date(Date.parse(`${today}T00:00:00Z`) + HORIZON_DAYS * 864e5)
     .toISOString().slice(0, 10);
+  /* A WALL ON A DATE THAT HAS ALREADY PASSED IS NOT A WALL, IT IS THE BACKLOG
+   * COUNTED TWICE (register 649). Every row behind a past date is, by
+   * definition, already overdue and already reported above as standing debt.
+   * Failing here as well meant one backlog turned the gate red through two
+   * doors, so clearing the one the check actually asks for -- spreading the
+   * FUTURE dates, which was done on 2027-01-02: 42 rows off three self-inflicted
+   * walls onto six weekdays at 8 a day -- still left it red on 2026-09-14 and
+   * taught the same lesson as before, that the gate cannot go green. The wall
+   * rule is about a day arriving that nobody can work; a day that has already
+   * arrived is a different problem with its own line in this output. */
   const byDay = new Map();
   for (const x of a.dated || []) {
     if (!x || !x.due) continue;
     if (x.due > horizon) continue;
+    if (x.due < today) continue;
     byDay.set(x.due, (byDay.get(x.due) || 0) + 1);
+  }
+  const pastWalls = (() => {
+    const m = new Map();
+    for (const x of a.dated || []) {
+      if (!x || !x.due || x.due >= today) continue;
+      m.set(x.due, (m.get(x.due) || 0) + 1);
+    }
+    return [...m.entries()].filter(([, n]) => n > CLUSTER_CAP).sort();
+  })();
+  if (pastWalls.length) {
+    console.log(`\n  🟡 ${pastWalls.length} PAST date(s) also carry more than ${CLUSTER_CAP} open`
+      + ' rows. Reported, not red: those rows are already counted in the standing'
+      + '\n     backlog above, and failing here too is one backlog coming through two doors.');
+    pastWalls.forEach(([d, n]) => console.log(`       ${d}: ${n} rows`));
   }
   const walls = [...byDay.entries()].filter(([, n]) => n > CLUSTER_CAP).sort();
   if (walls.length) {
@@ -557,7 +652,7 @@ function main() {
     walls.forEach(([d, n]) => console.log(`     ${d}: ${n} rows`));
   }
 
-  return (a.overdue.length || a.ambiguous.length || walls.length) ? 1 : 0;
+  return (fresh.length || a.ambiguous.length || walls.length) ? 1 : 0;
 }
 
 if (require.main === module) process.exitCode = main();

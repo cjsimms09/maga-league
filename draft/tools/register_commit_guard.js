@@ -75,6 +75,27 @@ function problems(stagedText, changedLines) {
   const dupes = [...new Set(ids.filter((x, i) => ids.indexOf(x) !== i))];
   for (const d of dupes) out.push({ kind: 'DUPLICATE_ID', id: d, detail: 'two rows share this id' });
 
+  /* ── A BARE `recheck MM-DD` IS NOW A YEAR OVERDUE THE DAY IT IS WRITTEN ────
+   * register_recheck_check.js fills a missing year from `const YEAR = 2026`,
+   * which was right for the 465 rows written in 2026 and is a trap in 2027: a
+   * row filed today as `recheck 01-15` parses as 2026-01-15, reads as a year
+   * overdue, and -- since the ratchet shipped (register 649) -- is a FRESH
+   * breach, so it turns CI red with a reason that makes no sense to whoever
+   * reads it. The convention has already moved: 132 rows carry a full date and
+   * only ONE row past id 600 does not. So this refuses the bare form on rows a
+   * commit TOUCHES, and never re-judges the 465 in history -- the same scoping
+   * the shell-eaten check uses two lines down, for the same reason. */
+  for (const r of changedLines.filter(isRegisterRow)) {
+    const m = r.match(/recheck[^|]{0,14}?(?<!\d)(\d{2})-(\d{2})\b/);
+    if (m && !/recheck[^|]{0,14}?\d{4}-\d{2}-\d{2}/.test(r)) {
+      out.push({ kind: 'BARE_RECHECK_DATE', id: idOf(r), detail:
+        'the recheck date is `' + m[0].trim() + '` with no year. The checker fills '
+        + 'a missing year from 2026, so this row reads as a year overdue the day '
+        + 'you write it, and the ratchet calls it a FRESH breach. Write the full '
+        + 'date: recheck ' + new Date().getFullYear() + '-' + m[1] + '-' + m[2] + '.' });
+    }
+  }
+
   /* Only rows this commit touches — see the scope note in the header. */
   for (const r of changedLines.filter(isRegisterRow)) {
     const runs = r.match(/\w {2,}\w/g);
@@ -175,6 +196,8 @@ function selfTest() {
   const broken = '| 13 | a || b | **A** | OPEN | x |';
   const eaten = '| 14 | consumers ARE found:  reads  as a signal | **A** | OPEN | x |';
   const header = '| what | finding |';
+  const bareDate = '| 15 | a finding | **A** | OPEN | act on it, recheck 01-15 |';
+  const fullDate = '| 16 | a finding | **A** | OPEN | act on it, recheck 2027-01-15 |';
   const cases = [
     ['KNOWN-NEGATIVE — a well-formed row passes', ok, [ok], 0],
     ['KNOWN-POSITIVE — an unescaped `||` is caught (row 374\'s break)', ok + '\n' + broken, [broken], 1],
@@ -184,6 +207,12 @@ function selfTest() {
     ['a narrower table\'s header is not judged by the register\'s column count',
       ok + '\n' + header, [header], 0],
     ['a duplicate id is caught', ok + '\n' + ok, [ok], 1],
+    ['KNOWN-POSITIVE — a bare `recheck 01-15` in a CHANGED row is caught '
+      + '(register 649: it parses as 2026 and reads a year overdue)',
+      bareDate, [bareDate], 1],
+    ['KNOWN-NEGATIVE — a full `recheck 2027-01-15` passes', fullDate, [fullDate], 0],
+    ['a bare date in an UNCHANGED row is IGNORED — 465 rows in history carry one',
+      bareDate, [ok], 0],
   ];
   let bad = 0;
   for (const [name, text, changed, want] of cases) {

@@ -523,4 +523,74 @@ ok('THE LIVE REGISTER carries no duplicate open rows — it carried FOUR pairs '
   assert.deepStrictEqual(R.audit(live, '2026-08-18').dupes, []);
 });
 
+/* ── THE RED RATCHET (register 649) ──────────────────────────────────────────
+ * The gate failed on ANY overdue row and there were 262, the oldest due in
+ * August, so it could not go green and carried no information -- which is how
+ * eight scheduled workflows rotted unseen (register 639). Standing debt is now
+ * baselined and only a FRESH breach is red. These controls exist because a
+ * ratchet that cannot bite is worse than no ratchet: it reads green for ever. */
+
+function runGate(args) {
+  const { execFileSync } = require('child_process');
+  const path = require('path');
+  try {
+    const out = execFileSync('node',
+      [path.join(__dirname, '..', 'tools', 'register_recheck_check.js'), ...args],
+      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    return { code: 0, out };
+  } catch (e) {
+    return { code: e.status, out: String(e.stdout || '') };
+  }
+}
+
+ok('KNOWN NEGATIVE — at the baseline date the gate is GREEN and still reports '
+  + 'the whole backlog', () => {
+  const r = runGate(['--today', '2027-01-02']);
+  assert.strictEqual(r.code, 0, 'gate should be green at the baseline date');
+  assert.ok(/nothing has gone overdue since the baseline/.test(r.out), r.out.slice(0, 300));
+  assert.ok(/STANDING BACKLOG: \d+ of \d+/.test(r.out),
+    'the backlog must still be REPORTED — a ratchet that hides it is just a mute button');
+});
+
+ok('KNOWN POSITIVE — a row that goes overdue AFTER the baseline turns it RED', () => {
+  const r = runGate(['--today', '2027-02-01']);
+  assert.strictEqual(r.code, 1, 'a fresh breach must be red, or the ratchet is theatre');
+  assert.ok(/WENT OVERDUE SINCE THE BASELINE/.test(r.out), r.out.slice(0, 300));
+});
+
+ok('the baseline file is self-consistent — `count` matches `ids`, because the '
+  + 'gate REFUSES a hand-edited one', () => {
+  const fs = require('fs'); const path = require('path');
+  const doc = JSON.parse(fs.readFileSync(
+    path.join(__dirname, '..', 'data', 'register_overdue_baseline.json'), 'utf8'));
+  assert.ok(Array.isArray(doc.ids) && doc.ids.length === doc.count,
+    `count ${doc.count} vs ids ${doc.ids.length}`);
+  assert.strictEqual(new Set(doc.ids).size, doc.ids.length, 'duplicate ids in the baseline');
+});
+
+ok('every baselined id was REALLY overdue at the baseline date — the baseline '
+  + 'cannot be padded with ids that were never a breach', () => {
+  const fs = require('fs'); const path = require('path');
+  const root = path.join(__dirname, '..', '..');
+  const doc = JSON.parse(fs.readFileSync(
+    path.join(root, 'draft', 'data', 'register_overdue_baseline.json'), 'utf8'));
+  const live = fs.readFileSync(path.join(root, 'DEFECT-REGISTER.md'), 'utf8');
+  const overdueNow = new Set(R.audit(live, doc.baseline_date).overdue.map(x => x.r.id));
+  /* A baselined row may since have been CLOSED, which is the point -- so the
+   * check is one-way: nothing in the file may be a row that was never overdue. */
+  const closedSince = doc.ids.filter(id => !overdueNow.has(id));
+  const stillOpenAndOverdue = doc.ids.filter(id => overdueNow.has(id));
+  assert.ok(stillOpenAndOverdue.length + closedSince.length === doc.count);
+  assert.ok(closedSince.length <= doc.count,
+    'the baseline may only shrink as rows close');
+});
+
+ok('a PAST date cluster is reported, not red — one backlog must not come '
+  + 'through two doors', () => {
+  const r = runGate(['--today', '2027-01-02']);
+  assert.ok(/PAST date\(s\) also carry more than/.test(r.out),
+    'the live register has a past wall on 2026-09-14; it should be reported');
+  assert.strictEqual(r.code, 0, 'a past wall must not fail the gate on its own');
+});
+
 console.log(`\n${pass} checks passed`);

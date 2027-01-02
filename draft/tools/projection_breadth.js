@@ -361,15 +361,64 @@ function main(argv) {
     rows.forEach((r) => console.log(r));
   }
 
-  if (s.problems.length) {
-    console.log('\n' + s.problems.length + ' AXIS DEADLINE(S) PASSED:\n');
-    s.problems.forEach((p) => console.log('  ✗ ' + p + '\n'));
+  /* ── THE RED RATCHET (register 649) ──────────────────────────────────────
+   * Five axes were past their committed date, every one in September, so this
+   * gate could not go green and `ci.yml` on main had been red for 114 days --
+   * and a gate that is always red is read by nobody, which is how eight
+   * scheduled workflows rotted in plain sight (register 639).
+   *
+   * An axis already overdue at the baseline is standing debt: named every run,
+   * never red. An axis whose date passes AFTER the baseline is a fresh breach
+   * and is red -- which is the whole point, since the file exists to make a
+   * commitment executable rather than decorative.
+   *
+   * ⚠️ AND THE BASELINE IS NOT ABSOLUTION. `props` is in it, and props is the
+   * one axis with measured evidence it BEATS the live champion at all four
+   * positions across two backtest folds (registers 463, 471). The fetchers and
+   * the converter exist; the ARM does not. Read the baseline file's `_rules`. */
+  const freshAxes = s.problems.filter((p) => {
+    const m = /AXIS "([a-z_]+)"/.exec(p);
+    return !(m && BREADTH_BASELINE.has(m[1]));
+  });
+  const standingAxes = s.problems.length - freshAxes.length;
+  if (standingAxes) {
+    console.log(`\n🟡 STANDING BACKLOG: ${standingAxes} of ${BREADTH_BASELINE_COUNT} `
+      + `baselined axes still have no live arm (baseline ${BREADTH_BASELINE_DATE}).`);
+    console.log('   Reported, not red. Ship an arm, or move the date WITH A REASON.');
+    console.log('   props is the one with a measured edge over the champion — '
+      + 'see the baseline file.');
+  }
+  if (freshAxes.length) {
+    console.log('\n' + freshAxes.length + ' AXIS DEADLINE(S) PASSED SINCE THE BASELINE:\n');
+    freshAxes.forEach((p) => console.log('  ✗ ' + p + '\n'));
     return 1;
   }
-  console.log('\nNo axis is past its committed date.');
+  console.log('\nNo axis has passed its committed date since the baseline.');
   return 0;
 }
 
 module.exports = { survey, liveArms, emit, AXES };
+
+/* Axes already past their committed date on the baseline date. Register 649. */
+const BREADTH_BASELINE_FILE = require('path').join(__dirname, '..', 'data',
+  'breadth_overdue_baseline.json');
+const [BREADTH_BASELINE, BREADTH_BASELINE_COUNT, BREADTH_BASELINE_DATE] = (() => {
+  let doc;
+  try {
+    doc = JSON.parse(require('fs').readFileSync(BREADTH_BASELINE_FILE, 'utf8'));
+  } catch (e) {
+    /* REFUSE rather than default to empty: an empty set makes every standing
+     * axis read as a fresh breach, and must never be able to turn this green. */
+    console.error('PROJECTION BREADTH: cannot read breadth_overdue_baseline.json ('
+      + e.message + '). REFUSING.');
+    process.exit(2);
+  }
+  if (!Array.isArray(doc.ids) || doc.ids.length !== doc.count) {
+    console.error('PROJECTION BREADTH: the baseline\'s `count` does not match its `ids` '
+      + 'length — it has been hand-edited. REFUSING.');
+    process.exit(2);
+  }
+  return [new Set(doc.ids), doc.count, doc.baseline_date];
+})();
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

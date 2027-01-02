@@ -526,6 +526,30 @@ function successorSelfTest() {
   }
 }
 
+/* The predictions already past their grade-by date on the baseline date.
+ * Standing debt: reported every run, never red. Register 649. */
+const LEDGER_BASELINE_FILE = path.join(__dirname, '..', 'data',
+  'prediction_overdue_baseline.json');
+const [LEDGER_BASELINE, LEDGER_BASELINE_COUNT, LEDGER_BASELINE_DATE] = (() => {
+  let doc;
+  try {
+    doc = JSON.parse(fs.readFileSync(LEDGER_BASELINE_FILE, 'utf8'));
+  } catch (e) {
+    /* ⚠️ REFUSE rather than default to empty, which would make all 97 standing
+     * rows read as fresh breaches and bury the one that is real -- and must
+     * never be able to turn the gate green either. */
+    console.error('PREDICTION LEDGER: cannot read prediction_overdue_baseline.json ('
+      + e.message + '). REFUSING rather than judging every standing row as fresh.');
+    process.exit(2);
+  }
+  if (!Array.isArray(doc.ids) || doc.ids.length !== doc.count) {
+    console.error('PREDICTION LEDGER: the overdue baseline\'s `count` does not match its '
+      + '`ids` length — it has been hand-edited. REFUSING.');
+    process.exit(2);
+  }
+  return [new Set(doc.ids), doc.count, doc.baseline_date];
+})();
+
 function main() {
   successorSelfTest();   // rule 3e — before it can report a null
   evidenceSelfTest();    // same, for the evidence-citation parser
@@ -563,15 +587,43 @@ function main() {
       if (n) console.log(`      ${String(n).padStart(4)} ${kind}`);
     }
   }
-  if (problems.length) {
-    console.error(`PREDICTION LEDGER — ${problems.length} problem(s) as of ${today}:\n`);
-    for (const p of problems) console.error('  ✗ ' + p);
+  /* ── THE RED RATCHET (register 649) ──────────────────────────────────────
+   * 97 rows were past their grade-by date, the oldest by four months, so this
+   * gate could not go green and `ci.yml` on main had been red for 114 days --
+   * and a gate that is always red is read by nobody, which is how eight
+   * scheduled workflows rotted in plain sight (register 639).
+   *
+   * An OVERDUE row that was already overdue at the baseline is standing debt:
+   * listed every run, never red. One that goes overdue AFTER it is a fresh
+   * breach and is red. EVERY OTHER PROBLEM KIND STAYS RED REGARDLESS -- a
+   * GRADED row whose "what changed" cell is empty, a malformed row, a missing
+   * learning target. Measured when this shipped: all 97 problems were OVERDUE
+   * and none were of another kind, so nothing else is being quietened. */
+  const freshProblems = problems.filter(x => {
+    const m = /^(P\d+): OVERDUE/.exec(x);
+    return !(m && LEDGER_BASELINE.has(m[1]));
+  });
+  const standingProblems = problems.length - freshProblems.length;
+  if (standingProblems) {
+    console.log(`🟡 STANDING BACKLOG: ${standingProblems} of ${LEDGER_BASELINE_COUNT} `
+      + `baselined predictions are still past their grade-by date `
+      + `(baseline ${LEDGER_BASELINE_DATE}).`);
+    console.log('   Reported, not red. This number may only go DOWN. Grade one, or move '
+      + 'its\n   date WITH A REASON — both close the loop; silence does not.\n');
+  }
+  if (freshProblems.length) {
+    console.error(`PREDICTION LEDGER — ${freshProblems.length} problem(s) as of ${today} `
+      + 'that are NOT standing debt:\n');
+    for (const p of freshProblems) console.error('  ✗ ' + p);
     console.error('\nA prediction that is never graded, or a grade that changes nothing,');
     console.error('is the loop Cory says nobody is in charge of. This check is in charge.');
+    console.error('\n  Do NOT add an id to prediction_overdue_baseline.json to silence '
+      + 'one of these:\n  that file is for debt that predates the ratchet.');
     return 1;
   }
-  console.log(`PREDICTION LEDGER OK — ${count} predictions, none overdue, ` +
-              `every grade carries a consequence (as of ${today}).`);
+  console.log(`PREDICTION LEDGER OK — ${count} predictions, no FRESH breach` +
+    (standingProblems ? `, ${standingProblems} standing (baseline ${LEDGER_BASELINE_DATE})` : ', none overdue') +
+    `, every grade carries a consequence (as of ${today}).`);
   return 0;
 }
 

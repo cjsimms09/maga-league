@@ -226,4 +226,63 @@ ok('CONTROL — an all-covered survey emits NOTHING, so the generator goes quiet
   assert.deepStrictEqual(B.emit(s, '2026-08-18'), []);
 });
 
+
+/* ── THE RED RATCHET (register 649) ──────────────────────────────────────────
+ * This gate failed on every standing item and so could not go green; a gate
+ * that is always red is read by nobody (register 639). Standing debt is now
+ * baselined and only a FRESH breach is red. A ratchet that cannot bite is
+ * worse than none, so both directions are controlled here. */
+function runRatchetGate(args) {
+  const { execFileSync } = require('child_process');
+  const path = require('path');
+  try {
+    return { code: 0, out: execFileSync('node',
+      [path.join(__dirname, '..', 'tools', 'projection_breadth.js'), ...args],
+      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }) };
+  } catch (e) {
+    return { code: e.status, out: String(e.stdout || '') + String(e.stderr || '') };
+  }
+}
+
+ok('breadth: KNOWN NEGATIVE — green at the baseline date, and the backlog is '
+  + 'still REPORTED', () => {
+  const r = runRatchetGate(['--today', '2027-01-02']);
+  assert.strictEqual(r.code, 0, 'should be green at the baseline date');
+  assert.ok(/STANDING BACKLOG: \d+ of \d+ baselined axes/.test(r.out),
+    'the backlog must still be reported — a ratchet that hides it is a mute button');
+});
+
+ok('breadth: KNOWN POSITIVE — an axis that is NOT baselined is RED', () => {
+  /* Moving the date forward cannot produce a fresh breach here: all six axes
+   * are baselined and there is no seventh, so the only honest known-positive is
+   * to take one OUT of the baseline and prove the gate notices. Without this
+   * control the ratchet would read green for ever and nobody would know. */
+  const fs = require('fs'); const path = require('path');
+  const file = path.join(__dirname, '..', 'data', 'breadth_overdue_baseline.json');
+  const original = fs.readFileSync(file, 'utf8');
+  try {
+    const doc = JSON.parse(original);
+    const dropped = doc.ids.filter((x) => x !== 'props');
+    fs.writeFileSync(file, JSON.stringify(
+      { ...doc, ids: dropped, count: dropped.length }, null, 1) + '\n');
+    const r = runRatchetGate(['--today', '2027-01-02']);
+    assert.strictEqual(r.code, 1, 'an un-baselined overdue axis must be red');
+    assert.ok(/AXIS DEADLINE\(S\) PASSED SINCE THE BASELINE/.test(r.out), r.out.slice(0, 400));
+    assert.ok(/props/.test(r.out), 'the fresh axis should be named');
+  } finally {
+    fs.writeFileSync(file, original);
+  }
+  assert.strictEqual(fs.readFileSync(file, 'utf8'), original, 'the control must restore the file');
+});
+
+ok('breadth: the baseline is self-consistent and carries no duplicates', () => {
+  const fs = require('fs'); const path = require('path');
+  const doc = JSON.parse(fs.readFileSync(
+    path.join(__dirname, '..', 'data', 'breadth_overdue_baseline.json'), 'utf8'));
+  assert.ok(Array.isArray(doc.ids) && doc.ids.length === doc.count,
+    `count ${doc.count} vs ids ${doc.ids.length}`);
+  assert.strictEqual(new Set(doc.ids).size, doc.ids.length, 'duplicate ids');
+  assert.ok(doc.baseline_date, 'a baseline with no date cannot be audited');
+});
+
 console.log('\n' + pass + '/' + pass + ' checks passed');
