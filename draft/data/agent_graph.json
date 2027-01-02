@@ -874,7 +874,7 @@
    ],
    "created_by": "site_candidates",
    "dedupe_key": "phone:/bank",
-   "status": "running",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -892,10 +892,18 @@
      "attempt": 1,
      "model": "sonnet",
      "effort": "medium"
+    },
+    {
+     "date": "2027-01-02",
+     "outcome": "found",
+     "produced": "register row 641",
+     "note": "closed from its register row: the session did the work and skipped the closing command, which is the session path's standing failure mode (register 645). `found` is the conservative reading and may undersell it."
     }
    ],
    "session_id": "session_0191xKdQnrTP2wSt1AQiXYkw",
-   "attempts": 1
+   "attempts": 1,
+   "outcome": "found",
+   "produced": "register row 641"
   },
   {
    "id": "R25",
@@ -1123,7 +1131,7 @@
    ],
    "created_by": "review_candidates",
    "dedupe_key": "review:D9",
-   "status": "running",
+   "status": "closed",
    "model": "sonnet",
    "effort": "medium",
    "policy": {
@@ -1141,10 +1149,18 @@
      "attempt": 1,
      "model": "sonnet",
      "effort": "medium"
+    },
+    {
+     "date": "2027-01-02",
+     "outcome": "found",
+     "produced": "register row 640",
+     "note": "closed from its register row: the session did the work and skipped the closing command, which is the session path's standing failure mode (register 645). `found` is the conservative reading and may undersell it."
     }
    ],
    "session_id": "session_0191xKdQ8sCcnF3ion7LsVwa",
-   "attempts": 1
+   "attempts": 1,
+   "outcome": "found",
+   "produced": "register row 640"
   },
   {
    "id": "R31",
@@ -1531,7 +1547,7 @@
    ],
    "created_by": "scout_candidates",
    "dedupe_key": "scout:derekrbreese/fantasy-football-mcp-public",
-   "status": "running",
+   "status": "closed",
    "model": "opus",
    "effort": "high",
    "policy": {
@@ -1549,10 +1565,18 @@
      "attempt": 1,
      "model": "opus",
      "effort": "high"
+    },
+    {
+     "date": "2027-01-02",
+     "outcome": "found",
+     "produced": "register row 642",
+     "note": "closed from its register row: the session did the work and skipped the closing command, which is the session path's standing failure mode (register 645). `found` is the conservative reading and may undersell it."
     }
    ],
    "session_id": "session_0191xKdP4gQVZceuYRdnQ4hb",
-   "attempts": 1
+   "attempts": 1,
+   "outcome": "found",
+   "produced": "register row 642"
   },
   {
    "id": "S43",
@@ -1571,7 +1595,7 @@
    ],
    "created_by": "scout_candidates",
    "dedupe_key": "scout:jjti/ff",
-   "status": "running",
+   "status": "closed",
    "model": "opus",
    "effort": "high",
    "policy": {
@@ -1589,10 +1613,18 @@
      "attempt": 1,
      "model": "opus",
      "effort": "high"
+    },
+    {
+     "date": "2027-01-02",
+     "outcome": "found",
+     "produced": "register row 643",
+     "note": "closed from its register row: the session did the work and skipped the closing command, which is the session path's standing failure mode (register 645). `found` is the conservative reading and may undersell it."
     }
    ],
    "session_id": "session_0191xKdNKkEd797gjy6bhk2a",
-   "attempts": 1
+   "attempts": 1,
+   "outcome": "found",
+   "produced": "register row 643"
   },
   {
    "id": "S44",

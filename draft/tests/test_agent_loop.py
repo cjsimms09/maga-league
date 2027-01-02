@@ -1780,3 +1780,83 @@ def test_EVERY_ready_node_in_the_LIVE_graph_would_spawn():
         if len(tags) != len(set(tags)):
             bad.append((n["id"], tags))
     assert not bad, f"these ready nodes cannot be spawned by a session: {bad}"
+
+
+#: ── closing a node a SESSION ran (register 646) ──────────────────────────────
+def _running(node_id):
+    return {"id": node_id, "stream": "study", "task_class": "study", "title": "t",
+            "status": "running", "attempts": 1, "history": [], "evidence": [],
+            "consequence": "c", "writes": [], "model": "opus", "effort": "high"}
+
+
+def _reg(tmp_path, rows):
+    p = tmp_path / "REG.md"
+    p.write_text("".join(f"| {rid} | {body} | **A** | OPEN | do |\n" for rid, body in rows))
+    return p
+
+
+def test_a_session_run_node_CLOSES_against_the_row_its_own_commit_names(tmp_path):
+    """KNOWN POSITIVE. close_from_runner reads /tmp/node-outcome.txt inside the
+    Actions runner, which says nothing about a node a spawned session ran."""
+    from agents import reconcile as R
+    d = {"nodes": [_running("S42")]}
+    reg = _reg(tmp_path, [("642", "S42: READ a published model")])
+    got = R.closable_from_register(d, register_path=reg, claims={"S42": "642"})
+    assert got == [{"id": "S42", "register": "642"}], got
+
+
+def test_the_row_that_merely_MENTIONS_a_node_does_not_close_it(tmp_path):
+    """KNOWN NEGATIVE, and the exact regression the first version shipped: a
+    90-character window closed S43 against row 644, whose body reads
+    'renumbered 642 -> 644 by node S43'. S43's real row is 643. One clean-looking
+    signal is how a heuristic records the wrong work against the wrong
+    generator -- which is the measurement the whole loop runs on."""
+    from agents import reconcile as R
+    d = {"nodes": [_running("S43")]}
+    reg = _reg(tmp_path, [("643", "S43: READ jjti/ff"),
+                          ("644", "renumbered 642 to 644 on 2027-01-02 by node S43, not Cory")])
+    got = R.closable_from_register(d, register_path=reg, claims={"S43": "643"})
+    assert got == [{"id": "S43", "register": "643"}], got
+
+
+def test_a_commit_claiming_a_row_that_is_NOT_in_the_register_closes_nothing(tmp_path):
+    """Both signals must name the SAME row or the node stays running and a human
+    looks at it. A commit subject alone is not evidence the work was filed."""
+    from agents import reconcile as R
+    d = {"nodes": [_running("S99")]}
+    reg = _reg(tmp_path, [("642", "someone else's row")])
+    assert R.closable_from_register(d, register_path=reg, claims={"S99": "999"}) == []
+
+
+def test_only_RUNNING_nodes_are_considered(tmp_path):
+    from agents import reconcile as R
+    d = {"nodes": [dict(_running("S42"), status="ready")]}
+    reg = _reg(tmp_path, [("642", "S42: READ a published model")])
+    assert R.closable_from_register(d, register_path=reg, claims={"S42": "642"}) == []
+
+
+def test_closing_runs_BEFORE_stale_requeue_so_finished_work_is_not_RE_PAID():
+    """The harm this prevents, stated as the thing that was actually queued up:
+    retry_stale puts a `running` node back in the queue after six hours, so all
+    four session-dispatched nodes -- each of which had already filed its row on
+    main -- were due to be re-spawned and paid for twice."""
+    import inspect
+    from agents import reconcile as R
+    src = inspect.getsource(R.apply)
+    assert src.index("close_from_register") < src.index("retry_stale(d"), \
+        "close_from_register must run before retry_stale, or finished nodes get requeued"
+
+
+def test_a_BUG_in_the_claim_reader_CRASHES_instead_of_reporting_no_claims(monkeypatch):
+    """Register 390's shape. This function's except was `Exception` for one run
+    and swallowed a NameError -- subprocess was never imported -- returning {},
+    which reads as 'git answered, nothing matched'. It closed nothing and looked
+    like it worked."""
+    import subprocess
+    from agents import reconcile as R
+
+    def boom(*a, **k):
+        raise NameError("subprocess is not defined")
+    monkeypatch.setattr(R.subprocess, "run", boom)
+    with pytest.raises(NameError):
+        R._commit_claims()

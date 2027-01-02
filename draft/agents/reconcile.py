@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import pathlib
 import re
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 REGISTER = ROOT / "DEFECT-REGISTER.md"
@@ -99,6 +100,10 @@ def apply(d: dict, today: str, *, dry_run: bool = False) -> list[str]:
     #: a node whose session died holds its dedupe key and counts as neither
     #: useful nor wasted — requeue it before anything else looks at the graph
     import datetime as _d
+    #: BEFORE retry_stale, or a node that finished its work gets requeued and
+    #: re-paid six hours later -- which is exactly what was queued up on
+    #: 2027-01-02 for all four session-dispatched nodes (register 646).
+    done += close_from_register(d, today, dry_run=dry_run)
     done += retry_stale(d, _d.datetime.now(_d.timezone.utc)
                         .isoformat(timespec="seconds"), dry_run=dry_run)
     for v in verdicts():
@@ -215,6 +220,102 @@ def stale_running(d: dict, now: str, hours: int = STALE_HOURS) -> list[dict]:
                     "attempts": int(n.get("attempts") or 0),
                     "title": (n.get("title") or "")[:60]})
     return out
+
+
+#: ── CLOSING A NODE A *SESSION* RAN (register 646) ─────────────────────────
+#:
+#: close_from_runner.py closes a node from /tmp/node-outcome.txt plus whether
+#: the tree changed. Both live inside the Actions runner, so they say nothing
+#: about a node a SPAWNED SESSION ran: that session writes its outcome file in
+#: its own container, which nobody ever reads. Measured on 2027-01-02: all FOUR
+#: session-dispatched nodes did their work, filed a register row on main, and
+#: left `running` -- and because retry_stale requeues a `running` node after
+#: six hours, the next dispatch turn would have re-spawned all four and paid
+#: twice for work already on main. Register 585 saw this at 4 of 7; the session
+#: path is 4 of 4, because on that path there is no closer at all.
+#:
+#: The evidence a session DOES leave is its register row, which Rule 1b pushes
+#: straight to main. So: a `running` node whose id is named at the START of a
+#: row body is closed `found` -- the same conservative word close_from_runner
+#: uses for a diff it cannot grade, which the dispatch prompt itself warns "may
+#: undersell it". Deliberately NOT `shipped`: overstating an outcome corrupts
+#: the one measurement that makes the loop improve.
+#:
+#: The 90-character window is the guard against a false positive: every one of
+#: these rows names its node in the first clause ("R30 -- D9 CONFIRMED",
+#: "/bank (S24, first phone check)", "S42: READ"), while a row that merely
+#: mentions another node in passing does so in prose further in.
+#: ⚠️ ONE SIGNAL WAS NOT ENOUGH, AND THE FIRST VERSION PROVED IT IN ONE RUN.
+#: Matching the node id in the first 90 characters of a row body closed S43
+#: against row 644 -- MY row -- because its body carries the note "renumbered
+#: 642 -> 644 on 2027-01-02 by node S43". S43's actual row is 643. A window is
+#: a heuristic; a heuristic that closes the wrong node records the wrong work
+#: against the wrong generator, which is the measurement the whole loop runs on.
+#:
+#: So: TWO INDEPENDENT PATHS THAT CHECK EACH OTHER, which is what rule 3e asks
+#: for in place of a single clean-looking read. (1) a commit subject on main of
+#: the form `row <N> (<NODE>` -- the shape `file_register_row.js` prints and
+#: every agent's commit follows -- and (2) row <N> actually present in the
+#: register. Both must name the same row, or the node stays `running` and a
+#: human looks at it.
+COMMIT_ROW = re.compile(r"\brow (\d+) \(([A-Za-z]+\d+)\b")
+
+
+def _commit_claims(limit: int = 60) -> dict:
+    """{node_id: row_id} from commit subjects on main. Empty if git cannot answer."""
+    try:
+        out = subprocess.run(["git", "log", "--format=%s", f"-{limit}", "origin/main"],
+                             cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except (subprocess.CalledProcessError, OSError):
+        #: ⚠️ NARROW ON PURPOSE. This was `except Exception` for one run, and it
+        #: swallowed a NameError -- `subprocess` was not imported -- and returned
+        #: an empty dict, which reads as "git answered, nothing matched". The
+        #: function looked like it worked and closed nothing. That is register
+        #: 390's shape exactly: a failure quietly converted into a benign empty
+        #: result. A bug in this function must crash, not report "no claims".
+        return {}
+    claims = {}
+    for row_id, node_id in COMMIT_ROW.findall(out):
+        claims.setdefault(node_id, row_id)
+    return claims
+
+
+def closable_from_register(d: dict, register_path=None, claims=None) -> list[dict]:
+    """`running` nodes whose row is on main AND whose own commit names that row."""
+    path = pathlib.Path(register_path) if register_path else REGISTER
+    try:
+        text = pathlib.Path(path).read_text()
+    except OSError:
+        return []
+    present = set(re.findall(r"^\|\s*(\d+)\s*\|", text, re.M))
+    claims = _commit_claims() if claims is None else claims
+    out = []
+    for n in d.get("nodes", []):
+        if n.get("status") != "running":
+            continue
+        row = claims.get(n["id"])
+        if row and row in present:
+            out.append({"id": n["id"], "register": row})
+    return out
+
+
+def close_from_register(d: dict, today: str, *, dry_run: bool = False) -> list[str]:
+    """Close session-run nodes against the rows they filed. Runs BEFORE retry_stale."""
+    from . import graph
+    done = []
+    by = {n["id"]: n for n in d.get("nodes", [])}
+    for hit in closable_from_register(d):
+        n = by[hit["id"]]
+        if not dry_run:
+            graph.close(d, n["id"], "found",
+                        f"register row {hit['register']}",
+                        note=("closed from its register row: the session did the work and "
+                              "skipped the closing command, which is the session path's "
+                              "standing failure mode (register 646). `found` is the "
+                              "conservative reading and may undersell it."),
+                        today=today)
+        done.append(f"{n['id']}: running -> closed found (register row {hit['register']})")
+    return done
 
 
 def retry_stale(d: dict, now: str, *, dry_run: bool = False) -> list[str]:
