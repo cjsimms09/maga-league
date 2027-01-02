@@ -230,7 +230,7 @@ def session_call(n: dict, standing: list[str]) -> dict:
         #: the unattended runner, uses --emit-top/--emit-prompt and carries no
         #: tags, and it was capped at tier 2 -- below both classes -- until
         #: 2026-12-31. Two independent blocks on the same two streams.
-        #: Register 642.
+        #: Register 644.
         "tags": list(dict.fromkeys(["agent-loop", n["stream"], n["task_class"]])),
         "prompt": (
             n["prompt"]
