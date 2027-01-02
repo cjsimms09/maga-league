@@ -156,6 +156,40 @@ stop within a day, once each job's next scheduled run replaces its last failed
 one. If it doesn't stop, that is a new defect and worth telling me.
 *(registers 631-638)*
 
+### The robot that works for you could not start its two most useful jobs
+
+**Tested:** you asked for a loop that catches errors, finds data, studies
+things and grades them *"all without input from me"*, and the machinery for
+that shipped on 30 December. I checked whether it was actually doing those two
+jobs — studying and fixing — rather than assuming it was. **Found:** three
+separate things were stopping it, none of them visible. ① Every "study" and
+every "fix" job was **impossible to start** — a naming bug meant the system
+refused them the moment it tried, and those are the exact two kinds of work you
+asked for. That also explains a puzzle the project had written down without
+explaining: six studies were queued and **not one had ever finished**. ② When
+four jobs did run yesterday and each wrote up what it found, **none of them got
+marked finished**, so the system was about to run all four again and pay twice
+for work already done. ③ The first attempt at a proper study, on New Year's
+Day, **failed** — and the reason was a missing setting on a job I had created
+myself the day before. **Changed for you:** all three fixed, each with a test
+so it cannot come back quietly; the four finished jobs are now closed against
+the write-ups they filed; the study that failed now runs. **Do:** nothing —
+but know that when this reports "nothing queued" it now means nothing queued,
+which it did not mean before. *(registers 642, 646, 647)*
+
+### Every register row is now in a word the system can actually read
+
+**Tested:** whether the project's own to-do list is being chased. **Found:**
+twelve items said `FIXED` or `BUILT`, and the checker that chases unfinished
+work does not recognise those words, so it had been listing finished work as
+overdue for months — while four of the twelve were **not** finished and named
+something real still outstanding (one needs wiring, one needs a key, one needs
+your tap). **Changed for you:** the eight that are done are closed, and the
+four that are not now say what they are waiting on. **Do:** nothing. The
+honest headline is the one I nearly got wrong — this is twelve rows out of
+seven hundred, so the long overdue list is real work, not bad labels.
+*(register 648)*
+
 ## ❌ DID NOT STICK — stop expecting these
 
 ### 6. The Vegas game-total tilt adds almost nothing on top of the prior
