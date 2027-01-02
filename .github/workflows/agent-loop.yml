@@ -44,6 +44,13 @@ on:
     # 06:41 UTC. Jittered off the hour on purpose — most of this repo's crons
     # sit on :00 and get queued behind each other, and the register's own
     # clustering guard exists because dates pile up the same way.
+    #
+    # ⚠️ MEASURED 2027-01-02: this fires ~14:40-15:19Z, about 8.5 hours after the
+    # cron says, every day. The jitter is not the problem and moving the cron
+    # will not fix it. agent-execute.yml still lands 25-30 minutes after this, so
+    # the ordering the pair depends on survives. Judge it by its last run, not by
+    # a clock: a session looked for an 06:41Z run, found none, and was about to
+    # call the loop dead. Register 650.
     - cron: '41 6 * * *'
   workflow_dispatch:
     inputs:

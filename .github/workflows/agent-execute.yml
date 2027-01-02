@@ -51,10 +51,22 @@ name: Agent loop — execute one node
 #   · The model comes from draft/agents/policy.py via the node, never from this
 #     file and never from whoever triggered it.
 on:
-  # 07:17Z daily, 36 minutes after agent-loop.yml writes the morning's prompts
-  # at 06:41Z — so there is always fresh work by the time this picks one. Not on
-  # the hour and not between 14:00-17:00Z, the two windows where scheduled runs
-  # queue behind everyone else's.
+  # Cron says 07:17Z. ⚠️ MEASURED 2027-01-02, IT ACTUALLY FIRES ~15:20-15:50Z —
+  # GitHub runs this about 8.5 hours late, EVERY day (2026-12-31 15:16Z,
+  # 2027-01-01 15:49Z; agent-loop.yml is late by the same amount, 14:40/14:51/
+  # 15:19Z). Two consequences, both of which have already cost someone time:
+  #
+  #   1. A session that waits for an 07:17Z run and sees none concludes the
+  #      workflow is broken. That happened on 2027-01-02. The run was fine; the
+  #      comment was wrong. Judge this workflow by its last run, never by a clock.
+  #   2. The sentence this replaces claimed it avoids 14:00-17:00Z, the congested
+  #      window. It lands in the MIDDLE of it. That protection is not happening,
+  #      and moving the cron earlier will not buy it either -- the delay IS the
+  #      congestion, so an earlier cron just shifts which hour it queues behind.
+  #
+  # WHAT STILL HOLDS, and it is the part the design actually needs: the ORDER.
+  # agent-loop writes the morning's prompts and this picks one up ~25-30 minutes
+  # later, on both measured days. Fresh work is there when this runs. Register 650.
   #
   # ONE NODE A DAY, deliberately. The weekly budget ceiling is 400 units and a
   # tier-2 node costs 6, so this spends ~42 a week: the limit here is API tokens
