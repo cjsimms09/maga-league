@@ -3700198,7 +3700198,7 @@
     },
     "11629": {
      "adp": 950.0,
-     "depth_chart_order": 8,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "WR",
      "team": "BAL",
@@ -3700394,7 +3700394,7 @@
     },
     "12357": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 6,
      "injury_status": "IR",
      "position": "TE",
      "team": "TEN",
@@ -3700592,7 +3700592,7 @@
     },
     "12501": {
      "adp": 132.67,
-     "depth_chart_order": 1,
+     "depth_chart_order": 2,
      "position": "WR",
      "team": "GB",
      "years_exp": 1
@@ -3701313,6 +3701313,7 @@
     },
     "13400": {
      "adp": 950.0,
+     "depth_chart_order": 4,
      "position": "TE",
      "team": "TEN",
      "years_exp": 0
@@ -3701354,7 +3701355,7 @@
     },
     "13414": {
      "adp": 163.67,
-     "depth_chart_order": 2,
+     "depth_chart_order": 1,
      "position": "RB",
      "team": "SF",
      "years_exp": 0
@@ -3701477,7 +3701478,7 @@
     },
     "1479": {
      "adp": 175.0,
-     "depth_chart_order": 3,
+     "depth_chart_order": 2,
      "position": "WR",
      "team": "SF",
      "years_exp": 13
@@ -3701512,7 +3701513,7 @@
     },
     "2216": {
      "adp": 69.33,
-     "depth_chart_order": 2,
+     "depth_chart_order": 3,
      "injury_status": "Questionable",
      "position": "WR",
      "team": "SF",
@@ -3701541,7 +3701542,7 @@
     },
     "2449": {
      "adp": 109.33,
-     "depth_chart_order": 1,
+     "depth_chart_order": 2,
      "injury_status": "Questionable",
      "position": "WR",
      "team": "WAS",
@@ -3701656,7 +3701657,7 @@
     },
     "4034": {
      "adp": 5.0,
-     "depth_chart_order": 1,
+     "depth_chart_order": 2,
      "injury_status": "Doubtful",
      "position": "RB",
      "team": "SF",
@@ -3702290,7 +3702291,7 @@
     },
     "6847": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 4,
      "position": "WR",
      "team": "BAL",
      "years_exp": 6
@@ -3702499,7 +3702500,7 @@
     },
     "7571": {
      "adp": 284.0,
-     "depth_chart_order": 7,
+     "depth_chart_order": 6,
      "injury_status": "NA",
      "position": "WR",
      "team": "BAL",
@@ -3702855,7 +3702856,7 @@
     },
     "8167": {
      "adp": 65.0,
-     "depth_chart_order": 2,
+     "depth_chart_order": 1,
      "position": "WR",
      "team": "GB",
      "years_exp": 4
@@ -3710247,7 +3710248,7 @@
     },
     "11629": {
      "adp": 950.0,
-     "depth_chart_order": 8,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "WR",
      "team": "BAL",
@@ -3710463,7 +3710464,7 @@
     },
     "12357": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 6,
      "injury_status": "IR",
      "position": "TE",
      "team": "TEN",
@@ -3710647,7 +3710648,7 @@
     },
     "12501": {
      "adp": 132.67,
-     "depth_chart_order": 1,
+     "depth_chart_order": 2,
      "position": "WR",
      "team": "GB",
      "years_exp": 1
@@ -3711312,7 +3711313,7 @@
     },
     "13301": {
      "adp": 266.5,
-     "depth_chart_order": 2,
+     "depth_chart_order": 1,
      "position": "WR",
      "team": "WAS",
      "years_exp": 0
@@ -3711638,6 +3711639,7 @@
     },
     "13400": {
      "adp": 950.0,
+     "depth_chart_order": 4,
      "position": "TE",
      "team": "TEN",
      "years_exp": 0
@@ -3711722,7 +3711724,7 @@
     },
     "13414": {
      "adp": 163.67,
-     "depth_chart_order": 2,
+     "depth_chart_order": 1,
      "position": "RB",
      "team": "SF",
      "years_exp": 0
@@ -3711778,7 +3711780,7 @@
     },
     "13422": {
      "adp": 950.0,
-     "depth_chart_order": 6,
+     "depth_chart_order": 7,
      "injury_status": "IR",
      "position": "TE",
      "team": "TEN",
@@ -3712528,7 +3712530,7 @@
     },
     "1479": {
      "adp": 175.0,
-     "depth_chart_order": 3,
+     "depth_chart_order": 2,
      "position": "WR",
      "team": "SF",
      "years_exp": 13
@@ -3712571,7 +3712573,7 @@
     },
     "2216": {
      "adp": 69.33,
-     "depth_chart_order": 2,
+     "depth_chart_order": 3,
      "injury_status": "Questionable",
      "position": "WR",
      "team": "SF",
@@ -3712586,7 +3712588,7 @@
     },
     "2449": {
      "adp": 109.33,
-     "depth_chart_order": 1,
+     "depth_chart_order": 2,
      "injury_status": "Questionable",
      "position": "WR",
      "team": "WAS",
@@ -3712729,7 +3712731,7 @@
     },
     "4034": {
      "adp": 5.0,
-     "depth_chart_order": 1,
+     "depth_chart_order": 2,
      "injury_status": "Doubtful",
      "position": "RB",
      "team": "SF",
@@ -3713374,7 +3713376,7 @@
     },
     "6847": {
      "adp": 950.0,
-     "depth_chart_order": 5,
+     "depth_chart_order": 4,
      "position": "WR",
      "team": "BAL",
      "years_exp": 6
@@ -3713583,7 +3713585,7 @@
     },
     "7571": {
      "adp": 284.0,
-     "depth_chart_order": 7,
+     "depth_chart_order": 6,
      "injury_status": "NA",
      "position": "WR",
      "team": "BAL",
@@ -3713946,7 +3713948,7 @@
     },
     "8167": {
      "adp": 65.0,
-     "depth_chart_order": 2,
+     "depth_chart_order": 1,
      "position": "WR",
      "team": "GB",
      "years_exp": 4
